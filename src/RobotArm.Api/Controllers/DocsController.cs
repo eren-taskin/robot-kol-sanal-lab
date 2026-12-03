@@ -4,7 +4,7 @@ namespace RobotArm.Api.Controllers;
 
 /// <summary>Belgeler. Uç: Alper; belgenin kendisi: Merve (docs/deney_foyu).</summary>
 [ApiController]
-[Route("api/docs")]
+[Route("api/simulation")]
 public sealed class DocsController : Microsoft.AspNetCore.Mvc.ControllerBase
 {
     /// <summary>Deney föyü (PDF); föy henüz eklenmemişse 404 + mesaj listesi.</summary>

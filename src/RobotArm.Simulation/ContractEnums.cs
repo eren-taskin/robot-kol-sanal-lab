@@ -3,7 +3,8 @@ namespace RobotArm.Simulation;
 
 // Sözleşme enum'ları. JSON'da SAYI olarak gider; sıra değiştirilmez, yeni üye yalnız sona eklenir.
 // Adlar eski çekirdeğin enum'larıyla (SolverKind, ControllerKind …) bilerek aynı değildir: kök ad alanındaki aynı adlı
-// bir tip, taşınan çekirdekte eskisinin yerine geçerdi. Üye sıraları ise eski çekirdekle aynıdır.
+// bir tip, taşınan çekirdekte eskisinin yerine geçerdi. Üye sıraları ise eski çekirdekle aynıdır. Eskisiyle aynı adı
+// taşıyan tek enum TaskKind'dır; o yüzden Contract/TaskKind.cs içinde, ayrı ad alanındadır.
 
 /// <summary>Koşu türü.</summary>
 public enum LoopMode
@@ -85,19 +86,6 @@ public enum ActuatorType
     Motor,
 }
 
-/// <summary>Referans türü (eski TaskKind'ın ilk üç üyesi).</summary>
-public enum ReferenceType
-{
-    /// <summary>0: eklem basamağı.</summary>
-    JointStep,
-
-    /// <summary>1: eklem uzayında beşinci derece yörünge.</summary>
-    JointQuintic,
-
-    /// <summary>2: Kartezyen hedef.</summary>
-    Cartesian,
-}
-
 /// <summary>Açık çevrim girişinin türü (eski InputMode ile aynı sıra).</summary>
 public enum InputType
 {
@@ -129,4 +117,79 @@ public enum SensorType
 
     /// <summary>1: enkoder (nicemleme ve isteğe bağlı gürültü).</summary>
     Encoder,
+}
+
+/// <summary>Çemberin düzlemi (eski CirclePlane ile aynı sıra).</summary>
+public enum CirclePlaneType
+{
+    /// <summary>0: yatay (z sabit).</summary>
+    Horizontal,
+
+    /// <summary>1: düşey x–z (y sabit).</summary>
+    Vertical,
+}
+
+/// <summary>Çizilecek şekil (eski DrawingShape ile aynı sıra).</summary>
+public enum DrawingShapeType
+{
+    /// <summary>0: kare.</summary>
+    Square,
+
+    /// <summary>1: üçgen.</summary>
+    Triangle,
+
+    /// <summary>2: yıldız.</summary>
+    Star,
+
+    /// <summary>3: yazı.</summary>
+    Text,
+
+    /// <summary>4: serbest çizim.</summary>
+    Freehand,
+}
+
+/// <summary>Sahnedeki nesnenin türü.</summary>
+public enum SceneObjectType
+{
+    /// <summary>0: blok.</summary>
+    Block,
+
+    /// <summary>1: masadaki hedef alanı.</summary>
+    Spot,
+
+    /// <summary>2: kutu (ve kaidesi).</summary>
+    Box,
+
+    /// <summary>3: engel.</summary>
+    Obstacle,
+
+    /// <summary>4: kavanoz.</summary>
+    Jar,
+
+    /// <summary>5: taşıma bandı.</summary>
+    Belt,
+
+    /// <summary>6: koli.</summary>
+    Crate,
+
+    /// <summary>7: kalem.</summary>
+    Pen,
+
+    /// <summary>8: basket topu.</summary>
+    Ball,
+
+    /// <summary>9: pota (pano ve çember).</summary>
+    Hoop,
+
+    /// <summary>10: file (pointsM: uç uca nokta çiftleri).</summary>
+    Net,
+
+    /// <summary>11: kapı.</summary>
+    Door,
+
+    /// <summary>12: müşteri.</summary>
+    Customer,
+
+    /// <summary>13: izlenecek yol ya da kılavuz çizgisi (pointsM).</summary>
+    Path,
 }

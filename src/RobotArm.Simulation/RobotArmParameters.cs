@@ -1,18 +1,20 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using RobotArm.Simulation.Contract;
 
 namespace RobotArm.Simulation;
 
 /// <summary>
 /// Bir koşunun ihtiyaç duyduğu her şey, SI birimleriyle. Sayfa bunu GET defaults ile alır, düzenler ve Start ile geri
-/// gönderir. Varsayılanlar eski LabSession ve ClosedLoopSettings ile aynıdır (outputIntervalS yenidir).
+/// gönderir. Varsayılan koşu ekip kararıdır: kapalı çevrim, PS-STSMC (bulanık açık), Dünya, yük ve tahmini yük 0,
+/// 2 s'lik beşinci derece hareket, 5 s. Öteki varsayılanlar eski LabSession ve ClosedLoopSettings ile aynıdır.
 /// Sözleşme: docs/web_sozlesme.md. Alan eklemek ya da ad değiştirmek sözleşme değişikliğidir.
 /// </summary>
 public sealed record RobotArmParameters
 {
     /// <summary>Açık ya da kapalı çevrim.</summary>
-    public LoopMode LoopMode { get; init; } = LoopMode.OpenLoop;
+    public LoopMode LoopMode { get; init; } = LoopMode.ClosedLoop;
 
     /// <summary>Çözücü.</summary>
     public SolverType Solver { get; init; } = SolverType.Rk4;
@@ -33,7 +35,7 @@ public sealed record RobotArmParameters
     public double OutputIntervalS { get; init; } = 0.01;
 
     /// <summary>Koşunun süresi, s.</summary>
-    public double DurationS { get; init; } = 10.0;
+    public double DurationS { get; init; } = 5.0;
 
     /// <summary>Oynatma hızı: 1 gerçek zaman. Motoru değil, hub'ın temposunu etkiler; toplu koşuda kullanılmaz.</summary>
     public double SpeedFactor { get; init; } = 1.0;
@@ -60,7 +62,7 @@ public sealed record RobotArmParameters
     public JointSignal[] Inputs { get; init; } = [new(), new(), new(), new()];
 
     /// <summary>Kontrolcü.</summary>
-    public ControllerType Controller { get; init; } = ControllerType.ComputedTorque;
+    public ControllerType Controller { get; init; } = ControllerType.PayloadSignature;
 
     /// <summary>PID kazançları.</summary>
     public PidSettings Pid { get; init; } = new();
@@ -89,13 +91,19 @@ public sealed record RobotArmParameters
     /// <summary>Algılayıcı.</summary>
     public SensorSettings Sensor { get; init; } = new();
 
-    /// <summary>Kapalı çevrim referansı.</summary>
+    /// <summary>Kapalı çevrim görevi. Açık çevrimde yok sayılır.</summary>
+    public TaskKind TaskKind { get; init; } = TaskKind.JointQuintic;
+
+    /// <summary>Referans hareketin ayarları (taskKind 0–2).</summary>
     public ReferenceSettings Reference { get; init; } = new();
+
+    /// <summary>Plan görevlerinin ayarları (taskKind 3 ve sonrası).</summary>
+    public TaskSettings TaskSettings { get; init; } = new();
 
     /// <summary>
     /// Sunucunun koşudan önce denetlediği kurallar; boş liste "başlat" demektir. Her mesaj JSON alan adıyla başlar.
-    /// Çekirdek gerektiren kurallar (başlangıç pozunun zeminin üstünde olması, Kartezyen hedefin erişilebilirliği)
-    /// taşıma sırasında eklenecek (Eren).
+    /// Çekirdek gerektiren kurallar (başlangıç pozunun zeminin üstünde olması, Kartezyen hedefin
+    /// ve bloğun erişilebilirliği) taşıma sırasında eklenecek (Eren).
     /// </summary>
     public List<string> Problems()
     {
@@ -107,11 +115,15 @@ public sealed record RobotArmParameters
         return problems;
     }
 
-    /// <summary>Canlı yük girişinin kuralı; Problems() ve SetPayload aynı kuralı kullanır.</summary>
-    public static List<string> PayloadProblems(double payloadKg)
+    /// <summary>
+    /// Canlı yük girişinin kuralı: yük sınırın içinde olmalı, görev nesne taşıyorsa nesneyle birlikte de aşmamalı.
+    /// </summary>
+    public List<string> PayloadProblems(double payloadKg)
     {
         var problems = new List<string>();
-        Checks.InRange(problems, "payloadKg", payloadKg, 0.0, RobotArmLimits.MaxPayloadKg);
+        CheckPayload(problems, payloadKg);
+        if (problems.Count == 0 && LoopMode == LoopMode.ClosedLoop)
+            problems.AddRange(TaskSettings.Problems(TaskKind, payloadKg));
         return problems;
     }
 
@@ -171,7 +183,7 @@ public sealed record RobotArmParameters
     {
         if (Checks.Known(problems, "environment", Environment) && Environment == EnvironmentType.Custom)
             Checks.InRange(problems, "customGravityMps2", CustomGravityMps2, 0.0, RobotArmLimits.MaxGravityMps2);
-        problems.AddRange(PayloadProblems(PayloadKg));
+        CheckPayload(problems, PayloadKg);
         Checks.JointAngles(problems, "q0Rad", Q0Rad);
         Checks.Finite(problems, "qDot0RadPerS", QDot0RadPerS, 4);
     }
@@ -207,9 +219,22 @@ public sealed record RobotArmParameters
         Checks.InRange(problems, "estimatedPayloadKg", EstimatedPayloadKg, 0.0, RobotArmLimits.MaxPayloadKg);
         CheckSensor(problems);
         if (Checks.Known(problems, "controller", Controller)) CheckGains(problems);
-        if (Reference is null) problems.Add("reference: boş olamaz.");
-        else problems.AddRange(Reference.Problems());
+        CheckTask(problems);
     }
+
+    private void CheckTask(List<string> problems)
+    {
+        if (!Checks.Known(problems, "taskKind", TaskKind)) return;
+        if (!TaskSettings.IsAvailable(TaskKind))
+            problems.Add($"taskKind: bu görev web sürümünde henüz yok ({TaskKind}).");
+        else if (TaskSettings.IsReference(TaskKind))
+            problems.AddRange(Reference is null ? ["reference: boş olamaz."] : Reference.Problems(TaskKind));
+        else
+            problems.AddRange(TaskSettings is null ? ["taskSettings: boş olamaz."] : TaskSettings.Problems(TaskKind, PayloadKg));
+    }
+
+    private static void CheckPayload(List<string> problems, double payloadKg) =>
+        Checks.InRange(problems, "payloadKg", payloadKg, 0.0, RobotArmLimits.MaxPayloadKg);
 
     private void CheckSensor(List<string> problems)
     {

@@ -3,6 +3,7 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading;
+using RobotArm.Simulation.Contract;
 
 namespace RobotArm.Simulation;
 
@@ -36,8 +37,12 @@ public sealed partial class RobotArmEngine
     /// <summary>Koşu süre dolmadan durduysa nedeni (eklem sınırı, zemin, sayısal patlama); yoksa null.</summary>
     public string? StopReason { get; private set; }
 
-    /// <summary>Canlı giriş: yeni referans. Çağıran önce reference.Problems() ile denetler; sonraki kareden önce uygulanır.</summary>
-    public void SetReference(ReferenceSettings reference) => _commands.Enqueue(() => ApplyReference(reference));
+    /// <summary>
+    /// Canlı giriş: yeni referans hareket (taskKind 0–2). Çağıran önce reference.Problems(taskKind) ile denetler; sonraki
+    /// kareden önce uygulanır.
+    /// </summary>
+    public void SetReference(TaskKind taskKind, ReferenceSettings reference) =>
+        _commands.Enqueue(() => ApplyReference(taskKind, reference));
 
     /// <summary>Canlı giriş: gerçek yük, kg. Çağıran önce PayloadProblems ile denetler; sonraki kareden önce uygulanır.</summary>
     public void SetPayload(double payloadKg) => _commands.Enqueue(() => ApplyPayload(payloadKg));
@@ -56,6 +61,9 @@ public sealed partial class RobotArmEngine
 
     // ---- Eren dolduracak: gerçek modelle değişecek kısım. Şimdilik hepsi sahte moda gider. ----
 
+    // Not: çekirdek gelince Session.TaskKind ile karışmaması için "using CoreTask = RobotArm.Simulation.Session.TaskKind;"
+    // takma adını kullanın; üye sırası aynı olduğundan (CoreTask)(int)taskKind yeterlidir.
+
     // Koşuyu kurar: model, çözücü, kontrolcü, başlangıç durumu.
     private void BuildRun() => FakeBuild();
 
@@ -66,9 +74,9 @@ public sealed partial class RobotArmEngine
     private void AdvanceOneFrame() => FakeAdvance();
 
     // Yeni referans: hareket o andaki referanstan hemen başlar (startTimeS kullanılmaz).
-    private void ApplyReference(ReferenceSettings reference) => FakeApplyReference(reference);
+    private void ApplyReference(TaskKind taskKind, ReferenceSettings reference) => FakeApplyReference(taskKind, reference);
 
-    // Yeni gerçek yük; kontrolcünün tahmini yükü değişmez.
+    // Yeni gerçek yük (taşınan nesne hariç); kontrolcünün tahmini yükü değişmez.
     private void ApplyPayload(double payloadKg) => FakeApplyPayload(payloadKg);
 
     // Sayfanın gösterdiği değerleri o anki durumdan okur.

@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.SignalR;
 using RobotArm.Simulation;
+using RobotArm.Simulation.Contract;
 
 namespace RobotArm.Api.Hubs;
 
@@ -64,14 +65,15 @@ public sealed class SimulationHub(IHubContext<SimulationHub> hubContext) : Hub
     /// <summary>Koşuyu bitirir; ardından hiçbir mesaj gelmez.</summary>
     public void StopSimulation() => StopSession(Context.ConnectionId);
 
-    /// <summary>Canlı referans. Dönüş: sorun listesi; boş liste "kabul edildi".</summary>
-    public List<string> SetReference(ReferenceSettings reference)
+    /// <summary>Canlı referans hareket (taskKind 0–2); plan görevinde ve açık çevrimde reddedilir. Dönüş: sorun listesi; boş liste "kabul edildi".</summary>
+    public List<string> SetReference(TaskKind taskKind, ReferenceSettings reference)
     {
         if (!Sessions.TryGetValue(Context.ConnectionId, out var s)) return [NoRun];
         if (s.Parameters.LoopMode != LoopMode.ClosedLoop) return ["reference: açık çevrimde referans yoktur."];
+        if (!TaskSettings.IsReference(s.Parameters.TaskKind)) return ["taskKind: bu görevde referans canlı değiştirilmez."];
         if (reference is null) return ["reference: boş olamaz."];
-        var problems = reference.Problems();
-        if (problems.Count == 0) s.Engine.SetReference(reference);
+        var problems = reference.Problems(taskKind);
+        if (problems.Count == 0) s.Engine.SetReference(taskKind, reference);
         return problems;
     }
 
@@ -79,7 +81,7 @@ public sealed class SimulationHub(IHubContext<SimulationHub> hubContext) : Hub
     public List<string> SetPayload(double payloadKg)
     {
         if (!Sessions.TryGetValue(Context.ConnectionId, out var s)) return [NoRun];
-        var problems = RobotArmParameters.PayloadProblems(payloadKg);
+        var problems = s.Parameters.PayloadProblems(payloadKg);
         if (problems.Count == 0) s.Engine.SetPayload(payloadKg);
         return problems;
     }

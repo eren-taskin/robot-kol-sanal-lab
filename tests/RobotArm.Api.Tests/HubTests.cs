@@ -3,12 +3,13 @@ using Microsoft.AspNetCore.Http.Connections;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.SignalR.Client;
 using RobotArm.Simulation;
+using RobotArm.Simulation.Contract;
 
 namespace RobotArm.Api.Tests;
 
 public class HubTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
 {
-    private static readonly RobotArmParameters Closed = new() { LoopMode = LoopMode.ClosedLoop, DurationS = 1.0 };
+    private static readonly RobotArmParameters Closed = new() { DurationS = 1.0 };
 
     private sealed class Page : IAsyncDisposable
     {
@@ -73,15 +74,28 @@ public class HubTests(WebApplicationFactory<Program> factory) : IClassFixture<We
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.3));
         await page.WaitFor(() => page.Frames.Any(f => f.PayloadKg == 0.3));
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetReference",
-            new ReferenceSettings { Type = ReferenceType.JointStep, TargetQRad = [0.1, 0.2, 0.3, 0.4] }));
+            TaskKind.JointStep, new ReferenceSettings { TargetQRad = [0.1, 0.2, 0.3, 0.4] }));
         await page.WaitFor(() => page.Frames.Any(f => f.QRefRad![3] == 0.4));
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetSpeed", 2.0));
 
         Assert.Contains("payloadKg", (await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.6)).Single());
         Assert.Contains("speedFactor", (await page.Hub.InvokeAsync<List<string>>("SetSpeed", 0.0)).Single());
         Assert.Contains("reference.targetQRad", (await page.Hub.InvokeAsync<List<string>>("SetReference",
-            new ReferenceSettings { TargetQRad = [] })).Single());
+            TaskKind.JointQuintic, new ReferenceSettings { TargetQRad = [] })).Single());
+        Assert.Contains("taskKind", (await page.Hub.InvokeAsync<List<string>>("SetReference",
+            TaskKind.PickPlace, new ReferenceSettings())).Single());
         Assert.False(page.Error.Task.IsCompleted); // reddedilen canlı giriş koşuyu bozmaz
+    }
+
+    [Fact]
+    public async Task PlanTaskRefusesALiveReference()
+    {
+        await using var page = await Open();
+        await page.Hub.InvokeAsync("StartSimulation", Closed with { TaskKind = TaskKind.PickPlace, DurationS = 60.0 });
+        Assert.Contains("taskKind", (await page.Hub.InvokeAsync<List<string>>("SetReference",
+            TaskKind.JointStep, new ReferenceSettings())).Single());
+        Assert.NotEmpty(await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.45)); // blokla birlikte 0,5 kg'ı aşar
+        Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.2));
     }
 
     [Fact]

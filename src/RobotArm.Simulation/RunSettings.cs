@@ -1,14 +1,15 @@
 #nullable enable
 using System.Collections.Generic;
+using RobotArm.Simulation.Contract;
 
 namespace RobotArm.Simulation;
 
-/// <summary>Kapalı çevrim referansı. Parametrelerin içinde ve canlı SetReference mesajında aynı kayıt kullanılır.</summary>
+/// <summary>
+/// Referans hareketin ayarları (taskKind 0–2; tür TaskKind ile seçilir). Parametrelerin içinde ve canlı SetReference
+/// mesajında aynı kayıt kullanılır.
+/// </summary>
 public sealed record ReferenceSettings
 {
-    /// <summary>Referans türü.</summary>
-    public ReferenceType Type { get; init; } = ReferenceType.JointQuintic;
-
     /// <summary>Eklem basamağı ve beşinci derece için hedef açılar, rad.</summary>
     public double[] TargetQRad { get; init; } = [0.5, -0.2, 0.2, 0.8];
 
@@ -28,21 +29,25 @@ public sealed record ReferenceSettings
     public double MotionDurationS { get; init; } = 2.0;
 
     /// <summary>Kurallar; boş liste geçerli demektir. Erişilebilirlik (ters kinematik) çekirdek taşınınca eklenecek (Eren).</summary>
-    public List<string> Problems(string prefix = "reference")
+    public List<string> Problems(TaskKind taskKind)
     {
         var problems = new List<string>();
-        if (!Checks.Known(problems, $"{prefix}.type", Type)) return problems;
-        Checks.NotNegative(problems, $"{prefix}.startTimeS", StartTimeS);
-        if (Type != ReferenceType.JointStep)
-            Checks.Positive(problems, $"{prefix}.motionDurationS", MotionDurationS, RobotArmLimits.MaxDurationS);
-        if (Type == ReferenceType.Cartesian)
+        if (!TaskSettings.IsReference(taskKind))
         {
-            Checks.Finite(problems, $"{prefix}.targetPosM", TargetPosM, 3);
-            if (!double.IsFinite(PitchRad)) problems.Add($"{prefix}.pitchRad: sonlu bir sayı olmalıdır.");
+            problems.Add($"taskKind: referans hareket değil ({(int)taskKind}); 0, 1 ya da 2 olmalıdır.");
+            return problems;
+        }
+        Checks.NotNegative(problems, "reference.startTimeS", StartTimeS);
+        if (taskKind != TaskKind.JointStep)
+            Checks.Positive(problems, "reference.motionDurationS", MotionDurationS, RobotArmLimits.MaxDurationS);
+        if (taskKind == TaskKind.Cartesian)
+        {
+            Checks.Finite(problems, "reference.targetPosM", TargetPosM, 3);
+            if (!double.IsFinite(PitchRad)) problems.Add("reference.pitchRad: sonlu bir sayı olmalıdır.");
         }
         else
         {
-            Checks.JointAngles(problems, $"{prefix}.targetQRad", TargetQRad);
+            Checks.JointAngles(problems, "reference.targetQRad", TargetQRad);
         }
         return problems;
     }

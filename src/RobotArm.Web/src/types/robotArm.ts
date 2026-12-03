@@ -17,8 +17,23 @@ export type ControllerType = 0 | 1 | 2 | 3 | 4 | 5
 /** 0: ideal tork, 1: motor */
 export type ActuatorType = 0 | 1
 
-/** 0: eklem basamağı, 1: beşinci derece, 2: Kartezyen hedef */
-export type ReferenceType = 0 | 1 | 2
+/**
+ * 0: eklem basamağı, 1: beşinci derece, 2: Kartezyen hedef, 3: çember, 4: A→B taşıma, 5: çizim, 6: basket,
+ * 7: kutuya bırakma, 8: engel, 9: yığma, 10: reçel, 11: kapı. Web sürümünde şimdilik yalnız 0, 1, 2 ve 4 var.
+ */
+export type TaskKind = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
+
+/** 0: yatay, 1: düşey */
+export type CirclePlaneType = 0 | 1
+
+/** 0: kare, 1: üçgen, 2: yıldız, 3: yazı, 4: serbest çizim */
+export type DrawingShapeType = 0 | 1 | 2 | 3 | 4
+
+/**
+ * 0: blok, 1: hedef alanı, 2: kutu, 3: engel, 4: kavanoz, 5: bant, 6: koli, 7: kalem, 8: top, 9: pota, 10: file,
+ * 11: kapı, 12: müşteri, 13: yol
+ */
+export type SceneObjectType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
 
 /** 0: tork (N·m), 1: gerilim (V) */
 export type InputType = 0 | 1
@@ -69,13 +84,86 @@ export interface PayloadSignatureSettings {
 }
 
 export interface ReferenceSettings {
-  type: ReferenceType
   targetQRad: number[]
   targetPosM: number[]
   pitchRad: number
   elbowUp: boolean
   startTimeS: number
   motionDurationS: number
+}
+
+export interface CircleSettings {
+  centerM: number[]
+  radiusM: number
+  plane: CirclePlaneType
+  periodS: number
+  approachS: number
+  rampS: number
+  pitchRad: number
+  elbowUp: boolean
+}
+
+export interface PickPlaceSettings {
+  blockMassKg: number
+  blockStartXyM: number[]
+  approachS: number
+}
+
+export interface DrawingSettings {
+  shape: DrawingShapeType
+  text: string
+  sketchXyM: number[][]
+  approachS: number
+}
+
+export interface BasketballSettings {
+  hoopDistanceM: number
+  hoopHeightM: number
+  ballMassKg: number
+  approachS: number
+}
+
+export interface BoxDropSettings {
+  blockMassKg: number
+  blockStartXyM: number[]
+  pedestalM: number
+  approachS: number
+}
+
+export interface ObstacleSettings {
+  blockMassKg: number
+  heightM: number
+  avoid: boolean
+  approachS: number
+}
+
+export interface StackSettings {
+  blockMassKg: number
+  approachS: number
+}
+
+export interface JamPackingSettings {
+  jarMassKg: number
+  beltSpeedMps: number
+  approachS: number
+}
+
+export interface DoorSettings {
+  autoPressS: number
+  customerCount: number
+  approachS: number
+}
+
+export interface TaskSettings {
+  circle: CircleSettings
+  pickPlace: PickPlaceSettings
+  drawing: DrawingSettings
+  basketball: BasketballSettings
+  boxDrop: BoxDropSettings
+  obstacle: ObstacleSettings
+  stack: StackSettings
+  jamPacking: JamPackingSettings
+  door: DoorSettings
 }
 
 export interface JointSignal {
@@ -119,7 +207,26 @@ export interface RobotArmParameters {
   estimatedPayloadKg: number
   actuator: ActuatorType
   sensor: SensorSettings
+  taskKind: TaskKind
   reference: ReferenceSettings
+  taskSettings: TaskSettings
+}
+
+export interface SceneObject {
+  id: string
+  type: SceneObjectType
+  posM: number[]
+  yawRad: number
+  pitchRad: number
+  sizeM: number[]
+  carried: boolean
+  stateText: string
+  pointsM: number[][] | null
+}
+
+export interface CollisionWarning {
+  text: string
+  posM: number[]
 }
 
 export interface Frame {
@@ -135,6 +242,11 @@ export interface Frame {
   payloadKg: number
   estimatedPayloadKg: number | null
   gainScale: number | null
+  taskPhase: string
+  gripperOpening: number
+  penDown: boolean
+  sceneObjects: SceneObject[]
+  collision: CollisionWarning | null
   statusText: string
 }
 

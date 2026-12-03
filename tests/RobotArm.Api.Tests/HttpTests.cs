@@ -32,7 +32,22 @@ public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<W
         Assert.True(json.GetProperty("frames")[0].TryGetProperty("tS", out _));
     }
 
+    [Fact]
+    public async Task ExperimentSheetIsUnderSimulation()
+    {
+        var sheet = await _http.GetAsync("/api/simulation/experiment-sheet");
+        if (sheet.StatusCode == HttpStatusCode.OK) // föy eklenince
+            Assert.Equal("application/pdf", sheet.Content.Headers.ContentType!.MediaType);
+        else
+        {
+            Assert.Equal(HttpStatusCode.NotFound, sheet.StatusCode);
+            Assert.Single((await sheet.Content.ReadFromJsonAsync<List<string>>())!);
+        }
+        Assert.Equal(HttpStatusCode.NotFound, (await _http.GetAsync("/api/docs/experiment-sheet")).StatusCode);
+    }
+
     [Theory]
+    [InlineData("/api/simulation/validate", "{\"taskKind\":6}", "henüz yok")]
     [InlineData("/api/simulation/run", "{\"stepS\":0}", "stepS")]
     [InlineData("/api/simulation/validate", "{\"stepS\":0}", "stepS")]
     [InlineData("/api/simulation/validate", "{\"payloadKg\":\"NaN\"}", "payloadKg")]
