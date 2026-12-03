@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RobotArm.Api/RobotArm.Api.csproj" />
+    <Project Path="src/RobotArm.Simulation/RobotArm.Simulation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RobotArm.Api.Tests/RobotArm.Api.Tests.csproj" />
+    <Project Path="tests/RobotArm.Simulation.Tests/RobotArm.Simulation.Tests.csproj" />
+  </Folder>
+</Solution>

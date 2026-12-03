@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- WEB.S.2: hiçbir projeye ve hiçbir pakete başvurmaz.
+       ImplicitUsings ve Nullable eski çekirdekle aynı (kapalı): dosyalar yalnız namespace satırı değişerek, uyarısız
+       taşınabilsin. Sözleşme dosyaları nullable denetimini kendi başlarında "#nullable enable" ile açar. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>RobotArm.Simulation</RootNamespace>
+  </PropertyGroup>
+
+</Project>

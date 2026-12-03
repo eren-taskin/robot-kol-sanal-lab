@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>RobotArm.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RobotArm.Simulation\RobotArm.Simulation.csproj" />
+  </ItemGroup>
+
+  <!-- Deney föyü hazır olunca (Merve) derlemede çıktı klasörüne kopyalanır; DocsController oradan okur. -->
+  <ItemGroup>
+    <None Include="..\..\docs\deney_foyu\deney_foyu.pdf" Link="deney_foyu.pdf" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\docs\deney_foyu\deney_foyu.pdf')" />
+  </ItemGroup>
+
+</Project>

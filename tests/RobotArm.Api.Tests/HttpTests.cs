@@ -1,0 +1,70 @@
+using System.Net;
+using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
+using Microsoft.AspNetCore.Mvc.Testing;
+using RobotArm.Simulation;
+
+namespace RobotArm.Api.Tests;
+
+public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<WebApplicationFactory<Program>>
+{
+    private readonly HttpClient _http = factory.CreateClient();
+
+    [Fact]
+    public async Task DefaultsAreCamelCaseAndValid()
+    {
+        var json = await _http.GetFromJsonAsync<JsonElement>("/api/simulation/defaults");
+        Assert.Equal(0.0005, json.GetProperty("stepS").GetDouble());
+        Assert.Equal(4, json.GetProperty("q0Rad").GetArrayLength());
+        Assert.Equal(2, json.GetProperty("solver").GetInt32());
+        var answer = await _http.PostAsJsonAsync("/api/simulation/validate", json);
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+    }
+
+    [Fact]
+    public async Task RunReturnsEveryFrame()
+    {
+        var answer = await _http.PostAsJsonAsync("/api/simulation/run", new { durationS = 1.0 });
+        var json = await answer.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal(101, json.GetProperty("frames").GetArrayLength());
+        Assert.Equal(JsonValueKind.Null, json.GetProperty("stopReason").ValueKind);
+        Assert.True(json.GetProperty("frames")[0].TryGetProperty("tS", out _));
+    }
+
+    [Theory]
+    [InlineData("/api/simulation/run", "{\"stepS\":0}", "stepS")]
+    [InlineData("/api/simulation/validate", "{\"stepS\":0}", "stepS")]
+    [InlineData("/api/simulation/validate", "{\"payloadKg\":\"NaN\"}", "payloadKg")]
+    [InlineData("/api/simulation/validate", "{\"stepS\":\"abc\"}", "stepS")]
+    [InlineData("/api/simulation/validate", "{\"q0Rad\":null}", "q0Rad")]
+    [InlineData("/api/simulation/validate", "bozuk", "")]
+    [InlineData("/api/simulation/validate", "null", "")]
+    public async Task InvalidBodyIsAnsweredWith400AndMessages(string path, string body, string field)
+    {
+        var answer = await _http.PostAsync(path, new StringContent(body, Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.BadRequest, answer.StatusCode);
+        var problems = await answer.Content.ReadFromJsonAsync<List<string>>();
+        Assert.Contains(problems!, p => p.Contains(field));
+    }
+
+    [Theory]
+    [InlineData("http://localhost:5173", true)]
+    [InlineData("http://example.com", false)]
+    public async Task OnlyTheDevelopmentPageMayCall(string origin, bool allowed)
+    {
+        var request = new HttpRequestMessage(HttpMethod.Get, "/api/simulation/defaults");
+        request.Headers.Add("Origin", origin);
+        var answer = await _http.SendAsync(request);
+        Assert.Equal(allowed, answer.Headers.Contains("Access-Control-Allow-Origin"));
+    }
+
+    [Fact]
+    public void EveryContractTypeRoundTrips()
+    {
+        var options = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+        string first = JsonSerializer.Serialize(new RobotArmParameters(), options);
+        string second = JsonSerializer.Serialize(JsonSerializer.Deserialize<RobotArmParameters>(first, options), options);
+        Assert.Equal(first, second);
+    }
+}
