@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Windows Forms laboratuvarı. Mac'te de derlenebilsin diye EnableWindowsTargeting açıktır; çalıştırmak Windows ister. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- Windows 10 sürümü: ScottPlot.WinForms'un kullandığı SkiaSharp.Views.WindowsForms yalnız bu hedef için .NET sürümü taşır. -->
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- HelixToolkit.Wpf bir WPF kütüphanesidir; ElementHost ile forma gömülür. -->
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <RootNamespace>RobotArmLab.Forms</RootNamespace>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <!-- Uygulama simgesi: renk geçişli zeminde robot kol (Assets/Logo, kendi çizimimiz). -->
+    <ApplicationIcon>Assets\Logo\app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RobotArmLab.Core\RobotArmLab.Core.csproj" />
+  </ItemGroup>
+
+  <!-- ROBOTIS OpenMANIPULATOR-X parça modelleri (Apache-2.0); çalışma anında exe'nin yanındaki Assets'ten okunur. -->
+  <ItemGroup>
+    <None Include="Assets\**\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="HelixToolkit.Wpf" Version="3.1.2" />
+    <PackageReference Include="ScottPlot.WinForms" Version="5.1.59" />
+  </ItemGroup>
+
+</Project>
