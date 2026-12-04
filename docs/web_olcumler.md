@@ -301,3 +301,51 @@ Notlar:
   WebGL'li sürümle de 10 dakikalık bellek ölçümü yapılmıştı: tampon dolduktan sonra 53,0 – 56,8 MB, artış yok.
 - Ölçümler GPU'suz bir Linux kapsayıcısında yapıldı; GPU'lu bir bilgisayarda çizimin daha hızlı olması beklenir.
 
+
+## Sayfa: 3B görünüm (4 Aralık, `web-gorevler`)
+
+Ölçüm: 4 Aralık 2026, Windows 11, Chrome 158 (`--headless=new`, GPU'suz yazılımla boyama), .NET 10.0.402, Node 26.
+Gerçek motor ve Api (5063), sayfa `npm run dev` (5173), 1366×768. Tarayıcıyı bağımlılıksız bir Node betiği DevTools
+protokolüyle sürer (depoda değil). Sayılar `ArmView3D`'nin SVG'sindeki ölçüm özniteliklerinden okunur: `data-fps`
+(son 1 s'deki 3B çizim sayısı), `data-draw-ms` (son 30 çizimin JS süresi), `data-triangles`, `data-elements`; ayrıca
+sayfanın `requestAnimationFrame` sayısı (rAF/s; ana iş parçacığı doyunca düşer). 3B çizim en çok 30 Hz'dir.
+
+**Kare hızı, A→B taşıma** (18 s'lik koşu; ilk 6 s yalnız koşu, sonra koşu + sol tuşla sürükleyerek döndürme ve tekerlek):
+
+| Kolun üçgen bütçesi | Koşu (3B kare/s) | Koşu + döndürme (3B kare/s) | Not |
+|---|---|---|---|
+| 4000 (3884 üçgen) | 26 – 31 | 21 – 26 | rAF koşu boyunca ≈ 28 – 30: ana iş parçacığı doymuş |
+| **3000 (2874 üçgen, seçilen)** | **28 – 31** | **24 – 30** | koşuda rAF 50 – 57 (boş zaman var) |
+
+Koşu bitince yalnız döndürmede rAF 67 – 70 (doymuyor); 3B kare hızı orada fare olaylarının hızıyla sınırlı.
+Görevlere göre bir çizimin JS süresi: A→B 5,9 ms (1700 üçgen, 1230 SVG öğesi), reçel 7,5 ms (2430 / 1590), kapı
+11,8 – 16,4 ms (4000 – 4300 / 2800 – 2900; restoran, iki müşteri), öbürleri 5,5 – 7,4 ms.
+
+İzleme (DevTools timeline, A→B koşusu, 4 s; ms/s): RunTask 870, FunctionCall 298 (Plotly, React, SignalR ve 3B çizim),
+FireAnimationFrame 183, UpdateLayoutTree 167, ParseHTML 87, Paint 66. 3B görünümün payı çizim başına ≈ 17 ms (JS ≈ 6,
+dizgenin ayrıştırılması ≈ 3, ~1200 öğenin stil hesabı ≈ 6, boyama). Gölgenin `feGaussianBlur` süzgeci yazılımla
+boyamada pahalıydı (rAF 42 → 55 grafiksiz); yerine süzgeçsiz üç katmanlı gölge kondu.
+
+Bulunan ve düzeltilen: sunucu kareleri saniyede ~15 yığında gönderdiği için görünüm yalnız son kareyi gösterince en
+çok 15 kare/s çiziyordu; görünüm artık tampondaki kareleri sırayla oynatır (en çok bir yığın geriden).
+
+### 3B ile 10 dakikalık koşuda bellek
+
+Koşu: A→B taşıma, `durationS` 600 s (sunucu turu 16,8 s, koşu 600 s), 10 ms, 1×, 3B görünüm açık. Her 30 s'de çöp
+toplatılır (`HeapProfiler.collectGarbage`), JS yığını (`performance.memory`) ve DOM düğümü okunur.
+
+| Duvar (s) | Sim. t (s) | Tampon | JS yığını (MB) | DOM düğümü | 3B kare/s |
+|---|---|---|---|---|---|
+| 30 | 30,02 | 3003 | 64,1 | 2210 | 17 |
+| 61 | 60,26 | 6001 | 74,1 | 2182 | 18 |
+| 121 | 120,88 | 6001 | 77,3 | 2245 | 17 |
+| 242 | 241,98 | 6001 | 73,0 | 2313 | 15 |
+| 363 | 363,08 | 6001 | 74,0 | 2328 | 17 |
+| 484 | 484,11 | 6001 | 75,4 | 2431 | 16 |
+| 575 | 574,76 | 6001 | 76,4 | 2366 | 15 |
+| 605 | 600,00 (bitti) | 6001 | 75,2 | 2335 | 20 |
+
+Tampon dolduktan sonraki 19 ölçümde JS yığını 73,0 – 80,3 MB, artan eğilim yok. DOM düğümü 2182 – 2431 arasında gidip
+geliyor: 3B sahnenin öğe sayısı kolun duruşuna göre değişir (birleşen üçgenler), sürekli artış yok. Konsolda hata
+yok. **Açık:** bu uzun koşuda 3B kare hızı 13 – 20/s'ydi (ilk 18 s'lik ölçümde 28 – 31). Tampon dolunca grafiklerin
+çizdiği veri (60 s) büyüdüğü için Plotly'nin payının arttığı düşünülüyor; grafikler gizlenerek ayrıca ölçülmedi.

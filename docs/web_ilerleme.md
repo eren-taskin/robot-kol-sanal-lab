@@ -1,6 +1,6 @@
 # Web sürümü: ilerleme
 
-Son güncelleme: 4 Aralık 2026 (3B sahne verisi, koşu süresi, zil). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
+Son güncelleme: 4 Aralık 2026 (3B görünüm, görev ayarları, canlı hedefin karede gelmesi). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 
 ## Bitenler
 
@@ -16,13 +16,14 @@ Son güncelleme: 4 Aralık 2026 (3B sahne verisi, koşu süresi, zil). Sözleşm
 | Adım 4 ölçümleri | WEB.D.4 | Bitti, gerçek motorla: 30 s'lik koşu 30,003 s, tempo farkı en çok 0,030 s, 2 s duraklama bitişi 2,002 s kaydırdı ([ölçümler](web_olcumler.md)) |
 | Sayfa: bağlantı, tampon, parametre paneli, grafikler, kol çizimi, üst çubuk | 7.4–7.7 | Bitti (4 Aralık, `web-page`): gerçek sunucuya bağlı; varsayılan koşu, Duraklat/Devam/Durdur, canlı girişler, PNG indirme, A→B taşıma ve reddedilen görev tarayıcıda denendi; 10 dakikalık koşuda bellek büyümüyor ([ölçümler](web_olcumler.md)) |
 | 3B çizimin verisi, koşu süresi, zil | WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): uzuv çerçeveleri, nesnelerin yönü ve ek ölçüleri, koşu başında sabit sahne (`RunStarted`), plan görevinde süre ⌈tur⌉ + 1 s, `POST plan`, `PressBell`; aşağıda "3B sahne verisi" |
+| Sayfa: 3B görünüm, bütün görevlerin ayarları | 7.5, 7.7, WEB.S.4, WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): WinForms `ArmView3D`'nin SVG karşılığı (ROBOTIS parçaları, bütün sahne nesneleri), "3B \| 2B" düğmesi, 12 görevin ayar alanları, süre `POST plan`'dan; sunucuda canlı hedef karede; aşağıda "3B görünüm" |
 
 Yapılan denetimler (4 Aralık, `web-gorevler`, 3B sahne verisinden sonra): `dotnet build RobotArm.slnx` 0 uyarı 0 hata, `dotnet test RobotArm.slnx` 281 test geçti (Simulation 181, Api 100; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü); `npm run build` (TypeScript dahil) ve `npm run lint` temiz. (3B sahne verisinden önce: 242 test, Simulation 159, Api 83.) (Önceki, `web-api` + `main`: 187 test.) (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
 
 ## Bu hafta
 
-Bütün görevler gerçek motorda; 3B çizimin bütün verisi sunucudan geliyor (aşağıda "3B sahne verisi"). Sırada sayfa var:
-kalan 8 görevin ayar alanları ve 3B sahne çizimi (aşağıda, "Sonraki iş (sunum katmanı)").
+Bütün görevler gerçek motorda ve sayfada: 3B görünüm, 12 görevin ayarları ve sunucudan gelen koşu süresi bitti (aşağıda
+"3B görünüm"). Açık kalanlar o bölümün sonunda.
 
 ## Ekip kararları (3 Aralık)
 
@@ -183,15 +184,92 @@ sırasında sunucunun bildirdiği süreyi kullanır; `api/robotArmApi.ts`'te `fe
 uç izinin çizimi sunum katmanının işidir. Tarayıcıda denenmedi (yalnız `npm run build` ve `npm run lint`).
 
 **Bilinenler.**
-- Referans harekette hedef (`target`) koşu başındakidir; canlı `SetReference`'tan sonra güncellenmez (eklem hedefinin
-  yeri sayfada hesaplanamaz). Sayfa kabul edilen canlı hedeften sonra küreyi gizlemeli ya da Kartezyen hedefte gönderdiği
-  noktaya taşımalıdır. Gerekirse sonra `SetReference`'ın dönüşüne ya da bir mesaja hedefin yeri eklenebilir.
+- ~~Referans harekette hedef (`target`) koşu başındakidir; canlı `SetReference`'tan sonra güncellenmez~~: 4 Aralık'ta
+  düzeltildi, hedef her karede gelir ve canlı hedeften sonraki karede yeni yerdedir (aşağıda "3B görünüm").
 - `PressBell` "iletildi" döner; basışın sayılıp sayılmadığı (kol döngüdeyse sayılmaz) karede zilin "yanıyor" olmasından
   okunur. WinForms bunu düğmenin hemen altında yazıyordu.
 - WinForms'un yalnız görev yapılamazken gösterdiği erişim halkası (`Markers3D.SetReach`) ve kola dürtme oku (dürtme
   sözleşmede yok) gönderilmez; görev yapılamıyorsa koşu zaten reddedilir ve nedeni mesajda yazar.
-- `App.tsx`'teki A→B'ye özel 17 s ayarı ve "16,8 s" yazısı artık gereksiz (sunucu süreyi uzatıyor, `plan` ucu turu
-  veriyor); sunum katmanında kaldırılabilir.
+- ~~`App.tsx`'teki A→B'ye özel 17 s ayarı~~: 4 Aralık'ta kaldırıldı, süre `POST plan`'dan.
+
+## 3B görünüm, görev ayarları, canlı hedef (`web-gorevler`, 4 Aralık)
+
+**Kurallar.** Yeni kütüphane yok (WEB.S.4): `package.json` ve `package-lock.json` değişmedi; çizim SVG. Sayfa kinematik
+hesaplamaz (WEB.S.5): kolun parçaları karedeki `linkFrames`'e, nesneler `RunInfo.staticObjects` ∪ `Frame.sceneObjects`'e
+yerleşir; sayfa yalnız parçaları bu çerçevelere koyar ve kamera izdüşümü yapar.
+
+**Modeller** (`tools/mesh/simplify-omx.mjs`, bağımlılıksız Node, bir kez çalışır). WinForms'un ROBOTIS OpenMANIPULATOR-X
+STL'lerini (ikili, 81 000 üçgen) okur, köşe kümelemeyle sadeleştirir: hücrenin köşesi ikinci dereceden hata matrisiyle
+seçilir (keskin kenarlar korunur), sekiz ızgara kayması denenir ve özgün yüzeye en yakını alınır; aynı yönde tekrarlanan
+üçgenler atılır, ters yöndeki eş kalır (yoksa ince duvarlarda delik görünüyordu). Çıktı `public/models/omx/<parça>.json`
+(köşeler m, üçgen indisleri), `parts.json` (URDF kaymaları, hangi parça hangi çerçeveye bağlı, parmak yönü, renk;
+README ve `ArmModel3D` ile aynı), `LICENSE.txt` (Apache-2.0) ve değişiklik notlu `README.md`. Toplam **2874 üçgen**
+(bütçe 3000; görevin sınırı 4000, aşağıda neden), ortalama sapma ≈ 1,1 mm. STL yoksa `parts.json` "meshes": false
+yazılır ve sayfa `ArmModel3D.BuildFallback` gibi `armGeometry`'nin ölçüleriyle kutu-silindir gövde kurar (model dosyaları
+inmezse de).
+
+**Çizim** (`components/animation/ArmView3D.tsx`, `scene3d/`). Her karede parça köşeleri `linkFrames × yerel dönüşüm` ile
+dünyaya, perspektif kamerayla ekrana; arka yüz ayıklama, düz gölgelendirme (WinForms'un ortam ışığı ve üç yönlü ışığı,
+`Theme.Material` parlaması, `Theme.Glow`), ressam algoritması (zemin katmanı önce, kalanı uzaktan yakına), masada kolun
+yumuşak gölgesi (parçaların masaya düşen dış bükey zarfları, süzgeçsiz üç katman). Üçgenler React ile çizilmez: bir
+`<g>`'ye `useRef` ile erişilip en çok 30 Hz'de tek SVG dizgesi yazılır; geometri ve dönüşümler `Float32Array`. Aynı
+renkte ve ekranda araya başka öbek girmeyen üçgenler tek `<path>`'te birleşir. Görünüm tampondaki kareleri sırayla oynatır
+(sunucu saniyede ~15 yığın gönderdiği için yalnız son kare gösterilince 15 kare/s'de kalıyordu); kare seçmektir, hesap
+değildir. Sahne: `ArmScene3D`, `TaskProps3D`, `Markers3D`, `Belt3D`, `Jam3D`, `DoorProps3D`, `Restaurant3D` ve `Human3D`'deki
+her nesne aynı biçim, ölçü ve renkle (kutu, silindir, kesik koni, küre, simit ve düzlem ağları sayfada üretilir); yalnız
+süs olan ölçüler (pencere, tente, saksı, tabak, insanın oranları) WinForms sabitleri, yerleri sunucunun nesnelerine göre.
+Masa ızgarası, A/B alanları ve harfleri, uç izi (dört soluklukta, `trailSpacingS`/`trailMaxPoints`), kalem izi, kılavuz,
+file çizgi olarak. Çarpışmada metindeki adlar ("sağ parmak ↔ engel") nesnelere ve kol parçalarına eşlenir, ikisi de
+kırmızı; noktada WinForms'taki yarı saydam kırmızı küre. Kamera varsayılanı `ArmView3D.SetUpCamera` ile aynı; sol sürükle
+döndür, tekerlek yakınlaştır, sağ sürükle kaydır, çift tık sıfırla; İzometrik, Ön, Yan, Üst düğmeleri. Köşede `sceneText`
+("kolide 4/4 kavanoz", "top Basket!") ve kapıda zilin durumu.
+
+**Düzen.** Ortadaki iki panelin yerine tek büyük 3B panel (`ArmPanel.tsx`); köşedeki "3B | 2B" düğmesiyle eski iki
+görünüş aynen geri gelir. Varsayılan 3B. Başlat'tan önce önizlemenin `runInfo`'su kullanılır (sahne ve kol görünür).
+
+**Görev kartları.** On iki görev de seçilebilir; her görevin WinForms görev panelindeki alanları (`TaskSettingsFields.tsx`):
+çember (merkez, yarıçap, düzlem, tur süresi, yaklaşma, yumuşak başlama, eğim, dirsek), A→B ve kutu (blok kütlesi ve yeri,
+kaide), çizim (şekil, yazı, serbest çizim tahtası `SketchPad.tsx`: WinForms `SketchPad` gibi y −9…+9 cm, x 12…20 cm),
+basket (pota uzaklığı ve yüksekliği, top kütlesi), engel (yükseklik, kaçınma), yığma, reçel (kavanoz kütlesi, bant hızı),
+kapı (müşteri sayısı, zil anı, "zile ben basacağım"), hepsinde yaklaşma. Tur ve koşu süresi `POST /api/simulation/plan`'dan
+(sayfa hesaplamaz); A→B'ye özel 17 s kuralı ve `PICK_PLACE_*` sabitleri kalktı; üst çubuk ve grafikler koşudan önce de
+sunucunun süresini gösterir. "Zile bas"ın yanında zilin durumu karedeki `bell.stateText`'ten; `PressBell`'in boş listesi
+yalnız "iletildi" diye yazılır.
+
+**Sunucuda tek düzeltme.** Canlı `SetReference`'tan sonra hedef (`target`, tür 19) güncellenmiyordu. Hedef artık
+`staticObjects`'te değil, referans görevlerinde her karede gelir; motor onu koşu başında ve kabul edilen her canlı hedeften
+sonra `TaskGeometry.Path` ile yeniden kurar (`RobotArmEngine.Decor.cs` `BuildTarget`), sonraki kare yeni yeri taşır.
+Erişilemeyen Kartezyen hedef reddedildiği için hedef yerinde kalır. Sözleşme 2.4, 2.6, 4.1 ve örnek, C# yorumları ve
+`robotArm.ts`'in yorumu buna göre değişti (alan adı değişmedi; ayna testi geçer). Testler: `LiveInputTests` +3
+(Kartezyen hedef sonraki karede gönderilen noktada ve o anki kare değişmiyor; eklem hedefinde kol hedef nesnesinin yerine
+varıyor; erişilemeyen hedefte nesne yerinde), `Scene3DTests`, `EngineTests`, `TaskSceneTests` ve `LiveRunTests` hedefin
+karelerde geldiğini sınar.
+
+**Denetimler** (4 Aralık): `npm run build` TypeScript hatası ve uyarısı yok (yalnız Vite'ın önceden var olan paket boyu
+notu); `npm run lint` 0 uyarı; `package.json`/`package-lock.json` değişmedi; `dotnet build RobotArm.slnx` 0 uyarı 0 hata;
+`dotnet test RobotArm.slnx` 284 test geçti (Simulation 184, Api 100). Tarayıcıda (Chrome 158, başsız, 1366×768, gerçek
+motor): on görevin 3B sahnesi gözle denetlendi, konsolda hata yok; plan süreleri sözleşmenin tablosuyla aynı (16,8 /
+10,1 / 11,7 / 26,7 / 43,8 / 15,75 / 6,14 / 13,36 s). A→B'de blok 1,8 s'de A'da ("masada, A alanında"), 4,8 s'de
+tutucuda ve parmakların arasında tutucuyla gidiyor, 9,6 s'de B'de ("masada, B alanında"). Kaçınma kapalı engelde
+"sağ parmak ↔ engel": engel ve sağ parmak kırmızı. Canlı Kartezyen hedef sonrası küre yeni yerde, kol oraya varıyor.
+Ölçümler [web_olcumler.md](web_olcumler.md)'de, "Sayfa: 3B görünüm".
+
+**Kare hızı ve bütçe.** A→B koşusunda 4000 üçgenle 3B görünüm koşuda 26 – 31, döndürürken 21 – 26 kare/s'ydi (ana iş
+parçacığı doymuş); 3000'lik bütçeyle (2874 üçgen) koşuda 28 – 31, döndürürken 24 – 30 kare/s ve tarayıcıda boş zaman
+kaldı. Bu yüzden bütçe 3000 (`OMX_BUDGET` ile değiştirilebilir). 10 dakikalık koşuda bellek büyümüyor: tampon dolduktan
+sonra JS yığını 73 – 80 MB.
+
+**Açık kalanlar.**
+- 10 dakikalık koşuda, tampon dolduktan sonra 3B görünüm 13 – 20 kare/s'ye düştü (ilk 18 s'de 28 – 31). Grafiklerin
+  60 s'lik veriyi yeniden çizmesinin (Plotly) payı arttığı düşünülüyor; grafikler gizlenerek ayrıca ölçülmedi. Ölçümler
+  GPU'suz, başsız Chrome'da; GPU'lu tarayıcıda yeniden ölçülmeli. Gerekirse grafiklerin uzun koşuda seyreltilmesi ya da
+  bütçenin düşürülmesi.
+- Kapı sahnesi en ağırı (4000 – 4300 üçgen, çizim 12 – 16 ms); kare hızı ayrıca ölçülmedi.
+- Sadeleştirilmiş parçalarda küçük kıymıklar ve birkaç delik kalıyor (hücre 8 – 13 mm).
+- Ressam algoritması üçgen merkezine göre sıralar; iç içe geçen nesnelerde (tutucudaki blok, kavanoz) yer yer sıralama
+  hatası görülebilir.
+- Hata ayıklama için `ArmView3D`'deki `data-fps`, `data-draw-ms`, `data-triangles`, `data-elements` öznitelikleri duruyor
+  (ekranda görünmez).
 
 ## Sunum katmanı (Hasan Ata, `web-page`, 4 Aralık)
 
@@ -252,11 +330,7 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 ### Sonraki iş (sunum katmanı)
 
 - Yavuz Selim'in Dosya ve durum bileşenleri gelince yer tutucuları kaldırmak.
-- Kalan 8 görev web motorunda (4 Aralık): görevlerin ayar alanları (`taskSettings.*`), tur süresi (artık sunucudan:
-  `POST plan` koşudan önce, `RunStarted` koşu başında; A→B'ye özel 17 s ayarı kaldırılabilir) ve sahne çizimi (kutu,
-  kaide, engel, kavanoz, bant, koli, kapı, zil, müşteri, top, pota, kalem ve izi). 3B çizim için gereken her şey gelir:
-  `linkFrames`, nesnelerin `rotation`/`dimsM`'i, `RunInfo.staticObjects` ve `armGeometry` (sözleşme 2.4, 2.6).
-  `sceneText` okuma şeridinde "Nesne" kutusu olarak gösterilebilir.
+- ~~Kalan 8 görevin ayar alanları, tur süresi ve sahne çizimi~~: 4 Aralık'ta bitti (aşağıda "3B görünüm").
 
 ## Kim ne yapıyor
 

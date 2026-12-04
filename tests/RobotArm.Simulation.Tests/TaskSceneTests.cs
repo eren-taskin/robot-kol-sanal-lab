@@ -74,9 +74,11 @@ public class TaskSceneTests
     }
 
     [Fact]
-    public void ReferenceMotionsAndOpenLoopHaveNoScene()
+    public void ReferenceMotionsHaveOnlyTheTargetAndOpenLoopHasNoScene()
     {
-        Assert.Empty(new RobotArmEngine(new RobotArmParameters { DurationS = 0.1 }).Run().Last().SceneObjects);
+        // Referans harekette karede yalnız hedef (tür 19) gelir: canlı SetReference onu taşır (sözleşme 2.4).
+        SceneObject only = Assert.Single(new RobotArmEngine(new RobotArmParameters { DurationS = 0.1 }).Run().Last().SceneObjects);
+        Assert.Equal(SceneObjectType.Target, only.Type);
         Assert.Empty(new RobotArmEngine(new RobotArmParameters { LoopMode = LoopMode.OpenLoop, DurationS = 0.1 }).Run().Last().SceneObjects);
     }
 
