@@ -55,16 +55,59 @@ internal static class CoreRules
                 + (p.LoopMode == LoopMode.ClosedLoop ? "örnek (sampleTimeS)" : "adım (stepS)") + " olabilir.");
     }
 
-    // Çekirdeğin mesajı hangi alana ait: başlangıç pozu, Kartezyen hedef ya da taşınan blok; bilinmeyen "parameters".
+    // Çekirdeğin mesajı hangi alana ait: başlangıç pozu, çözücü, Kartezyen hedef ya da plan görevinin bir ayarı (taşınan
+    // nesnenin kütlesi, bloğun yeri, kaide, engel, yazı …); bilinmeyen "parameters".
     private static string FieldOf(RobotArmParameters p, LabSession s, string message)
     {
         if (message.StartsWith("Başlangıç pozunda", StringComparison.Ordinal)) return "q0Rad";
         if (p.LoopMode != LoopMode.ClosedLoop) return "parameters";
+        if (message.StartsWith("Kapı görevi sabit adımlı", StringComparison.Ordinal)) return "solver";
         if (p.TaskKind == Contract.TaskKind.Cartesian) return "reference.targetPosM";
-        if (p.TaskKind == Contract.TaskKind.PickPlace)
-            return message == TaskFeasibility.LoadProblem(s.Closed, s.Parameters, s.Environment.GravityMps2, s.Payload.MassKg)
-                ? "taskSettings.pickPlace.blockMassKg"
-                : "taskSettings.pickPlace.blockStartXyM";
-        return "parameters";
+        string? task = TaskField(p.TaskKind);
+        if (task is null) return "parameters";
+        string? mass = CarriedMassField(p.TaskKind);
+        if (mass is not null && message == TaskFeasibility.LoadProblem(s.Closed, s.Parameters, s.Environment.GravityMps2, s.Payload.MassKg))
+            return $"{task}.{mass}";
+        return p.TaskKind switch
+        {
+            Contract.TaskKind.PickPlace => $"{task}.blockStartXyM",
+            Contract.TaskKind.BoxDrop => message.StartsWith("Kutu çok yüksek", StringComparison.Ordinal) ? $"{task}.pedestalM" : $"{task}.blockStartXyM",
+            Contract.TaskKind.Obstacle => $"{task}.heightM",
+            Contract.TaskKind.JamPacking => $"{task}.beltSpeedMps",
+            Contract.TaskKind.Basketball => message.StartsWith("Pota", StringComparison.Ordinal) ? $"{task}.hoopDistanceM" : task,
+            Contract.TaskKind.Door => message.StartsWith("Müşteri", StringComparison.Ordinal) ? $"{task}.customerCount" : task,
+            Contract.TaskKind.Circle => $"{task}.centerM",
+            Contract.TaskKind.Drawing => p.TaskSettings.Drawing?.Shape switch
+            {
+                DrawingShapeType.Text => $"{task}.text",
+                DrawingShapeType.Freehand => $"{task}.sketchXyM",
+                _ => task,
+            },
+            _ => task,
+        };
     }
+
+    // Plan görevinin ayar kaydının JSON yolu; referans hareketlerde null.
+    private static string? TaskField(Contract.TaskKind kind) => kind switch
+    {
+        Contract.TaskKind.Circle => "taskSettings.circle",
+        Contract.TaskKind.PickPlace => "taskSettings.pickPlace",
+        Contract.TaskKind.Drawing => "taskSettings.drawing",
+        Contract.TaskKind.Basketball => "taskSettings.basketball",
+        Contract.TaskKind.BoxDrop => "taskSettings.boxDrop",
+        Contract.TaskKind.Obstacle => "taskSettings.obstacle",
+        Contract.TaskKind.Stack => "taskSettings.stack",
+        Contract.TaskKind.JamPacking => "taskSettings.jamPacking",
+        Contract.TaskKind.Door => "taskSettings.door",
+        _ => null,
+    };
+
+    // Görevin taşıdığı nesnenin kütle alanı; nesne taşımayan görevde null.
+    private static string? CarriedMassField(Contract.TaskKind kind) => kind switch
+    {
+        Contract.TaskKind.PickPlace or Contract.TaskKind.BoxDrop or Contract.TaskKind.Obstacle or Contract.TaskKind.Stack => "blockMassKg",
+        Contract.TaskKind.JamPacking => "jarMassKg",
+        Contract.TaskKind.Basketball => "ballMassKg",
+        _ => null,
+    };
 }

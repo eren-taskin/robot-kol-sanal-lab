@@ -26,6 +26,11 @@ namespace RobotArm.Simulation;
 /// <param name="SceneObjects">Sahnedeki nesneler; görevde nesne yoksa boş dizi.</param>
 /// <param name="Collision">Şu anki çarpışma uyarısı; çarpışma yoksa null. Çarpışma koşuyu durdurmaz.</param>
 /// <param name="StatusText">Durum etiketi (Türkçe).</param>
+/// <param name="SceneText">
+/// Sahnedeki nesnelerin durumu sözle, WinForms okuma şeridindeki nesne kutusunun metni (ör. "masada, B alanında",
+/// "kolide 3/4 kavanoz", "top Basket!", "kulede 3/3 blok", "kapı 89° açık · müşteri 1/2 içeride"); görevin sonucu
+/// buradan okunur. Nesnesi olmayan görevde "blok yok".
+/// </param>
 public sealed record Frame(
     [property: JsonPropertyName("tS")] double TS,
     double[] QRad,
@@ -44,7 +49,8 @@ public sealed record Frame(
     bool PenDown,
     SceneObject[] SceneObjects,
     CollisionWarning? Collision,
-    string StatusText);
+    string StatusText,
+    string SceneText);
 
 /// <summary>Sahnedeki bir nesne, o andaki yeriyle.</summary>
 /// <param name="Id">Koşu boyunca değişmeyen ad ("block1", "spotA" …); sayfa nesneyi karelerde bununla izler.</param>

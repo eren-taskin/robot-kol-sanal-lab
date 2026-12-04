@@ -10,17 +10,18 @@ Son güncelleme: 4 Aralık 2026. Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 | Sözleşme (kayıtlar, uçlar, mesajlar) ve TypeScript aynası | WEB.S.7 | Bitti; ayna testle korunuyor |
 | `Problems()` | WEB.S.8 | Bitti: sözleşmenin kuralları ve çekirdeğin kuralları (başlangıç pozu zeminin üstünde, Kartezyen hedefe ve bloğa erişim, yükün taşınabilmesi, bir karede en çok 20 000 adım) |
 | Çekirdeğin taşınması ve gerçek motor | Tablo 6 adım 2 | Bitti (4 Aralık, `web-core`): sahte motor silindi; WinForms ile eşitlik 5 sette, her karede tam 0 ([ölçümler](web_olcumler.md)) |
-| Görevler | – | 12 görev sözleşmede; 0, 1, 2 (referans hareketler) ve 4 (A→B taşıma) gerçek motorla çalışır, diğer 8'ini `Problems()` reddeder |
+| Görevler | – | Bitti (4 Aralık, `web-gorevler`): 12 görevin hepsi gerçek motorla çalışır; kalan 8'i (çember, çizim, basket, kutu, engel, yığma, reçel, kapı) WinForms ile 15 sette, her karede tam 0 farkla eşit ([ölçümler](web_olcumler.md)) |
 | HTTP uçları (`defaults`, `run`, föy) | adım 3 | Bitti (4 Aralık, `web-api`): motor DI ile tek yerden (`ISimulationEngineFactory`); föyün yolu ve indirme adı `appsettings.json`'da; föy yokken 404 + mesaj |
 | Hub ve koşu döngüsü | adım 4 | Bitti (4 Aralık, `web-api`): tempo vadeden hesaplanır (`Pace`), duraklama ve hız tempoya doğru yansır; Pause/Stop döndükten sonra yığın gelmez; yeni koşu eskisinin karelerine karışmaz; motor istisnası, erken durma ve NaN bağlantıyı düşürmez |
 | Adım 4 ölçümleri | WEB.D.4 | Bitti, gerçek motorla: 30 s'lik koşu 30,003 s, tempo farkı en çok 0,030 s, 2 s duraklama bitişi 2,002 s kaydırdı ([ölçümler](web_olcumler.md)) |
 | Sayfa: bağlantı, tampon, parametre paneli, grafikler, kol çizimi, üst çubuk | 7.4–7.7 | Bitti (4 Aralık, `web-page`): gerçek sunucuya bağlı; varsayılan koşu, Duraklat/Devam/Durdur, canlı girişler, PNG indirme, A→B taşıma ve reddedilen görev tarayıcıda denendi; 10 dakikalık koşuda bellek büyümüyor ([ölçümler](web_olcumler.md)) |
 
-Yapılan denetimler (4 Aralık, gerçek motorla, `web-api` + `main`): `dotnet build RobotArm.slnx` 0 uyarı, `dotnet test RobotArm.slnx` 187 test geçti (Simulation 105, Api 82; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü). (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
+Yapılan denetimler (4 Aralık, `web-gorevler`): `dotnet build RobotArm.slnx` 0 uyarı 0 hata, `dotnet test RobotArm.slnx` 242 test geçti (Simulation 159, Api 83; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü); `npm run build` ve `npm run lint` temiz. (Önceki, `web-api` + `main`: 187 test.) (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
 
 ## Bu hafta
 
-Yalnız referans hareketler (eklem basamağı, beşinci derece, Kartezyen) ve A→B taşıma gerçek motora bağlanacak. Çember, çizim, basket, kutuya bırakma, engel, yığma, reçel ve kapı sözleşmede durur ve "bu görev web sürümünde henüz yok" diye reddedilir.
+Bütün görevler gerçek motorda. Sırada sayfa var: kalan 8 görevin ayar alanları, tur süresi ve sahne çizimi (aşağıda,
+"Sonraki iş (sunum katmanı)").
 
 ## Ekip kararları (3 Aralık)
 
@@ -61,18 +62,66 @@ projesinden başvurulur, `RobotArm.slnx`'te yoktur.
 - Talimattaki `ISimulationEngine`, `SimulationParameters`, `SimulationFrame` adları sözleşmede yok; sözleşmenin
   `RobotArmEngine`, `RobotArmParameters`, `Frame` ve `Run` iteratörü kullanıldı (sözleşme değişmedi).
 - Görevlerin kodu ayıklanmadı: `LabSession`, çarpışma sahnesi ve `TaskFeasibility` öbür görevlerin sınıflarını doğrudan
-  kullanır; ayıklamak eski kodu değiştirirdi. Kodları kütüphanede durur ama web'de çalışmazlar (`Problems()` reddeder).
+  kullanır; ayıklamak eski kodu değiştirirdi. (4 Aralık'tan beri hepsi web'de de çalışır, aşağıda "Kalan görevler".)
 - Sözleşme 2.1'deki "Henüz denetlenmeyen kurallar" notu artık geçersiz (kurallar eklendi); not sözleşme sahibince
   silinebilir.
 
 ### Sonraki iş (alan katmanı)
 
-- Kalan 8 görevi web motoruna bağlamak: çember, şekil ve yazı çizme, basket, kutuya bırakma, engelden kaçınma, yığma,
-  reçel paketleme, kapı. Her biri için `TaskSettings.IsAvailable` ve kuralı, `SessionBuilder`'da ayarları ve
-  `RobotArmEngine.Core.cs`'te sahne nesneleri (top, file, kutu, engel, kavanozlar, bant, koli, kalem, kapı, müşteriler,
-  yol). Hesap çekirdekte hazır.
+- ~~Kalan 8 görevi web motoruna bağlamak~~: bitti, aşağıda "Kalan görevler".
 - WinForms'taki öbür canlı girişler (kola dürtme, PD+G ileri besleme anahtarı, kapı zili) sözleşmeye eklenirse
   çekirdekteki karşılıkları hazır: `LabSession.Push`, `GravityFeedForward`, `PressDoorButton`.
+
+## Kalan görevler (`web-gorevler`, 4 Aralık)
+
+**Taşınacak dosya kalmamıştı.** Görevlerin istediği bütün dosyalar (Tasks/, `LabSession.*.cs`, `JamLine`,
+`ConveyorCatch`, `StackState`, `TaskGeometry`, `TaskFeasibility*`, kapı, pota, file, müşteri ve düşen blok sınıfları)
+adım 2'de 122 dosyayla gelmişti. Yeniden doğrulandı: satır sonları dışında her dosya, `RobotArmLab.Core` öneki
+`RobotArm.Simulation` yapılınca kaynakla aynı; tek istisna önceden bilinen `ClosedLoopSimulator.cs` (`partial`, iki
+`readonly`). Çekirdekte bu işte hiçbir dosya değişmedi. Windows'a bağlı parça yok, proje paketsiz.
+
+**Motor.**
+- `TaskSettings.IsAvailable` bilinen her görev için doğru; `TaskSettings.Problems` her görevin kuralını yazar (eski
+  `ClosedLoopValidator`'ın sınırları ve formdaki kutuların sınırları: pota 250–700 mm ve 100–400 mm, kaide ve engel
+  0–300 mm, bant 5–100 mm/s, müşteri 1–5; taşınan nesne yükle birlikte ≤ 0,5 kg). `CoreRules` çekirdeğin mesajını
+  görevin alanına bağlar (ör. "Kutu çok yüksek …" → `taskSettings.boxDrop.pedestalM`, kapıda Dormand–Prince → `solver`).
+- `SessionBuilder` her görevin ayarını formun görev sayfalarının yazdığı eski alanlara yazar. Eski oturumda ortak olan
+  alanlar: blok ve kavanoz kütlesi → `BlockMassKg`, yaklaşma → `PlanApproachS`, çemberin eğimi ve dirsek dalı →
+  Kartezyen hedefinkiyle aynı alan. Varsayılanlar `ClosedLoopSettings` ile aynı (sözleşmede zaten öyleydi).
+- `RobotArmEngine.Scene.cs` (yeni): görevlerin sahne nesneleri `LiveReadout`, `TaskGeometry`, `StackState`, `JamLine`,
+  `DoorTask` ve `CollisionScene`'in ölçülerinden; sabit nesneler koşu başında bir kez kurulur. Taşınan nesnenin (blok,
+  kavanoz, top) kütlesi tutucudayken karedeki `payloadKg`'ye eklenir. Kalem izi için motor, formun yaptığı gibi çekirdeğin
+  `ToolTrail`'ini her ilerlemeden sonra doldurur; karede 2 mm'de bir nokta gider.
+- Karede `gripperOpening` [0; 1]'e sıkıştırılır: kapı görevinde çekirdek −4,4e-17 veriyordu (yuvarlama). Fiziğe girmez.
+
+**Sözleşmeye eklenenler** (C#, `robotArm.ts` ve [web_sozlesme.md](web_sozlesme.md) birlikte; mevcut ad ve anlam
+değişmedi):
+- `Frame.sceneText` (metin): WinForms okuma şeridindeki nesne kutusu, görevin sonucu ("kolide 4/4 kavanoz", "top
+  Basket!", "kulede 3/3 blok", "blok kutuda!", "kapı kapalı · müşteri 2/2 içeride"). Yoksa sayfa sonucu nesnelerden
+  çıkarmak zorunda kalırdı.
+- `SceneObjectType` 14 kaide, 15 zil, 16 kalem izi. Kutu (2) yalnız kutudur; kaide ayrı nesnedir. Potanın panosu ve
+  direği, kapının duvarları, restoranın masası ve sandalyeleri yeni tür değil, "engel" (3): çarpışma metninde adları geçer.
+- Sözleşmede görev başına kurallar, nesne listesi (`id` ve tür) ve varsayılan ayarlarla bir turun süresi.
+
+**Testler.** `TaskEqualityTests` (15 set: 8 görev, varsayılanlar ve ayar değiştiren 7 set; her karede fark 0, aşama,
+sonuç ve çizimde mürekkep aynı), `TaskSceneTests` (38: her görevin nesneleri, sonlu sayılar, tek `id`, taşınan nesnenin
+yükü, kule, kavanozlar, kalem izi, kapı ve zil, kaçınma kapalıyken "engel" çarpışması, 16 kural için alan adı, canlı yük,
+kare boyu), `ParametersTests` (12 görevin varsayılanı geçerli, 13 reddedilir). `HttpTests`'teki "henüz yok" örneği
+`taskKind: 12` oldu; `TypeScriptMirrorTests` artık `RunResult`'tan ulaşılan enum'ları da (`SceneObjectType`) denetler.
+
+**Sayfada yapılan (en az).** Görev listesindeki "web'de henüz yok" etiketleri kalktı (`lib/labels.ts`); bu görevlerde
+"ayar alanları sayfada henüz yok, sunucunun varsayılanları kullanılır, süreyi uzatın" notu çıkar; `ArmView` çizgi
+nesnelerini (yol, file, kalem izi) çizgi olarak çizer, yeni üç türe renk verildi. Ayar alanları ve görevlere göre çizim
+sunum katmanının işidir.
+
+**Bilinenler.**
+- Çarpışmayı çekirdek her `Advance` çağrısının sonunda ölçer: web'de 10 ms'de, WinForms'ta 20–50 ms'de bir. İlk
+  çarpışmanın anı birkaç ms farklı görünebilir; fizik aynıdır.
+- Reçelde kavanoz kaçırılırsa karar da `Advance` sonunda verilir; o çağrının içindeki örneklerde kütle tesiste kalır.
+  Web'in dilimi daha kısa olduğu için böyle bir koşuda iki yol ayrışabilir. Ölçülen setlerde kaçırma olmadı.
+- Denetim sırasında makinede `RobotArm.Api.exe` (açık geliştirme sunucusu) `src/RobotArm.Api/bin`'i kilitliyordu;
+  build ve testler `--artifacts-path` ile ayrı klasörde koşuldu. Sunucu kapalıyken düz `dotnet build RobotArm.slnx`
+  aynı sonucu verir.
 
 ## Sunum katmanı (Hasan Ata, `web-page`, 4 Aralık)
 
@@ -133,7 +182,9 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 ### Sonraki iş (sunum katmanı)
 
 - Yavuz Selim'in Dosya ve durum bileşenleri gelince yer tutucuları kaldırmak.
-- Kalan 8 görev web motoruna bağlandıkça sahne çizimini denetlemek (kutu, engel, kavanoz, bant, kapı, kalem izi).
+- Kalan 8 görev web motorunda (4 Aralık): görevlerin ayar alanları (`taskSettings.*`), tur süresi uyarısı (sözleşme
+  2.2'deki tablo; A→B'deki gibi) ve sahne çizimi (kutu, kaide, engel, kavanoz, bant, koli, kapı, zil, müşteri, top,
+  pota, kalem ve izi). `sceneText` okuma şeridinde "Nesne" kutusu olarak gösterilebilir.
 
 ## Kim ne yapıyor
 
@@ -155,8 +206,10 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 
 ## Açık sorular
 
-1. **Kalan görevler.** Kılavuz, web sürümünün WinForms sürümü gibi davranmasını ister; 8 görev henüz yok. Hepsi teslimde gerekli mi (hocaya)?
-2. **Canlı girişler.** WEB.D.3 "her canlı giriş" der. WinForms'ta koşu sırasında dürtme, PD+G ileri besleme anahtarı ve kapı zili de vardı; sözleşmede yok. Eklenirse yeni mesaj gerekir.
+1. **Kalan görevler.** ~~8 görev henüz yok~~: 4 Aralık'ta hepsi motorda. Açık kalan: **tur süresi.** Çizimde yazının
+   uzunluğuna, reçelde bant hızına, kapıda müşteri sayısına göre değişir; sayfa bunu hesaplayamaz (WEB.S.5). Sunucu
+   göndersin mi (ör. `validate` yanıtına ya da yeni bir uca eklenecek bir alan)? Sözleşme değişikliğidir, grupça karar.
+2. **Canlı girişler.** WEB.D.3 "her canlı giriş" der. WinForms'ta koşu sırasında dürtme, PD+G ileri besleme anahtarı ve kapı zili de vardı; sözleşmede yok. Eklenirse yeni mesaj gerekir. Kapı görevi artık web'de olduğu için zil düğmesi daha önemli: `autoPressS` negatifken (yalnız düğmeyle) web'de zile basılamaz, kapı hiç açılmaz. Çekirdekte karşılığı hazır (`LabSession.PressDoorButton`).
 3. **Diğer WinForms özellikleri.** Enerji grafikleri, kontrolcü karşılaştırma ve CSV sözleşmede yok.
 4. **Plotly paketi.** Kılavuz 7.1 `plotly.js-dist-min` kurar, biz `plotly.js` kurduk; ikisi de WEB.S.4'e uyar.
 5. **`legacy/` ve WEB.S.1.** Kökte tek çözüm dosyası var ama `legacy/` içinde `RobotArmLab.sln` durur; teslimde kalacak mı?

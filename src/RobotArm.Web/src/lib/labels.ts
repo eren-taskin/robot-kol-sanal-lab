@@ -47,19 +47,19 @@ export const TASK_CATEGORIES: TaskCategory[] = [
   },
   {
     name: 'Çizim ve yazı', color: '#a78bfa', tasks: [
-      { kind: 3, name: 'Çember', text: 'Uç noktası bir çember izler', available: false },
-      { kind: 5, name: 'Şekil ve yazı çizme', text: 'Kalemle kâğıda şekil ya da yazı çizer', available: false },
+      { kind: 3, name: 'Çember', text: 'Uç noktası bir çember izler', available: true },
+      { kind: 5, name: 'Şekil ve yazı çizme', text: 'Kalemle kâğıda şekil ya da yazı çizer', available: true },
     ],
   },
   {
     name: 'Otomasyon', color: '#f59e0b', tasks: [
       { kind: 4, name: 'A→B taşıma', text: 'Bloğu A alanından alıp B alanına bırakır', available: true },
-      { kind: 7, name: 'Kutuya bırakma', text: 'Bloğu kaidenin üstündeki kutuya bırakır', available: false },
-      { kind: 8, name: 'Engelden kaçınma', text: 'Bloğu engelin üstünden aşırır', available: false },
-      { kind: 9, name: 'Üst üste dizme', text: 'Üç bloktan kule yapar', available: false },
-      { kind: 10, name: 'Reçel paketleme', text: 'Banttan dört kavanozu koliye dizer', available: false },
-      { kind: 11, name: 'Restoran kapısı', text: 'Zil çalınca kapıyı açar, tutar, kapatır', available: false },
-      { kind: 6, name: 'Basket atışı', text: 'Topu potaya atar', available: false },
+      { kind: 7, name: 'Kutuya bırakma', text: 'Bloğu kaidenin üstündeki kutuya bırakır', available: true },
+      { kind: 8, name: 'Engelden kaçınma', text: 'Bloğu engelin üstünden aşırır', available: true },
+      { kind: 9, name: 'Üst üste dizme', text: 'Üç bloktan kule yapar', available: true },
+      { kind: 10, name: 'Reçel paketleme', text: 'Banttan dört kavanozu koliye dizer', available: true },
+      { kind: 11, name: 'Restoran kapısı', text: 'Zil çalınca kapıyı açar, tutar, kapatır', available: true },
+      { kind: 6, name: 'Basket atışı', text: 'Topu potaya atar', available: true },
     ],
   },
 ]

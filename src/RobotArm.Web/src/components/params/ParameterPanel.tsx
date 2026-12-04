@@ -155,7 +155,7 @@ function TaskTab({ p, onEdit }: TabProps) {
           </>}
           {task === 4 && <PickPlace p={p} onEdit={onEdit} />}
           {task === 3 || task >= 5
-            ? <p className="text-xs text-slate-400">Bu görev web sürümünde henüz yok; sunucu reddeder ve nedenini yukarıdaki bantta yazar.</p>
+            ? <p className="text-xs text-slate-400">Bu görevin ayar alanları sayfada henüz yok; sunucunun varsayılanları kullanılır. Bir tur çoğu zaman 5 s'den uzundur: süreyi Çözücü sekmesinden uzatın.</p>
             : null}
         </Section>
       </>}

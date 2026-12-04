@@ -112,7 +112,7 @@ public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<W
             s.PostConfigure<ExperimentSheetOptions>(o => o.Path = path)));
 
     [Theory]
-    [InlineData("/api/simulation/validate", "{\"taskKind\":6}", "henüz yok")]
+    [InlineData("/api/simulation/validate", "{\"taskKind\":12}", "taskKind")]
     [InlineData("/api/simulation/run", "{\"stepS\":0}", "stepS")]
     [InlineData("/api/simulation/validate", "{\"stepS\":0}", "stepS")]
     [InlineData("/api/simulation/validate", "{\"payloadKg\":\"NaN\"}", "payloadKg")]

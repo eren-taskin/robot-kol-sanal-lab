@@ -157,7 +157,7 @@ public enum SceneObjectType
     /// <summary>1: masadaki hedef alanı.</summary>
     Spot,
 
-    /// <summary>2: kutu (ve kaidesi).</summary>
+    /// <summary>2: kutu (ağzı açık). Altındaki kaide ayrı bir nesnedir (14).</summary>
     Box,
 
     /// <summary>3: engel.</summary>
@@ -192,4 +192,13 @@ public enum SceneObjectType
 
     /// <summary>13: izlenecek yol ya da kılavuz çizgisi (pointsM).</summary>
     Path,
+
+    /// <summary>14: kutunun altındaki kaide.</summary>
+    Pedestal,
+
+    /// <summary>15: kapının zil düğmesi.</summary>
+    Bell,
+
+    /// <summary>16: kalem izi, kâğıttaki mürekkep (pointsM; her kalem inişi ayrı nesne).</summary>
+    Ink,
 }

@@ -51,6 +51,129 @@ Notlar:
 - A→B taşımada 20 s anında kol hâlâ hareket ediyor (q̇₁ = −1,08 rad/s). Son anın duran bir an olması gerekmez:
   eşitlik her karede denetlenir.
 
+## Adım 2: kalan sekiz görevin eşitliği
+
+Ölçüm: 4 Aralık 2026, Windows 11, .NET 10.0.13. Test: `tests/RobotArm.Simulation.Tests/TaskEqualityTests.cs`
+(`dotnet test RobotArm.slnx --filter TaskEqualityTests`, 15 set, ≈ 45 s). Test her setin satırlarını
+`bin/.../esitlik_gorev_<set>.md` dosyasına yazar; aşağıdaki tablo oradan alındı.
+
+- İki yol yukarıdaki gibidir: WinForms yolu legacy `LabSession`, 20–50 ms'lik değişen dilimlerle `Advance` (sabit
+  tohumlu `Random`); web yolu `RobotArmEngine.Run()`, 10 ms'lik kareler. WinForms yolunda formun zamanlayıcısının
+  yaptığı gibi her dilimden sonra `ToolTrail.Append(yeni örnekler, TaskStatus)` de çağrılır (kâğıttaki mürekkep).
+- Ortak: kapalı çevrim, PS-STSMC (bulanık açık), RK4, h = 0,5 ms, Ts = 2 ms, Dünya, yük 0. Görevin ayarları web'de
+  `taskSettings`'ten, WinForms'ta formun görev sayfalarının yazdığı `ClosedLoopSettings` alanlarından; yazılmayan her
+  ayar iki tarafta da varsayılandır. Süre, formun hızlı görev düğmesindeki gibi ⌈bir tur⌉ + 1 s (çemberde 12 s: yaklaşma
+  2 s, yumuşak başlama 2 s, iki tur).
+- Denetlenen (her sette): son eklem durumu farkı < 1e-9 (q ve q̇), her karenin zamanı, durma nedeni, son karedeki görev
+  aşaması (`taskPhase` = WinForms `Readout().Phase`) ve görevin sonucu (`sceneText` = WinForms okuma şeridindeki nesne
+  kutusu, `Readout().BlockText`). Çizimde ayrıca web karesindeki kalem izi (`ink1` …) WinForms'un mürekkebiyle aynı
+  çizgilerdir: çizgi sayısı, her çizginin ilk ve son noktası aynı, aradaki noktalar WinForms noktalarından seçilmiş.
+- Beklenen fark **tam 0** (iki yol aynı C# kodunu koşar). 15 sette de son durumda ve **her karede** fark **0**.
+
+| Ayar seti; süre | Büyüklük | WinForms | Web | Fark |
+|---|---|---|---|---|
+| Çember (r = 30 mm, düşey, tur 4 s); 12 s | q (rad) | [0, -0.5793997913754749, 0.5773834127761525, 0.0020226092741153635] | [0, -0.5793997913754749, 0.5773834127761525, 0.0020226092741153635] | 0 |
+| | q̇ (rad/s) | [0, -0.3916125930207031, 0.23373978773036258, 0.15859716933246537] | [0, -0.3916125930207031, 0.23373978773036258, 0.15859716933246537] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 345 Advance; süre doldu | 1201 kare; süre doldu | |
+| | aşama · sonuç | çember çiziyor · blok yok | çember çiziyor · blok yok | aynı |
+| | ilk çarpışma | yok | yok | |
+| Çizim: yıldız; 15 s | q (rad) | [-1.3089961911957746, -0.5288069771751508, 0.14030751124388952, 1.1739021058265737] | [-1.3089961911957746, -0.5288069771751508, 0.14030751124388952, 1.1739021058265737] | 0 |
+| | q̇ (rad/s) | [-0.00019725830931310306, 0.0003246432933610583, -0.00034869731690319214, -0.0007614565196082713] | [-0.00019725830931310306, 0.0003246432933610583, -0.00034869731690319214, -0.0007614565196082713] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 431 Advance; süre doldu | 1501 kare; süre doldu | |
+| | aşama · sonuç | bitti · blok yok | bitti · blok yok | aynı |
+| | ilk çarpışma | yok | yok | |
+| Çizim: yazı "KON445E"; 26 s | q (rad) | [-1.3089975624281187, -0.5288077493347111, 0.14031912160949722, 1.1738915546307673] | [-1.3089975624281187, -0.5288077493347111, 0.14031912160949722, 1.1738915546307673] | 0 |
+| | q̇ (rad/s) | [9.425461083970442E-06, -2.4220591895615872E-05, -0.0002489705994727477, 7.516037735580985E-05] | [9.425461083970442E-06, -2.4220591895615872E-05, -0.0002489705994727477, 7.516037735580985E-05] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 741 Advance; süre doldu | 2601 kare; süre doldu | |
+| | aşama · sonuç | bitti · blok yok | bitti · blok yok | aynı |
+| | ilk çarpışma | yok | yok | |
+| Çizim: serbest (iki çizgi); 13 s | q (rad) | [-1.3089970172527385, -0.5288074267163162, 0.14031891749835101, 1.1738920670892263] | [-1.3089970172527385, -0.5288074267163162, 0.14031891749835101, 1.1738920670892263] | 0 |
+| | q̇ (rad/s) | [-4.3885169953138474E-05, 1.574370176596454E-05, 0.0005185907449791134, 0.0002613689208681244] | [-4.3885169953138474E-05, 1.574370176596454E-05, 0.0005185907449791134, 0.0002613689208681244] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 375 Advance; süre doldu | 1301 kare; süre doldu | |
+| | aşama · sonuç | bitti · blok yok | bitti · blok yok | aynı |
+| | ilk çarpışma | yok | yok | |
+| Basket (pota 400 mm, çember 250 mm, top 30 g); 8 s | q (rad) | [0, -6.002242985194066E-08, -1.1834594408531524E-05, 0.599998256835613] | [0, -6.002242985194066E-08, -1.1834594408531524E-05, 0.599998256835613] | 0 |
+| | q̇ (rad/s) | [0, -7.333628342137623E-05, 0.00045254355992693204, -0.00012880301253707807] | [0, -7.333628342137623E-05, 0.00045254355992693204, -0.00012880301253707807] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 232 Advance; süre doldu | 801 kare; süre doldu | |
+| | aşama · sonuç | Basket! · top Basket! | Basket! · top Basket! | aynı |
+| | ilk çarpışma | yok | yok | |
+| Basket (pota 450 mm, top 50 g); 8 s | q (rad) | [0, -1.1440000785789142E-06, -3.0931870945458E-08, 0.5999984766354217] | [0, -1.1440000785789142E-06, -3.0931870945458E-08, 0.5999984766354217] | 0 |
+| | q̇ (rad/s) | [0, -0.0002603434549827508, 0.00042308262526759104, 0.0005561790062620437] | [0, -0.0002603434549827508, 0.00042308262526759104, 0.0005561790062620437] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 232 Advance; süre doldu | 801 kare; süre doldu | |
+| | aşama · sonuç | Basket! · top Basket! | Basket! · top Basket! | aynı |
+| | ilk çarpışma | yok | yok | |
+| Kutuya bırakma (kaide 60 mm, blok 0,1 kg); 12 s | q (rad) | [-0.6981306743079901, -0.8217042349682455, 0.12639796719151522, 1.4807013316448263] | [-0.6981306743079901, -0.8217042349682455, 0.12639796719151522, 1.4807013316448263] | 0 |
+| | q̇ (rad/s) | [-0.00017877503957106894, 8.989482807200618E-05, -0.0007090985124100935, -0.000869915005357746] | [-0.00017877503957106894, 8.989482807200618E-05, -0.0007090985124100935, -0.000869915005357746] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 345 Advance; süre doldu | 1201 kare; süre doldu | |
+| | aşama · sonuç | kutuda! · blok kutuda! | kutuda! · blok kutuda! | aynı |
+| | ilk çarpışma | yok | yok | |
+| Kutuya bırakma (kaide 100 mm, blok 0,15 kg); 12 s | q (rad) | [-0.6981320617672081, -0.5784683939831461, -0.4146738334566236, 1.7785438953915471] | [-0.6981320617672081, -0.5784683939831461, -0.4146738334566236, 1.7785438953915471] | 0 |
+| | q̇ (rad/s) | [-0.00016401677018262298, -0.00020053522980334107, 0.0004041024364411955, 0.000857039759435878] | [-0.00016401677018262298, -0.00020053522980334107, 0.0004041024364411955, 0.000857039759435878] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 345 Advance; süre doldu | 1201 kare; süre doldu | |
+| | aşama · sonuç | kutuda! · blok kutuda! | kutuda! · blok kutuda! | aynı |
+| | ilk çarpışma | yok | yok | |
+| Engel 100 mm, kaçınma açık; 13 s | q (rad) | [-0.6981306312392365, 0.22230284504182238, -0.5248091436777714, 1.873304090340844] | [-0.6981306312392365, 0.22230284504182238, -0.5248091436777714, 1.873304090340844] | 0 |
+| | q̇ (rad/s) | [-0.00020241956665299895, -0.0002176344435845347, 0.0003991499447356873, 0.0008967053899568777] | [-0.00020241956665299895, -0.0002176344435845347, 0.0003991499447356873, 0.0008967053899568777] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 375 Advance; süre doldu | 1301 kare; süre doldu | |
+| | aşama · sonuç | bitti · masada, B alanında | bitti · masada, B alanında | aynı |
+| | ilk çarpışma | yok | yok | |
+| Engel 100 mm, kaçınma kapalı; 11 s | q (rad) | [-0.69813269818915, 0.22230642466849254, -0.524809048165834, 1.87330141165901] | [-0.69813269818915, 0.22230642466849254, -0.524809048165834, 1.87330141165901] | 0 |
+| | q̇ (rad/s) | [-0.00019111486828002482, 0.0003661887883715237, -0.0003913007355512301, -0.0009059615731279606] | [-0.00019111486828002482, 0.0003661887883715237, -0.0003913007355512301, -0.0009059615731279606] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 315 Advance; süre doldu | 1101 kare; süre doldu | |
+| | aşama · sonuç | bitti · masada, B alanında | bitti · masada, B alanında | aynı |
+| | ilk çarpışma | sağ parmak ↔ engel (t = 5.17 s) | sağ parmak ↔ engel (t = 5.16 s) | |
+| Yığma (3 blok, 0,1 kg); 28 s | q (rad) | [-0.6981315392419909, -0.07390173666119199, -0.2981484440049385, 1.9428503111973194] | [-0.6981315392419909, -0.07390173666119199, -0.2981484440049385, 1.9428503111973194] | 0 |
+| | q̇ (rad/s) | [0.0001947829959373581, -0.00028964080116492696, 0.0003579012183910061, 0.0008745201995529801] | [0.0001947829959373581, -0.00028964080116492696, 0.0003579012183910061, 0.0008745201995529801] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 799 Advance; süre doldu | 2801 kare; süre doldu | |
+| | aşama · sonuç | bitti · kulede 3/3 blok | bitti · kulede 3/3 blok | aynı |
+| | ilk çarpışma | yok | yok | |
+| Reçel paketleme (bant 40 mm/s, kavanoz 0,1 kg); 45 s | q (rad) | [0.5118608967639665, 0.06514063259153154, -0.44808648885639807, 1.953746774409576] | [0.5118608967639665, 0.06514063259153154, -0.44808648885639807, 1.953746774409576] | 0 |
+| | q̇ (rad/s) | [-2.3502508789665516E-05, -9.29409259362721E-05, -0.00037178565217478067, 0.00023983751302819644] | [-2.3502508789665516E-05, -9.29409259362721E-05, -0.00037178565217478067, 0.00023983751302819644] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 1290 Advance; süre doldu | 4501 kare; süre doldu | |
+| | aşama · sonuç | bitti · kolide 4/4 kavanoz | bitti · kolide 4/4 kavanoz | aynı |
+| | ilk çarpışma | yok | yok | |
+| Reçel paketleme (bant 25 mm/s, kavanoz 0,05 kg); 45 s | q (rad) | [0.5118599649152622, 0.06513836672643618, -0.44808616670357354, 1.953745466468906] | [0.5118599649152622, 0.06513836672643618, -0.44808616670357354, 1.953745466468906] | 0 |
+| | q̇ (rad/s) | [-0.00020140923146455558, -0.000377666711972812, 0.0003641938559760945, 0.0009236406135255128] | [-0.00020140923146455558, -0.000377666711972812, 0.0003641938559760945, 0.0009236406135255128] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 1290 Advance; süre doldu | 4501 kare; süre doldu | |
+| | aşama · sonuç | bitti · kolide 4/4 kavanoz | bitti · kolide 4/4 kavanoz | aynı |
+| | ilk çarpışma | yok | yok | |
+| Kapı (zil 1 s, 2 müşteri); 17 s | q (rad) | [0.6868175131464674, -0.755589808548003, 1.3469063183143704, -0.5913086578098923] | [0.6868175131464674, -0.755589808548003, 1.3469063183143704, -0.5913086578098923] | 0 |
+| | q̇ (rad/s) | [0.00015818932213973024, -0.00018125948597005515, -0.0006097546538250558, -0.000552086742690962] | [0.00015818932213973024, -0.00018125948597005515, -0.0006097546538250558, -0.000552086742690962] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 487 Advance; süre doldu | 1701 kare; süre doldu | |
+| | aşama · sonuç | müşteri bekliyor · kapı kapalı · müşteri 2/2 içeride | müşteri bekliyor · kapı kapalı · müşteri 2/2 içeride | aynı |
+| | ilk çarpışma | yok | yok | |
+| Kapı (zil 2 s, 3 müşteri); 19 s | q (rad) | [0.6868178313816921, -0.7555916488731708, 1.3469011287865063, -0.5913133239638807] | [0.6868178313816921, -0.7555916488731708, 1.3469011287865063, -0.5913133239638807] | 0 |
+| | q̇ (rad/s) | [5.366125417377404E-05, 0.00016006659638474394, 0.00010153311945288365, -0.00010115143189610981] | [5.366125417377404E-05, 0.00016006659638474394, 0.00010153311945288365, -0.00010115143189610981] | 0 |
+| | her karede en büyük fark | | | q 0, q̇ 0 |
+| | bitiş | 544 Advance; süre doldu | 1901 kare; süre doldu | |
+| | aşama · sonuç | müşteri bekliyor · kapı kapalı · müşteri 3/3 içeride | müşteri bekliyor · kapı kapalı · müşteri 3/3 içeride | aynı |
+| | ilk çarpışma | yok | yok | |
+
+Notlar:
+- "İlk çarpışma" satırı denetlenmez, yalnız yazılır. Çekirdek çarpışmayı her `Advance` çağrısının sonunda ölçer; WinForms
+  20–50 ms'de, web 10 ms'de bir ölçtüğü için ilk çarpışmanın anı birkaç ms farklı görünebilir (kaçınma kapalı engelde
+  5,17 s / 5,16 s). Çarpışma koşuyu durdurmaz ve fiziği etkilemez; eklem durumları bu sette de her karede aynıdır.
+- Reçelde aynı nedenle bir fark doğabilir, ölçülen setlerde doğmadı: kavanoz kaçırılırsa çekirdek bunu da `Advance`
+  sonunda anlar (`JamLine.Update`), o çağrının içindeki örneklerde kavanozun kütlesi tesiste kalır. Bu setlerde dört
+  kavanoz da yakalandı ("kolide 4/4 kavanoz"), kaçırma olmadı.
+- Çemberin plan süresi yoktur (çekirdek `PlanDurationS` NaN verir; form kendi süre kutusunu kullanır), süre elle 12 s.
+- Kare boyu: "KON445E" yazısında en büyük kare 17 145 bayt JSON (`TaskSceneTests.DrawingFramesStaySmall`;
+  kılavuz çizgileri ve 2 mm'de bir noktalı kalem izi her karede gider). 10 ms'de 7 karelik yığın ≈ 120 kB.
+
 ## Adım 4: hub, 30 s'lik koşu (kılavuz Tablo 6, adım 4)
 
 Ölçüm: 4 Aralık 2026, Windows 11, .NET 10.0, **gerçek motor** (Eren'in çekirdeği, `main` 98a0e88). Test:

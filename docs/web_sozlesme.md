@@ -58,17 +58,17 @@ Eklem sınırları (rad): [−π; π], [−1.5; 1.5], [−1.5; 1.4], [−1.7; 1.
 | 0 | eklem basamağı | `reference` | var |
 | 1 | beşinci derece | `reference` | var |
 | 2 | Kartezyen hedef | `reference` | var |
-| 3 | çember | `taskSettings.circle` | henüz yok |
+| 3 | çember | `taskSettings.circle` | var |
 | 4 | A→B taşıma | `taskSettings.pickPlace` | var |
-| 5 | şekil ve yazı çizme | `taskSettings.drawing` | henüz yok |
-| 6 | basket | `taskSettings.basketball` | henüz yok |
-| 7 | kutuya bırakma | `taskSettings.boxDrop` | henüz yok |
-| 8 | engelden kaçınma | `taskSettings.obstacle` | henüz yok |
-| 9 | yığma | `taskSettings.stack` | henüz yok |
-| 10 | reçel paketleme | `taskSettings.jamPacking` | henüz yok |
-| 11 | kapı | `taskSettings.door` | henüz yok |
+| 5 | şekil ve yazı çizme | `taskSettings.drawing` | var |
+| 6 | basket | `taskSettings.basketball` | var |
+| 7 | kutuya bırakma | `taskSettings.boxDrop` | var |
+| 8 | engelden kaçınma | `taskSettings.obstacle` | var |
+| 9 | yığma | `taskSettings.stack` | var |
+| 10 | reçel paketleme | `taskSettings.jamPacking` | var |
+| 11 | kapı | `taskSettings.door` | var |
 
-"Var" yazan görevler bu hafta gerçek motora bağlanacaklardır; şu an sahte motorla çalışırlar. "Henüz yok" olanları `Problems()` reddeder: `taskKind: bu görev web sürümünde henüz yok (…)`. Kayıtları ve alanları şimdiden buradadır; görev eklenince ad değişmez, yalnız kuralları yazılır ve `TaskSettings.IsAvailable` güncellenir. Numaralar eski `TaskKind` sırasıdır.
+On iki görevin hepsi gerçek motorla çalışır (4 Aralık'tan beri; `TaskSettings.IsAvailable` bilinen her görev için doğrudur). Bilinmeyen numara `taskKind: bilinmeyen değer (…)` ile reddedilir. Numaralar eski `TaskKind` sırasıdır. Her görev WinForms çekirdeğinin aynı sınıflarıyla koşar; WinForms ile eşitliği [web_olcumler.md](web_olcumler.md)'dedir.
 
 | Kayıt | Alanlar (varsayılan) |
 |---|---|
@@ -82,7 +82,39 @@ Eklem sınırları (rad): [−π; π], [−1.5; 1.5], [−1.5; 1.4], [−1.7; 1.
 | JamPackingSettings | `jarMassKg` 0.1, `beltSpeedMps` 0.04, `approachS` 2 |
 | DoorSettings | `autoPressS` 1 (negatif: yalnız düğmeyle), `customerCount` 2, `approachS` 2 |
 
-A→B taşımanın bir turu yaklaşmayla birlikte 16.8 s'dir; varsayılan `durationS` (5) yetmez, sayfa kullanıcıya süreyi sordurmalıdır.
+Eski oturumda bazı ayarlar görevler arasında ortak tek alandır; sözleşmede her görevin kendi kaydı vardır ve yalnız seçilen görevinki eski alana yazılır: blok ve kavanoz kütlesi (`blockMassKg`, `jarMassKg`) → `BlockMassKg`, `approachS` → `PlanApproachS` (çemberde `CircleApproachS`), çemberin `pitchRad` ve `elbowUp`'ı → Kartezyen hedefinkiyle aynı alan.
+
+**Kurallar** (`Problems()`, mesaj alan adıyla başlar; sayı sınırları eski `ClosedLoopValidator` ve formdaki kutularla aynı):
+
+| Görev | Sözleşmenin kuralı | Çekirdeğin kuralı (CoreRules; mesaj çekirdekten, alan adı önde) |
+|---|---|---|
+| çember | `centerM` 3 sonlu sayı, `radiusM` > 0, `plane` bilinen, `periodS` > 0, `approachS` > 0, `rampS` ≥ 0, `pitchRad` sonlu | çemberin her noktasına erişim (`…circle.centerM`) |
+| A→B taşıma | `blockStartXyM` 2 sonlu sayı, `approachS` > 0, `blockMassKg` ≥ 0 ve `payloadKg` ile ≤ 0.5 | bloğun kavrama halkasında ve B'den uzakta olması, yükün taşınabilmesi |
+| çizim | `shape` bilinen, `text` null değil, `sketchXyM` null değil ve her çizgi çift sayıda sonlu sayı, `approachS` > 0 | yazı 1–10 karakter ve çizilebilir harfler (`…drawing.text`), serbest çizim boş değil (`…drawing.sketchXyM`), çizginin erişilebilirliği |
+| basket | `hoopDistanceM` [0.25; 0.7], `hoopHeightM` [0.1; 0.4], `approachS` > 0, `ballMassKg` ≥ 0 ve `payloadKg` ile ≤ 0.5 | potaya atışla erişim (`…basketball.hoopDistanceM`), yükün taşınabilmesi |
+| kutuya bırakma | `blockStartXyM` 2 sonlu sayı, `pedestalM` [0; 0.3], `approachS` > 0, `blockMassKg` ≥ 0 ve `payloadKg` ile ≤ 0.5 | bloğun yeri (`…boxDrop.blockStartXyM`), kutunun yüksekliği (`…boxDrop.pedestalM`), yük |
+| engel | `heightM` [0; 0.3], `approachS` > 0, `blockMassKg` ≥ 0 ve `payloadKg` ile ≤ 0.5 | kaçınma açıkken engelin aşılabilmesi (`…obstacle.heightM`), yük |
+| yığma | `approachS` > 0, `blockMassKg` ≥ 0 ve `payloadKg` ile ≤ 0.5 | yük |
+| reçel | `beltSpeedMps` [0.005; 0.1], `approachS` > 0, `jarMassKg` ≥ 0 ve `payloadKg` ile ≤ 0.5 | bandın yakalanabilmesi (`…jamPacking.beltSpeedMps`), yük |
+| kapı | `autoPressS` sonlu (negatif: yalnız düğmeyle), `customerCount` 1–5, `approachS` > 0 | sabit adımlı çözücü (`solver`: kapı her adımda kolla eşlenir), tutamağın yayına erişim |
+
+`SetPayload` aynı kütle kuralını kullanır: görev bir nesne taşıyorsa canlı yük nesneyle birlikte 0.5 kg'ı aşamaz.
+
+**Bir turun süresi.** Varsayılan `durationS` (5 s) plan görevlerine yetmez; sayfa süreyi kullanıcıya sordurmalıdır. Varsayılan ayarlarla bir tur (yaklaşma dahil, eski `ClosedLoopBuilder.PlanDurationS`; WinForms'un hızlı görev düğmesi süreyi ⌈tur⌉ + 1 s yapar):
+
+| Görev | Bir tur (s) | WinForms'un seçtiği süre (s) |
+|---|---|---|
+| A→B taşıma | 16.8 | 18 |
+| çizim: yıldız / kare / üçgen / yazı "KON445E" | 13.36 / 11.2 / 10.2 / 24.6 | 15 / 13 / 12 / 26 |
+| basket | 6.14 | 8 |
+| kutuya bırakma | 10.1 | 12 |
+| engel (kaçınma açık / kapalı) | 11.7 / 9.5 | 13 / 11 |
+| yığma | 26.7 | 28 |
+| reçel | 43.8 | 45 |
+| kapı (zil 1 s, 2 müşteri) | 15.75 | 17 |
+| çember | süresiz (döner) | formdaki süre |
+
+Tur süresi ayarlara göre değişir (yazının uzunluğu, bant hızı, müşteri sayısı, zil anı); sunucu bu süreyi henüz göndermiyor (bkz. [ilerleme](web_ilerleme.md), açık sorular).
 
 ### 2.3 Alt kayıtlar
 
@@ -120,10 +152,27 @@ Kazançlar: tam 4 sonlu ve negatif olmayan sayı. PS-STSMC zaman sabitleri > 0.
 | `sceneObjects` | SceneObject[] | sahnedeki nesneler; nesne yoksa boş dizi |
 | `collision` | CollisionWarning \| null | şu anki çarpışma; koşuyu **durdurmaz** |
 | `statusText` | metin | durum etiketi |
+| `sceneText` | metin | sahnenin durumu sözle, WinForms okuma şeridindeki nesne kutusu (ör. "masada, B alanında", "kolide 3/4 kavanoz", "top Basket!", "blok kutuda!", "kulede 3/3 blok", "kapı 89° açık · müşteri 1/2 içeride"); görevin sonucu buradan okunur. Nesnesi olmayan görevde "blok yok". **4 Aralık'ta eklendi** |
 
-**SceneObject:** `id` (koşu boyunca değişmez, karede tektir), `type`, `posM` (geometrik merkez), `yawRad` (düşey eksen etrafında; kapıda kapı açısı), `pitchRad` (yatayın altına eğim), `sizeM` (dönmemiş boyutlar), `carried` (tutucuda mı), `stateText` (ör. "masada, B alanında"; yoksa ""), `pointsM` (yalnız yol ve file; diğerlerinde null).
-Türler: 0 blok, 1 hedef alanı, 2 kutu, 3 engel, 4 kavanoz, 5 bant, 6 koli, 7 kalem, 8 top, 9 pota, 10 file, 11 kapı, 12 müşteri, 13 yol.
-Taşınan nesne listede kalır, `carried` true olur ve `posM` tutucuyla gider. A→B taşımada nesneler: `spotA`, `spotB`, `block1`. Henüz yeri olmayan nesne (ör. dolum makinesindeki kavanoz) listede yer almaz.
+**SceneObject:** `id` (koşu boyunca değişmez, karede tektir), `type`, `posM` (geometrik merkez), `yawRad` (düşey eksen etrafında; kapıda kapı açısı), `pitchRad` (yatayın altına eğim), `sizeM` (dönmemiş boyutlar), `carried` (tutucuda mı), `stateText` (ör. "masada, B alanında"; yoksa ""), `pointsM` (yalnız yol, file ve kalem izi; diğerlerinde null).
+Türler: 0 blok, 1 hedef alanı, 2 kutu, 3 engel, 4 kavanoz, 5 bant, 6 koli, 7 kalem, 8 top, 9 pota, 10 file, 11 kapı, 12 müşteri, 13 yol, **14 kaide, 15 zil, 16 kalem izi** (14–16, 4 Aralık'ta eklendi).
+Taşınan nesne listede kalır, `carried` true olur ve `posM` tutucuyla gider. Henüz yeri olmayan nesne (ör. dolum makinesindeki kavanoz, kapıya gelmemiş müşteri) listede yer almaz. Çarpışma metnindeki her parça bir sahne nesnesidir; bu yüzden potanın panosu ve direği, kapının duvarı, restoranın masası ve sandalyeleri de "engel" (3) türüyle gelir.
+
+Görevlerin nesneleri (`id`: tür; sabit olanlar koşu boyunca aynı sayılarla gelir):
+
+| Görev | Nesneler |
+|---|---|
+| A→B taşıma | `spotA`, `spotB`: 1; `block1`: 0 |
+| çember | `circlePath`: 13 (73 nokta, kapalı) |
+| çizim | `pen`: 7 (hep `carried`; `sizeM` [boy, çap, çap], uzun ekseni takım ekseni: `yawRad` taban açısı, `pitchRad` takım eğimi; `stateText` "kâğıtta"/"havada"); `guide1`…: 13 (çizilecek çizgiler, kâğıtta); `ink1`…: 16 (kâğıttaki mürekkep, her kalem inişi bir çizgi, 2 mm'de bir nokta; yalnız kalem indikten sonra) |
+| basket | `ball`: 8 (atışa dek `carried`; `stateText` "tutucuda", "havada", "Basket!", "Kaçtı", ardından " · çembere çarptı" gibi notlar); `hoop`: 9 (çemberin halkası, merkezi çemberin ortası); `net`: 10 (`pointsM` uç uca nokta çiftleri); `hoopBoard`, `hoopPole`: 3 |
+| kutuya bırakma | `spotA`: 1; `box`: 2 (ağzı açık kutu, kaidenin üstünde); `pedestal`: 14 (kaide 0 ise yok); `block1`: 0 (bırakılınca düşer, kutuda eksenlere hizalı) |
+| engel | `spotA`, `spotB`: 1; `obstacle`: 3 (`stateText` "kaçınma açık"/"kaçınma kapalı"); `block1`: 0 |
+| yığma | `spot1`, `spot2`, `spot3`, `spotK` (kule): 1; `block1`…`block3`: 0 (`stateText` "masada", "tutucuda", "kulede", "devrildi") |
+| reçel | `belt`: 5 (bant −y yönünde akar); `filler`: 3 (dolum makinesi); `crate`: 6 (`yawRad` kolinin açısı, `stateText` "kolide 2/4 kavanoz"); `jar1`…`jar4`: 4 (makineden çıkınca; tutucudaysa kapağından asılı, takımla eğilir; `stateText` "bantta", "tutucuda", "kolide", "bantta (kaçtı)", "banttan düştü") |
+| kapı | `door`: 11 (`yawRad` kapının açısı θ, 0 kapalı; `posM` kanadın ortası; `sizeM` [genişlik, kalınlık, yükseklik]); `bell`: 15 (`stateText` "yanıyor"/"sönük"); `customer1`…: 12 (`yawRad` yüzünün baktığı yön, `stateText` "kapıda bekliyor", "kapıdan geçiyor", "içeride", "oturdu"); `doorPath`: 13 (tutamağın 0–90° yayı); `wallLeft`, `wallRight`, `wallTop`, `diningTable`, `chair1`…`chair5`: 3 |
+
+Ölçüler eski çekirdeğin çarpışma sahnesiyle (`CollisionScene`) aynıdır; sayfa kendi ölçüsünü uydurmaz. Çizimde kare en büyüktür: "KON445E" yazısında en büyük kare 17 kB JSON'dur (7 karelik yığın ≈ 120 kB).
 
 **CollisionWarning:** `text` (ör. "tutucu ↔ engel"), `posM`.
 
@@ -179,4 +228,4 @@ Canlı girişlerde boş liste "kabul edildi" demektir; koşu yoksa `["Çalışan
 - `SetSpeed` motora gitmez; tempo hub'ın işidir.
 - Bir motor bir kez koşulur. Geçersiz parametreyle kurulursa `ArgumentException` atar.
 - İlk kare t = 0, sonrakiler `outputIntervalS` aralıkla; son kare sürenin dolduğu ya da koşunun durduğu andır.
-- **SAHTE MOD:** şu an kareler `RobotArmEngine.Fake.cs` içindeki sinüslerden gelir; `statusText` "SAHTE MOTOR" ile başlar. Yalnız geliştirme içindir, hiçbir sayısı sonuç değildir. Kartezyen hedef sahte modda yok sayılır, koşu erken durmaz, çarpışma bildirilmez; A→B taşımada aşamalar ve blok uydurmadır.
+- Kareleri gerçek çekirdek hesaplar (sahte motor 4 Aralık'ta silindi): eski `LabSession`, her karede `Advance(outputIntervalS)`. Kalem izi için motor, WinForms formunun yaptığı gibi çekirdeğin `ToolTrail`'ini her ilerlemeden sonra yeni örneklerle doldurur.

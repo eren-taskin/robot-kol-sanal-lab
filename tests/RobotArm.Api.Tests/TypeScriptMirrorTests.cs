@@ -34,7 +34,7 @@ public class TypeScriptMirrorTests
     public static TheoryData<Type> Enums()
     {
         var data = new TheoryData<Type>();
-        foreach (Type t in Reachable(typeof(RobotArmParameters)).Where(t => t.IsEnum)) data.Add(t);
+        foreach (Type t in Reachable(typeof(RobotArmParameters), typeof(RunResult)).Where(t => t.IsEnum)) data.Add(t);
         return data;
     }
 

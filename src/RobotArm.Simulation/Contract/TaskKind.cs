@@ -16,30 +16,30 @@ public enum TaskKind
     /// <summary>2: Kartezyen hedef (web sürümünde var).</summary>
     Cartesian,
 
-    /// <summary>3: çember izleme (web sürümünde henüz yok).</summary>
+    /// <summary>3: çember izleme (web sürümünde var).</summary>
     Circle,
 
     /// <summary>4: A→B taşıma (web sürümünde var).</summary>
     PickPlace,
 
-    /// <summary>5: şekil ve yazı çizme (web sürümünde henüz yok).</summary>
+    /// <summary>5: şekil ve yazı çizme (web sürümünde var).</summary>
     Drawing,
 
-    /// <summary>6: basket atışı (web sürümünde henüz yok).</summary>
+    /// <summary>6: basket atışı (web sürümünde var).</summary>
     Basketball,
 
-    /// <summary>7: kutuya bırakma (web sürümünde henüz yok).</summary>
+    /// <summary>7: kutuya bırakma (web sürümünde var).</summary>
     BoxDrop,
 
-    /// <summary>8: engelden kaçınma (web sürümünde henüz yok).</summary>
+    /// <summary>8: engelden kaçınma (web sürümünde var).</summary>
     Obstacle,
 
-    /// <summary>9: blokları üst üste yığma (web sürümünde henüz yok).</summary>
+    /// <summary>9: blokları üst üste yığma (web sürümünde var).</summary>
     Stack,
 
-    /// <summary>10: reçel paketleme (web sürümünde henüz yok).</summary>
+    /// <summary>10: reçel paketleme (web sürümünde var).</summary>
     JamPacking,
 
-    /// <summary>11: restoran kapısı (web sürümünde henüz yok).</summary>
+    /// <summary>11: restoran kapısı (web sürümünde var).</summary>
     Door,
 }

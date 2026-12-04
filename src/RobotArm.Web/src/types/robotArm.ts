@@ -19,7 +19,7 @@ export type ActuatorType = 0 | 1
 
 /**
  * 0: eklem basamağı, 1: beşinci derece, 2: Kartezyen hedef, 3: çember, 4: A→B taşıma, 5: çizim, 6: basket,
- * 7: kutuya bırakma, 8: engel, 9: yığma, 10: reçel, 11: kapı. Web sürümünde şimdilik yalnız 0, 1, 2 ve 4 var.
+ * 7: kutuya bırakma, 8: engel, 9: yığma, 10: reçel, 11: kapı. On ikisi de web sürümünde var.
  */
 export type TaskKind = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11
 
@@ -31,9 +31,9 @@ export type DrawingShapeType = 0 | 1 | 2 | 3 | 4
 
 /**
  * 0: blok, 1: hedef alanı, 2: kutu, 3: engel, 4: kavanoz, 5: bant, 6: koli, 7: kalem, 8: top, 9: pota, 10: file,
- * 11: kapı, 12: müşteri, 13: yol
+ * 11: kapı, 12: müşteri, 13: yol, 14: kaide, 15: zil, 16: kalem izi. Çizgi türleri (10, 13, 16) pointsM taşır.
  */
-export type SceneObjectType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
+export type SceneObjectType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
 
 /** 0: tork (N·m), 1: gerilim (V) */
 export type InputType = 0 | 1
@@ -248,6 +248,8 @@ export interface Frame {
   sceneObjects: SceneObject[]
   collision: CollisionWarning | null
   statusText: string
+  /** sahnenin durumu sözle (WinForms'taki nesne kutusu), ör. "kolide 3/4 kavanoz"; nesne yoksa "blok yok" */
+  sceneText: string
 }
 
 export interface RunResult {
