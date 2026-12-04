@@ -201,4 +201,16 @@ public enum SceneObjectType
 
     /// <summary>16: kalem izi, kâğıttaki mürekkep (pointsM; her kalem inişi ayrı nesne).</summary>
     Ink,
+
+    /// <summary>17: laboratuvar masası (üst yüzü z = 0). Yalnız RunInfo.staticObjects'te gelir.</summary>
+    Table,
+
+    /// <summary>18: çizim kâğıdı (z = 0'da, kalınlıksız). Yalnız RunInfo.staticObjects'te gelir.</summary>
+    Paper,
+
+    /// <summary>19: referans hareketin hedef noktası (koşu başındaki). Yalnız RunInfo.staticObjects'te gelir.</summary>
+    Target,
+
+    /// <summary>20: süs; fiziğe ve çarpışmaya girmez (zemin, kaldırım, paspas, menteşe, takoz, tabela). Yalnız RunInfo.staticObjects'te.</summary>
+    Decor,
 }

@@ -174,6 +174,30 @@ Notlar:
 - Kare boyu: "KON445E" yazısında en büyük kare 17 145 bayt JSON (`TaskSceneTests.DrawingFramesStaySmall`;
   kılavuz çizgileri ve 2 mm'de bir noktalı kalem izi her karede gider). 10 ms'de 7 karelik yığın ≈ 120 kB.
 
+## 3B sahne verisinin kare boyuna etkisi (4 Aralık)
+
+Ölçüm: 4 Aralık 2026, Windows 11, .NET 10. Test: `tests/RobotArm.Api.Tests/FrameSizeTests.cs`
+(`dotnet test RobotArm.slnx --filter FrameSizeTests`); satırlar `bin/.../kare_boyu_3b_<set>.md` dosyalarından.
+
+- Yığın: 7 kare, 10 ms (1× hızda bir `FrameBatch`), hub'ın JSON ayarıyla (camelCase). "Önce": aynı yığının JSON'undan
+  yeni alanlar (`linkFrames`, `sceneObjects[].rotation`, `sceneObjects[].dimsM`) çıkarılmış hali, yani eklemeden
+  önceki sözleşmenin göndereceği bayt. "Sonra": bugünkü yığın. Sınır: 2 kat.
+- Uzuv çerçevelerinin sayıları yuvarlanmadan varsayılan koşunun yığını 7 407 B'tan 15 203 B'a çıkıyordu (**2,05 kat**,
+  sınırın üstünde). Sayılar 12 ondalığa (1e-12 m; matriste 1e-12) yuvarlanınca aşağıdaki tablo; sonuncu çerçevenin
+  orijini `toolPosM` ile 1e-9 içinde kalır, matrisler 1e-11 içinde ortonormaldir (`Scene3DTests`).
+
+| Yığın | Önce | Sonra | Kat |
+|---|---|---|---|
+| varsayılan koşu (beşinci derece, hareket ortası, t = 1 s) | 7.2 kB | 13.2 kB | 1.83 |
+| A→B taşıma (blok tutucuda, t = 7 s) | 11.5 kB | 20.5 kB | 1.79 |
+| reçel (kavanoz tutucuda, t = 11 s) | 14.5 kB | 23.3 kB | 1.61 |
+| kapı (kapı açılıyor, müşteriler, t = 7 s) | 34.0 kB | 47.7 kB | 1.40 |
+| çizim "KON445E" (son yığın, en büyük, t = 25,9 s) | 116.8 kB | 127.9 kB | 1.09 |
+
+Sabit sahne (masa, kâğıt, hedef, restoranın süsleri) karelere eklenmez; koşu başında bir kez `RunStarted` ile gider:
+kapı görevinde 1 935 B. Büyümenin hemen hepsi `linkFrames`'tendir (karede 5 çerçeve × 12 sayı ≈ 0,85 kB); en küçük
+karede (nesnesiz referans hareket) oran en yüksektir.
+
 ## Adım 4: hub, 30 s'lik koşu (kılavuz Tablo 6, adım 4)
 
 Ölçüm: 4 Aralık 2026, Windows 11, .NET 10.0, **gerçek motor** (Eren'in çekirdeği, `main` 98a0e88). Test:

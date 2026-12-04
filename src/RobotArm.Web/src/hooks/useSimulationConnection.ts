@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import * as signalR from '@microsoft/signalr'
 import { API_BASE } from '../api/robotArmApi'
-import type { Frame, ReferenceSettings, RobotArmParameters, TaskKind } from '../types/robotArm'
+import type { Frame, ReferenceSettings, RobotArmParameters, RunInfo, TaskKind } from '../types/robotArm'
 import { useFrameBuffer } from './useFrameBuffer'
 
 /**
@@ -31,8 +31,9 @@ const UNREACHABLE = 'Sunucuya ulaşılamıyor (http://localhost:5063). Sunucu ç
  *
  * - Bağlantı bir useEffect içinde kurulur; etkinin temizleme fonksiyonu onu kapatır. Sekme kapanınca bağlantı da kapanır,
  *   sunucu OnDisconnectedAsync'te koşuyu durdurur: sunucuda sahipsiz koşu kalmaz.
- * - Gelen: FrameBatch, SimulationComplete, SimulationError. Giden: StartSimulation, PauseSimulation, ResumeSimulation,
- *   StopSimulation ve canlı girişler SetReference, SetPayload, SetSpeed.
+ * - Gelen: RunStarted (koşunun gerçek süresi, sabit sahne), FrameBatch, SimulationComplete, SimulationError. Giden:
+ *   StartSimulation, PauseSimulation, ResumeSimulation, StopSimulation ve canlı girişler SetReference, SetPayload,
+ *   SetSpeed, PressBell.
  * - Canlı girişlerin döndürdüğü mesaj listesi gösterilir ama koşuyu hata durumuna geçirmez (sözleşme 4.1).
  * - Kareler useFrameBuffer'daki tampona gider (useRef, tavanlı).
  *
@@ -58,6 +59,11 @@ export function useSimulationConnection() {
   /** Son canlı girişin sunucudan dönen mesaj listesi (boşsa kabul edildi). */
   const [liveProblems, setLiveProblems] = useState<string[]>([])
   const [connectionState, setConnectionState] = useState<ConnectionState>('connecting')
+  /** Koşunun başında sunucudan gelenler (RunStarted): gerçek süre, plan süresi, sabit sahne. */
+  const [runInfo, setRunInfo] = useState<RunInfo | null>(null)
+  // PressBell yolda mı: kapı görevi değilse sunucu SimulationError gönderir ama koşu sürer (sözleşme 4.1). Sunucu o
+  // mesajı çağrının dönüşünden önce gönderir; bu bayrak açıkken gelen SimulationError koşuyu bitirmez.
+  const bellPending = useRef(false)
 
   useEffect(() => {
     const conn = new signalR.HubConnectionBuilder()
@@ -68,6 +74,9 @@ export function useSimulationConnection() {
 
     // İşleyiciler değer döndürmez (süslü parantez): değer döndüren bir işleyici SignalR'ın her mesajda uyarı yazmasına
     // yol açar.
+    conn.on('RunStarted', (info: RunInfo) => {
+      setRunInfo(info)
+    })
     conn.on('FrameBatch', (frames: Frame[]) => {
       append(frames)
     })
@@ -76,6 +85,10 @@ export function useSimulationConnection() {
       setStatus('finished')
     })
     conn.on('SimulationError', (message: string) => {
+      if (bellPending.current) {
+        setLiveProblems([message])
+        return
+      }
       setEndReason(message)
       // Hiç kare gelmediyse Başlat reddedilmiştir; geldiyse koşu erken durmuştur (sözleşme 4.2).
       setStatus(receivedNow() === 0 ? 'rejected' : 'finished')
@@ -181,6 +194,7 @@ export function useSimulationConnection() {
     setError(null)
     setEndReason(null)
     setLiveProblems([])
+    setRunInfo(null)
     setStatus('running')
     await command('StartSimulation', parameters)
   }, [command, reset, setStatus])
@@ -201,6 +215,14 @@ export function useSimulationConnection() {
     (taskKind: TaskKind, reference: ReferenceSettings) => live('SetReference', taskKind, reference), [live])
   const setPayload = useCallback((payloadKg: number) => live('SetPayload', payloadKg), [live])
   const setSpeed = useCallback((speedFactor: number) => live('SetSpeed', speedFactor), [live])
+  const pressBell = useCallback(async () => {
+    bellPending.current = true
+    try {
+      return await live('PressBell')
+    } finally {
+      bellPending.current = false
+    }
+  }, [live])
   const clearLiveProblems = useCallback(() => setLiveProblems([]), [])
 
   return {
@@ -208,8 +230,8 @@ export function useSimulationConnection() {
     latest: buffer.latest,
     frameCount: buffer.frameCount,
     receivedCount: buffer.receivedCount,
-    status, endReason, error, liveProblems, connectionState,
-    start, pause, resume, stop, setReference, setPayload, setSpeed, clearLiveProblems,
+    status, endReason, error, liveProblems, connectionState, runInfo,
+    start, pause, resume, stop, setReference, setPayload, setSpeed, pressBell, clearLiveProblems,
   }
 }
 

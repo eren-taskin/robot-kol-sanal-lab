@@ -139,6 +139,9 @@ public sealed class RunSession
         {
             var pace = new Pace(Parameters.OutputIntervalS, Parameters.DurationS, Parameters.SpeedFactor);
             using IEnumerator<Frame> frames = _engine.Run(cancel).GetEnumerator();
+
+            // Koşunun başında bir kez: gerçek süre, plan süresi, sabit sahne (sözleşme 4.2). İlk yığından önce gider.
+            await _client.SendAsync("RunStarted", _engine.Info, cancel);
             var batch = new List<Frame>();
             long next = 0; // sıradaki karenin numarası; ilk kare 0 (t = 0)
             bool more = true;

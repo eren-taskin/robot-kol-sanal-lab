@@ -1,6 +1,6 @@
 # Web sürümü: ilerleme
 
-Son güncelleme: 4 Aralık 2026. Sözleşme: [web_sozlesme.md](web_sozlesme.md).
+Son güncelleme: 4 Aralık 2026 (3B sahne verisi, koşu süresi, zil). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 
 ## Bitenler
 
@@ -15,13 +15,14 @@ Son güncelleme: 4 Aralık 2026. Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 | Hub ve koşu döngüsü | adım 4 | Bitti (4 Aralık, `web-api`): tempo vadeden hesaplanır (`Pace`), duraklama ve hız tempoya doğru yansır; Pause/Stop döndükten sonra yığın gelmez; yeni koşu eskisinin karelerine karışmaz; motor istisnası, erken durma ve NaN bağlantıyı düşürmez |
 | Adım 4 ölçümleri | WEB.D.4 | Bitti, gerçek motorla: 30 s'lik koşu 30,003 s, tempo farkı en çok 0,030 s, 2 s duraklama bitişi 2,002 s kaydırdı ([ölçümler](web_olcumler.md)) |
 | Sayfa: bağlantı, tampon, parametre paneli, grafikler, kol çizimi, üst çubuk | 7.4–7.7 | Bitti (4 Aralık, `web-page`): gerçek sunucuya bağlı; varsayılan koşu, Duraklat/Devam/Durdur, canlı girişler, PNG indirme, A→B taşıma ve reddedilen görev tarayıcıda denendi; 10 dakikalık koşuda bellek büyümüyor ([ölçümler](web_olcumler.md)) |
+| 3B çizimin verisi, koşu süresi, zil | WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): uzuv çerçeveleri, nesnelerin yönü ve ek ölçüleri, koşu başında sabit sahne (`RunStarted`), plan görevinde süre ⌈tur⌉ + 1 s, `POST plan`, `PressBell`; aşağıda "3B sahne verisi" |
 
-Yapılan denetimler (4 Aralık, `web-gorevler`): `dotnet build RobotArm.slnx` 0 uyarı 0 hata, `dotnet test RobotArm.slnx` 242 test geçti (Simulation 159, Api 83; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü); `npm run build` ve `npm run lint` temiz. (Önceki, `web-api` + `main`: 187 test.) (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
+Yapılan denetimler (4 Aralık, `web-gorevler`, 3B sahne verisinden sonra): `dotnet build RobotArm.slnx` 0 uyarı 0 hata, `dotnet test RobotArm.slnx` 281 test geçti (Simulation 181, Api 100; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü); `npm run build` (TypeScript dahil) ve `npm run lint` temiz. (3B sahne verisinden önce: 242 test, Simulation 159, Api 83.) (Önceki, `web-api` + `main`: 187 test.) (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
 
 ## Bu hafta
 
-Bütün görevler gerçek motorda. Sırada sayfa var: kalan 8 görevin ayar alanları, tur süresi ve sahne çizimi (aşağıda,
-"Sonraki iş (sunum katmanı)").
+Bütün görevler gerçek motorda; 3B çizimin bütün verisi sunucudan geliyor (aşağıda "3B sahne verisi"). Sırada sayfa var:
+kalan 8 görevin ayar alanları ve 3B sahne çizimi (aşağıda, "Sonraki iş (sunum katmanı)").
 
 ## Ekip kararları (3 Aralık)
 
@@ -123,6 +124,75 @@ sunum katmanının işidir.
   build ve testler `--artifacts-path` ile ayrı klasörde koşuldu. Sunucu kapalıyken düz `dotnet build RobotArm.slnx`
   aynı sonucu verir.
 
+## 3B sahne verisi, koşu süresi, zil (`web-gorevler`, 4 Aralık)
+
+**Neden.** WinForms'un 3B görünümü (`ArmView3D`, `ArmModel3D`, `ArmScene3D`, `TaskProps3D`, `Markers3D`, `Belt3D`,
+`Jam3D`, `DoorProps3D*`, `Restaurant3D*`, `Human3D*`) kinematik hesaplamaz: çekirdeğin uzuv çerçevelerini
+(`LabSession.CurrentLinkFrames`), canlı okumayı (`LiveReadout`) ve görevin geometrisini (`TaskGeometry` ve görev
+sabitleri) çizer. Web'de sayfa hiç hesap yapmayacağı için (WEB.S.5) bunların hepsi sunucudan gelmelidir. Sözleşmeye
+yalnız ekleme yapıldı; mevcut hiçbir alanın ya da mesajın adı ve anlamı değişmedi.
+
+**Sözleşmeye eklenenler** (C# kaydı, `robotArm.ts` ve [sözleşme](web_sozlesme.md) birlikte; ad ad aynı, ayna testi
+`PlanInfo`'yu da denetler):
+- `Frame.linkFrames` (LinkFrame[5]: `originM`, `rotation` 3×3 satır satır): çekirdeğin `LinkFrames.Compute`'u, aynı sıra
+  ve eksen tanımı; son çerçevenin orijini `toolPosM`. Sayılar 12 ondalığa yuvarlanır (1 pm): yoksa varsayılan koşunun
+  yığını 2,05 kat büyüyordu, yuvarlanınca 1,83.
+- `gripperOpening` için yeni alan **eklenmedi**: karede 3 Aralık'tan beri var ve `ArmModel3D.SetPose`'a verilen değerin
+  [0; 1]'e sıkıştırılmışıdır (`GripperGeometry.FingerShift` de sıkıştırır, çizim aynı). Parmakların yeri için
+  `RunInfo.armGeometry`'de tutucunun ölçüleri var.
+- `SceneObject.rotation` (3×3 ya da null = eksenlere hizalı) ve `SceneObject.dimsM` (nesneye özgü ölçüler: kutunun duvarı
+  ve tabanı, potanın borusu, bandın rayları ve silindirleri, kolinin ara duvarları, kapı tutamağının kanattaki yeri,
+  sandalyenin oturağı, müşterinin başı). Mevcut `yawRad` kapıda saat yönünde açıdır; bu yüzden yön, açıdan türetilecek
+  bir kural yerine açık matris olarak gider.
+- `SceneObjectType` 17 masa, 18 kâğıt, 19 hedef, 20 süs; yalnız koşu başında gelir.
+- `RunInfo` (yeni kayıt) ve `ArmGeometry`; `RunResult.runInfo`; hub'da yeni sunucu mesajı `RunStarted(info)` (ilk
+  yığından önce, bir kez): gerçek süre, plan süresi, sabit sahne (masa, kâğıt, hedef, restoranın zemini, kaldırım,
+  paspas, yürüme şeridi, menteşe, takoz, tabela), kolun ölçüleri, uç izinin ayarı (WinForms `ToolTrail`: 30 ms, 160 nokta,
+  çizimde kapalı). Mevcut nesneler (alanlar, bant, koli …) karelerde kalmaya devam eder: çıkarmak `sceneObjects`'in
+  anlamını değiştirirdi.
+- `POST /api/simulation/plan` → `PlanInfo { planDurationS, runDurationS }` (`SimulationController`).
+- Hub'da yeni canlı giriş `PressBell()`: yalnız kapı görevinde; başka görevde `SimulationError` (koşu sürer) ve aynı mesaj
+  listede. Motor basışı sonraki kareden önce `LabSession.PressDoorButton`'a iletir; çekirdek onu bir sonraki çözücü
+  adımında işler (WinForms'taki "Zile bas" ile aynı yol).
+
+**Koşunun süresi.** Kural `RobotArmParameters.LiveRunDurationS()`'tedir: plan görevinde en az ⌈tur⌉ + 1 s (WinForms'un
+hızlı görev düğmesi; her zaman tur + 1 s'den uzun), kapıda zile yalnız elle basılacaksa en az 60 s (WinForms
+`ManualDoorRunS`); daha uzun `durationS` kısaltılmaz. Hub (`StartSimulation`) ve `plan` ucu kuralı uygular; uzatılmış süre
+600 s ya da 60 000 kareyi aşarsa reddedilir (`LiveRunProblems`). Reçel: tur 43,8 s, koşu 45 s; yığma 28 s; kapı 17 s.
+**`POST run` süreyi uzatmaz** (sapma, bilerek): sayfa önizleme için `run`'ı tek kare süresiyle çağırıyor; kural orada da
+uygulansaydı reçelde önizleme 45 s'lik koşuyu hesaplar ve megabaytlarca kare döndürürdü. `run`'ın `runInfo`'su turun
+süresini yine söyler.
+
+**Testler.** `Scene3DTests` (22: son çerçevenin orijini `toolPosM` ve bütün orijinler `jointPosM` ile 1e-9 içinde, 5
+koşuda her karede; uzuv ve nesne matrisleri ortonormal ve det = 1; çerçevelerin eksen tanımı; A→B'de blok tutucudayken
+takım çerçevesinde hep (0,0185; 0; 0) m'de ve R_blok = R_takım·Ry(−π/2), 1e-9 içinde; kapının menteşesi yerinde; kutu,
+koli, bant ölçüleri; sabit nesneler karelerde yok; hedef kolun vardığı yer; reçelde canlı koşu ⌈43,8⌉ + 1 = 45 s ve
+"kolide 4/4 kavanoz"; öbür görevlerin süreleri; kare sınırı; zil kapıyı açıyor, zilsiz kapı kapalı kalıyor, başka görevde
+zil hiçbir şeyi değiştirmiyor). `LiveRunTests` (7: `RunStarted` ilk yığından önce; reçel hub'da 45 s koşuyor; `plan` ucu;
+`run` süresini koruyor; `PressBell` hub'da kapıyı açıyor, başka görevde `SimulationError` ile reddediliyor ve koşu
+bitiyor; koşu yokken mesaj). `FrameSizeTests` (6: beş yığının boyu, `RunInfo`'nun boyu). `TypeScriptMirrorTests` yeni
+dört kaydı (LinkFrame, RunInfo, ArmGeometry, PlanInfo) ve genişleyen enum'u denetler.
+
+**Kare boyu** (7 karelik FrameBatch; önce = aynı yığından yeni üç alan çıkarılmış): varsayılan 7,2 → 13,2 kB (1,83 kat),
+A→B 11,5 → 20,5 kB (1,79), reçel 14,5 → 23,3 kB (1,61), kapı 34,0 → 47,7 kB (1,40), çizim "KON445E" 116,8 → 127,9 kB
+(1,09). `RunStarted` kapıda 1,9 kB, koşu başına bir kez. Ayrıntı: [ölçümler](web_olcumler.md).
+
+**Sayfada yapılan (en az).** Kanca `RunStarted`'ı dinler (`runInfo`), `PressBell`'i çağırır ve çağrı sürerken gelen
+`SimulationError`'u koşunun sonu saymaz; kapı görevinde canlı girişlerde "Zile bas" düğmesi; üst çubuk ve grafikler koşu
+sırasında sunucunun bildirdiği süreyi kullanır; `api/robotArmApi.ts`'te `fetchPlan`. 3B çizim, sabit sahnenin ve
+uç izinin çizimi sunum katmanının işidir. Tarayıcıda denenmedi (yalnız `npm run build` ve `npm run lint`).
+
+**Bilinenler.**
+- Referans harekette hedef (`target`) koşu başındakidir; canlı `SetReference`'tan sonra güncellenmez (eklem hedefinin
+  yeri sayfada hesaplanamaz). Sayfa kabul edilen canlı hedeften sonra küreyi gizlemeli ya da Kartezyen hedefte gönderdiği
+  noktaya taşımalıdır. Gerekirse sonra `SetReference`'ın dönüşüne ya da bir mesaja hedefin yeri eklenebilir.
+- `PressBell` "iletildi" döner; basışın sayılıp sayılmadığı (kol döngüdeyse sayılmaz) karede zilin "yanıyor" olmasından
+  okunur. WinForms bunu düğmenin hemen altında yazıyordu.
+- WinForms'un yalnız görev yapılamazken gösterdiği erişim halkası (`Markers3D.SetReach`) ve kola dürtme oku (dürtme
+  sözleşmede yok) gönderilmez; görev yapılamıyorsa koşu zaten reddedilir ve nedeni mesajda yazar.
+- `App.tsx`'teki A→B'ye özel 17 s ayarı ve "16,8 s" yazısı artık gereksiz (sunucu süreyi uzatıyor, `plan` ucu turu
+  veriyor); sunum katmanında kaldırılabilir.
+
 ## Sunum katmanı (Hasan Ata, `web-page`, 4 Aralık)
 
 **Yapılan** (hepsi `src/RobotArm.Web/src` altında; sayfada fizik, kontrol ya da integrasyon hesabı yok, yalnız birim
@@ -182,9 +252,11 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 ### Sonraki iş (sunum katmanı)
 
 - Yavuz Selim'in Dosya ve durum bileşenleri gelince yer tutucuları kaldırmak.
-- Kalan 8 görev web motorunda (4 Aralık): görevlerin ayar alanları (`taskSettings.*`), tur süresi uyarısı (sözleşme
-  2.2'deki tablo; A→B'deki gibi) ve sahne çizimi (kutu, kaide, engel, kavanoz, bant, koli, kapı, zil, müşteri, top,
-  pota, kalem ve izi). `sceneText` okuma şeridinde "Nesne" kutusu olarak gösterilebilir.
+- Kalan 8 görev web motorunda (4 Aralık): görevlerin ayar alanları (`taskSettings.*`), tur süresi (artık sunucudan:
+  `POST plan` koşudan önce, `RunStarted` koşu başında; A→B'ye özel 17 s ayarı kaldırılabilir) ve sahne çizimi (kutu,
+  kaide, engel, kavanoz, bant, koli, kapı, zil, müşteri, top, pota, kalem ve izi). 3B çizim için gereken her şey gelir:
+  `linkFrames`, nesnelerin `rotation`/`dimsM`'i, `RunInfo.staticObjects` ve `armGeometry` (sözleşme 2.4, 2.6).
+  `sceneText` okuma şeridinde "Nesne" kutusu olarak gösterilebilir.
 
 ## Kim ne yapıyor
 
@@ -206,10 +278,10 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 
 ## Açık sorular
 
-1. **Kalan görevler.** ~~8 görev henüz yok~~: 4 Aralık'ta hepsi motorda. Açık kalan: **tur süresi.** Çizimde yazının
-   uzunluğuna, reçelde bant hızına, kapıda müşteri sayısına göre değişir; sayfa bunu hesaplayamaz (WEB.S.5). Sunucu
-   göndersin mi (ör. `validate` yanıtına ya da yeni bir uca eklenecek bir alan)? Sözleşme değişikliğidir, grupça karar.
-2. **Canlı girişler.** WEB.D.3 "her canlı giriş" der. WinForms'ta koşu sırasında dürtme, PD+G ileri besleme anahtarı ve kapı zili de vardı; sözleşmede yok. Eklenirse yeni mesaj gerekir. Kapı görevi artık web'de olduğu için zil düğmesi daha önemli: `autoPressS` negatifken (yalnız düğmeyle) web'de zile basılamaz, kapı hiç açılmaz. Çekirdekte karşılığı hazır (`LabSession.PressDoorButton`).
+1. **Kalan görevler.** ~~8 görev henüz yok~~: 4 Aralık'ta hepsi motorda. ~~Tur süresi~~: 4 Aralık'ta çözüldü; sunucu
+   gönderiyor (`POST plan`, `RunStarted`) ve canlı koşuyu ⌈tur⌉ + 1 s'ye uzatıyor. Açık kalan: `POST run` süreyi
+   uzatmıyor (önizleme yüzünden, yukarıda "3B sahne verisi"); grup başka türlü isterse önizleme için ayrı bir yol gerekir.
+2. **Canlı girişler.** WEB.D.3 "her canlı giriş" der. WinForms'ta koşu sırasında dürtme ve PD+G ileri besleme anahtarı da vardı; sözleşmede yok. Eklenirse yeni mesaj gerekir. ~~Kapı zili~~: 4 Aralık'ta `PressBell()` eklendi.
 3. **Diğer WinForms özellikleri.** Enerji grafikleri, kontrolcü karşılaştırma ve CSV sözleşmede yok.
 4. **Plotly paketi.** Kılavuz 7.1 `plotly.js-dist-min` kurar, biz `plotly.js` kurduk; ikisi de WEB.S.4'e uyar.
 5. **`legacy/` ve WEB.S.1.** Kökte tek çözüm dosyası var ama `legacy/` içinde `RobotArmLab.sln` durur; teslimde kalacak mı?

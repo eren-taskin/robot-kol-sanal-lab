@@ -32,8 +32,9 @@ export type DrawingShapeType = 0 | 1 | 2 | 3 | 4
 /**
  * 0: blok, 1: hedef alanı, 2: kutu, 3: engel, 4: kavanoz, 5: bant, 6: koli, 7: kalem, 8: top, 9: pota, 10: file,
  * 11: kapı, 12: müşteri, 13: yol, 14: kaide, 15: zil, 16: kalem izi. Çizgi türleri (10, 13, 16) pointsM taşır.
+ * 17: masa, 18: kâğıt, 19: hedef, 20: süs; bu dördü yalnız RunInfo.staticObjects'te gelir (4 Aralık).
  */
-export type SceneObjectType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16
+export type SceneObjectType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20
 
 /** 0: tork (N·m), 1: gerilim (V) */
 export type InputType = 0 | 1
@@ -222,6 +223,16 @@ export interface SceneObject {
   carried: boolean
   stateText: string
   pointsM: number[][] | null
+  /** 3×3 dönme matrisi, satır satır; sütunlar nesnenin yerel x, y, z eksenleri. null: eksenlere hizalı (4 Aralık) */
+  rotation: number[][] | null
+  /** nesneye özgü ek ölçüler, m (anahtarlar sözleşme 2.4'te); yoksa null (4 Aralık) */
+  dimsM: Record<string, number> | null
+}
+
+/** Bir uzvun taban çerçevesindeki yeri (m) ve yönü (3×3, satır satır; sütunlar uzvun x, y, z eksenleri). */
+export interface LinkFrame {
+  originM: number[]
+  rotation: number[][]
 }
 
 export interface CollisionWarning {
@@ -250,9 +261,47 @@ export interface Frame {
   statusText: string
   /** sahnenin durumu sözle (WinForms'taki nesne kutusu), ör. "kolide 3/4 kavanoz"; nesne yoksa "blok yok" */
   sceneText: string
+  /** uzuv çerçeveleri: taban, omuz, dirsek, bilek, takım; sonuncunun orijini toolPosM (4 Aralık) */
+  linkFrames: LinkFrame[]
 }
 
 export interface RunResult {
   frames: Frame[]
   stopReason: string | null
+  /** koşunun başında bilinenler (4 Aralık) */
+  runInfo: RunInfo
+}
+
+/** Kolun ve tutucunun ölçüleri, m. */
+export interface ArmGeometry {
+  d1M: number
+  a2xM: number
+  a2zM: number
+  l3M: number
+  l4M: number
+  fingerXM: number
+  fingerYM: number
+  fingerClosedM: number
+  fingerOpenM: number
+  fingertipReachM: number
+}
+
+/** Koşunun başında bir kez: hub'ın RunStarted mesajı ve RunResult.runInfo (4 Aralık). */
+export interface RunInfo {
+  /** koşunun gerçek süresi, s (canlı koşuda plan görevi için uzatılmış olabilir) */
+  runDurationS: number
+  /** görevin bir turu, s; plan görevi değilse null */
+  planDurationS: number | null
+  /** karelerde gelmeyen sabit nesneler (masa, kâğıt, hedef, süsler); sahne = staticObjects ∪ frame.sceneObjects */
+  staticObjects: SceneObject[]
+  armGeometry: ArmGeometry
+  trailSpacingS: number
+  trailMaxPoints: number
+  trailShown: boolean
+}
+
+/** POST /api/simulation/plan yanıtı (4 Aralık). */
+export interface PlanInfo {
+  planDurationS: number | null
+  runDurationS: number
 }

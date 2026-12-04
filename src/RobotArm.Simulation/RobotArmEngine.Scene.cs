@@ -124,8 +124,9 @@ public sealed partial class RobotArmEngine
         for (int k = 0; k < spots.Length; k++)
         {
             Point3 p = spots[k];
-            list.Add(new SceneObject("spot" + names[k], SceneObjectType.Spot, [p.X, p.Y, 0.0], Math.Atan2(p.Y, p.X), 0.0,
-                [SpotSizeM, SpotSizeM, 0.0], false, "", null));
+            double yaw = Math.Atan2(p.Y, p.X);
+            list.Add(new SceneObject("spot" + names[k], SceneObjectType.Spot, [p.X, p.Y, 0.0], yaw, 0.0,
+                [SpotSizeM, SpotSizeM, 0.0], false, "", null, Turn(yaw, 0.0)));
         }
     }
 
@@ -145,7 +146,10 @@ public sealed partial class RobotArmEngine
     private static void AddDropBox(List<SceneObject> list, DropBox box)
     {
         double cx = box.Center.X, cy = box.Center.Y, o = box.OuterHalfM, p = box.PedestalHeightM;
-        list.Add(Box("box", SceneObjectType.Box, new Point3(cx - o, cy - o, p), new Point3(cx + o, cy + o, box.RimZ), "kutu"));
+        list.Add(Box("box", SceneObjectType.Box, new Point3(cx - o, cy - o, p), new Point3(cx + o, cy + o, box.RimZ), "kutu") with
+        {
+            DimsM = Dims(("wallM", DropBox.WallM), ("floorM", DropBox.BottomM)),
+        });
         if (p > 0.0)
             list.Add(Box("pedestal", SceneObjectType.Pedestal, new Point3(cx - o - 0.005, cy - o - 0.005, 0.0),
                 new Point3(cx + o + 0.005, cy + o + 0.005, p), "kaide"));
@@ -156,7 +160,7 @@ public sealed partial class RobotArmEngine
     {
         double ring = 2.0 * (Hoop.RimRadiusM + Hoop.RimTubeM);
         list.Add(new SceneObject("hoop", SceneObjectType.Hoop, Xyz(h.Center), 0.0, 0.0, [ring, ring, 2.0 * Hoop.RimTubeM], false,
-            "çember", null));
+            "çember", null, null, Dims(("rimRadiusM", Hoop.RimRadiusM), ("tubeRadiusM", Hoop.RimTubeM))));
         list.Add(Box("hoopBoard", SceneObjectType.Obstacle, new Point3(h.BoardX, -Hoop.BoardHalfWidthM, h.BoardBottomZ),
             new Point3(h.BoardX + 0.01, Hoop.BoardHalfWidthM, h.BoardTopZ), "pano"));
         double r = Hoop.PoleRadiusM, top = h.BoardTopZ - 0.02;
@@ -170,14 +174,21 @@ public sealed partial class RobotArmEngine
     {
         double x = ConveyorTask.BeltX, y0 = CollisionScene.BeltStartY(), y1 = ConveyorTask.EndY, h = ConveyorTask.BeltHalfWidthM;
         list.Add(Box("belt", SceneObjectType.Belt, new Point3(x - h, y1, 0.0), new Point3(x + h, y0, ConveyorTask.BeltTopM),
-            "−y yönünde " + Math.Round(c.BeltSpeedMps * 1000.0).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + " mm/s"));
+            "−y yönünde " + Math.Round(c.BeltSpeedMps * 1000.0).ToString("0", System.Globalization.CultureInfo.InvariantCulture) + " mm/s") with
+        {
+            DimsM = Dims(("railWidthM", ConveyorTask.RailWidthM), ("railHeightM", ConveyorTask.RailHeightM),
+                ("railGapM", ConveyorTask.RailGapM), ("rollerRadiusM", ConveyorTask.RollerRadiusM), ("rollerZM", ConveyorTask.RollerZM)),
+        });
         double fy = JamPackingTask.FillerY + 0.05;
         list.Add(Box("filler", SceneObjectType.Obstacle, new Point3(x - 0.055, fy - 0.05, 0.0), new Point3(x + 0.055, fy + 0.05, 0.10),
             "dolum makinesi"));
         Point3 crate = JamPackingTask.CrateCenter();
         double side = 2.0 * JamPackingTask.CellPitchM;
         list.Add(new SceneObject("crate", SceneObjectType.Crate, [crate.X, crate.Y, JamPackingTask.CrateWallM / 2.0],
-            JamPackingTask.CrateAngleRad, 0.0, [side, side, JamPackingTask.CrateWallM], false, "koli (2×2)", null));
+            JamPackingTask.CrateAngleRad, 0.0, [side, side, JamPackingTask.CrateWallM], false, "koli (2×2)", null,
+            Turn(JamPackingTask.CrateAngleRad, 0.0),
+            Dims(("boardM", JamPackingTask.CrateBoardM), ("floorM", JamPackingTask.CrateFloorM),
+                ("dividerHeightM", JamPackingTask.DividerFraction * JamPackingTask.CrateWallM))));
     }
 
     // Kapı görevinin sabitleri: vitrin duvarı (kapının iki yanı ve üstü), restoranın masası ve sandalyeleri.
@@ -194,8 +205,14 @@ public sealed partial class RobotArmEngine
         for (int k = 0; k < RestaurantLayout.SeatCount; k++)
         {
             Point3 p = RestaurantLayout.Seat(k);
+            double facing = RestaurantLayout.SeatFacingRad(k); // yerel +x masaya bakar; arkalık −x yanında
             list.Add(Box("chair" + (k + 1), SceneObjectType.Obstacle, new Point3(p.X - 0.015, p.Y - 0.015, 0.0),
-                new Point3(p.X + 0.015, p.Y + 0.015, RestaurantLayout.SeatHeightM + 0.04), "sandalye"));
+                new Point3(p.X + 0.015, p.Y + 0.015, RestaurantLayout.SeatHeightM + 0.04), "sandalye") with
+            {
+                YawRad = facing,
+                Rotation = Turn(facing, 0.0),
+                DimsM = Dims(("seatHeightM", RestaurantLayout.SeatHeightM)),
+            });
         }
     }
 
@@ -210,7 +227,7 @@ public sealed partial class RobotArmEngine
         double yaw = dropped ? 0.0 : r.BlockYawRad;
         double pitch = carried ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0;
         list.Add(new SceneObject("block1", SceneObjectType.Block, Xyz(r.BlockCenter), yaw, pitch, [size, size, size], carried,
-            r.BlockText, null));
+            r.BlockText, null, Turn(yaw, pitch)));
     }
 
     // Kule görevinin üç bloğu (StackState): tutucuda, kulede, masada ya da devrilmiş.
@@ -229,8 +246,9 @@ public sealed partial class RobotArmEngine
                 : stack.ToppledBlock == k + 1 ? "devrildi"
                 : Math.Sqrt((c.X - tower.X) * (c.X - tower.X) + (c.Y - tower.Y) * (c.Y - tower.Y)) <= DroppedBlock.HalfM ? "kulede"
                 : "masada";
-            list.Add(new SceneObject("block" + (k + 1), SceneObjectType.Block, Xyz(c), held ? q[0] : 0.0,
-                held ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0, [size, size, size], held, state, null));
+            double yaw = held ? q[0] : 0.0, pitch = held ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0;
+            list.Add(new SceneObject("block" + (k + 1), SceneObjectType.Block, Xyz(c), yaw, pitch, [size, size, size], held, state, null,
+                Turn(yaw, pitch)));
         }
     }
 
@@ -247,8 +265,9 @@ public sealed partial class RobotArmEngine
             if (bottom is null) continue;
             bool held = jam.Catch(k).CarryingAt(t);
             Point3 center = held ? tool.Apply(ConveyorTask.GraspZM - h / 2.0, 0.0, 0.0) : new Point3(bottom.X, bottom.Y, bottom.Z + h / 2.0);
-            list.Add(new SceneObject("jar" + (k + 1), SceneObjectType.Jar, Xyz(center), held ? q[0] : 0.0,
-                held ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0, [d, d, h], held, jam.Catch(k).BlockPlaceAt(t), null));
+            double yaw = held ? q[0] : 0.0, pitch = held ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0;
+            list.Add(new SceneObject("jar" + (k + 1), SceneObjectType.Jar, Xyz(center), yaw, pitch, [d, d, h], held,
+                jam.Catch(k).BlockPlaceAt(t), null, Turn(yaw, pitch)));
         }
         // Koli sabittir ama durumu değişir: sabit listedeki koliyi o anki sayıyla yenisiyle değiştir.
         int crate = list.FindIndex(o => o.Id == "crate");
@@ -274,8 +293,9 @@ public sealed partial class RobotArmEngine
         double length = DrawingPlan.PenTipBeyondToolM + DrawingPlan.PenTailBehindToolM, d = 2.0 * CollisionScene.PenRadiusM;
         var mid = new Point3((r.PenTip.X + r.PenTail.X) / 2.0, (r.PenTip.Y + r.PenTail.Y) / 2.0, (r.PenTip.Z + r.PenTail.Z) / 2.0);
         bool down = _session.TaskStatus is { } status && status.DrawingAt(_session.TimeS);
-        list.Add(new SceneObject("pen", SceneObjectType.Pen, Xyz(mid), q[0], ForwardKinematics.ToolPitch(q), [length, d, d], true,
-            down ? "kâğıtta" : "havada", null));
+        double pitch = ForwardKinematics.ToolPitch(q);
+        list.Add(new SceneObject("pen", SceneObjectType.Pen, Xyz(mid), q[0], pitch, [length, d, d], true,
+            down ? "kâğıtta" : "havada", null, Turn(q[0], pitch)));
     }
 
     // Kalem izi: her kalem inişi bir çizgi (ToolTrail.Ink), 2 mm'de bir nokta.
@@ -297,7 +317,8 @@ public sealed partial class RobotArmEngine
         // Kanadın ortası: menteşe + u·w/2 + n·t/2 + z·h/2; u = (cos θ, −sin θ), n = (sin θ, cos θ) (CollisionScene.AddLeaf).
         double cx = SwingDoor.HingeX + Math.Cos(th) * w / 2.0 + Math.Sin(th) * t / 2.0;
         double cy = SwingDoor.HingeY - Math.Sin(th) * w / 2.0 + Math.Cos(th) * t / 2.0;
-        list.Add(new SceneObject("door", SceneObjectType.Door, [cx, cy, hgt / 2.0], th, 0.0, [w, t, hgt], false, door.DescribeScene(), null));
+        list.Add(new SceneObject("door", SceneObjectType.Door, [cx, cy, hgt / 2.0], th, 0.0, [w, t, hgt], false, door.DescribeScene(), null,
+            Turn(-th, 0.0), DoorDims));
         double b = 2.0 * DoorScene.ButtonRadiusM;
         list.Add(new SceneObject("bell", SceneObjectType.Bell, [DoorScene.ButtonX, DoorScene.ButtonY, DoorScene.ButtonZ], 0.0, 0.0,
             [b, 0.003, b], false, r.ButtonLit ? "yanıyor" : "sönük", null));
@@ -311,12 +332,41 @@ public sealed partial class RobotArmEngine
                 CustomerState.Walking => "kapıdan geçiyor",
                 _ => "içeride",
             };
+            double heading = r.CustomerHeadingRad[k]; // yerel +x yüzün baktığı yön
             list.Add(new SceneObject("customer" + (k + 1), SceneObjectType.Customer, [feet.X, feet.Y, feet.Z + height / 2.0],
-                r.CustomerHeadingRad[k], 0.0, [d, d, height], false, state, null));
+                heading, 0.0, [d, d, height], false, state, null, Turn(heading, 0.0), CustomerDims));
         }
     }
 
     // ---------------- Yardımcılar ----------------
+
+    // Kapı tutamağı, kanadın yerel çerçevesinde (orijin menteşenin dibi, x kanat boyunca, −y kola bakan iç yüz, z yukarı):
+    // çubuğun ortası (handleXM, handleYM, handleZM), düşey çubuğun yarı boyu ve çapı (WinForms DoorProps3D.Leaf, SwingDoor).
+    private static readonly IReadOnlyDictionary<string, double> DoorDims = Dims(
+        ("handleXM", SwingDoor.HandleRadiusM), ("handleYM", -SwingDoor.HandleOffsetM), ("handleZM", SwingDoor.HandleZM),
+        ("handleHalfLengthM", SwingDoor.HandleHalfLengthM), ("handleDiameterM", DoorScene.HandleDiameterM));
+
+    // Müşterinin başının yarıçapı (boy sizeM[2], baş dahil; WinForms Human3D).
+    private static readonly IReadOnlyDictionary<string, double> CustomerDims = Dims(("headRadiusM", DoorScene.CustomerHeadRadiusM));
+
+    // Nesneye özgü ölçüler (sözleşme 2.4, dimsM). Anahtarlar sözleşmedeki gibi camelCase yazılır.
+    private static IReadOnlyDictionary<string, double> Dims(params (string Key, double Value)[] entries)
+    {
+        var dims = new Dictionary<string, double>(entries.Length);
+        foreach ((string key, double value) in entries) dims.Add(key, value);
+        return dims;
+    }
+
+    /// <summary>
+    /// R = Rz(yaw)·Ry(pitch), satır satır (LinkFrames'teki çerçevelerle aynı tanım: Ry pozitif açıyla x eksenini aşağı
+    /// yatırır). İkisi de 0 ise null (eksenlere hizalı).
+    /// </summary>
+    internal static double[][]? Turn(double yaw, double pitch)
+    {
+        if (yaw == 0.0 && pitch == 0.0) return null;
+        double cy = Math.Cos(yaw), sy = Math.Sin(yaw), cp = Math.Cos(pitch), sp = Math.Sin(pitch);
+        return [[cy * cp, -sy, cy * sp], [sy * cp, cy, sy * sp], [-sp, 0.0, cp]];
+    }
 
     // Eksenlere hizalı kutu: köşelerinden merkez ve boyut.
     private static SceneObject Box(string id, SceneObjectType type, Point3 min, Point3 max, string state) =>

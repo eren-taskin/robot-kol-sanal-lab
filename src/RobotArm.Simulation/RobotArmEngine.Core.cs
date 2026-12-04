@@ -34,7 +34,14 @@ public sealed partial class RobotArmEngine
         _trail.Clear();
         _trail.Append(_session.History, _session.TaskStatus);
         BuildStaticScene();
+        Info = new RunInfo(_parameters.DurationS, _parameters.PlanDurationS(), BuildStaticObjects(), Geometry(_session.Parameters),
+            ToolTrail.TrailSpacingS, ToolTrail.MaxTrailPoints, ToolTrail.ShowsPath(_session));
     }
+
+    // Kolun ve tutucunun ölçüleri (WinForms ArmModel3D'nin yedek gövdesi ve parmakları bunları kullanır).
+    private static ArmGeometry Geometry(Model.ArmParameters p) =>
+        new(p.D1M, p.A2xM, p.A2zM, p.L3M, p.L4M, GripperGeometry.FingerX, GripperGeometry.FingerY, GripperGeometry.FingerClosedM,
+            GripperGeometry.FingerOpenM, GripperGeometry.FingertipReachM);
 
     // Süre doldu ya da koşu durdu.
     private bool Finished => !_session.CanContinue;
@@ -100,6 +107,7 @@ public sealed partial class RobotArmEngine
     {
         SimulationSample last = _session.History[_session.History.Count - 1];
         LiveReadout r = _session.Readout();
+        Frame3[] links = _session.CurrentLinkFrames(); // WinForms 3B görünümüne verilen çerçeveler (MainForm → ArmView3D.SetPose)
         ITaskStatus? status = _session.TaskStatus;
         double t = last.TimeS;
         bool carried = status is not null && status.CarryingAt(t);
@@ -135,8 +143,30 @@ public sealed partial class RobotArmEngine
             SceneObjects(r, carried, last.Q),
             Warning(_session.Collision),
             r.StatusText,
-            r.BlockText);
+            r.BlockText,
+            Links(links));
     }
+
+    // Uzuv çerçevelerinin sayıları bu kadar ondalığa yuvarlanır (1e-12 m = 1 pm; matriste 1e-12). Çizime etkisi yoktur;
+    // JSON'da sayı başına ≈ 5 karakter kısalır ve yığın 2 kattan az büyür (docs/web_olcumler.md).
+    private const int LinkDecimals = 12;
+
+    // Çekirdeğin uzuv çerçeveleri sözleşmenin biçiminde: orijin ve satır satır 3×3 dönme matrisi.
+    private static LinkFrame[] Links(Frame3[] frames)
+    {
+        var result = new LinkFrame[frames.Length];
+        for (int k = 0; k < frames.Length; k++)
+        {
+            Point3 o = frames[k].Origin;
+            double[] r = frames[k].Rotation;
+            result[k] = new LinkFrame([Short(o.X), Short(o.Y), Short(o.Z)],
+                [[Short(r[0]), Short(r[1]), Short(r[2])], [Short(r[3]), Short(r[4]), Short(r[5])], [Short(r[6]), Short(r[7]), Short(r[8])]]);
+        }
+        return result;
+    }
+
+    // + 0.0: −0 yuvarlanınca JSON'da "-0" yazılmasın.
+    private static double Short(double value) => Math.Round(value, LinkDecimals) + 0.0;
 
     private static CollisionWarning? Warning(CollisionHit? hit) =>
         hit is null ? null : new CollisionWarning(hit.Describe(), hit.At is null ? [0.0, 0.0, 0.0] : Xyz(hit.At));

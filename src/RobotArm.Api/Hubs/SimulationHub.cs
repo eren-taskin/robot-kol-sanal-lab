@@ -23,21 +23,23 @@ public sealed class SimulationHub(
 
     /// <summary>
     /// Denetler, varsa eski koşuyu durdurur, yenisini başlatır ve hemen döner. Geçersizse SimulationError gönderir ve
-    /// eski koşu sürer.
+    /// eski koşu sürer. Plan görevinde koşunun süresi en az ⌈tur⌉ + 1 s olur (RobotArmParameters.ForLiveRun); gerçek
+    /// süre ilk yığından önce RunStarted ile gider.
     /// </summary>
     public async Task StartSimulation(RobotArmParameters parameters)
     {
-        List<string> problems = parameters is null ? ["parameters: boş olamaz."] : parameters.Problems();
+        List<string> problems = parameters is null ? ["parameters: boş olamaz."] : parameters.LiveRunProblems();
         if (problems.Count > 0)
         {
             await Clients.Caller.SendAsync("SimulationError", string.Join(" ", problems));
             return;
         }
 
+        RobotArmParameters run = parameters!.ForLiveRun();
         ISimulationEngine engine;
         try
         {
-            engine = engines.Create(parameters!);
+            engine = engines.Create(run);
         }
         catch (Exception ex)
         {
@@ -49,7 +51,7 @@ public sealed class SimulationHub(
 
         string id = Context.ConnectionId;
         await StopRunAsync(id); // eski koşunun hiçbir karesi yenisininkilere karışmaz
-        var session = new RunSession(parameters!, engine, hubContext.Clients.Client(id), logger, Context.ConnectionAborted);
+        var session = new RunSession(run, engine, hubContext.Clients.Client(id), logger, Context.ConnectionAborted);
         runs.Add(id, session);
         session.Start(() => runs.RemoveIfSame(id, session));
     }
@@ -101,6 +103,24 @@ public sealed class SimulationHub(
         var problems = RobotArmParameters.SpeedProblems(speedFactor);
         if (problems.Count == 0) session.SetSpeed(speedFactor);
         return problems;
+    }
+
+    /// <summary>
+    /// Kapının ziline basar (WinForms'taki "Zile bas"); yalnız kapı görevinde. Motor basışı bir sonraki adımında işler;
+    /// kol bir döngüdeyken basış sayılmaz (WinForms'taki gibi), kabul edilen basış karede zili "yanıyor" yapar. Başka
+    /// görevde SimulationError gönderilir (koşu sürer) ve aynı mesaj listede döner. Dönüş: boş liste "iletildi".
+    /// </summary>
+    public async Task<List<string>> PressBell()
+    {
+        if (!runs.TryGet(Context.ConnectionId, out var session)) return [NoRun];
+        if (session.Parameters.LoopMode != LoopMode.ClosedLoop || session.Parameters.TaskKind != TaskKind.Door)
+        {
+            const string refused = "taskKind: zile yalnız kapı görevinde (11) basılır; koşu sürüyor.";
+            await Clients.Caller.SendAsync("SimulationError", refused);
+            return [refused];
+        }
+        session.Engine.PressBell();
+        return [];
     }
 
     /// <summary>Kapanan sekme arkasında koşu bırakmaz.</summary>

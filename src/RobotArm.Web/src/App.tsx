@@ -160,7 +160,8 @@ export default function App() {
       <TopBar
         subtitle={`4 eklemli kol · ${closed ? `${controllerShort(shown.controller)} · ${taskName(shown.taskKind)}` : 'açık çevrim'}`}
         status={sim.status} endReason={sim.endReason} connection={sim.connectionState} frame={frame}
-        durationS={shown.durationS} canStart={sim.connectionState === 'connected'}
+        durationS={(hasRun || busy) && sim.runInfo ? sim.runInfo.runDurationS : shown.durationS}
+        canStart={sim.connectionState === 'connected'}
         onStart={start} onPause={() => void sim.pause()} onResume={() => void sim.resume()} onStop={() => void sim.stop()}
         onSheet={() => void downloadSheet()} sheetBusy={sheetBusy} sheetNote={sheetNote} />
 
@@ -177,7 +178,7 @@ export default function App() {
 
         <section className="flex min-h-[520px] min-w-0 flex-col gap-2 lg:min-h-0">
           <LiveInputs key={run?.id ?? 0} running={busy} run={run?.parameters ?? parameters} problems={sim.liveProblems}
-            onReference={sim.setReference} onPayload={sim.setPayload} onSpeed={sim.setSpeed} />
+            onReference={sim.setReference} onPayload={sim.setPayload} onSpeed={sim.setSpeed} onBell={sim.pressBell} />
           <div className="min-h-0 flex-1">
             <ArmView frame={frame} readFrames={sim.readFrames} receivedCount={sim.receivedCount} />
           </div>
@@ -191,7 +192,8 @@ export default function App() {
         </section>
 
         <section className="min-h-0 min-w-0 lg:overflow-y-auto lg:pr-1">
-          <Scope key={run?.id ?? 0} readFrames={sim.readFrames} receivedCount={sim.receivedCount} durationS={shown.durationS}
+          <Scope key={run?.id ?? 0} readFrames={sim.readFrames} receivedCount={sim.receivedCount}
+            durationS={(hasRun || busy) && sim.runInfo ? sim.runInfo.runDurationS : shown.durationS}
             showPayload={closed && shown.controller === PS_STSMC} />
         </section>
       </main>

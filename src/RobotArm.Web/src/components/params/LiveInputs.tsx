@@ -19,6 +19,8 @@ interface Props {
   onReference: (taskKind: TaskKind, reference: ReferenceSettings) => Promise<boolean>
   onPayload: (kg: number) => Promise<boolean>
   onSpeed: (factor: number) => Promise<boolean>
+  /** Kapı görevinde zile basar (PressBell). */
+  onBell: () => Promise<boolean>
 }
 
 const CHIP = (on: boolean) =>
@@ -30,8 +32,9 @@ const SEND = 'rounded-md bg-violet-500/25 px-2 py-0.5 text-[11px] font-semibold 
  * Girişlerin kendi taslağı vardır; koşu her başladığında App bu bileşeni yeni `key` ile kurar, taslak koşunun
  * ayarlarından başlar. Hedef yalnız kapalı çevrimde ve referans görevlerinde (0–2) gönderilebilir (sözleşme 4.1).
  */
-export function LiveInputs({ running, run, problems, onReference, onPayload, onSpeed }: Props) {
+export function LiveInputs({ running, run, problems, onReference, onPayload, onSpeed, onBell }: Props) {
   const referenceTask = run.loopMode === 1 && run.taskKind <= 2
+  const doorTask = run.loopMode === 1 && run.taskKind === 11
   const [task, setTask] = useState<TaskKind>(referenceTask ? run.taskKind : 1)
   const [reference, setReference] = useState<ReferenceSettings>(run.reference)
   const [payload, setPayload] = useState(run.payloadKg)
@@ -101,6 +104,13 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onS
             </button>
           ))}
         </div>
+        {doorTask && (
+          <button type="button" disabled={!running} className={SEND} data-testid="press-bell"
+            title="Müşteri zile basar; kol beklerken sayılır (WinForms'taki Zile bas)"
+            onClick={() => { void onBell().then(confirm('Zil')) }}>
+            Zile bas
+          </button>
+        )}
       </div>
 
       {problems.length > 0 && (

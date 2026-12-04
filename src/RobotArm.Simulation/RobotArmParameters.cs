@@ -11,7 +11,7 @@ namespace RobotArm.Simulation;
 /// 2 s'lik beşinci derece hareket, 5 s. Öteki varsayılanlar eski LabSession ve ClosedLoopSettings ile aynıdır.
 /// Sözleşme: docs/web_sozlesme.md. Alan eklemek ya da ad değiştirmek sözleşme değişikliğidir.
 /// </summary>
-public sealed record RobotArmParameters
+public sealed partial record RobotArmParameters
 {
     /// <summary>Açık ya da kapalı çevrim.</summary>
     public LoopMode LoopMode { get; init; } = LoopMode.ClosedLoop;
