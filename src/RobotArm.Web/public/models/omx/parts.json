@@ -1,0 +1,112 @@
+{
+  "source": "ROBOTIS-GIT/open_manipulator, open_manipulator_description/meshes/open_manipulator_x (Apache-2.0, LICENSE.txt)",
+  "generator": "tools/mesh/simplify-omx.mjs",
+  "units": "m",
+  "meshes": true,
+  "budget": 3000,
+  "transform": "world = linkFrames[frame].originM + R · (vertex + offsetM + [0, finger * shift, 0]); frame −1: sabit taban",
+  "colors": {
+    "armLight": "#e8ecf3",
+    "armDark": "#2b3345"
+  },
+  "parts": [
+    {
+      "name": "link1",
+      "frame": -1,
+      "offsetM": [
+        -0.012,
+        0,
+        0
+      ],
+      "color": "armDark",
+      "finger": 0,
+      "file": "link1.json",
+      "triangles": 214,
+      "sourceTriangles": 21376
+    },
+    {
+      "name": "link2",
+      "frame": 0,
+      "offsetM": [
+        0,
+        0,
+        0.019
+      ],
+      "color": "armLight",
+      "finger": 0,
+      "file": "link2.json",
+      "triangles": 291,
+      "sourceTriangles": 7866
+    },
+    {
+      "name": "link3",
+      "frame": 1,
+      "offsetM": [
+        0,
+        0,
+        0
+      ],
+      "color": "armLight",
+      "finger": 0,
+      "file": "link3.json",
+      "triangles": 573,
+      "sourceTriangles": 18412
+    },
+    {
+      "name": "link4",
+      "frame": 2,
+      "offsetM": [
+        0,
+        0,
+        0
+      ],
+      "color": "armLight",
+      "finger": 0,
+      "file": "link4.json",
+      "triangles": 591,
+      "sourceTriangles": 15638
+    },
+    {
+      "name": "link5",
+      "frame": 3,
+      "offsetM": [
+        0,
+        0,
+        0
+      ],
+      "color": "armDark",
+      "finger": 0,
+      "file": "link5.json",
+      "triangles": 618,
+      "sourceTriangles": 12958
+    },
+    {
+      "name": "gripper_left_palm",
+      "frame": 3,
+      "offsetM": [
+        0.0817,
+        0.021,
+        0
+      ],
+      "color": "armDark",
+      "finger": 1,
+      "file": "gripper_left_palm.json",
+      "triangles": 288,
+      "sourceTriangles": 2682
+    },
+    {
+      "name": "gripper_right_palm",
+      "frame": 3,
+      "offsetM": [
+        0.0817,
+        -0.021,
+        0
+      ],
+      "color": "armDark",
+      "finger": -1,
+      "file": "gripper_right_palm.json",
+      "triangles": 299,
+      "sourceTriangles": 2712
+    }
+  ]
+}

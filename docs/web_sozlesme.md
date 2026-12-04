@@ -161,13 +161,14 @@ Kazançlar: tam 4 sonlu ve negatif olmayan sayı. PS-STSMC zaman sabitleri > 0.
 | `linkFrames` | LinkFrame[5] | uzuv çerçeveleri, çekirdeğin `LinkFrames.Compute` sırasıyla: [0] taban dönüşü (uzuv 1), [1] omuz (uzuv 2), [2] dirsek (uzuv 3), [3] bilek (uzuv 4; tutucu ve parmaklar buna bağlıdır), [4] takım noktası (bilekle aynı yön). WinForms'un 3B gövdesi (`ArmModel3D.SetPose`) parçaları bunlara oturtur. `linkFrames[k].originM` = `jointPosM[k]`; `linkFrames[4].originM` = `toolPosM` (1e-9 m içinde). **4 Aralık'ta eklendi** |
 
 **SceneObject:** `id` (koşu boyunca değişmez, karede tektir), `type`, `posM` (geometrik merkez), `yawRad` (düşey eksen etrafında; kapıda kapı açısı), `pitchRad` (yatayın altına eğim), `sizeM` (dönmemiş boyutlar), `carried` (tutucuda mı), `stateText` (ör. "masada, B alanında"; yoksa ""), `pointsM` (yalnız yol, file ve kalem izi; diğerlerinde null), **`rotation`, `dimsM`** (4 Aralık'ta eklendi, aşağıda).
-Türler: 0 blok, 1 hedef alanı, 2 kutu, 3 engel, 4 kavanoz, 5 bant, 6 koli, 7 kalem, 8 top, 9 pota, 10 file, 11 kapı, 12 müşteri, 13 yol, **14 kaide, 15 zil, 16 kalem izi** (14–16, 4 Aralık'ta eklendi), **17 masa, 18 kâğıt, 19 hedef, 20 süs** (17–20, 4 Aralık'ta eklendi; yalnız `RunInfo.staticObjects`'te gelir, karelerde hiç gelmez).
+Türler: 0 blok, 1 hedef alanı, 2 kutu, 3 engel, 4 kavanoz, 5 bant, 6 koli, 7 kalem, 8 top, 9 pota, 10 file, 11 kapı, 12 müşteri, 13 yol, **14 kaide, 15 zil, 16 kalem izi** (14–16, 4 Aralık'ta eklendi), **17 masa, 18 kâğıt, 19 hedef, 20 süs** (17–20, 4 Aralık'ta eklendi; 17, 18 ve 20 yalnız `RunInfo.staticObjects`'te gelir, karelerde hiç gelmez; 19 hedef referans hareketlerde her karede gelir, aşağıda).
 Taşınan nesne listede kalır, `carried` true olur ve `posM` tutucuyla gider. Henüz yeri olmayan nesne (ör. dolum makinesindeki kavanoz, kapıya gelmemiş müşteri) listede yer almaz. Çarpışma metnindeki her parça bir sahne nesnesidir; bu yüzden potanın panosu ve direği, kapının duvarı, restoranın masası ve sandalyeleri de "engel" (3) türüyle gelir.
 
 Görevlerin nesneleri (`id`: tür; sabit olanlar koşu boyunca aynı sayılarla gelir):
 
 | Görev | Nesneler |
 |---|---|
+| referans hareket (0–2) | `target`: 19 (o anki hedef noktası, ⌀ 14 mm: Kartezyen hedefte gönderilen nokta, eklem hedefinde hedef açılarda takımın yeri; canlı `SetReference` kabul edilince sonraki karede yeni yerde. 4 Aralık'a dek `staticObjects`'teydi) |
 | A→B taşıma | `spotA`, `spotB`: 1; `block1`: 0 |
 | çember | `circlePath`: 13 (73 nokta, kapalı) |
 | çizim | `pen`: 7 (hep `carried`; `sizeM` [boy, çap, çap], uzun ekseni takım ekseni: `yawRad` taban açısı, `pitchRad` takım eğimi; `stateText` "kâğıtta"/"havada"); `guide1`…: 13 (çizilecek çizgiler, kâğıtta); `ink1`…: 16 (kâğıttaki mürekkep, her kalem inişi bir çizgi, 2 mm'de bir nokta; yalnız kalem indikten sonra) |
@@ -240,7 +241,6 @@ Koşunun başında bir kez bilinenler; canlı koşuda `RunStarted` mesajı, topl
 | Ne zaman | Nesneler |
 |---|---|
 | her koşu | `table`: 17 (laboratuvar masası; ortası (0,2; 0; −0,01) m, 1,1 × 1,0 × 0,02 m, üst yüzü z = 0) |
-| referans hareket (0–2) | `target`: 19 (hedef noktası, ⌀ 14 mm; koşu başındaki hedef. Canlı `SetReference` kabul edilince sayfa bu küreyi gizler ya da Kartezyen hedefte gönderdiği noktaya taşır: eklem hedefinin yeri sayfada hesaplanmaz) |
 | çizim (5) | `paper`: 18 (ortası (0,17; 0; 0), x boyunca 14 cm, y boyunca 26 cm) |
 | kapı (11) | `restaurantFloor`, `sidewalk`, `doorMat`, `runner` (yürüme şeridi), `doorHinge` (menteşe), `doorStop` (kapının 100°'de değdiği takoz), `sign` (`stateText` "RESTORAN"; tabelanın yazısı, `sizeM` 0): hepsi 20 |
 
@@ -274,7 +274,7 @@ Bir bağlantının en çok bir koşusu vardır. Bağlantı kopunca koşu sunucud
 | `PauseSimulation()` | Duraklat | Koşu bekler, kare gelmez; bekleme süresi tempoya sayılmaz | – | Koşu yoksa ya da zaten bekliyorsa etkisiz |
 | `ResumeSimulation()` | Sürdür | Koşu devam eder | – | Beklemiyorsa etkisiz |
 | `StopSimulation()` | Durdur | Koşu biter; ardından hiçbir mesaj (SimulationComplete dahil) gelmez | – | Koşu yoksa etkisiz |
-| `SetReference(taskKind: TaskKind, reference: ReferenceSettings)` | Koşu sırasında | `taskKind` 0, 1 ya da 2. Sonraki kareden önce uygulanır; hareket o andaki referanstan hemen başlar, `startTimeS` kullanılmaz | `string[]` | Liste dolu döner, koşu aynen sürer. Açık çevrimde ve plan görevinde (`taskKind` ≥ 3 ile başlayan koşu) reddedilir |
+| `SetReference(taskKind: TaskKind, reference: ReferenceSettings)` | Koşu sırasında | `taskKind` 0, 1 ya da 2. Sonraki kareden önce uygulanır; hareket o andaki referanstan hemen başlar, `startTimeS` kullanılmaz. Sonraki karede `target` nesnesi (19) yeni hedeftedir | `string[]` | Liste dolu döner, koşu aynen sürer. Açık çevrimde ve plan görevinde (`taskKind` ≥ 3 ile başlayan koşu) reddedilir |
 | `SetPayload(payloadKg: sayı)` | Koşu sırasında | Gerçek yük (taşınan nesne hariç) sonraki kareden önce değişir; tahmini yük değişmez. Taşımada blokla toplamı 0.5 kg'ı aşamaz | `string[]` | Liste dolu döner, koşu aynen sürer |
 | `SetSpeed(speedFactor: sayı)` | Koşu sırasında | Oynatma hızı sonraki yığından itibaren değişir; motorun hesabı değişmez | `string[]` | Liste dolu döner, koşu aynen sürer |
 | `PressBell()` (**4 Aralık**) | Kapı görevinde, koşu sırasında | Müşteri kapının ziline basar (WinForms'taki "Zile bas", `LabSession.PressDoorButton`): basış sonraki kareden önce oturuma iletilir, motor onu bir sonraki adımında işler. Kol beklerken sayılır ve yeni bir aç-tut-kapat döngüsü başlatır; kol bir döngüdeyken ya da süre dolmuşken sayılmaz (WinForms'taki gibi). Kabul edilen basış karede `bell.stateText`'i "yanıyor" yapar. `autoPressS` < 0 iken kapıyı açmanın tek yolu budur | `string[]`: boş liste "iletildi" | Kapı görevi değilse (ya da açık çevrimse) `SimulationError("taskKind: zile yalnız kapı görevinde (11) basılır; koşu sürüyor.")` gönderilir, aynı mesaj listede de döner; **koşu sürer**. Koşu yoksa `["Çalışan bir koşu yok."]` |
@@ -308,7 +308,7 @@ Canlı girişlerde boş liste "kabul edildi" demektir; koşu yoksa `["Çalışan
 
 Gerçek motorun çıktısından, kısaltılarak (`…` atlanan alan ya da öğe). Sayılar SI'dır.
 
-**`RunStarted(info)`**: varsayılan koşu (beşinci derece, 5 s). Plan görevi olmadığı için `planDurationS` null; masa ve hedef karelerde değil burada gelir:
+**`RunStarted(info)`**: varsayılan koşu (beşinci derece, 5 s). Plan görevi olmadığı için `planDurationS` null; masa karelerde değil burada gelir (hedef ise karelerde, `sceneObjects`'te):
 
 ```json
 {
@@ -316,10 +316,7 @@ Gerçek motorun çıktısından, kısaltılarak (`…` atlanan alan ya da öğe)
   "planDurationS": null,
   "staticObjects": [
     { "id": "table", "type": 17, "posM": [0.2, 0, -0.01], "yawRad": 0, "pitchRad": 0, "sizeM": [1.1, 1, 0.02],
-      "carried": false, "stateText": "masa", "pointsM": null, "rotation": null, "dimsM": null },
-    { "id": "target", "type": 19, "posM": [0.18418436805270305, 0.10062037885749678, 0.09932971844942054], "yawRad": 0,
-      "pitchRad": 0, "sizeM": [0.014, 0.014, 0.014], "carried": false, "stateText": "hedef (koşu başındaki)",
-      "pointsM": null, "rotation": null, "dimsM": null }
+      "carried": false, "stateText": "masa", "pointsM": null, "rotation": null, "dimsM": null }
   ],
   "armGeometry": { "d1M": 0.0595, "a2xM": 0.024, "a2zM": 0.128, "l3M": 0.124, "l4M": 0.126, "fingerXM": 0.0817,
                    "fingerYM": 0.021, "fingerClosedM": 0.0035, "fingerOpenM": 0.019, "fingertipReachM": 0.021 },

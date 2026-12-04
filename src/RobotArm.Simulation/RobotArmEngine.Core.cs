@@ -92,6 +92,7 @@ public sealed partial class RobotArmEngine
         shown.Task = (CoreTaskKind)(int)taskKind;
         shown.StartTimeS = t;
         shown.MotionDurationS = reference.MotionDurationS;
+        _target = BuildTarget(); // sonraki kare yeni hedefi taşır
     }
 
     // Yeni gerçek yük (taşınan nesne hariç); kontrolcünün tahmini yükü değişmez. Hub önce PayloadProblems ile denetler.

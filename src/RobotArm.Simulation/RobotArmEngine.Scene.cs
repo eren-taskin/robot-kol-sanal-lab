@@ -29,6 +29,9 @@ public sealed partial class RobotArmEngine
 
     private SceneObject[] _staticScene = [];
 
+    // Referans hareketin o anki hedefi (RobotArmEngine.Decor.cs, BuildTarget); referans görevi değilse null.
+    private SceneObject? _target;
+
     private CoreTaskKind? CurrentTask => _session.ClosedLoop ? _session.Closed.Task : null;
 
     // Görevin taşıdığı nesnenin kütlesi, kg (blok, kavanoz ya da top); nesne taşımayan görevde null.
@@ -79,10 +82,11 @@ public sealed partial class RobotArmEngine
             }
         }
         _staticScene = list.ToArray();
+        _target = BuildTarget();
     }
 
     // Her karede: sabit nesneler ve görevin hareketli nesneleri (blok, kule blokları, kavanozlar, top, file, kalem,
-    // kalem izi, kapı, zil, müşteriler). Açık çevrimde ve referans hareketlerde boş.
+    // kalem izi, kapı, zil, müşteriler). Referans hareketlerde yalnız hedef; açık çevrimde boş.
     private SceneObject[] SceneObjects(LiveReadout r, bool carried, double[] q)
     {
         if (CurrentTask is not CoreTaskKind task) return [];
@@ -111,6 +115,7 @@ public sealed partial class RobotArmEngine
                 AddDoor(list, r);
                 break;
         }
+        if (_target is not null) list.Add(_target);
         return list.ToArray();
     }
 

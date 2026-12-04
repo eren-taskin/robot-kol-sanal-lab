@@ -119,7 +119,7 @@ public sealed record RunResult(List<Frame> Frames, string? StopReason, RunInfo R
 /// <param name="RunDurationS">Koşunun gerçek süresi, s (canlı koşuda plan görevi için uzatılmış olabilir).</param>
 /// <param name="PlanDurationS">Görevin bir turu (yaklaşma dahil), s; plan görevi değilse ya da plan kurulamıyorsa null.</param>
 /// <param name="StaticObjects">
-/// Koşu boyunca hiç değişmeyen, karelerde gelmeyen nesneler: masa, kâğıt, hedef, restoranın zemini ve süsleri. Kimlikleri
+/// Koşu boyunca hiç değişmeyen, karelerde gelmeyen nesneler: masa, kâğıt, restoranın zemini ve süsleri. Kimlikleri
 /// karelerdeki nesnelerinkiyle çakışmaz; sahne = staticObjects ∪ frame.sceneObjects.
 /// </param>
 /// <param name="ArmGeometry">Kolun ve tutucunun ölçüleri (parçaları uzuv çerçevelerine oturtmak için).</param>

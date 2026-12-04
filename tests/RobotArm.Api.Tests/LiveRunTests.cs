@@ -36,7 +36,7 @@ public class LiveRunTests(WebApplicationFactory<Program> factory) : IClassFixtur
         Assert.Equal(1.0, info.RunDurationS);
         Assert.Null(info.PlanDurationS);
         Assert.Contains(info.StaticObjects, o => o.Type == SceneObjectType.Table);
-        Assert.Contains(info.StaticObjects, o => o.Type == SceneObjectType.Target);
+        Assert.All(page.Frames, f => Assert.Single(f.SceneObjects, o => o.Type == SceneObjectType.Target)); // hedef karelerde
         Assert.All(page.Frames, f => Assert.Equal(5, f.LinkFrames.Length));
     }
 

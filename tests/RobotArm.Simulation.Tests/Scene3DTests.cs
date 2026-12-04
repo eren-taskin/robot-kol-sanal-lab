@@ -164,7 +164,7 @@ public class Scene3DTests
     [Fact]
     public void StaticObjectsComeOnceAndNeverInTheFrames()
     {
-        SceneObjectType[] onlyStatic = [SceneObjectType.Table, SceneObjectType.Paper, SceneObjectType.Target, SceneObjectType.Decor];
+        SceneObjectType[] onlyStatic = [SceneObjectType.Table, SceneObjectType.Paper, SceneObjectType.Decor];
         foreach (string name in new[] { "varsayilan", "acik-cevrim", "ab-tasima", "kapi", "cizim" })
         {
             (RunInfo info, List<Frame> frames) = Run(name);
@@ -186,7 +186,9 @@ public class Scene3DTests
     public void TargetIsWhereTheArmArrives()
     {
         (RunInfo info, List<Frame> frames) = Run("varsayilan"); // 2 s'lik beşinci derece, 3 s
-        SceneObject target = info.StaticObjects.Single(o => o.Id == "target");
+        Assert.DoesNotContain(info.StaticObjects, o => o.Type == SceneObjectType.Target); // hedef karelerde gelir
+        Assert.All(frames, f => Assert.Single(f.SceneObjects, o => o.Id == "target" && o.Type == SceneObjectType.Target));
+        SceneObject target = frames[^1].SceneObjects.Single(o => o.Id == "target");
         Assert.True(Distance(target.PosM, frames[^1].ToolPosM) < 1e-3, "kol hedefe varmalı");
         Assert.Equal(3.0, info.RunDurationS);
         Assert.Null(info.PlanDurationS);

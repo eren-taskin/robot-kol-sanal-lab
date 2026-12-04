@@ -8,8 +8,8 @@ using CoreTaskKind = RobotArm.Simulation.Session.TaskKind;
 
 namespace RobotArm.Simulation;
 
-// Koşunun başında bir kez giden sabit nesneler (RunInfo.staticObjects; sözleşme 2.6): masa, çizim kâğıdı, referans
-// hareketin hedefi ve kapı görevinde restoranın zemini ile süsleri. Bunlar karelerde gitmez; karelerdeki nesnelerle kimlik
+// Koşunun başında bir kez giden sabit nesneler (RunInfo.staticObjects; sözleşme 2.6): masa, çizim kâğıdı ve kapı
+// görevinde restoranın zemini ile süsleri. Referans hareketin hedefi (BuildTarget) 4 Aralık'tan beri karelerde gider. Bunlar karelerde gitmez; karelerdeki nesnelerle kimlik
 // çakışmaz. Ölçüler WinForms 3B sınıflarındandır (ArmScene3D, DoorProps3D, Restaurant3D); fiziğe girmezler. Ölçüsü
 // çekirdekte olanlar çekirdekten (DrawingPlan, SwingDoor, DoorScene, RestaurantLayout, CustomerGroup) okunur.
 public sealed partial class RobotArmEngine
@@ -41,12 +41,21 @@ public sealed partial class RobotArmEngine
         ClosedLoopSettings c = _session.Closed;
         if (task == CoreTaskKind.Drawing)
             list.Add(Fixed("paper", SceneObjectType.Paper, [DrawingPlan.CenterXM, 0.0, 0.0], [PaperLengthXM, PaperWidthYM, 0.0], "kâğıt"));
-        List<Point3> path = TaskGeometry.Path(c, _session.Parameters);
-        if (path.Count == 1)
-            list.Add(Fixed("target", SceneObjectType.Target, Xyz(path[0]), [TargetDiameterM, TargetDiameterM, TargetDiameterM],
-                "hedef (koşu başındaki)"));
         if (task == CoreTaskKind.Door) AddRestaurantDecor(list);
         return list.ToArray();
+    }
+
+    // Referans hareketin hedefi (taskKind 0–2): Kartezyen hedefte gönderilen nokta, eklem hedefinde hedef açılarda takımın
+    // yeri (ileri kinematik sunucuda, TaskGeometry.Path). Sabit listede değil, karelerde gider: canlı SetReference hedefi
+    // değiştirir ve sayfa eklem hedefinin yerini hesaplayamaz (WEB.S.5). Koşu başında ve her kabul edilen canlı hedeften
+    // sonra yeniden kurulur. Başka görevde null.
+    private SceneObject? BuildTarget()
+    {
+        if (CurrentTask is null) return null;
+        List<Point3> path = TaskGeometry.Path(_session.Closed, _session.Parameters);
+        return path.Count == 1
+            ? Fixed("target", SceneObjectType.Target, Xyz(path[0]), [TargetDiameterM, TargetDiameterM, TargetDiameterM], "hedef")
+            : null;
     }
 
     // Kapı görevi: içerideki ahşap zemin, dışarıdaki kaldırım, paspas, içerideki yürüme şeridi, menteşe, takoz, tabela.

@@ -32,7 +32,8 @@ export type DrawingShapeType = 0 | 1 | 2 | 3 | 4
 /**
  * 0: blok, 1: hedef alanı, 2: kutu, 3: engel, 4: kavanoz, 5: bant, 6: koli, 7: kalem, 8: top, 9: pota, 10: file,
  * 11: kapı, 12: müşteri, 13: yol, 14: kaide, 15: zil, 16: kalem izi. Çizgi türleri (10, 13, 16) pointsM taşır.
- * 17: masa, 18: kâğıt, 19: hedef, 20: süs; bu dördü yalnız RunInfo.staticObjects'te gelir (4 Aralık).
+ * 17: masa, 18: kâğıt, 20: süs yalnız RunInfo.staticObjects'te gelir; 19: hedef referans hareketlerde her karede (canlı
+ * SetReference'tan sonraki karede yeni yerde) (4 Aralık).
  */
 export type SceneObjectType = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20
 
@@ -292,7 +293,7 @@ export interface RunInfo {
   runDurationS: number
   /** görevin bir turu, s; plan görevi değilse null */
   planDurationS: number | null
-  /** karelerde gelmeyen sabit nesneler (masa, kâğıt, hedef, süsler); sahne = staticObjects ∪ frame.sceneObjects */
+  /** karelerde gelmeyen sabit nesneler (masa, kâğıt, süsler); sahne = staticObjects ∪ frame.sceneObjects */
   staticObjects: SceneObject[]
   armGeometry: ArmGeometry
   trailSpacingS: number

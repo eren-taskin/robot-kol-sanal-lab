@@ -104,3 +104,25 @@ export function Section({ title, children }: { title: string; children: React.Re
     </div>
   )
 }
+
+/** Metin kutusu: Enter'da ya da odaktan çıkınca değeri verir (çizimdeki yazı). */
+export function TextField({ label, value, onChange, maxLength }: { label: string; value: string; onChange: (v: string) => void; maxLength?: number }) {
+  const [text, setText] = useState<string | null>(null)
+  const commit = () => {
+    if (text !== null && text !== value) onChange(text)
+    setText(null)
+  }
+  return (
+    <Row label={label}>
+      <input
+        className="w-full min-w-0 rounded-md border border-slate-700 bg-slate-950/60 px-2 py-1 font-mono text-[13px] text-slate-100 outline-none focus:border-violet-400"
+        value={text ?? value}
+        maxLength={maxLength}
+        onFocus={() => setText(value)}
+        onChange={e => setText(e.target.value)}
+        onBlur={commit}
+        onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }}
+      />
+    </Row>
+  )
+}
