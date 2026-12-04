@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+/* Koyu tema. */
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #070b16;
+  color: #e2e8f0;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* 1366×768'de yatay kaydırma çubuğu çıkmasın. */
+body {
+  overflow-x: hidden;
+}
+
+/* Plotly'nin araç çubuğu koyu zeminde görünsün. */
+.modebar { background: transparent !important; }
+.modebar-btn path { fill: #64748b !important; }

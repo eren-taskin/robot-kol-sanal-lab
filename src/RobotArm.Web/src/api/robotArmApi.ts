@@ -41,3 +41,27 @@ async function post(path: string, body: unknown): Promise<Response> {
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`)
   return r
 }
+
+/** Sunucuya hiç ulaşılamadı (fetch'in kendisi başarısız): API çalışmıyor ya da adres yanlış. */
+export function isUnreachable(e: unknown): boolean {
+  return e instanceof TypeError
+}
+
+/** Deney föyü: dosyanın içeriği ve kaydedilecek adı. */
+export interface ExperimentSheet {
+  blob: Blob
+  fileName: string
+}
+
+/**
+ * Deney föyü (PDF), GET /api/simulation/experiment-sheet. Föy sunucuya henüz konmadıysa (404) null döner.
+ * Dosya adı Content-Disposition başlığından okunur; başlık tarayıcıya açılmamışsa (CORS) sunucunun varsayılan adı.
+ */
+export async function fetchExperimentSheet(): Promise<ExperimentSheet | null> {
+  const r = await fetch(`${API_BASE}/api/simulation/experiment-sheet`)
+  if (r.status === 404) return null
+  if (!r.ok) throw new Error(`experiment-sheet: HTTP ${r.status}`)
+  const disposition = r.headers.get('Content-Disposition') ?? ''
+  const named = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition)
+  return { blob: await r.blob(), fileName: named ? decodeURIComponent(named[1]) : 'RobotArm_Deney_Foyu.pdf' }
+}

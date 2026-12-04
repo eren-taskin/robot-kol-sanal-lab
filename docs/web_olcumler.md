@@ -1,6 +1,6 @@
 # Web sürümü: ölçümler (WEB.D.4)
 
-Kılavuz Tablo 6'daki denetimlerin sayıları ve onları ölçen kod. Adım 2: Eren, adım 4: Alper.
+Kılavuz Tablo 6'daki denetimlerin sayıları ve onları ölçen kod. Adım 2: Eren, adım 4: Alper, sayfa: Hasan Ata.
 
 ## Adım 2: WinForms ile web motorunun eşitliği (kılavuz Tablo 6, adım 2)
 
@@ -94,3 +94,63 @@ Notlar:
 - Gerçek sunucuyla çapraz denetim (sahte motorla, 4 Aralık): `dotnet run --project src/RobotArm.Api` ile açılan
   sunucuya sayfanın kullandığı `@microsoft/signalr` paketiyle (Node.js, WebSocket) bağlanıldı. 3 s'lik koşu 301 kare,
   43 yığın, 3,001 s; geçersiz `SetPayload(0.9)` mesaj listesiyle reddedildi.
+
+## Sayfa: tarayıcıda canlı koşu, PNG, bellek (kılavuz 7.4–7.7)
+
+Ölçüm: 4 Aralık 2026, Linux, Chromium 153 (Playwright, başsız, GPU'suz), .NET 10.0, Node 22. Gerçek motor ve gerçek
+Api (`dotnet run --project src/RobotArm.Api`, 5063), sayfa `npm run dev` (5173), pencere 1366×768. Tarayıcıyı bir
+Playwright betiği sürer: düğmelere basar, `data-testid` ile işaretli alanları okur (durum, `t = …`, tampondaki kare
+sayısı), indirilen dosyaları kaydeder.
+
+| Denetim | Sonuç | Beklenen |
+|---|---|---|
+| `npm run build` | TypeScript hatası ve uyarısı yok (`tsc -b` temiz) | uyarısız |
+| `npm run lint` (oxlint) | 0 uyarı, 0 hata | – |
+| açılış | "sunucuya bağlı", durum "Hazır", kol başlangıç pozunda çizili | – |
+| varsayılan koşu (5 s) | 2,5 s'de durum "Koşuyor", t = 2,58 s, 4 grafik; sonunda "Bitti: süre doldu", t = 5 | canlı ilerler |
+| Duraklat / Devam | duraklatınca t 1,2 s boyunca 3,07'de sabit; Devam'dan 0,6 s sonra 3,63 | durur, sürer |
+| Durdur | "Bitti: kullanıcı durdurdu" | – |
+| PNG indir (4 grafik) | `eklem_acilari_…png`, `takip_hatasi_…`, `eklem_torklari_…`, `yuk_kestirimi_…`; dördü de 1600×900, köşe pikseli beyaz (255, 255, 255) | dosya iner |
+| canlı yük | 0,3 kg kabul edildi; 0,9 kg için sunucunun mesajı ("payloadKg: 0 ile 0.5 arasında olmalıdır") gösterildi, koşu sürdü | koşu hataya geçmez |
+| canlı hedef | beşinci derece ve Kartezyen hedef kabul edildi (mesaj listesi boş) | – |
+| canlı hız 2× | 1 s duvar saatinde t 1,97 s ilerledi | ~2 s |
+| koşu sürerken panel | kilitli (`fieldset disabled`), canlı girişler etkin | kilitli |
+| web'de olmayan görev (Çember) | seçilince bantta "taskKind: bu görev web sürümünde henüz yok (Circle).", Başlat'ta durum "Reddedildi" ve aynı mesaj | mesaj görünür |
+| A→B taşıma | süre 5 s'den 17 s'ye çıktı ve bantta yazdı; koşu "başlangıç noktasına gidiyor"dan "bekliyor"a kadar aşamalardan geçti, "Bitti: süre doldu" | en az 17 s |
+| föy düğmesi | sunucu 404 → "Föy henüz yüklenmedi." | uyarı |
+| yatay kaydırma | 1366×768'de `scrollWidth` = `clientWidth` = 1366 | yok |
+| konsol | SignalR uyarısı yok, sayfa hatası yok (yalnız beklenen 400 `validate` ve 404 föy istekleri) | – |
+
+### 10 dakikalık koşuda bellek
+
+Koşu: varsayılan ayarlar, `durationS` 600 s, kare aralığı 10 ms, hız 1×. Her 30 s'de bir çöp toplatılır
+(`HeapProfiler.collectGarbage`) ve `Performance.getMetrics` okunur. Tampon 60 s'de dolar (6001 kare), sonra en eski
+kareler atılır.
+
+| Duvar (s) | Sim. t (s) | Tampon (kare) | JS yığını (MB) | DOM düğümü | Dinleyici |
+|---|---|---|---|---|---|
+| 31 | 30,16 | 3045 | 46,2 | 1592 | 497 |
+| 61 | 60,47 | 6001 | 48,5 | 1591 | 497 |
+| 122 | 121,37 | 6001 | 51,7 | 1595 | 497 |
+| 243 | 242,82 | 6001 | 48,3 | 1595 | 497 |
+| 365 | 364,20 | 6001 | 48,9 | 1599 | 497 |
+| 486 | 485,79 | 6001 | 50,1 | 1595 | 497 |
+| 577 | 576,93 | 6001 | 50,2 | 1599 | 497 |
+| 608 | 600,00 (bitti) | 6001 | 50,9 | 1607 | 497 |
+
+Tampon dolduktan sonraki 17 ölçümde JS yığını 48,3 – 51,7 MB (ortalama 50,2 MB) arasında gidip geliyor; artan bir
+eğilim yok. DOM düğümü 1591 – 1607, dinleyici sayısı hep 497. Koşu 600 s'yi 608 s duvar saatinde bitirdi (ölçüm
+duraklamaları dahil), konsolda hata yok. Sonuç: tampon dolduktan sonra bellek büyümüyor.
+
+### Grafiklerin çizim hızı
+
+20 s'lik varsayılan koşuda, ilk grafiğin başlığındaki "N çizim/s" sayacı 12 saniye okundu: 10 10 10 9 9 10 9 10 10 8 10 9
+(sınır 10). Tarayıcının animasyon karesi koşu sürerken 42 – 45/s (boştayken 60/s).
+
+Notlar:
+- İlk sürümde izler WebGL'di (`scattergl`). GPU'suz bu tarayıcıda dört grafik saniyede 3 – 5 kez çizilebiliyordu,
+  animasyon karesi 11 – 15/s'ye düşüyordu (iş parçacığının zamanının çoğu betikte değil çizimde). İzler SVG
+  (`scatter`) yapılınca 8 – 10 çizim/s ve 42 – 45 kare/s. Bir izde en çok 1200 nokta çizildiği için SVG yeter.
+  WebGL'li sürümle de 10 dakikalık bellek ölçümü yapılmıştı: tampon dolduktan sonra 53,0 – 56,8 MB, artış yok.
+- Ölçümler GPU'suz bir Linux kapsayıcısında yapıldı; GPU'lu bir bilgisayarda çizimin daha hızlı olması beklenir.
+
