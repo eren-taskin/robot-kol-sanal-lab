@@ -127,8 +127,9 @@ public class HubTests(WebApplicationFactory<Program> factory) : IClassFixture<We
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.3));
         await TestPage.WaitFor(() => page.Frames.Any(f => f.PayloadKg == 0.3));
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetReference",
-            TaskKind.JointStep, new ReferenceSettings { TargetQRad = [0.1, 0.2, 0.3, 0.4] }));
-        await TestPage.WaitFor(() => page.Frames.Any(f => f.QRefRad![3] == 0.4));
+            TaskKind.JointStep, new ReferenceSettings { TargetQRad = [0.3, 0.0, 0.0, 0.0] })); // yalnız taban döner
+        await TestPage.WaitFor(() => page.Frames.Any(f =>
+            f.QRefRad!.Zip([0.3, 0.0, 0.0, 0.0]).All(p => Math.Abs(p.First - p.Second) < 1e-9)));
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetSpeed", 2.0));
 
         Assert.Contains("payloadKg", (await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.6)).Single());

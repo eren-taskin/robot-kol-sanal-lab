@@ -19,4 +19,10 @@
     <ProjectReference Include="..\..\src\RobotArm.Simulation\RobotArm.Simulation.csproj" />
   </ItemGroup>
 
+  <!-- Eşitlik testi (kılavuz Tablo 6, adım 2): eski WinForms çekirdeği yalnız bu test projesinden derlenir ve başvurulur;
+       RobotArm.slnx'e eklenmez, legacy/ klasöründe hiçbir dosya değişmez. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\legacy\updated-interface\RobotArmLab.Core\RobotArmLab.Core.csproj" />
+  </ItemGroup>
+
 </Project>

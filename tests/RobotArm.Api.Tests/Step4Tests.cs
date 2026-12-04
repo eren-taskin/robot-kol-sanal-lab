@@ -58,7 +58,9 @@ public class Step4PauseAndLiveInputTests(WebApplicationFactory<Program> factory,
     [Fact]
     public async Task PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch()
     {
-        double[] target = [0.11, 0.22, 0.33, 0.44]; // varsayılan hareketin geçmediği bir hedef
+        // Varsayılan hedefte ([0.5, −0.2, 0.2, 0.8]) duran kolu yalnız tabandan 0,1 rad döndüren basamak: yükseklik değişmez.
+        // (Rastgele bir hedefe ani basamak, gerçek kolu zemine savurur ve koşu erken durur.)
+        double[] target = [0.4, -0.2, 0.2, 0.8];
         await TestPage.WarmUpAsync(factory);
         await using var page = await TestPage.OpenAsync(factory);
         await page.StartAsync(new RobotArmParameters { DurationS = 30.0 });
@@ -80,7 +82,10 @@ public class Step4PauseAndLiveInputTests(WebApplicationFactory<Program> factory,
             TaskKind.JointStep, new ReferenceSettings { TargetQRad = target }));
         int referenceSentAt = page.Batches.Count;
 
-        double endS = await page.Complete.Task.WaitAsync(TimeSpan.FromSeconds(50));
+        Task ended = await Task.WhenAny(page.Complete.Task, page.Error.Task).WaitAsync(TimeSpan.FromSeconds(50));
+        if (ended == page.Error.Task)
+            Assert.Fail($"Koşu erken durdu: {await page.Error.Task} (son kare t = {page.Frames.LastOrDefault()?.TS} s)");
+        double endS = await page.Complete.Task;
         TestPage.Batch[] batches = page.Batches.ToArray();
         double[] lagsBefore = batches.Take(batchesAtPause).Select(b => b.AtS - b.Frames[^1].TS).ToArray();
         double[] lagsAfter = batches.Skip(batchesAtPause).Select(b => b.AtS - b.Frames[^1].TS).ToArray();
