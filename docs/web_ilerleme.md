@@ -14,6 +14,7 @@ Son güncelleme: 4 Aralık 2026. Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 | HTTP uçları (`defaults`, `run`, föy) | adım 3 | Bitti (4 Aralık, `web-api`): motor DI ile tek yerden (`ISimulationEngineFactory`); föyün yolu ve indirme adı `appsettings.json`'da; föy yokken 404 + mesaj |
 | Hub ve koşu döngüsü | adım 4 | Bitti (4 Aralık, `web-api`): tempo vadeden hesaplanır (`Pace`), duraklama ve hız tempoya doğru yansır; Pause/Stop döndükten sonra yığın gelmez; yeni koşu eskisinin karelerine karışmaz; motor istisnası, erken durma ve NaN bağlantıyı düşürmez |
 | Adım 4 ölçümleri | WEB.D.4 | Bitti, gerçek motorla: 30 s'lik koşu 30,003 s, tempo farkı en çok 0,030 s, 2 s duraklama bitişi 2,002 s kaydırdı ([ölçümler](web_olcumler.md)) |
+| Sayfa: bağlantı, tampon, parametre paneli, grafikler, kol çizimi, üst çubuk | 7.4–7.7 | Bitti (4 Aralık, `web-page`): gerçek sunucuya bağlı; varsayılan koşu, Duraklat/Devam/Durdur, canlı girişler, PNG indirme, A→B taşıma ve reddedilen görev tarayıcıda denendi; 10 dakikalık koşuda bellek büyümüyor ([ölçümler](web_olcumler.md)) |
 
 Yapılan denetimler (4 Aralık, gerçek motorla, `web-api` + `main`): `dotnet build RobotArm.slnx` 0 uyarı, `dotnet test RobotArm.slnx` 187 test geçti (Simulation 105, Api 82; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü). (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
 
@@ -73,13 +74,74 @@ projesinden başvurulur, `RobotArm.slnx`'te yoktur.
 - WinForms'taki öbür canlı girişler (kola dürtme, PD+G ileri besleme anahtarı, kapı zili) sözleşmeye eklenirse
   çekirdekteki karşılıkları hazır: `LabSession.Push`, `GravityFeedForward`, `PressDoorButton`.
 
+## Sunum katmanı (Hasan Ata, `web-page`, 4 Aralık)
+
+**Yapılan** (hepsi `src/RobotArm.Web/src` altında; sayfada fizik, kontrol ya da integrasyon hesabı yok, yalnız birim
+çevirisi):
+
+- `hooks/useSimulationConnection.ts`: hub ile konuşan tek yer. Bağlantı `useEffect`'te kurulur, temizlemede kapanır;
+  kopunca kendiliğinden yeniden bağlanır, sunucu sonradan açılırsa da 3 s'de bir dener. `FrameBatch`,
+  `SimulationComplete`, `SimulationError` işleyicileri süslü parantezle yazıldı (değer döndürmez). `SimulationError`
+  hiç kare gelmeden gelirse "reddedildi", karelerden sonra gelirse "bitti + neden". Canlı girişlerin listesi
+  gösterilir, koşu hata durumuna geçmez.
+- `hooks/useFrameBuffer.ts`: kareler `useRef` tamponunda, tavan 60 s (10 ms'de 6001 kare); state'e her animasyon
+  karesinde en çok bir kez yalnız son kare ve sayaçlar yazılır.
+- `components/params`: sekmeli panel (Görev: mod, görev, hedef; Kontrolcü: seçim, kazançlar, PS-STSMC bulanık
+  açık/kapalı; Çözücü: yöntem, h, süre, kare aralığı, oynatma hızı; Ortam ve yük: ortam, gerçek yük, tahmini yük;
+  Algılayıcı; Giriş: başlangıç durumu ve açık çevrim girişleri). Değerler GET `defaults`'tan gelir, değişiklikler
+  300 ms sonra POST `validate` ile denetlenir. Koşu sürerken panel kilitli; canlı girişler (hedef, yük, hız) ayrı
+  çubukta (`LiveInputs.tsx`) ve yalnız koşu sürerken etkin.
+- Görevler hocanın isteğiyle üç grupta: Referans hareketler, Çizim ve yazı, Otomasyon. Web'de henüz olmayan görevler
+  de seçilebilir ("web'de henüz yok" etiketiyle); seçilince sunucunun mesajı ("taskKind: bu görev web sürümünde henüz
+  yok (…)") bantta görünür, Başlat'a basılırsa sunucu reddeder ve reddetme mesajı gösterilir.
+- A→B taşıma seçilince süre 17 s'den kısaysa 17 s'ye çıkarılır ve bantta yazılır (bir tur 16,8 s); süre sonradan
+  16,8 s'nin altına indirilirse panel uyarır.
+- `components/charts`: Plotly, ortak zaman ekseni (birinde yakınlaştırma hepsine geçer), saniyede en çok 10 çizim.
+  (a) eklem açıları ve referanslar, (b) takip hatası, (c) torklar, (d) PS-STSMC seçiliyse kestirilen ve gerçek yük
+  (γ ikinci eksende). Her grafiğin üstünde "PNG indir": beyaz zeminli 1600×900, ad `eklem_acilari_2026-12-04_16-49.png`
+  gibi; Plotly'nin kendi PNG düğmesi de duruyor.
+- `components/animation/ArmView.tsx`: SVG, yandan (x–z) ve üstten (x–y); masa çizgisi, son 5 s'lik uç izi, kıskaç,
+  sahne nesneleri (A/B alanları, blok; taşınan nesne kolun önünde), çarpışma uyarısı. Pencereye göre ölçeklenir.
+- `components/TopBar.tsx`: Başlat/Duraklat/Devam/Durdur, durum (hazır, koşuyor, duraklatıldı, bitti + neden,
+  reddedildi, hata), `t = … / süre`, bağlantı durumu, "Deney föyünü indir" (404 → "Föy henüz yüklenmedi.").
+- Düzen: solda panel (altında Dosya alanı), ortada canlı girişler, kol ve okumalar, sağda grafikler; koyu tema;
+  1366×768'de yatay kaydırma yok (grafik sütunu dikey kayar), 1920×1080'de dört grafik birden görünür.
+- Yavuz Selim için yer tutucular: `components/files/FilePanel.tsx` (Kaydet/Yükle düğmeleri kapalı) ve
+  `components/status/StatusBand.tsx` (iletileri gösteren bant). Sayfa yalnız arayüzlerini kullanır
+  (`FilePanel({ parameters, onLoad, locked })`, `StatusBand({ messages })`); kendi sürümü gelince onunki alınır.
+
+**Denetimler** (4 Aralık, gerçek motor ve gerçek API, `main` 58dedcf + bu dal): `npm run build` TypeScript hatası ve
+uyarısı yok, `npm run lint` (oxlint) 0 uyarı. Tarayıcıda (Chromium, 1366×768): varsayılan koşu canlı ilerledi ve
+"Bitti: süre doldu" ile bitti; Duraklat'ta zaman 1,2 s boyunca sabit kaldı, Devam'da sürdü, Durdur "kullanıcı durdurdu"
+yazdı; dört PNG düğmesi de 1600×900 beyaz zeminli dosya indirdi; canlı yük 0,3 kg ve canlı hedef kabul edildi, 0,9 kg
+sunucunun mesajıyla reddedildi ve koşu sürdü; 2× hızda sayfa 1 s'de 1,97 s ilerledi; Çember reddedildi ve mesajı
+göründü; A→B taşıma 17 s'ye çıktı, koşu uzanma, kavrama, kaldırma, taşıma, indirme ve bırakma aşamalarından geçip bitti; föy düğmesi "Föy henüz yüklenmedi." yazdı;
+konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler.md](web_olcumler.md).
+
+**Notlar.**
+- Başlat'tan önce kol ve sahne de görünür: sayfa ayarlar geçerliyse süresi bir kare aralığı olan bir POST `run`
+  ister ve ilk kareyi çizer. Hesap yine sunucudadır.
+- Grafikler SVG (`scatter`), WebGL (`scattergl`) değil: GPU'suz tarayıcıda WebGL'li dört grafik saniyede 4 çizime
+  düşüyordu, SVG 8–10 çiziyor ([ölçümler](web_olcumler.md)).
+- `npm run build`'in "Some chunks are larger than 500 kB" satırı TypeScript uyarısı değil, Vite'ın paket boyu notudur
+  (Plotly ~5 MB). İstenirse `vite.config.ts`'te `build.chunkSizeWarningLimit` ile susturulur ya da Plotly ayrı yüklenir.
+- Föyün indirme adı: CORS `Content-Disposition` başlığını tarayıcıya açmadığı için sayfa varsayılan adı
+  (`RobotArm_Deney_Foyu.pdf`) kullanır. Sunucunun adı kullanılsın istenirse Api'nin CORS ayarına
+  `WithExposedHeaders("Content-Disposition")` eklenebilir.
+- A→B'de süre 16,8 s'den kısa olsa da `validate` kabul ediyor; kural istenirse `Problems()`'a eklenebilir.
+
+### Sonraki iş (sunum katmanı)
+
+- Yavuz Selim'in Dosya ve durum bileşenleri gelince yer tutucuları kaldırmak.
+- Kalan 8 görev web motoruna bağlandıkça sahne çizimini denetlemek (kutu, engel, kavanoz, bant, kapı, kalem izi).
+
 ## Kim ne yapıyor
 
 | Kişi | İş | Yer |
 |---|---|---|
 | Eren | Çekirdeği taşımak, motorun içini doldurmak (referans hareketler, A→B taşıma, sahne nesneleri, çarpışma), sahte modu silmek, kalan `Problems()` kuralları, WinForms ile eşitlik testi (adım 2) | `src/RobotArm.Simulation`, `tests/RobotArm.Simulation.Tests` |
 | Alper | Hub ve koşu döngüsü, toplu koşu, adım 4 ölçümleri (30 s tempo, duraklatma, durdurma, sekme kapama). **Bitti, `web-api` dalında**; ölçümler gerçek motorla yapıldı | `src/RobotArm.Api`, `tests/RobotArm.Api.Tests` |
-| Hasan Ata | `useSimulation`, parametre ve görev paneli, osiloskop, kol ve sahne çizimi | `src/RobotArm.Web` |
+| Hasan Ata | Bağlantı ve tampon kancaları, parametre ve görev paneli, canlı girişler, grafikler, kol ve sahne çizimi, üst çubuk. **Bitti, `web-page` dalında** | `src/RobotArm.Web` |
 | Yavuz Selim | Dosya kaydet/yükle, durum ve hata iletileri, `ParametersController`, hata yolları (adım 7), 500 gövdesi | `components/files`, `components/status`, `src/RobotArm.Api` |
 | Merve | Deney föyü (`deney_foyu.pdf`) | `docs/deney_foyu` |
 | Yusuf Taha | Depo ve sözleşme | `docs` |
