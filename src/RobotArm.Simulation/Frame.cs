@@ -37,6 +37,7 @@ namespace RobotArm.Simulation;
 /// (ArmModel3D) parçaları bunlara oturtur; sayfa da kinematik hesaplamadan aynısını yapar. Son çerçevenin orijini
 /// <paramref name="ToolPosM"/>'dir. <b>4 Aralık'ta eklendi.</b>
 /// </param>
+/// <param name="StackInfo">Yığma görevinde kulenin kayıklıkları ve açı farkları; başka görevde null. <b>4 Aralık'ta eklendi.</b></param>
 public sealed record Frame(
     [property: JsonPropertyName("tS")] double TS,
     double[] QRad,
@@ -57,7 +58,19 @@ public sealed record Frame(
     CollisionWarning? Collision,
     string StatusText,
     string SceneText,
-    LinkFrame[] LinkFrames);
+    LinkFrame[] LinkFrames,
+    StackInfo? StackInfo = null);
+
+/// <summary>
+/// Yığma görevinin (taskKind 9) karedeki bilgisi (sözleşme 2.4, <b>4 Aralık'ta eklendi</b>): blok kolun bıraktığı yerde
+/// kalır (oturtma yok), kulenin düzgünlüğü kontrolcünün başarısına bağlıdır.
+/// </summary>
+/// <param name="Stacked">Kuleye sağlam oturan blok sayısı.</param>
+/// <param name="ToppledBlock">İlk devrilen bloğun sırası (1'den); devrilen yoksa null.</param>
+/// <param name="OffsetsM">Kuledeki her bloğun (ikinciden başlayarak, alttan üste) alttakine göre yatay kayıklığı, m.</param>
+/// <param name="YawDiffsRad">Aynı blokların alttakine göre yaw farkı, rad, [−π/4; π/4] (küp 90°'de aynıdır).</param>
+/// <param name="MaxOffsetM">En büyük kayıklık, m; kulede iki blok yoksa null.</param>
+public sealed record StackInfo(int Stacked, int? ToppledBlock, double[] OffsetsM, double[] YawDiffsRad, double? MaxOffsetM);
 
 /// <summary>Bir uzvun taban çerçevesindeki yeri ve yönü (çekirdeğin Frame3'ü).</summary>
 /// <param name="OriginM">Çerçevenin başlangıç noktası (x, y, z), m; eklemin yeri (jointPosM ile aynı nokta).</param>

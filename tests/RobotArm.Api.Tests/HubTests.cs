@@ -42,27 +42,17 @@ public class HubTests(WebApplicationFactory<Program> factory) : IClassFixture<We
     }
 
     [Fact]
-    public async Task SpeedFactorScalesThePaceAndTheBatch()
+    public async Task ThereIsNoSpeedInputTheRunIsAlwaysRealTime()
     {
+        // Oynatma hızı hocanın isteğiyle kaldırıldı: SetSpeed yok, koşu hep 1×. Eski bir sayfanın çağrısı SignalR
+        // hatasıdır (yöntem bulunamaz), koşu sürer.
         await using var page = await TestPage.OpenAsync(factory);
-        await page.StartAsync(new RobotArmParameters { DurationS = 2.0, SpeedFactor = 2.0 });
+        await page.StartAsync(new RobotArmParameters { DurationS = 1.0 });
+        await Assert.ThrowsAsync<HubException>(() => page.Hub.InvokeAsync<List<string>>("SetSpeed", 4.0));
         double endS = await page.Complete.Task.WaitAsync(TimeSpan.FromSeconds(10));
-
-        Assert.InRange(endS, 1.0, 1.35); // 2 s, 2× hızla
-        Assert.All(page.Batches.SkipLast(1), b => Assert.Equal(13, b.Frames.Length)); // yuvarla(66 · 2 / 10)
-        Assert.Equal(201, page.Frames.Count());
-    }
-
-    [Fact]
-    public async Task LiveSpeedChangeTakesEffectAtOnce()
-    {
-        await using var page = await TestPage.OpenAsync(factory);
-        await page.StartAsync(new RobotArmParameters { DurationS = 4.0 });
-        Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetSpeed", 4.0));
-        double endS = await page.Complete.Task.WaitAsync(TimeSpan.FromSeconds(10));
-
-        Assert.InRange(endS, 0.95, 1.4); // 4 s, 4× hızla
-        Assert.Equal(401, page.Frames.Count()); // hız kare atlatmaz
+        Assert.InRange(endS, 0.95, 1.35); // 1 s, gerçek zamanda
+        Assert.Equal(101, page.Frames.Count());
+        Assert.All(page.Batches.SkipLast(1), b => Assert.Equal(7, b.Frames.Length)); // 66 ms / 10 ms
     }
 
     // ---- başlatma ----
@@ -130,12 +120,9 @@ public class HubTests(WebApplicationFactory<Program> factory) : IClassFixture<We
             TaskKind.JointStep, new ReferenceSettings { TargetQRad = [0.3, 0.0, 0.0, 0.0] })); // yalnız taban döner
         await TestPage.WaitFor(() => page.Frames.Any(f =>
             f.QRefRad!.Zip([0.3, 0.0, 0.0, 0.0]).All(p => Math.Abs(p.First - p.Second) < 1e-9)));
-        Assert.Empty(await page.Hub.InvokeAsync<List<string>>("SetSpeed", 2.0));
 
         Assert.Contains("payloadKg", (await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.6)).Single());
         Assert.Contains("payloadKg", (await page.Hub.InvokeAsync<List<string>>("SetPayload", double.NaN)).Single());
-        Assert.Contains("speedFactor", (await page.Hub.InvokeAsync<List<string>>("SetSpeed", 0.0)).Single());
-        Assert.Contains("speedFactor", (await page.Hub.InvokeAsync<List<string>>("SetSpeed", 101.0)).Single());
         Assert.Contains("reference.targetQRad", (await page.Hub.InvokeAsync<List<string>>("SetReference",
             TaskKind.JointQuintic, new ReferenceSettings { TargetQRad = [] })).Single());
         Assert.Contains("taskKind", (await page.Hub.InvokeAsync<List<string>>("SetReference",
@@ -211,7 +198,7 @@ public class HubTests(WebApplicationFactory<Program> factory) : IClassFixture<We
         Assert.Equal(stopped, page.Batches.Count);
         Assert.False(page.Complete.Task.IsCompleted);
         Assert.False(page.Error.Task.IsCompleted);
-        Assert.Equal("Çalışan bir koşu yok.", (await page.Hub.InvokeAsync<List<string>>("SetSpeed", 2.0)).Single());
+        Assert.Equal("Çalışan bir koşu yok.", (await page.Hub.InvokeAsync<List<string>>("SetPayload", 0.1)).Single());
         Assert.Equal(0, runs.Count);
         await page.Hub.InvokeAsync("StopSimulation"); // koşu yokken etkisiz
         await page.Hub.InvokeAsync("PauseSimulation");

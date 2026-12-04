@@ -6,7 +6,7 @@ import type {
 import {
   ACTUATORS, CONTROLLER_SHORT, CONTROLLERS, ENVIRONMENTS, INPUT_TYPES, JOINTS, SENSORS, SIGNAL_SHAPES, SOLVERS, TASK_CATEGORIES,
 } from '../../lib/labels'
-import { COUNT, DEG, DEG_S, HZ, KG, MM, MPS2, MS, NM, NONE, S, SPEED, type Unit } from '../../lib/units'
+import { COUNT, DEG, DEG_S, HZ, KG, MM, MPS2, MS, NM, NONE, S, type Unit } from '../../lib/units'
 import { CheckField, NumberField, Section, SelectField, VectorField } from './fields'
 import { Duration, TaskSettingsFields } from './TaskSettingsFields'
 
@@ -51,7 +51,7 @@ export function ParameterPanel({ parameters: p, onEdit, locked, plan }: Props) {
       <fieldset disabled={locked} className="min-h-0 flex-1 overflow-y-auto px-3 py-2 disabled:opacity-60">
         {locked && (
           <p className="mb-2 rounded-md bg-slate-800/70 px-2 py-1 text-xs text-slate-400">
-            Koşu sürerken ayarlar kilitli. Hedef, yük ve oynatma hızı ortadaki “Canlı girişler” çubuğundan değişir.
+            Koşu sürerken ayarlar kilitli. Hedef ve yük ortadaki “Canlı girişler” çubuğundan değişir.
           </p>
         )}
         {tab === 'Görev' && <TaskTab p={p} onEdit={onEdit} plan={plan} />}
@@ -223,10 +223,7 @@ function SolverTab({ p, onEdit }: TabProps) {
         </>}
       <NumberField label="Süre" unit={S} value={p.durationS} onChange={v => onEdit(d => { d.durationS = v })} />
       <NumberField label="Kare aralığı" unit={MS} value={p.outputIntervalS} onChange={v => onEdit(d => { d.outputIntervalS = v })} />
-      <NumberField label="Oynatma hızı" unit={SPEED} value={p.speedFactor} onChange={v => onEdit(d => { d.speedFactor = v })} />
-      <p className="pt-1 text-xs text-slate-500">
-        Oynatma hızı fiziği değiştirmez, karelerin gönderilme temposunu değiştirir; koşu sürerken canlı girişlerden de değişir.
-      </p>
+      <p className="pt-1 text-xs text-slate-500">Koşu gerçek zamanda yürür (1×).</p>
     </Section>
   )
 }

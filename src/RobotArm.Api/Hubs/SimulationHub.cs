@@ -96,15 +96,6 @@ public sealed class SimulationHub(
         return problems;
     }
 
-    /// <summary>Canlı oynatma hızı; motoru değil tempoyu değiştirir. Dönüş: sorun listesi; boş liste "kabul edildi".</summary>
-    public List<string> SetSpeed(double speedFactor)
-    {
-        if (!runs.TryGet(Context.ConnectionId, out var session)) return [NoRun];
-        var problems = RobotArmParameters.SpeedProblems(speedFactor);
-        if (problems.Count == 0) session.SetSpeed(speedFactor);
-        return problems;
-    }
-
     /// <summary>
     /// Kapının ziline basar (WinForms'taki "Zile bas"); yalnız kapı görevinde. Motor basışı bir sonraki adımında işler;
     /// kol bir döngüdeyken basış sayılmaz (WinForms'taki gibi), kabul edilen basış karede zili "yanıyor" yapar. Başka

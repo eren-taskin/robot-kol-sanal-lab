@@ -37,9 +37,6 @@ public sealed partial record RobotArmParameters
     /// <summary>Koşunun süresi, s.</summary>
     public double DurationS { get; init; } = 5.0;
 
-    /// <summary>Oynatma hızı: 1 gerçek zaman. Motoru değil, hub'ın temposunu etkiler; toplu koşuda kullanılmaz.</summary>
-    public double SpeedFactor { get; init; } = 1.0;
-
     /// <summary>Ortam.</summary>
     public EnvironmentType Environment { get; init; } = EnvironmentType.Earth;
 
@@ -128,14 +125,6 @@ public sealed partial record RobotArmParameters
         return problems;
     }
 
-    /// <summary>Canlı hız girişinin kuralı; Problems() ve SetSpeed aynı kuralı kullanır.</summary>
-    public static List<string> SpeedProblems(double speedFactor)
-    {
-        var problems = new List<string>();
-        Checks.Positive(problems, "speedFactor", speedFactor, RobotArmLimits.MaxSpeedFactor);
-        return problems;
-    }
-
     private void CheckRun(List<string> problems)
     {
         Checks.Known(problems, "loopMode", LoopMode);
@@ -156,7 +145,6 @@ public sealed partial record RobotArmParameters
         Checks.Positive(problems, "outputIntervalS", OutputIntervalS, RobotArmLimits.MaxOutputIntervalS);
         if (LoopMode == LoopMode.ClosedLoop)
             Checks.Positive(problems, "sampleTimeS", SampleTimeS, RobotArmLimits.MaxSampleTimeS);
-        problems.AddRange(SpeedProblems(SpeedFactor));
         if (problems.Count > 0) return; // aşağıdaki oranlar geçerli sayılar ister
 
         if (DurationS < OutputIntervalS)

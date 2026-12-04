@@ -80,7 +80,17 @@ public class TaskEqualityTests
         Assert.True(MaxAbsDiff(last.Qd, end.QDotRad) < Tolerance, $"son q̇ farkı {MaxAbsDiff(last.Qd, end.QDotRad)}");
         Assert.Equal(old.IsStopped ? old.StatusMessage : null, engine.StopReason);
         Assert.Equal(oldEnd.Phase, end.TaskPhase);
-        Assert.Equal(oldEnd.BlockText, end.SceneText);
+        if (kind == TaskKind.Stack)
+        {
+            // WinForms ile BİLİNÇLİ FARK (4 Aralık, hocanın isteği): WinForms çekirdeği bloğu kavrayınca tutucunun ortasına
+            // çeker, bırakınca kuleye oturturdu; web'de blok kavrandığı göreli konumu korur ve bırakıldığı yerde kalır
+            // (StackState). Kolun hareketi (q, q̇, aşama) aynıdır, çünkü blokların yeri dinamiğe girmez; yalnız sonuç
+            // metni farklıdır: aynı sonuç ve ardından kulenin en büyük kayıklığı ("kulede 3/3 blok, en büyük kayıklık
+            // 0,0 mm"). İdeal izlemede kule yine kurulur ve kayıklık 1 mm'den azdır (StackTests).
+            Assert.StartsWith(oldEnd.BlockText + ", en büyük kayıklık ", end.SceneText, StringComparison.Ordinal);
+            Assert.True(end.StackInfo!.MaxOffsetM < 0.001, $"kayıklık {end.StackInfo.MaxOffsetM}");
+        }
+        else Assert.Equal(oldEnd.BlockText, end.SceneText);
         if (kind == TaskKind.Drawing) SameInk(trail.Ink, end);
 
         string Collision(string? text, double t) => text is null ? "yok" : $"{text} (t = {t.ToString("0.00", CultureInfo.InvariantCulture)} s)";

@@ -90,7 +90,6 @@ public class ParametersTests
         { "outputIntervalS", Closed with { DurationS = 600, OutputIntervalS = 0.002 } },
         { "durationS", Closed with { DurationS = 601 } },
         { "durationS", Closed with { DurationS = 0.004 } },
-        { "speedFactor", Closed with { SpeedFactor = 0 } },
         { "environment", Closed with { Environment = (EnvironmentType)9 } },
         { "customGravityMps2", Closed with { Environment = EnvironmentType.Custom, CustomGravityMps2 = 101 } },
         { "payloadKg", Closed with { PayloadKg = 0.51 } },

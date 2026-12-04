@@ -1,6 +1,6 @@
 # Web sürümü: ilerleme
 
-Son güncelleme: 4 Aralık 2026 (3B görünüm, görev ayarları, canlı hedefin karede gelmesi). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
+Son güncelleme: 4 Aralık 2026 (oynatma hızı kaldırıldı, yalnız 1×; 3B görünüm, görev ayarları, canlı hedef). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 
 ## Bitenler
 
@@ -191,6 +191,74 @@ uç izinin çizimi sunum katmanının işidir. Tarayıcıda denenmedi (yalnız `
 - WinForms'un yalnız görev yapılamazken gösterdiği erişim halkası (`Markers3D.SetReach`) ve kola dürtme oku (dürtme
   sözleşmede yok) gönderilmez; görev yapılamıyorsa koşu zaten reddedilir ve nedeni mesajda yazar.
 - ~~`App.tsx`'teki A→B'ye özel 17 s ayarı~~: 4 Aralık'ta kaldırıldı, süre `POST plan`'dan.
+
+## Yığmada oturtma kaldırıldı (`web-gorevler`, 4 Aralık)
+
+**Nerede yapılıyordu.** Çekirdekte, `Session/StackState.cs`'te (sayfada değil). Kavramada blok tutucunun ortasına
+çekiliyordu (`tool.Apply(LowZM − HalfM, 0, 0)`) ve motor ona tutucunun yönünü veriyordu (`yaw = q₁`); bırakınca x, y
+korunuyor ama blok masada yeniden eksenlere hizalanıyordu (yaw 0). Devrilme ölçütü alttakinin ortasına yatay uzaklık
+≤ yarı kenardı (daire); devrilen blok kulenin 4 cm yanına konuyordu.
+
+**Şimdi (WinForms'tan bilinçli fark, hocanın isteği).** Kulenin düzgünlüğü kontrolcünün başarısına bağlı:
+- Kavrama: blok, tutucuya alındığı andaki gerçek göreli konumunu ve yönünü (takım çerçevesinde) korur.
+- Bırakma: blok x, y ve yaw'ını korur, yalnız dikey olarak altındaki yüzeye (masa ya da kulenin en üstteki bloğu) iner.
+- Kütle merkezi alttaki bloğun üst yüzünün (kendi yaw'ıyla dönmüş kare) dışındaysa blok devrilir: `DroppedBlock` ile,
+  kaydığı yöne 0,15 m/s itilerek masaya düşer (yerçekimi ortamdan); sonuç "kule devrildi (n. blok)". Sonraki bloklar
+  kalan kuleye dizilir.
+- Bloklar başta alanlarının karesiyle hizalıdır (yaw = alanın açısı; tutucu da o açıyla iner). Eskiden eksenlere
+  hizalıydı; öyle kalsaydı göreli açı korununca kuledeki bloklar ideal izlemede bile birbirine 35° dönük dururdu.
+- Sözleşmeye yalnız ekleme (C#, `robotArm.ts`, [sözleşme](web_sozlesme.md) birlikte): `Frame.stackInfo` (StackInfo:
+  `stacked`, `toppledBlock`, `offsetsM`, `yawDiffsRad`, `maxOffsetM`; yığma dışında null). `sceneText` en büyük
+  kayıklığı yazar: "kulede 3/3 blok, en büyük kayıklık 2,4 mm". Blokların `rotation`'ı artık gerçek yönleridir.
+- Çekirdekte değişen dosyalar: `Session/StackState.cs` (yeniden yazıldı) ve `Session/LabSession.Live.cs` (StackState'e
+  yerçekimi geçer). Bu ikisi artık WinForms kaynağıyla aynı değil.
+
+**Öbür görevlerde aynı oturtma** (değiştirilmedi, yalnız liste):
+- A→B taşıma ve engel (`LiveReadout.PlaceBlock`): kavramada blok tutucunun ortasına ve yönüne çekilir; bırakınca
+  planın hedef alanının (B) tam ortasına ve alanın açısına konur (`SegmentPlanTask.BlockPositionAt`, kolun gerçek
+  bıraktığı yer kullanılmaz).
+- Kutuya bırakma: kavramada aynı tutucu ortası çekmesi; bırakma gerçek uç noktasından ve uç hızıyla (`DroppedBlock`),
+  oturtma yok; kutuda eksenlere hizalı durur.
+- Reçel: kavramada kavanoz tutucuya kapağından takılır (`JamLine.JarBottoms`, `GraspZM`); koliye bırakılan kavanoz
+  hücresinin tam ortasına konur (`JamPackingTask.Cell`).
+
+**Testler.** `TaskEqualityTests` "yigma": kolun hareketi (q, q̇, aşama) WinForms ile yine aynı; sonuç metni bilinçli
+fark (yorumda gerekçe): aynı sonuç + ", en büyük kayıklık …" ve kayıklık < 1 mm. Yeni `StackTests` (4): ideal izlemede
+(gerçek motor, PS-STSMC) kule 3/3, kayıklıklar < 1 mm (ölçülen 0,0 mm), açı farkları < 1°, taşınan blok takım
+çerçevesinde sabit, bırakılan blok bir daha kımıldamaz; kavramada 4 mm ve 1,76°'lik göreli sapma kuleye taşınır;
+referansa bilerek 6 mm kayma eklenince blok 6,0 mm kayık durur ("kulede 3/3 blok, en büyük kayıklık 6,0 mm"); 16 mm'de
+kütle merkezi dışarıda kalır, blok devrilip masaya düşer ve sonuç "kule devrildi (2. blok)". Kaymalı senaryolarda
+StackState, planın referansından ve ters kinematikle üretilen örneklerle sürülür. `TaskSceneTests` sonuç metnine göre
+güncellendi. Denetim: `dotnet build RobotArm.slnx` 0 uyarı 0 hata; `dotnet test` 285 test geçti (Api 98, Simulation
+187); `npm run build` ve `npm run lint` temiz. (Makinede açık bir `RobotArm.Api` süreci `bin`'i kilitlediği için .NET
+denetimleri `--artifacts-path` ile ayrı klasörde koşuldu.)
+
+## Oynatma hızı kaldırıldı (`web-gorevler`, 4 Aralık)
+
+**Oynatma hızı hocanın isteğiyle kaldırıldı, yalnızca 1×.** Canlı koşu her zaman gerçek zamanda yürür; n. kare
+başlangıçtan `n · outputIntervalS` saniye sonra gider (duraklamalar sayılmaz), 10 ms'de yığın 7 kare.
+
+- Sayfa: canlı girişler çubuğundaki hız düğmeleri (0.25×, 0.5×, 1×, 2×, 5×, 10×) ve Çözücü sekmesindeki "Oynatma hızı"
+  alanı kalktı (yerine "Koşu gerçek zamanda yürür (1×)." notu); kancadaki `setSpeed`, `units.ts`'teki `SPEED`.
+- Sunucu ve sözleşme (C#, `robotArm.ts`, [sözleşme](web_sozlesme.md) birlikte; başka hiçbir ad değişmedi):
+  `RobotArmParameters.speedFactor`, `SpeedProblems`, `RobotArmLimits.MaxSpeedFactor`, hub'daki `SetSpeed`,
+  `RunSession.SetSpeed` ve `Pace`'in hız ölçeği (`ChangeSpeed`). Eski bir parametre dosyasındaki `speedFactor` bilinmeyen
+  alan olarak yok sayılır (hata yok); eski bir sayfanın `SetSpeed` çağrısı SignalR hatasıdır.
+- Çekirdekteki (WinForms'tan taşınan `LabSession`, `ScenarioFile`, `SettingsValidator`, `PresentationStep`)
+  `SpeedFactor` alanları sözleşmede değildir, dokunulmadı: taşınan dosyalar kaynakla aynı kalmalı (eşitlik testleri) ve
+  motor onu zaten 1'e sabitler (`SessionBuilder`).
+- Kaydet/Yükle henüz yer tutucu (Yavuz Selim); dosya parametre kaydının kendisi olacağı için hız alanı içermez, eski
+  dosyadaki alan sunucuda yok sayılır.
+- Testler: hıza dayanan `SpeedFactorScalesThePaceAndTheBatch`, `LiveSpeedChangeTakesEffectAtOnce`, `Pace`'in hız
+  değişikliği testi ve `SetSpeed` satırları kalktı; `Pace` testleri 1×'e göre. Yeni: `ThereIsNoSpeedInputTheRunIsAlwaysRealTime`
+  (`SetSpeed` yok, 1 s'lik koşu gerçek zamanda, yığın 7 kare), `OldFileWithSpeedFactorIsAcceptedAndTheFieldIgnored`
+  (`validate` ve `plan` eski alanla 200). 10× ve 100× hızla kısaltılmış iki canlı koşu testi gerçek zamana göre kuruldu:
+  reçelde süre `RunStarted`'tan sınanır ve koşu 5 s geçince durdurulur (uzatılmış koşunun sonu "kolide 4/4 kavanoz"
+  `Scene3DTests`'te motorda sınanır); kapıda zil testi gerçek zamanda bekler. 30 s'lik koşunun 30 s ± 0,1 s'de bittiği
+  ölçüm testi (`Step4Tests`, `Category=Slow`) aynen duruyor.
+- Denetim: `dotnet build RobotArm.slnx` 0 uyarı 0 hata; `dotnet test RobotArm.slnx` 280 test geçti (Api 97, Simulation 183;
+  30 s'lik ölçüm dahil); `npm run build` (TypeScript) ve `npm run lint` temiz; `package.json` değişmedi. Makinede açık bir
+  `RobotArm.Api` süreci `bin`'i kilitlediği için .NET denetimleri `--artifacts-path` ile ayrı klasörde koşuldu.
 
 ## 3B görünüm, görev ayarları, canlı hedef (`web-gorevler`, 4 Aralık)
 

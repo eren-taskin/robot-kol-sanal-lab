@@ -33,7 +33,7 @@ const UNREACHABLE = 'Sunucuya ulaşılamıyor (http://localhost:5063). Sunucu ç
  *   sunucu OnDisconnectedAsync'te koşuyu durdurur: sunucuda sahipsiz koşu kalmaz.
  * - Gelen: RunStarted (koşunun gerçek süresi, sabit sahne), FrameBatch, SimulationComplete, SimulationError. Giden:
  *   StartSimulation, PauseSimulation, ResumeSimulation, StopSimulation ve canlı girişler SetReference, SetPayload,
- *   SetSpeed, PressBell.
+ *   PressBell. Koşu hep gerçek zamanda (1×) yürür; oynatma hızı hocanın isteğiyle kaldırıldı.
  * - Canlı girişlerin döndürdüğü mesaj listesi gösterilir ama koşuyu hata durumuna geçirmez (sözleşme 4.1).
  * - Kareler useFrameBuffer'daki tampona gider (useRef, tavanlı).
  *
@@ -214,7 +214,6 @@ export function useSimulationConnection() {
   const setReference = useCallback(
     (taskKind: TaskKind, reference: ReferenceSettings) => live('SetReference', taskKind, reference), [live])
   const setPayload = useCallback((payloadKg: number) => live('SetPayload', payloadKg), [live])
-  const setSpeed = useCallback((speedFactor: number) => live('SetSpeed', speedFactor), [live])
   const pressBell = useCallback(async () => {
     bellPending.current = true
     try {
@@ -231,7 +230,7 @@ export function useSimulationConnection() {
     frameCount: buffer.frameCount,
     receivedCount: buffer.receivedCount,
     status, endReason, error, liveProblems, connectionState, runInfo,
-    start, pause, resume, stop, setReference, setPayload, setSpeed, pressBell, clearLiveProblems,
+    start, pause, resume, stop, setReference, setPayload, pressBell, clearLiveProblems,
   }
 }
 

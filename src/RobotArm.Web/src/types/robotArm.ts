@@ -191,7 +191,6 @@ export interface RobotArmParameters {
   sampleTimeS: number
   outputIntervalS: number
   durationS: number
-  speedFactor: number
   environment: EnvironmentType
   customGravityMps2: number
   payloadKg: number
@@ -264,6 +263,22 @@ export interface Frame {
   sceneText: string
   /** uzuv çerçeveleri: taban, omuz, dirsek, bilek, takım; sonuncunun orijini toolPosM (4 Aralık) */
   linkFrames: LinkFrame[]
+  /** yığma görevinde kulenin kayıklıkları ve açı farkları; başka görevde null (4 Aralık) */
+  stackInfo: StackInfo | null
+}
+
+/** Yığma görevinin karedeki bilgisi (4 Aralık): blok bırakıldığı yerde kalır, kulenin düzgünlüğü kontrolcüye bağlıdır. */
+export interface StackInfo {
+  /** kuleye sağlam oturan blok sayısı */
+  stacked: number
+  /** ilk devrilen bloğun sırası (1'den); devrilen yoksa null */
+  toppledBlock: number | null
+  /** kuledeki her bloğun (ikinciden, alttan üste) alttakine göre yatay kayıklığı, m */
+  offsetsM: number[]
+  /** aynı blokların alttakine göre yaw farkı, rad, [−π/4; π/4] */
+  yawDiffsRad: number[]
+  /** en büyük kayıklık, m; kulede iki blok yoksa null */
+  maxOffsetM: number | null
 }
 
 export interface RunResult {

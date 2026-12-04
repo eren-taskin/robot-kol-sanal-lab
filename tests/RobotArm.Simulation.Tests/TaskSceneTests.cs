@@ -108,7 +108,7 @@ public class TaskSceneTests
         Assert.Equal(["block1", "block2", "block3"], end.SceneObjects.Where(o => o.Type == SceneObjectType.Block).Select(o => o.Id));
         Assert.All(end.SceneObjects.Where(o => o.Type == SceneObjectType.Block), o => Assert.Equal("kulede", o.StateText));
         Assert.Equal(["spot1", "spot2", "spot3", "spotK"], end.SceneObjects.Where(o => o.Type == SceneObjectType.Spot).Select(o => o.Id));
-        Assert.Equal("kulede 3/3 blok", end.SceneText);
+        Assert.StartsWith("kulede 3/3 blok, en büyük kayıklık ", end.SceneText, StringComparison.Ordinal); // ayrıntı: StackTests
     }
 
     [Fact]

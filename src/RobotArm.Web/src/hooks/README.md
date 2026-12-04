@@ -3,7 +3,7 @@
 `useSimulationConnection`: hub ile konuşan tek yer. Bağlantı bir `useEffect` içinde kurulur, temizlemede kapanır; kopan
 bağlantı kendiliğinden yeniden kurulur (sunucu sonradan açılırsa da). `RunStarted` (4 Aralık: gerçek koşu süresi, plan
 süresi, sabit sahne; `runInfo` olarak döner), `FrameBatch`, `SimulationComplete`, `SimulationError` dinlenir; işleyiciler
-değer döndürmez. `SetReference`, `SetPayload`, `SetSpeed` ve `PressBell`'in döndürdüğü mesaj listesi gösterilir, koşuyu
+değer döndürmez. `SetReference`, `SetPayload` ve `PressBell`'in döndürdüğü mesaj listesi gösterilir, koşuyu
 hata durumuna geçirmez. `PressBell` kapı görevi dışında `SimulationError` da gönderir ama koşu sürer: kanca, çağrı
 sürerken gelen bu mesajı koşunun sonu saymaz.
 

@@ -18,7 +18,7 @@ public class LiveRunTests(WebApplicationFactory<Program> factory) : IClassFixtur
 
     private static readonly RobotArmParameters ManualDoor = new()
     {
-        TaskKind = TaskKind.Door, OutputIntervalS = 0.02, SpeedFactor = 10.0,
+        TaskKind = TaskKind.Door, OutputIntervalS = 0.02,
         TaskSettings = new TaskSettings { Door = new DoorSettings { AutoPressS = -1.0 } }, // zile yalnız düğmeyle basılır
     };
 
@@ -44,17 +44,18 @@ public class LiveRunTests(WebApplicationFactory<Program> factory) : IClassFixtur
     public async Task JamRunIsExtendedToOneRoundPlusOneSecond()
     {
         await using var page = await TestPage.OpenAsync(factory);
-        // durationS 5 (varsayılan) bir tura yetmez; sunucu koşuyu ⌈43,8⌉ + 1 = 45 s yapar. 100× hızla ≈ 0,45 s sürer.
-        await page.StartAsync(new RobotArmParameters { TaskKind = TaskKind.JamPacking, SpeedFactor = 100.0, OutputIntervalS = 0.02 });
+        // durationS 5 (varsayılan) bir tura yetmez; sunucu koşuyu ⌈43,8⌉ + 1 = 45 s yapar. Koşu hep gerçek zamanda
+        // (1×) yürüdüğü için sonuna dek beklenmez: süre RunStarted'da gelir ve 5 s geçilir. Uzatılmış koşunun sonunda
+        // "kolide 4/4 kavanoz" olduğunu Scene3DTests aynı süreyle (ForLiveRun) motorda sınar.
+        await page.StartAsync(new RobotArmParameters { TaskKind = TaskKind.JamPacking, OutputIntervalS = 0.02 });
         (RunInfo info, _) = await page.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
-        await page.Complete.Task.WaitAsync(TimeSpan.FromSeconds(60));
 
         Assert.Equal(45.0, info.RunDurationS);
         Assert.InRange(info.PlanDurationS!.Value, 43.7, 43.9);
         Assert.True(info.RunDurationS >= info.PlanDurationS.Value + 1.0);
-        Frame last = page.Frames.Last();
-        Assert.Equal(45.0, last.TS, 9);
-        Assert.Equal("kolide 4/4 kavanoz", last.SceneText);
+        await TestPage.WaitFor(() => page.Frames.Any(f => f.TS > 5.5), timeoutS: 10.0); // istenen 5 s'yi geçti
+        Assert.False(page.Complete.Task.IsCompleted);
+        await page.Hub.InvokeAsync("StopSimulation");
     }
 
     [Fact]
@@ -101,12 +102,12 @@ public class LiveRunTests(WebApplicationFactory<Program> factory) : IClassFixtur
         (RunInfo info, _) = await page.Started.Task.WaitAsync(TimeSpan.FromSeconds(10));
         Assert.Equal(RobotArmParameters.ManualDoorRunS, info.RunDurationS); // zile elle: en az 60 s
 
-        // Kol başlangıca yaklaşıp bekleme yerine geçsin (yaklaşma 2 s; 10× hızla 0,2 s); zile basılmadan kapı açılmaz.
-        await TestPage.WaitFor(() => page.Frames.Any(f => f.TS >= 4.0));
+        // Kol başlangıca yaklaşıp bekleme yerine geçsin (yaklaşma 2 s, gerçek zamanda); zile basılmadan kapı açılmaz.
+        await TestPage.WaitFor(() => page.Frames.Any(f => f.TS >= 2.5), timeoutS: 6.0);
         Assert.All(page.Frames, f => Assert.True(Door(f).YawRad < 1e-6));
 
         Assert.Empty(await page.Hub.InvokeAsync<List<string>>("PressBell"));
-        await TestPage.WaitFor(() => page.Frames.Any(f => Door(f).YawRad > 1.4), timeoutS: 5.0); // ≈ 90° açılır
+        await TestPage.WaitFor(() => page.Frames.Any(f => Door(f).YawRad > 1.4), timeoutS: 20.0); // ≈ 90° açılır
         Assert.Contains(page.Frames, f => f.SceneObjects.Single(o => o.Id == "bell").StateText == "yanıyor");
         Assert.False(page.Error.Task.IsCompleted);
         await page.Hub.InvokeAsync("StopSimulation");

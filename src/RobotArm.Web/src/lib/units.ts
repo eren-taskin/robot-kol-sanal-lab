@@ -19,7 +19,6 @@ export const KG: Unit = { label: 'kg', scale: 1, digits: 3 }
 export const NM: Unit = { label: 'N·m', scale: 1, digits: 3 }
 export const MPS2: Unit = { label: 'm/s²', scale: 1, digits: 2 }
 export const HZ: Unit = { label: 'Hz', scale: 1, digits: 3 }
-export const SPEED: Unit = { label: '×', scale: 1, digits: 2 }
 export const NONE: Unit = { label: '', scale: 1, digits: 3 }
 /** Tamsayı alanları (sayım, tohum). */
 export const COUNT: Unit = { label: '', scale: 1, digits: 0 }

@@ -15,7 +15,7 @@ Uygulama katmanı: ASP.NET Core sunucusu, port 5063. Sayfa (RobotArm.Web) ile si
 | `Controllers/SimulationController.cs` | `GET /api/simulation/defaults`, `POST /api/simulation/run` (geçersizse 400 + mesaj listesi) |
 | `Controllers/DocsController.cs` | `GET /api/simulation/experiment-sheet`: föyü `RobotArm_Deney_Foyu.pdf` adıyla indirtir; yoksa 404 + mesaj. Yol ve ad `appsettings.json` → `ExperimentSheet` |
 | `Hubs/SimulationHub.cs` | `/hubs/simulation`: sözleşme 4'teki mesajlar; her girişi kendisi denetler (WEB.S.8) |
-| `Hubs/RunSession.cs` | Bir sekmenin canlı koşusu ve koşu döngüsü: duvar saatine göre yığınlar, duraklama, hız, durdurma |
+| `Hubs/RunSession.cs` | Bir sekmenin canlı koşusu ve koşu döngüsü: duvar saatine göre yığınlar, duraklama, durdurma (hep gerçek zaman, 1×) |
 | `Hubs/Pace.cs` | Tempo: n. karenin vadesi ve yığın boyu |
 | `Hubs/RunRegistry.cs` | Çalışan koşular, bağlantı başına bir tane |
 | `Hubs/FrameChecks.cs` | Karede NaN/∞ arar; sunucu günlüğüne uyarı yazar |
@@ -24,8 +24,9 @@ Uygulama katmanı: ASP.NET Core sunucusu, port 5063. Sayfa (RobotArm.Web) ile si
 
 1. `StartSimulation` parametreleri denetler, motoru fabrikadan kurar, varsa eski koşuyu durdurup **bitmesini bekler**
    (eski koşunun yoldaki bir yığını yenisininkilere karışmasın), yeni koşuyu kendi görevinde başlatır ve hemen döner.
-2. Döngü bir yığını (10 ms ve 1× için 7 kare), **son karesinin vadesi gelince** motordan çeker ve gönderir. Vade
-   başlangıçtan hesaplanır: n. kare `n · outputIntervalS / speedFactor` saniyede, duraklamalar sayılmadan. Geç biten
+2. Döngü bir yığını (10 ms için 7 kare), **son karesinin vadesi gelince** motordan çeker ve gönderir. Vade
+   başlangıçtan hesaplanır: n. kare `n · outputIntervalS` saniyede (hep gerçek zaman; oynatma hızı hocanın isteğiyle kaldırıldı), duraklamalar
+   sayılmadan. Geç biten
    bir bekleme sonrakinde emilir; hata birikmez. Sayfa hiçbir kareyi zamanından önce görmez, canlı girişler bir sonraki
    yığında görünür.
 3. Duraklatınca etkin saat durur; `PauseSimulation` yoldaki yığının bitmesini bekler, döndükten sonra yığın gelmez.

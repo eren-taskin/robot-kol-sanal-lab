@@ -145,7 +145,8 @@ public sealed partial class RobotArmEngine
             Warning(_session.Collision),
             r.StatusText,
             r.BlockText,
-            Links(links));
+            Links(links),
+            StackInfoNow());
     }
 
     // Uzuv çerçevelerinin sayıları bu kadar ondalığa yuvarlanır (1e-12 m = 1 pm; matriste 1e-12). Çizime etkisi yoktur;

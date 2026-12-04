@@ -30,7 +30,6 @@ Varsayılan koşu ekip kararıdır: kapalı çevrim, PS-STSMC (bulanık açık),
 | `sampleTimeS` | sayı | 0.002 | (0; 0.05]; kapalı çevrimde `stepS`'nin tam katı |
 | `outputIntervalS` | sayı | 0.01 | (0; 0.1]; iki kare arası. Kapalı çevrimde `sampleTimeS`'nin, açık çevrimde `stepS`'nin (Dormand–Prince'te 0.005'in) tam katı |
 | `durationS` | sayı | 5 | (0; 600]; en çok 60 000 kare |
-| `speedFactor` | sayı | 1 | (0; 100]; oynatma hızı. Motoru değil hub temposunu etkiler, toplu koşuda kullanılmaz |
 | `environment` | EnvironmentType | 0 | 0 Dünya, 1 Ay, 2 Mars, 3 yüksek g, 4 yörünge, 5 özel |
 | `customGravityMps2` | sayı | 9.81 | [0; 100]; yalnız `environment` = 5 iken |
 | `payloadKg` | sayı | 0 | [0; 0.5]; takım noktasındaki gerçek yük (görevin taşıdığı nesne hariç) |
@@ -159,6 +158,9 @@ Kazançlar: tam 4 sonlu ve negatif olmayan sayı. PS-STSMC zaman sabitleri > 0.
 | `statusText` | metin | durum etiketi |
 | `sceneText` | metin | sahnenin durumu sözle, WinForms okuma şeridindeki nesne kutusu (ör. "masada, B alanında", "kolide 3/4 kavanoz", "top Basket!", "blok kutuda!", "kulede 3/3 blok", "kapı 89° açık · müşteri 1/2 içeride"); görevin sonucu buradan okunur. Nesnesi olmayan görevde "blok yok". **4 Aralık'ta eklendi** |
 | `linkFrames` | LinkFrame[5] | uzuv çerçeveleri, çekirdeğin `LinkFrames.Compute` sırasıyla: [0] taban dönüşü (uzuv 1), [1] omuz (uzuv 2), [2] dirsek (uzuv 3), [3] bilek (uzuv 4; tutucu ve parmaklar buna bağlıdır), [4] takım noktası (bilekle aynı yön). WinForms'un 3B gövdesi (`ArmModel3D.SetPose`) parçaları bunlara oturtur. `linkFrames[k].originM` = `jointPosM[k]`; `linkFrames[4].originM` = `toolPosM` (1e-9 m içinde). **4 Aralık'ta eklendi** |
+| `stackInfo` | StackInfo \| null | yığma görevinde (9) kulenin bilgisi, başka görevde null. **4 Aralık'ta eklendi** (aşağıda) |
+
+**StackInfo** (4 Aralık): `stacked` (kuleye sağlam oturan blok sayısı), `toppledBlock` (ilk devrilen bloğun sırası, 1'den; yoksa null), `offsetsM` (sayı[], m: kuledeki her bloğun, ikinciden başlayarak alttan üste, alttakine göre yatay kayıklığı), `yawDiffsRad` (sayı[], rad: aynı blokların alttakine göre yaw farkı, küpün 90° bakışımıyla [−π/4; π/4]), `maxOffsetM` (en büyük kayıklık, m; kulede iki blok yoksa null). Yığmada oturtma yoktur (WinForms'tan bilinçli fark): blok kavrandığı andaki göreli konumunu ve yönünü korur, bırakıldığı yerde x, y ve yaw'ı aynı kalarak dikey iner; kütle merkezi alttaki bloğun üst yüzünün dışındaysa devrilip masaya düşer. `sceneText` en büyük kayıklığı da yazar: "kulede 3/3 blok, en büyük kayıklık 2,4 mm", "kule devrildi (2. blok)".
 
 **SceneObject:** `id` (koşu boyunca değişmez, karede tektir), `type`, `posM` (geometrik merkez), `yawRad` (düşey eksen etrafında; kapıda kapı açısı), `pitchRad` (yatayın altına eğim), `sizeM` (dönmemiş boyutlar), `carried` (tutucuda mı), `stateText` (ör. "masada, B alanında"; yoksa ""), `pointsM` (yalnız yol, file ve kalem izi; diğerlerinde null), **`rotation`, `dimsM`** (4 Aralık'ta eklendi, aşağıda).
 Türler: 0 blok, 1 hedef alanı, 2 kutu, 3 engel, 4 kavanoz, 5 bant, 6 koli, 7 kalem, 8 top, 9 pota, 10 file, 11 kapı, 12 müşteri, 13 yol, **14 kaide, 15 zil, 16 kalem izi** (14–16, 4 Aralık'ta eklendi), **17 masa, 18 kâğıt, 19 hedef, 20 süs** (17–20, 4 Aralık'ta eklendi; 17, 18 ve 20 yalnız `RunInfo.staticObjects`'te gelir, karelerde hiç gelmez; 19 hedef referans hareketlerde her karede gelir, aşağıda).
@@ -175,7 +177,7 @@ Görevlerin nesneleri (`id`: tür; sabit olanlar koşu boyunca aynı sayılarla 
 | basket | `ball`: 8 (atışa dek `carried`; `stateText` "tutucuda", "havada", "Basket!", "Kaçtı", ardından " · çembere çarptı" gibi notlar); `hoop`: 9 (çemberin halkası, merkezi çemberin ortası); `net`: 10 (`pointsM` uç uca nokta çiftleri); `hoopBoard`, `hoopPole`: 3 |
 | kutuya bırakma | `spotA`: 1; `box`: 2 (ağzı açık kutu, kaidenin üstünde); `pedestal`: 14 (kaide 0 ise yok); `block1`: 0 (bırakılınca düşer, kutuda eksenlere hizalı) |
 | engel | `spotA`, `spotB`: 1; `obstacle`: 3 (`stateText` "kaçınma açık"/"kaçınma kapalı"); `block1`: 0 |
-| yığma | `spot1`, `spot2`, `spot3`, `spotK` (kule): 1; `block1`…`block3`: 0 (`stateText` "masada", "tutucuda", "kulede", "devrildi") |
+| yığma | `spot1`, `spot2`, `spot3`, `spotK` (kule): 1; `block1`…`block3`: 0 (`stateText` "masada", "tutucuda", "kulede", "devrildi"; `rotation` bloğun gerçek yönü: tutucudayken R_takım·R_göreli, kavrama anındaki göreli yön korunur; `yawRad` = atan2(R₁₀, R₀₀), `pitchRad` = asin(−R₂₀)) |
 | reçel | `belt`: 5 (bant −y yönünde akar); `filler`: 3 (dolum makinesi); `crate`: 6 (`yawRad` kolinin açısı, `stateText` "kolide 2/4 kavanoz"); `jar1`…`jar4`: 4 (makineden çıkınca; tutucudaysa kapağından asılı, takımla eğilir; `stateText` "bantta", "tutucuda", "kolide", "bantta (kaçtı)", "banttan düştü") |
 | kapı | `door`: 11 (`yawRad` kapının açısı θ, 0 kapalı; `posM` kanadın ortası; `sizeM` [genişlik, kalınlık, yükseklik]); `bell`: 15 (`stateText` "yanıyor"/"sönük"); `customer1`…: 12 (`yawRad` yüzünün baktığı yön, `stateText` "kapıda bekliyor", "kapıdan geçiyor", "içeride", "oturdu"); `doorPath`: 13 (tutamağın 0–90° yayı); `wallLeft`, `wallRight`, `wallTop`, `diningTable`, `chair1`…`chair5`: 3 |
 
@@ -264,6 +266,8 @@ Okunamayan gövde (bozuk JSON, yanlış tür, `null`) de 400 + `string[]` döner
 
 ## 4. Hub mesajları: `/hubs/simulation`
 
+**Oynatma hızı yoktur** (hocanın isteğiyle kaldırıldı, 4 Aralık): canlı koşu her zaman gerçek zamanda (1×) yürür; n. kare koşunun başından `n · outputIntervalS` saniye sonra gider (duraklamalar sayılmaz). Eskiden olan `speedFactor` alanı ve `SetSpeed` mesajı silindi; eski bir parametre dosyasında `speedFactor` varsa bilinmeyen alan olarak yok sayılır (bölüm 1), hata verilmez. Eski bir sayfanın `SetSpeed` çağrısı SignalR hatasıdır (yöntem yok).
+
 Bir bağlantının en çok bir koşusu vardır. Bağlantı kopunca koşu sunucuda durur; yeniden bağlanan sayfa koşuyu yeniden başlatır.
 
 ### 4.1 Sayfadan sunucuya
@@ -276,7 +280,6 @@ Bir bağlantının en çok bir koşusu vardır. Bağlantı kopunca koşu sunucud
 | `StopSimulation()` | Durdur | Koşu biter; ardından hiçbir mesaj (SimulationComplete dahil) gelmez | – | Koşu yoksa etkisiz |
 | `SetReference(taskKind: TaskKind, reference: ReferenceSettings)` | Koşu sırasında | `taskKind` 0, 1 ya da 2. Sonraki kareden önce uygulanır; hareket o andaki referanstan hemen başlar, `startTimeS` kullanılmaz. Sonraki karede `target` nesnesi (19) yeni hedeftedir | `string[]` | Liste dolu döner, koşu aynen sürer. Açık çevrimde ve plan görevinde (`taskKind` ≥ 3 ile başlayan koşu) reddedilir |
 | `SetPayload(payloadKg: sayı)` | Koşu sırasında | Gerçek yük (taşınan nesne hariç) sonraki kareden önce değişir; tahmini yük değişmez. Taşımada blokla toplamı 0.5 kg'ı aşamaz | `string[]` | Liste dolu döner, koşu aynen sürer |
-| `SetSpeed(speedFactor: sayı)` | Koşu sırasında | Oynatma hızı sonraki yığından itibaren değişir; motorun hesabı değişmez | `string[]` | Liste dolu döner, koşu aynen sürer |
 | `PressBell()` (**4 Aralık**) | Kapı görevinde, koşu sırasında | Müşteri kapının ziline basar (WinForms'taki "Zile bas", `LabSession.PressDoorButton`): basış sonraki kareden önce oturuma iletilir, motor onu bir sonraki adımında işler. Kol beklerken sayılır ve yeni bir aç-tut-kapat döngüsü başlatır; kol bir döngüdeyken ya da süre dolmuşken sayılmaz (WinForms'taki gibi). Kabul edilen basış karede `bell.stateText`'i "yanıyor" yapar. `autoPressS` < 0 iken kapıyı açmanın tek yolu budur | `string[]`: boş liste "iletildi" | Kapı görevi değilse (ya da açık çevrimse) `SimulationError("taskKind: zile yalnız kapı görevinde (11) basılır; koşu sürüyor.")` gönderilir, aynı mesaj listede de döner; **koşu sürer**. Koşu yoksa `["Çalışan bir koşu yok."]` |
 
 `StartSimulation` plan görevinde koşunun süresini en az ⌈tur⌉ + 1 s yapar (bölüm 2.2); denetimi bu uzatılmış süreyi de kapsar.
@@ -287,7 +290,7 @@ Canlı girişlerde boş liste "kabul edildi" demektir; koşu yoksa `["Çalışan
 
 | Mesaj | Ne zaman |
 |---|---|
-| `FrameBatch(frames: Frame[])` | Duvar saatiyle yaklaşık her 66 ms'de bir, saniyede yaklaşık 15 mesaj. Yığın boyu = max(1, yuvarla(66 ms · speedFactor / outputIntervalS)); 10 ms ve 1× için 7 kare. Hiçbir kare atlanmaz; son yığın kısa olabilir |
+| `FrameBatch(frames: Frame[])` | Duvar saatiyle yaklaşık her 66 ms'de bir, saniyede yaklaşık 15 mesaj. Yığın boyu = max(1, yuvarla(66 ms / outputIntervalS)); 10 ms için 7 kare. Hiçbir kare atlanmaz; son yığın kısa olabilir |
 | `SimulationComplete()` | Süre doldu ve son yığın gönderildi |
 | `SimulationError(message: metin)` | (a) `StartSimulation` reddedildi; (b) koşu erken durdu (eklem sınırı, zemin, sayısal patlama): son yığından sonra, `message` = `stopReason`; (c) motorda istisna. (b) ve (c)'de koşu bitmiştir, `SimulationComplete` gelmez. (d) (**4 Aralık**) `PressBell` kapı görevi dışında çağrıldı: koşu **sürer**; mesaj `PressBell` çağrısının dönüşünden önce gelir, sayfa bunu çağrı sürerken gelen mesajdan ayırır |
 | `RunStarted(info: RunInfo)` (**4 Aralık**) | `StartSimulation` kabul edilince, ilk `FrameBatch`'ten önce, koşu başına bir kez: gerçek süre, plan süresi, sabit sahne, kolun ölçüleri (bölüm 2.6). Durdurulan koşu göndermeyebilir |
@@ -298,7 +301,7 @@ Canlı girişlerde boş liste "kabul edildi" demektir; koşu yoksa `["Çalışan
 
 - `Run` bir iteratördür; kare istenmeden hesap yapmaz. Motorda saat, `Task.Delay`, `Thread.Sleep`, sayfa ve ağ yoktur.
 - Canlı girişler kuyruğa girer, `Run` onları iki kare arasında uygular; modele tek iş parçacığı dokunur.
-- `SetSpeed` motora gitmez; tempo hub'ın işidir.
+- Tempo hub'ın işidir; koşu hep gerçek zamanda (1×) yürür.
 - `PressBell()` (4 Aralık) zili kuyruğa koyar; `Info` (RunInfo) motor kurulunca hazırdır. Canlı koşunun süre kuralı motorda değil, parametrelerdedir: `RobotArmParameters.PlanDurationS()`, `LiveRunDurationS()`, `ForLiveRun()`, `LiveRunProblems()`; hub ve `plan` ucu bunları kullanır, motor kendisine verilen `durationS` ile koşar.
 - Bir motor bir kez koşulur. Geçersiz parametreyle kurulursa `ArgumentException` atar.
 - İlk kare t = 0, sonrakiler `outputIntervalS` aralıkla; son kare sürenin dolduğu ya da koşunun durduğu andır.

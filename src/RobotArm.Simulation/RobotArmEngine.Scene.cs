@@ -99,7 +99,7 @@ public sealed partial class RobotArmEngine
                 AddBlock(list, r, carried, q);
                 break;
             case CoreTaskKind.Stack:
-                AddStack(list, q);
+                AddStack(list);
                 break;
             case CoreTaskKind.JamPacking:
                 AddJars(list, r, q);
@@ -235,26 +235,34 @@ public sealed partial class RobotArmEngine
             r.BlockText, null, Turn(yaw, pitch)));
     }
 
-    // Kule görevinin üç bloğu (StackState): tutucuda, kulede, masada ya da devrilmiş.
-    private void AddStack(List<SceneObject> list, double[] q)
+    // Kule görevinin üç bloğu (StackState): tutucuda, kulede, masada ya da devrilmiş. Yön StackState'in gerçek yönüdür:
+    // tutucudaki blok kavrama anındaki göreli yönünü korur (R = R_takım·R_göreli), bırakılan blok yaw'ını korur. yawRad ve
+    // pitchRad bu yönden okunur (yaw = atan2(R10, R00), pitch = asin(−R20)); çizim için rotation esastır.
+    private void AddStack(List<SceneObject> list)
     {
         StackState? stack = _session.Stack;
         if (stack is null) return;
         double size = PickPlacePlan.BlockSizeM;
-        Point3 tower = StackPlan.Tower();
         for (int k = 0; k < stack.Centers.Length; k++)
         {
             Point3 c = stack.Centers[k];
             if (c is null) continue;
-            bool held = k == stack.CarriedBlock;
-            string state = held ? "tutucuda"
-                : stack.ToppledBlock == k + 1 ? "devrildi"
-                : Math.Sqrt((c.X - tower.X) * (c.X - tower.X) + (c.Y - tower.Y) * (c.Y - tower.Y)) <= DroppedBlock.HalfM ? "kulede"
-                : "masada";
-            double yaw = held ? q[0] : 0.0, pitch = held ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0;
-            list.Add(new SceneObject("block" + (k + 1), SceneObjectType.Block, Xyz(c), yaw, pitch, [size, size, size], held, state, null,
-                Turn(yaw, pitch)));
+            double[] r = stack.Rotations[k];
+            double yaw = Math.Atan2(r[3], r[0]), pitch = Math.Asin(Math.Clamp(-r[6], -1.0, 1.0));
+            double[][]? rotation = r[0] == 1.0 && r[4] == 1.0 && r[8] == 1.0 ? null : [[r[0], r[1], r[2]], [r[3], r[4], r[5]], [r[6], r[7], r[8]]];
+            list.Add(new SceneObject("block" + (k + 1), SceneObjectType.Block, Xyz(c), yaw, pitch, [size, size, size],
+                k == stack.CarriedBlock, stack.StateOf(k), null, rotation));
         }
+    }
+
+    /// <summary>Yığma görevinin karedeki bilgisi (kayıklıklar, açı farkları); başka görevde null.</summary>
+    private StackInfo? StackInfoNow()
+    {
+        StackState? stack = _session.Stack;
+        if (stack is null) return null;
+        double max = stack.MaxOffsetM;
+        return new StackInfo(stack.Stacked, stack.ToppledBlock > 0 ? stack.ToppledBlock : null, stack.OffsetsM, stack.YawDiffsRad,
+            double.IsNaN(max) ? null : max);
     }
 
     // Reçel kavanozları: dolum makinesindekiler listede yoktur; tutucudaki kavanoz kapağından, takım ekseni boyunca asılıdır.

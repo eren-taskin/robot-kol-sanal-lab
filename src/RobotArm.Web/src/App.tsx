@@ -190,7 +190,7 @@ export default function App() {
 
         <section className="flex min-h-[520px] min-w-0 flex-col gap-2 lg:min-h-0">
           <LiveInputs key={run?.id ?? 0} running={busy} run={run?.parameters ?? parameters} problems={sim.liveProblems}
-            onReference={sim.setReference} onPayload={sim.setPayload} onSpeed={sim.setSpeed} onBell={sim.pressBell}
+            onReference={sim.setReference} onPayload={sim.setPayload} onBell={sim.pressBell}
             bellLit={bell ? bell.stateText === 'yanıyor' : null} />
           <div className="min-h-0 flex-1">
             <ArmPanel frame={frame} runInfo={runInfo} readFrames={sim.readFrames} receivedCount={sim.receivedCount}

@@ -5,11 +5,9 @@ import { JOINTS } from '../../lib/labels'
 import { NumberInput } from './fields'
 
 // Canlı girişler: koşu sürerken değiştirilebilen tek şeyler (kılavuz 7.7). Her biri aynı adlı hub metodunu çağırır
-// (SetReference, SetPayload, SetSpeed); sunucu girişi denetler, kabul ederse bir sonraki kareden önce uygular.
+// (SetReference, SetPayload, PressBell); sunucu girişi denetler, kabul ederse bir sonraki kareden önce uygular. Oynatma
+// hızı yoktur: koşu hep gerçek zamanda (1×) yürür (hocanın isteği).
 // Reddederse döndürdüğü liste altta görünür, koşu sürer. Sayfa bir girişin etkisini hesaplamaz.
-
-/** Oynatma hızının seçenekleri. */
-const SPEEDS = [0.25, 0.5, 1, 2, 5, 10]
 
 interface Props {
   running: boolean
@@ -18,7 +16,6 @@ interface Props {
   problems: string[]
   onReference: (taskKind: TaskKind, reference: ReferenceSettings) => Promise<boolean>
   onPayload: (kg: number) => Promise<boolean>
-  onSpeed: (factor: number) => Promise<boolean>
   /** Kapı görevinde zile basar (PressBell). */
   onBell: () => Promise<boolean>
   /**
@@ -37,13 +34,12 @@ const SEND = 'rounded-md bg-violet-500/25 px-2 py-0.5 text-[11px] font-semibold 
  * Girişlerin kendi taslağı vardır; koşu her başladığında App bu bileşeni yeni `key` ile kurar, taslak koşunun
  * ayarlarından başlar. Hedef yalnız kapalı çevrimde ve referans görevlerinde (0–2) gönderilebilir (sözleşme 4.1).
  */
-export function LiveInputs({ running, run, problems, onReference, onPayload, onSpeed, onBell, bellLit }: Props) {
+export function LiveInputs({ running, run, problems, onReference, onPayload, onBell, bellLit }: Props) {
   const referenceTask = run.loopMode === 1 && run.taskKind <= 2
   const doorTask = run.loopMode === 1 && run.taskKind === 11
   const [task, setTask] = useState<TaskKind>(referenceTask ? run.taskKind : 1)
   const [reference, setReference] = useState<ReferenceSettings>(run.reference)
   const [payload, setPayload] = useState(run.payloadKg)
-  const [speed, setSpeed] = useState(run.speedFactor)
   const [sent, setSent] = useState<string | null>(null)
 
   const confirm = (what: string) => (ok: boolean) => setSent(ok ? `${what} gönderildi` : null)
@@ -99,15 +95,6 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onS
             onClick={() => { void onPayload(payload).then(confirm('Yük')) }}>
             Uygula
           </button>
-        </div>
-        <div className="flex items-center gap-1" title="Oynatma hızı: fiziği değil, karelerin gönderilme temposunu değiştirir">
-          <span className="text-slate-400">Hız</span>
-          {SPEEDS.map(f => (
-            <button key={f} type="button" disabled={!running} className={CHIP(f === speed)}
-              onClick={() => { setSpeed(f); void onSpeed(f).then(confirm(`Hız ${f}×`)) }}>
-              {f}×
-            </button>
-          ))}
         </div>
         {doorTask && (
           <div className="flex items-center gap-1.5">

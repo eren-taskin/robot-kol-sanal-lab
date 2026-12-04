@@ -31,9 +31,6 @@ public static class RobotArmLimits
     /// <summary>Bir koşunun en çok kare sayısı (10 dakika, 10 ms).</summary>
     public const int MaxFrames = 60000;
 
-    /// <summary>Oynatma hızının üst sınırı, kat.</summary>
-    public const double MaxSpeedFactor = 100.0;
-
     /// <summary>Enkoderin tur başına en az sayımı.</summary>
     public const int MinEncoderCountsPerRev = 16;
 
