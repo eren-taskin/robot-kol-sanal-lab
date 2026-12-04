@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import type {
-  ActuatorType, ControllerType, EnvironmentType, InputType, RobotArmParameters, SensorType, SignalShape, SolverType,
+  ActuatorType, ControllerType, EnvironmentType, InputType, PlanInfo, RobotArmParameters, SensorType, SignalShape, SolverType,
   SuperTwistingSettings, TaskKind,
 } from '../../types/robotArm'
 import {
-  ACTUATORS, CONTROLLER_SHORT, CONTROLLERS, ENVIRONMENTS, INPUT_TYPES, JOINTS, PICK_PLACE_DURATION_S, PICK_PLACE_ROUND_S, SENSORS,
-  SIGNAL_SHAPES, SOLVERS, TASK_CATEGORIES,
+  ACTUATORS, CONTROLLER_SHORT, CONTROLLERS, ENVIRONMENTS, INPUT_TYPES, JOINTS, SENSORS, SIGNAL_SHAPES, SOLVERS, TASK_CATEGORIES,
 } from '../../lib/labels'
-import { COUNT, DEG, DEG_S, HZ, KG, MM, MPS2, MS, NM, NONE, S, SPEED, type Unit } from '../../lib/units'
+import { COUNT, DEG, DEG_S, HZ, KG, MM, MPS2, MS, NM, NONE, S, type Unit } from '../../lib/units'
 import { CheckField, NumberField, Section, SelectField, VectorField } from './fields'
+import { Duration, TaskSettingsFields } from './TaskSettingsFields'
 
 /** Ayarlar üzerinde bir değişiklik: kopyanın üstünde çalışır, panel yeni nesneyi yukarı verir. */
 export type Edit = (draft: RobotArmParameters) => void
@@ -18,6 +18,8 @@ interface Props {
   onEdit: (edit: Edit) => void
   /** Koşu sürerken panel kilitlidir; canlı girişler (hedef, yük, hız) ayrı çubuktan gider. */
   locked: boolean
+  /** Görevin bir turu ve koşunun süresi (POST /plan); henüz yoksa null. */
+  plan: PlanInfo | null
 }
 
 const TABS = ['Görev', 'Kontrolcü', 'Çözücü', 'Ortam ve yük', 'Algılayıcı', 'Giriş'] as const
@@ -32,7 +34,7 @@ const GAIN: Unit = { ...NONE, digits: 4 }
  * yoktur. Her alan görüntü biriminde gösterilir (°, mm, ms), düzenlenince SI'ya çevrilip verilir. Kuralları sunucu
  * denetler: bandda görünen sorunlar POST /validate'in cevabıdır.
  */
-export function ParameterPanel({ parameters: p, onEdit, locked }: Props) {
+export function ParameterPanel({ parameters: p, onEdit, locked, plan }: Props) {
   const [tab, setTab] = useState<Tab>('Görev')
   return (
     <div className="flex h-full min-h-0 flex-col">
@@ -49,10 +51,10 @@ export function ParameterPanel({ parameters: p, onEdit, locked }: Props) {
       <fieldset disabled={locked} className="min-h-0 flex-1 overflow-y-auto px-3 py-2 disabled:opacity-60">
         {locked && (
           <p className="mb-2 rounded-md bg-slate-800/70 px-2 py-1 text-xs text-slate-400">
-            Koşu sürerken ayarlar kilitli. Hedef, yük ve oynatma hızı ortadaki “Canlı girişler” çubuğundan değişir.
+            Koşu sürerken ayarlar kilitli. Hedef ve yük ortadaki “Canlı girişler” çubuğundan değişir.
           </p>
         )}
-        {tab === 'Görev' && <TaskTab p={p} onEdit={onEdit} />}
+        {tab === 'Görev' && <TaskTab p={p} onEdit={onEdit} plan={plan} />}
         {tab === 'Kontrolcü' && <ControllerTab p={p} onEdit={onEdit} />}
         {tab === 'Çözücü' && <SolverTab p={p} onEdit={onEdit} />}
         {tab === 'Ortam ve yük' && <EnvironmentTab p={p} onEdit={onEdit} />}
@@ -65,18 +67,18 @@ export function ParameterPanel({ parameters: p, onEdit, locked }: Props) {
 
 interface TabProps { p: RobotArmParameters; onEdit: (edit: Edit) => void }
 
-/** Mod (açık / kapalı çevrim), görev seçimi ve görevin hedefi. */
-function TaskTab({ p, onEdit }: TabProps) {
+/** Mod (açık / kapalı çevrim), görev seçimi ve görevin hedefi ya da ayarları. */
+function TaskTab({ p, onEdit, plan }: TabProps & { plan: PlanInfo | null }) {
   const closed = p.loopMode === 1
   const task = p.taskKind
   const initial = TASK_CATEGORIES.findIndex(cat => cat.tasks.some(t => t.kind === task))
   const [category, setCategory] = useState(Math.max(0, initial))
   const r = p.reference
+  // Görev seçilince süre değiştirilmez: plan görevinde sunucu koşuyu en az ⌈tur⌉ + 1 s'ye uzatır ve süreyi POST /plan
+  // bildirir (sözleşme 2.2); sayfa turu hesaplamaz.
   const pick = (kind: TaskKind) => onEdit(d => {
     d.taskKind = kind
     d.loopMode = 1
-    // A→B taşımanın bir turu 16,8 s'dir; varsayılan 5 s yetmez (sözleşme 2.2). Seçilince süre en az 17 s olur.
-    if (kind === 4 && d.durationS < PICK_PLACE_DURATION_S) d.durationS = PICK_PLACE_DURATION_S
   })
   const cat = TASK_CATEGORIES[category]
   return (
@@ -124,8 +126,7 @@ function TaskTab({ p, onEdit }: TabProps) {
                   }}>
                   <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-slate-100">
                     <span>{t.name}</span>
-                    {selected ? <span style={{ color: cat.color }}>✓</span>
-                      : !t.available && <span className="text-[10px] font-normal text-slate-500">web'de henüz yok</span>}
+                    {selected && <span style={{ color: cat.color }}>✓</span>}
                   </div>
                   <div className="text-xs text-slate-400">{t.text}</div>
                 </button>
@@ -134,7 +135,7 @@ function TaskTab({ p, onEdit }: TabProps) {
           </div>
         </Section>
 
-        <Section title="Hedef">
+        <Section title={task <= 2 ? 'Hedef' : 'Görevin ayarları'}>
           {(task === 0 || task === 1) && (
             <VectorField label="Hedef açılar" unit={DEG} values={r.targetQRad} names={JOINTS}
               onChange={v => onEdit(d => { d.reference.targetQRad = v })} />
@@ -153,29 +154,14 @@ function TaskTab({ p, onEdit }: TabProps) {
                 onChange={v => onEdit(d => { d.reference.motionDurationS = v })} />
             )}
           </>}
-          {task === 4 && <PickPlace p={p} onEdit={onEdit} />}
-          {task === 3 || task >= 5
-            ? <p className="text-xs text-slate-400">Bu görev web sürümünde henüz yok; sunucu reddeder ve nedenini yukarıdaki bantta yazar.</p>
-            : null}
+          {task <= 2 && <Duration p={p} plan={plan} />}
+          {task >= 3 && <TaskSettingsFields p={p} onEdit={onEdit} plan={plan} />}
         </Section>
       </>}
     </>
   )
 }
 
-function PickPlace({ p, onEdit }: TabProps) {
-  const s = p.taskSettings.pickPlace
-  return <>
-    <NumberField label="Blok kütlesi" unit={KG} value={s.blockMassKg} onChange={v => onEdit(d => { d.taskSettings.pickPlace.blockMassKg = v })} />
-    <VectorField label="Bloğun yeri (x, y)" unit={MM} values={s.blockStartXyM} names={['x', 'y']}
-      onChange={v => onEdit(d => { d.taskSettings.pickPlace.blockStartXyM = v })} />
-    <NumberField label="Başlangıca yaklaşma" unit={S} value={s.approachS} onChange={v => onEdit(d => { d.taskSettings.pickPlace.approachS = v })} />
-    <p className={`mt-1 text-xs ${p.durationS < PICK_PLACE_ROUND_S ? 'text-amber-300' : 'text-slate-500'}`}>
-      Bir tur, yaklaşmayla birlikte {PICK_PLACE_ROUND_S.toFixed(1)} s sürer. Koşunun süresi şu an {p.durationS.toFixed(1)} s
-      {p.durationS < PICK_PLACE_ROUND_S ? ': tur bitmeden koşu biter. Süreyi Çözücü sekmesinden uzatın.' : '.'}
-    </p>
-  </>
-}
 
 /** Kontrolcü seçimi ve kazançları. Yalnız seçilen kontrolcünün kazançları gösterilir (sunucu da yalnız onu denetler). */
 function ControllerTab({ p, onEdit }: TabProps) {
@@ -237,10 +223,7 @@ function SolverTab({ p, onEdit }: TabProps) {
         </>}
       <NumberField label="Süre" unit={S} value={p.durationS} onChange={v => onEdit(d => { d.durationS = v })} />
       <NumberField label="Kare aralığı" unit={MS} value={p.outputIntervalS} onChange={v => onEdit(d => { d.outputIntervalS = v })} />
-      <NumberField label="Oynatma hızı" unit={SPEED} value={p.speedFactor} onChange={v => onEdit(d => { d.speedFactor = v })} />
-      <p className="pt-1 text-xs text-slate-500">
-        Oynatma hızı fiziği değiştirmez, karelerin gönderilme temposunu değiştirir; koşu sürerken canlı girişlerden de değişir.
-      </p>
+      <p className="pt-1 text-xs text-slate-500">Koşu gerçek zamanda yürür (1×).</p>
     </Section>
   )
 }

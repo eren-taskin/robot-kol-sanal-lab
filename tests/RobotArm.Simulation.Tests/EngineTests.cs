@@ -26,7 +26,7 @@ public class EngineTests
         Assert.All(f.JointPosM, p => Assert.Equal(3, p.Length));
         Assert.Null(f.EstimatedPayloadKg);
         Assert.Null(f.GainScale);
-        Assert.Empty(f.SceneObjects);
+        Assert.Equal(SceneObjectType.Target, Assert.Single(f.SceneObjects).Type); // referans harekette yalnız hedef
         Assert.Null(f.Collision);
         Assert.False(f.PenDown);
         Assert.NotEqual("", f.TaskPhase);

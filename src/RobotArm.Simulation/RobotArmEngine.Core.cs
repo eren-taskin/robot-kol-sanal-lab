@@ -19,13 +19,11 @@ public sealed partial class RobotArmEngine
     // sınırı aşınca son iki örnek bırakılır. Fiziği etkilemez.
     private const int HistoryLimit = 4096;
 
-    // Taşınan nesnenin, tutucuya göre takım eğiminden farkı: dik tutucuda (eğim π/2) nesne dik durur.
-    private const double UprightToolPitchRad = Math.PI / 2.0;
-
-    // A→B taşımada masadaki hedef alanlarının boyu, m (WinForms 3B sahnesindeki pedin boyu).
-    private const double SpotSizeM = 0.06;
-
     private LabSession _session = null!;
+
+    // Kalemin kâğıda bıraktığı mürekkep (çizim görevi). WinForms formu da aynı ToolTrail'i her ilerlemeden sonra
+    // Append(yeni örnekler, TaskStatus) ile doldurur; uç izi (PathEnabled) web'de sayfanın işidir, kapalıdır.
+    private readonly ToolTrail _trail = new() { PathEnabled = false };
 
     // Koşuyu kurar: oturum, kol, çözücü, kontrolcü, görev, başlangıç durumu (Başlat düğmesinin yaptığı).
     private void BuildRun()
@@ -33,7 +31,17 @@ public sealed partial class RobotArmEngine
         _session = SessionBuilder.Create(_parameters);
         List<string> errors = _session.Reset();
         if (errors.Count > 0) throw new ArgumentException(string.Join(" ", errors), "parameters");
+        _trail.Clear();
+        _trail.Append(_session.History, _session.TaskStatus);
+        BuildStaticScene();
+        Info = new RunInfo(_parameters.DurationS, _parameters.PlanDurationS(), BuildStaticObjects(), Geometry(_session.Parameters),
+            ToolTrail.TrailSpacingS, ToolTrail.MaxTrailPoints, ToolTrail.ShowsPath(_session));
     }
+
+    // Kolun ve tutucunun ölçüleri (WinForms ArmModel3D'nin yedek gövdesi ve parmakları bunları kullanır).
+    private static ArmGeometry Geometry(Model.ArmParameters p) =>
+        new(p.D1M, p.A2xM, p.A2zM, p.L3M, p.L4M, GripperGeometry.FingerX, GripperGeometry.FingerY, GripperGeometry.FingerClosedM,
+            GripperGeometry.FingerOpenM, GripperGeometry.FingertipReachM);
 
     // Süre doldu ya da koşu durdu.
     private bool Finished => !_session.CanContinue;
@@ -41,7 +49,8 @@ public sealed partial class RobotArmEngine
     // Bir kare aralığı ilerletir; model durursa StopReason özelliğini yazar.
     private void AdvanceOneFrame()
     {
-        _session.Advance(_parameters.OutputIntervalS);
+        List<SimulationSample> fresh = _session.Advance(_parameters.OutputIntervalS);
+        _trail.Append(fresh, _session.TaskStatus);
         _session.TrimHistory(HistoryLimit);
         StopReason = _session.IsStopped ? _session.StatusMessage : null;
     }
@@ -83,6 +92,7 @@ public sealed partial class RobotArmEngine
         shown.Task = (CoreTaskKind)(int)taskKind;
         shown.StartTimeS = t;
         shown.MotionDurationS = reference.MotionDurationS;
+        _target = BuildTarget(); // sonraki kare yeni hedefi taşır
     }
 
     // Yeni gerçek yük (taşınan nesne hariç); kontrolcünün tahmini yükü değişmez. Hub önce PayloadProblems ile denetler.
@@ -98,6 +108,7 @@ public sealed partial class RobotArmEngine
     {
         SimulationSample last = _session.History[_session.History.Count - 1];
         LiveReadout r = _session.Readout();
+        Frame3[] links = _session.CurrentLinkFrames(); // WinForms 3B görünümüne verilen çerçeveler (MainForm → ArmView3D.SetPose)
         ITaskStatus? status = _session.TaskStatus;
         double t = last.TimeS;
         bool carried = status is not null && status.CarryingAt(t);
@@ -128,41 +139,36 @@ public sealed partial class RobotArmEngine
             Defined(r.EstimatedPayloadKg),
             Defined(r.GainScale),
             r.Phase,
-            r.GripperOpening,
+            Math.Clamp(r.GripperOpening, 0.0, 1.0), // çekirdekte yuvarlama ≈ −4e-17 olabilir; sözleşme 0–1
             status is not null && status.DrawingAt(t),
             SceneObjects(r, carried, last.Q),
             Warning(_session.Collision),
-            r.StatusText);
+            r.StatusText,
+            r.BlockText,
+            Links(links),
+            StackInfoNow());
     }
 
-    // O anki gerçek yük. A→B taşımada tesisin yükü kavrama anından sonraki ilk kontrolcü örneğinde değişir (ZOH);
-    // karedeki "carried" ile tutarlı olsun diye o andaki değer verilir: temel yük + tutucudaysa blok.
-    private double PayloadNow(SimulationSample last, bool carried)
-    {
-        if (!IsPickPlace) return last.PayloadKg;
-        return _session.Payload.MassKg + (carried ? _session.Closed.BlockMassKg : 0.0);
-    }
+    // Uzuv çerçevelerinin sayıları bu kadar ondalığa yuvarlanır (1e-12 m = 1 pm; matriste 1e-12). Çizime etkisi yoktur;
+    // JSON'da sayı başına ≈ 5 karakter kısalır ve yığın 2 kattan az büyür (docs/web_olcumler.md).
+    private const int LinkDecimals = 12;
 
-    private bool IsPickPlace => _session.ClosedLoop && _session.Closed.Task == CoreTaskKind.PickPlace;
-
-    // A→B taşımanın nesneleri: spotA, spotB, block1. Diğer görevlerde sahne boştur.
-    private SceneObject[] SceneObjects(LiveReadout r, bool carried, double[] q)
+    // Çekirdeğin uzuv çerçeveleri sözleşmenin biçiminde: orijin ve satır satır 3×3 dönme matrisi.
+    private static LinkFrame[] Links(Frame3[] frames)
     {
-        if (!IsPickPlace) return [];
-        Point3[] spots = TaskGeometry.Spots(_session.Closed);
-        var list = new List<SceneObject> { Spot("spotA", spots[0]), Spot("spotB", spots[1]) };
-        if (r.BlockCenter is not null)
+        var result = new LinkFrame[frames.Length];
+        for (int k = 0; k < frames.Length; k++)
         {
-            double size = PickPlacePlan.BlockSizeM;
-            double pitch = carried ? ForwardKinematics.ToolPitch(q) - UprightToolPitchRad : 0.0;
-            list.Add(new SceneObject("block1", SceneObjectType.Block, Xyz(r.BlockCenter), r.BlockYawRad, pitch,
-                [size, size, size], carried, r.BlockText, null));
+            Point3 o = frames[k].Origin;
+            double[] r = frames[k].Rotation;
+            result[k] = new LinkFrame([Short(o.X), Short(o.Y), Short(o.Z)],
+                [[Short(r[0]), Short(r[1]), Short(r[2])], [Short(r[3]), Short(r[4]), Short(r[5])], [Short(r[6]), Short(r[7]), Short(r[8])]]);
         }
-        return list.ToArray();
+        return result;
     }
 
-    private static SceneObject Spot(string id, Point3 c) =>
-        new(id, SceneObjectType.Spot, [c.X, c.Y, 0.0], Math.Atan2(c.Y, c.X), 0.0, [SpotSizeM, SpotSizeM, 0.0], false, "", null);
+    // + 0.0: −0 yuvarlanınca JSON'da "-0" yazılmasın.
+    private static double Short(double value) => Math.Round(value, LinkDecimals) + 0.0;
 
     private static CollisionWarning? Warning(CollisionHit? hit) =>
         hit is null ? null : new CollisionWarning(hit.Describe(), hit.At is null ? [0.0, 0.0, 0.0] : Xyz(hit.At));

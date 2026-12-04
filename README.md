@@ -8,7 +8,7 @@ KON 445E dersi projesi: dört eklemli robot kol (OpenMANIPULATOR-X tipi) için s
 
 | Klasör | İçerik |
 |---|---|
-| `src/` | Web sürümü: `RobotArm.Simulation` (kütüphane), `RobotArm.Api` (sunucu), `RobotArm.Web` (sayfa). Motor şu an **sahte**; bkz. [ilerleme](docs/web_ilerleme.md). |
+| `src/` | Web sürümü: `RobotArm.Simulation` (kütüphane), `RobotArm.Api` (sunucu), `RobotArm.Web` (sayfa). Motor gerçek çekirdekle çalışır, on iki görevin hepsi var; bkz. [ilerleme](docs/web_ilerleme.md). |
 | `tests/` | xUnit testleri. |
 | `legacy/updated-interface/` | Son WinForms sürümü. Web çekirdeğinin kaynağı ve eşitlik testinin referansı; **değiştirilmez**. |
 | `legacy/reference/` | WinForms testlerinin okuduğu `test_vectors.json` kopyası (proje dosyası bu yolu bekler). |

@@ -31,25 +31,29 @@ public class ParametersTests
         Assert.Equal(5.0, p.DurationS);
     }
 
+    // 4 Aralık'tan beri on iki görevin hepsi web sürümünde: varsayılan ayarlarıyla her biri geçerlidir.
     [Theory]
-    [InlineData(TaskKind.JointStep, true)]
-    [InlineData(TaskKind.JointQuintic, true)]
-    [InlineData(TaskKind.Cartesian, true)]
-    [InlineData(TaskKind.Circle, false)]
-    [InlineData(TaskKind.PickPlace, true)]
-    [InlineData(TaskKind.Drawing, false)]
-    [InlineData(TaskKind.Basketball, false)]
-    [InlineData(TaskKind.BoxDrop, false)]
-    [InlineData(TaskKind.Obstacle, false)]
-    [InlineData(TaskKind.Stack, false)]
-    [InlineData(TaskKind.JamPacking, false)]
-    [InlineData(TaskKind.Door, false)]
-    public void TasksNotYetInTheWebVersionAreRefused(TaskKind kind, bool available)
+    [InlineData(TaskKind.JointStep)]
+    [InlineData(TaskKind.JointQuintic)]
+    [InlineData(TaskKind.Cartesian)]
+    [InlineData(TaskKind.Circle)]
+    [InlineData(TaskKind.PickPlace)]
+    [InlineData(TaskKind.Drawing)]
+    [InlineData(TaskKind.Basketball)]
+    [InlineData(TaskKind.BoxDrop)]
+    [InlineData(TaskKind.Obstacle)]
+    [InlineData(TaskKind.Stack)]
+    [InlineData(TaskKind.JamPacking)]
+    [InlineData(TaskKind.Door)]
+    public void EveryTaskIsAvailableWithItsDefaults(TaskKind kind)
     {
-        var problems = (Closed with { TaskKind = kind }).Problems();
-        if (available) Assert.Empty(problems);
-        else Assert.Contains("bu görev web sürümünde henüz yok", Assert.Single(problems));
+        Assert.True(TaskSettings.IsAvailable(kind));
+        Assert.Empty((Closed with { TaskKind = kind }).Problems());
     }
+
+    [Fact]
+    public void UnknownTaskIsRefused() =>
+        Assert.Contains("taskKind: bilinmeyen değer", Assert.Single((Closed with { TaskKind = (TaskKind)12 }).Problems()));
 
     [Fact]
     public void LivePayloadCountsTheCarriedBlock()
@@ -86,7 +90,6 @@ public class ParametersTests
         { "outputIntervalS", Closed with { DurationS = 600, OutputIntervalS = 0.002 } },
         { "durationS", Closed with { DurationS = 601 } },
         { "durationS", Closed with { DurationS = 0.004 } },
-        { "speedFactor", Closed with { SpeedFactor = 0 } },
         { "environment", Closed with { Environment = (EnvironmentType)9 } },
         { "customGravityMps2", Closed with { Environment = EnvironmentType.Custom, CustomGravityMps2 = 101 } },
         { "payloadKg", Closed with { PayloadKg = 0.51 } },

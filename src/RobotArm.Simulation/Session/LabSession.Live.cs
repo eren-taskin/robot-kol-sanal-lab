@@ -55,7 +55,8 @@ public partial class LabSession
         DropBox box = loop != null ? TaskGeometry.DropBox(Closed) : null;
         Dropped = box == null ? null : new DroppedBlock(box, simulator.Environment.GravityMps2);
         dropCarrying = false;
-        Stack = loop != null && Closed.Task == TaskKind.Stack ? new StackState(StackPlan.Create(), Closed.PlanApproachS, simulator.Parameters) : null;
+        Stack = loop != null && Closed.Task == TaskKind.Stack ? new StackState(StackPlan.Create(), Closed.PlanApproachS, simulator.Parameters,
+            simulator.Environment.GravityMps2) : null;   // web: devrilen blok yerçekimiyle düşer (StackState)
         StartJam();
         StartCollisions();
         UpdateBall(History);

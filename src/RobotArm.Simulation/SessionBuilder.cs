@@ -1,9 +1,11 @@
 #nullable enable
+using System.Collections.Generic;
 using RobotArm.Simulation.Controllers;
 using RobotArm.Simulation.Kinematics;
 using RobotArm.Simulation.Model;
 using RobotArm.Simulation.Session;
 using RobotArm.Simulation.Simulation;
+using RobotArm.Simulation.Tasks;
 using CoreTaskKind = RobotArm.Simulation.Session.TaskKind;
 
 namespace RobotArm.Simulation;
@@ -79,18 +81,85 @@ internal static class SessionBuilder
             c.StartTimeS = r.StartTimeS;
             c.MotionDurationS = r.MotionDurationS;
         }
-        PickPlaceSettings? pick = p.TaskSettings?.PickPlace;
-        if (p.TaskKind == Contract.TaskKind.PickPlace && pick != null)
-        {
-            c.BlockMassKg = pick.BlockMassKg;
-            if (pick.BlockStartXyM != null && pick.BlockStartXyM.Length == 2)
-            {
-                c.BlockStartXM = pick.BlockStartXyM[0];
-                c.BlockStartYM = pick.BlockStartXyM[1];
-            }
-            c.PlanApproachS = pick.ApproachS;
-        }
+        if (p.TaskSettings != null) Task(p.TaskKind, p.TaskSettings, c);
         return c;
+    }
+
+    // Seçilen plan görevinin ayarları, formun görev sayfalarının (TaskPanel, CirclePickPanel, ScenarioPanel) yazdığı
+    // alanlara. Eski oturumda bazı alanlar görevler arasında ortaktır: taşınan bloğun ve reçel kavanozunun kütlesi
+    // BlockMassKg, başlangıca yaklaşma PlanApproachS, çemberin eğimi ve dirsek dalı Kartezyen hedefinkiyle aynı alan.
+    // Sözleşmede her görevin kendi kaydı vardır; yalnız seçilen görevinki yazılır, öbürleri eski varsayılanında kalır.
+    private static void Task(Contract.TaskKind kind, TaskSettings t, ClosedLoopSettings c)
+    {
+        switch (kind)
+        {
+            case Contract.TaskKind.Circle when t.Circle != null:
+                CircleSettings circle = t.Circle;
+                if (circle.CenterM != null && circle.CenterM.Length == 3)
+                    c.CircleCenter = new Point3(circle.CenterM[0], circle.CenterM[1], circle.CenterM[2]);
+                c.CircleRadiusM = circle.RadiusM;
+                c.CirclePlane = (CirclePlane)(int)circle.Plane;
+                c.CirclePeriodS = circle.PeriodS;
+                c.CircleApproachS = circle.ApproachS;
+                c.CircleRampS = circle.RampS;
+                c.PitchRad = circle.PitchRad;
+                c.ElbowUp = circle.ElbowUp;
+                break;
+            case Contract.TaskKind.PickPlace when t.PickPlace != null:
+                c.BlockMassKg = t.PickPlace.BlockMassKg;
+                BlockStart(t.PickPlace.BlockStartXyM, c);
+                c.PlanApproachS = t.PickPlace.ApproachS;
+                break;
+            case Contract.TaskKind.Drawing when t.Drawing != null:
+                DrawingSettings d = t.Drawing;
+                c.DrawingShape = (DrawingShape)(int)d.Shape;
+                c.DrawingText = d.Text;
+                c.Sketch = new List<double[]>();
+                if (d.SketchXyM != null)
+                    foreach (double[] line in d.SketchXyM)
+                        if (line != null) c.Sketch.Add(Copy(line));
+                c.PlanApproachS = d.ApproachS;
+                break;
+            case Contract.TaskKind.Basketball when t.Basketball != null:
+                c.HoopDistanceM = t.Basketball.HoopDistanceM;
+                c.HoopHeightM = t.Basketball.HoopHeightM;
+                c.BallMassKg = t.Basketball.BallMassKg;
+                c.PlanApproachS = t.Basketball.ApproachS;
+                break;
+            case Contract.TaskKind.BoxDrop when t.BoxDrop != null:
+                c.BlockMassKg = t.BoxDrop.BlockMassKg;
+                BlockStart(t.BoxDrop.BlockStartXyM, c);
+                c.BoxPedestalM = t.BoxDrop.PedestalM;
+                c.PlanApproachS = t.BoxDrop.ApproachS;
+                break;
+            case Contract.TaskKind.Obstacle when t.Obstacle != null:
+                c.BlockMassKg = t.Obstacle.BlockMassKg;
+                c.ObstacleHeightM = t.Obstacle.HeightM;
+                c.AvoidObstacle = t.Obstacle.Avoid;
+                c.PlanApproachS = t.Obstacle.ApproachS;
+                break;
+            case Contract.TaskKind.Stack when t.Stack != null:
+                c.BlockMassKg = t.Stack.BlockMassKg;
+                c.PlanApproachS = t.Stack.ApproachS;
+                break;
+            case Contract.TaskKind.JamPacking when t.JamPacking != null:
+                c.BlockMassKg = t.JamPacking.JarMassKg;
+                c.BeltSpeedMps = t.JamPacking.BeltSpeedMps;
+                c.PlanApproachS = t.JamPacking.ApproachS;
+                break;
+            case Contract.TaskKind.Door when t.Door != null:
+                c.DoorAutoPressS = t.Door.AutoPressS;
+                c.DoorCustomers = t.Door.CustomerCount;
+                c.PlanApproachS = t.Door.ApproachS;
+                break;
+        }
+    }
+
+    private static void BlockStart(double[] xy, ClosedLoopSettings c)
+    {
+        if (xy == null || xy.Length != 2) return;
+        c.BlockStartXM = xy[0];
+        c.BlockStartYM = xy[1];
     }
 
     private static void Gains(RobotArmParameters p, ClosedLoopSettings c)

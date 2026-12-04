@@ -43,6 +43,16 @@ public sealed partial class RobotArmEngine
     /// <summary>Canlı giriş: gerçek yük, kg. Çağıran önce PayloadProblems ile denetler; sonraki kareden önce uygulanır.</summary>
     public void SetPayload(double payloadKg) => _commands.Enqueue(() => ApplyPayload(payloadKg));
 
+    /// <summary>
+    /// Canlı giriş: kapının ziline basılır (WinForms'taki "Zile bas" düğmesi, LabSession.PressDoorButton). Sonraki kareden
+    /// önce oturuma iletilir; çekirdek zili bir sonraki çözücü adımında işler. Kapı görevi değilse, kol bir aç-tut-kapat
+    /// döngüsündeyken ya da koşu bitmişse çekirdek basışı saymaz (WinForms'taki gibi). Görevi çağıran denetler.
+    /// </summary>
+    public void PressBell() => _commands.Enqueue(() => _session.PressDoorButton());
+
+    /// <summary>Koşunun başında bilinenler: süre, plan süresi, sabit sahne, kolun ölçüleri, uç izinin ayarı.</summary>
+    public RunInfo Info { get; private set; } = null!;
+
     /// <summary>Bütün koşu, kare kare. Kare istenmeden hiçbir şey hesaplanmaz; ilk kare t = 0 anıdır.</summary>
     public IEnumerable<Frame> Run(CancellationToken cancel = default)
     {

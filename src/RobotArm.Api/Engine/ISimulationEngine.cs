@@ -20,6 +20,12 @@ public interface ISimulationEngine
 
     /// <summary>Canlı gerçek yük, kg; denetlenmiş olarak gelir, sonraki kareden önce uygulanır.</summary>
     void SetPayload(double payloadKg);
+
+    /// <summary>Canlı giriş: kapının ziline basılır; görevi çağıran (hub) denetler, sonraki kareden önce uygulanır.</summary>
+    void PressBell();
+
+    /// <summary>Koşunun başında bilinenler (süre, plan süresi, sabit sahne, kolun ölçüleri); kurulunca hazırdır.</summary>
+    RunInfo Info { get; }
 }
 
 /// <summary>Her koşu için yeni bir motor kurar. DI'da tekil (singleton) olarak kayıtlıdır.</summary>
@@ -47,5 +53,9 @@ public sealed class RobotArmEngineFactory : ISimulationEngineFactory
         public void SetReference(TaskKind taskKind, ReferenceSettings reference) => engine.SetReference(taskKind, reference);
 
         public void SetPayload(double payloadKg) => engine.SetPayload(payloadKg);
+
+        public void PressBell() => engine.PressBell();
+
+        public RunInfo Info => engine.Info;
     }
 }

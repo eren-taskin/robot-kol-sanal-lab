@@ -25,6 +25,21 @@ public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<W
         Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
     }
 
+    // Oynatma hızı kaldırıldı: varsayılanlarda yok; eski bir parametre dosyasındaki speedFactor yok sayılır, hata vermez.
+    [Fact]
+    public async Task OldFileWithSpeedFactorIsAcceptedAndTheFieldIgnored()
+    {
+        var json = await _http.GetFromJsonAsync<JsonElement>("/api/simulation/defaults");
+        Assert.False(json.TryGetProperty("speedFactor", out _));
+        string raw = json.GetRawText();
+        string old = raw[..raw.LastIndexOf('}')] + ", \"speedFactor\": 5 }"; // eski dosya: aynı ayarlar + hız alanı
+        var content = new StringContent(old, Encoding.UTF8, "application/json");
+        Assert.Equal(HttpStatusCode.OK, (await _http.PostAsync("/api/simulation/validate", content)).StatusCode);
+        var plan = await _http.PostAsync("/api/simulation/plan", new StringContent(old, Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.OK, plan.StatusCode);
+        Assert.Equal(5.0, (await plan.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("runDurationS").GetDouble());
+    }
+
     [Fact]
     public async Task RunReturnsEveryFrame()
     {
@@ -112,7 +127,7 @@ public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<W
             s.PostConfigure<ExperimentSheetOptions>(o => o.Path = path)));
 
     [Theory]
-    [InlineData("/api/simulation/validate", "{\"taskKind\":6}", "henüz yok")]
+    [InlineData("/api/simulation/validate", "{\"taskKind\":12}", "taskKind")]
     [InlineData("/api/simulation/run", "{\"stepS\":0}", "stepS")]
     [InlineData("/api/simulation/validate", "{\"stepS\":0}", "stepS")]
     [InlineData("/api/simulation/validate", "{\"payloadKg\":\"NaN\"}", "payloadKg")]

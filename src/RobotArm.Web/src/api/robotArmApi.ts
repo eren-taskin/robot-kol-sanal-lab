@@ -1,4 +1,4 @@
-import type { RobotArmParameters, RunResult } from '../types/robotArm'
+import type { PlanInfo, RobotArmParameters, RunResult } from '../types/robotArm'
 
 // Geliştirmede sayfa (5173) Api'ye (5063) doğrudan gider; yayında ikisi aynı adrestedir.
 export const API_BASE = import.meta.env.PROD ? '' : 'http://localhost:5063'
@@ -24,6 +24,15 @@ export async function fetchDefaults(): Promise<RobotArmParameters> {
 export async function runWhole(parameters: RobotArmParameters): Promise<RunResult> {
   const r = await post('/api/simulation/run', parameters)
   return r.json() as Promise<RunResult>
+}
+
+/**
+ * Koşudan önce gösterilecek süreler: görevin bir turu (plan görevi değilse null) ve canlı koşunun gerçek süresi (plan
+ * görevinde en az ⌈tur⌉ + 1 s). Geçersiz parametrede RefusedError.
+ */
+export async function fetchPlan(parameters: RobotArmParameters): Promise<PlanInfo> {
+  const r = await post('/api/simulation/plan', parameters)
+  return r.json() as Promise<PlanInfo>
 }
 
 /** Yüklenen dosyanın sunucu denetimi. Geçersizse RefusedError. Dosyanın ham içeriği gönderilebilir. */

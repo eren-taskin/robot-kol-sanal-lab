@@ -77,6 +77,52 @@ public class LiveInputTests
         Assert.Equal(c.Current.QRefRad, b.Current.QRefRad);
     }
 
+    // Canlı hedeften sonra hedef nesnesi (tür 19) sonraki karede yeni yerdedir; sayfa eklem hedefinin yerini hesaplamaz.
+    [Fact]
+    public void CartesianTargetObjectMovesAtTheNextFrame()
+    {
+        var engine = new RobotArmEngine(Ct);
+        using IEnumerator<Frame> run = Skip(engine, 50);
+        double[] before = Target(run.Current).PosM;
+        engine.SetReference(TaskKind.Cartesian, new ReferenceSettings { TargetPosM = [0.18, -0.06, 0.12], MotionDurationS = 1.0 });
+        Assert.Equal(before, Target(run.Current).PosM); // o anki kare değişmez
+        Assert.True(run.MoveNext());
+        Assert.Equal(new double[] { 0.18, -0.06, 0.12 }, Target(run.Current).PosM);
+        for (int k = 0; k < 150; k++) Assert.True(run.MoveNext());
+        Assert.Equal(new double[] { 0.18, -0.06, 0.12 }, Target(run.Current).PosM);
+    }
+
+    [Fact]
+    public void JointTargetObjectIsWhereTheArmArrives()
+    {
+        var engine = new RobotArmEngine(Ct);
+        using IEnumerator<Frame> run = Skip(engine, 300); // t = 3 s: ilk hedefte
+        double[] first = Target(run.Current).PosM;
+        engine.SetReference(TaskKind.JointQuintic, new ReferenceSettings { TargetQRad = [-0.6, 0.3, -0.2, 0.9], MotionDurationS = 1.0 });
+        Assert.True(run.MoveNext());
+        double[] moved = Target(run.Current).PosM;
+        Assert.True(Distance(first, moved) > 0.05, "hedef nesnesi yeni hedefe taşınmalı");
+        for (int k = 0; k < 250; k++) Assert.True(run.MoveNext()); // 2,5 s sonra kol hedefte
+        Assert.True(Distance(moved, run.Current.ToolPosM) < 1e-3, "kol hedef nesnesinin yerine varmalı");
+        Assert.Equal(moved, Target(run.Current).PosM);
+    }
+
+    [Fact]
+    public void UnreachableCartesianTargetLeavesTheTargetObject()
+    {
+        var engine = new RobotArmEngine(Ct);
+        using IEnumerator<Frame> run = Skip(engine, 50);
+        double[] before = Target(run.Current).PosM;
+        engine.SetReference(TaskKind.Cartesian, new ReferenceSettings { TargetPosM = [0.9, 0.0, 0.1] }); // erişilemez
+        Assert.True(run.MoveNext());
+        Assert.Equal(before, Target(run.Current).PosM);
+    }
+
+    private static SceneObject Target(Frame f) => f.SceneObjects.Single(o => o.Id == "target" && o.Type == SceneObjectType.Target);
+
+    private static double Distance(double[] a, double[] b) =>
+        Math.Sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2]));
+
     [Fact]
     public void PayloadTakesEffectAtTheNextFrameInOpenLoop()
     {

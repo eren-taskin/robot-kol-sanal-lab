@@ -64,6 +64,12 @@ public sealed class ProbeEngine(RobotArmParameters parameters, ProbeOptions opti
 
     /// <inheritdoc />
     public void SetPayload(double payloadKg) => _inner.SetPayload(payloadKg);
+
+    /// <inheritdoc />
+    public void PressBell() => _inner.PressBell();
+
+    /// <inheritdoc />
+    public RunInfo Info => _inner.Info;
 }
 
 /// <summary>Deneme motorlarını kurar ve saklar.</summary>

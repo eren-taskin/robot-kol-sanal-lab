@@ -36,6 +36,10 @@ public sealed class TestPage : IAsyncDisposable
     /// <summary>İlk SimulationError mesajı.</summary>
     public TaskCompletionSource<string> Error { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
+    /// <summary>İlk RunStarted mesajı ve geldiğinde o ana dek gelmiş yığın sayısı.</summary>
+    public TaskCompletionSource<(RunInfo Info, int BatchesBefore)> Started { get; } =
+        new(TaskCreationOptions.RunContinuationsAsynchronously);
+
     /// <summary>Gelen bütün kareler.</summary>
     public IEnumerable<Frame> Frames => Batches.SelectMany(b => b.Frames);
 
@@ -63,6 +67,7 @@ public sealed class TestPage : IAsyncDisposable
         hub.On<Frame[]>("FrameBatch", frames => page.Batches.Enqueue(new Batch(page.NowS, frames)));
         hub.On("SimulationComplete", () => page.Complete.TrySetResult(page.NowS));
         hub.On<string>("SimulationError", message => page.Error.TrySetResult(message));
+        hub.On<RunInfo>("RunStarted", info => page.Started.TrySetResult((info, page.Batches.Count)));
         await hub.StartAsync();
         return page;
     }

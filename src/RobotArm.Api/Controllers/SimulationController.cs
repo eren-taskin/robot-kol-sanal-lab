@@ -27,6 +27,19 @@ public sealed class SimulationController(ISimulationEngineFactory engines) : Mic
         if (problems.Count > 0) return BadRequest(problems);
         ISimulationEngine engine = engines.Create(parameters);
         List<Frame> frames = engine.Run(HttpContext.RequestAborted).ToList();
-        return new RunResult(frames, engine.StopReason);
+        return new RunResult(frames, engine.StopReason, engine.Info);
+    }
+
+    /// <summary>
+    /// Koşudan önce gösterilecek süreler: görevin bir turu (plan görevi değilse null) ve bu parametrelerle canlı koşunun
+    /// gerçek süresi (plan görevinde en az ⌈tur⌉ + 1 s; WinForms'taki gibi). Sayfa plan süresini hesaplayamaz (WEB.S.5).
+    /// Geçersiz parametrede 400 + mesaj listesi; koşu başlatmaz.
+    /// </summary>
+    [HttpPost("plan")]
+    public ActionResult<PlanInfo> Plan(RobotArmParameters parameters)
+    {
+        var problems = parameters.LiveRunProblems();
+        if (problems.Count > 0) return BadRequest(problems);
+        return new PlanInfo(parameters.PlanDurationS(), parameters.LiveRunDurationS());
     }
 }

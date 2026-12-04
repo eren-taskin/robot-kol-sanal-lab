@@ -43,7 +43,7 @@ function polyline(m: Map2, proj: Project, points: P3[]): string {
 const LINK_COLORS = ['#64748b', '#38bdf8', '#a78bfa', '#f472b6']
 /** Nesne türlerinin renkleri (sözleşme 2.4: 0 blok, 1 hedef alanı, 2 kutu, 3 engel …). */
 const OBJECT_COLORS = ['#f59e0b', '#f59e0b', '#a3a3a3', '#ef4444', '#be123c', '#475569', '#92400e', '#a855f7',
-  '#f97316', '#fb923c', '#e2e8f0', '#7dd3fc', '#fbbf24', '#f472b6']
+  '#f97316', '#fb923c', '#e2e8f0', '#7dd3fc', '#fbbf24', '#f472b6', '#78716c', '#facc15', '#38bdf8']
 
 const SIDE: Bounds = { u0: -0.12, u1: 0.42, v0: -0.03, v1: 0.36 }
 const TOP: Bounds = { u0: -0.12, u1: 0.42, v0: -0.27, v1: 0.27 }
@@ -161,8 +161,17 @@ function ObjectShape({ m, proj, o, view }: { m: Map2; proj: Project; o: SceneObj
   const [cx, cy] = pt(m, proj, o.posM)
   const [sx, sy, sz] = o.sizeM
   const isSpot = o.type === 1
-  const label = o.id === 'spotA' ? 'A' : o.id === 'spotB' ? 'B' : null
+  const label = isSpot ? o.id.replace('spot', '') : null
   const title = <title>{o.stateText ? `${o.id}: ${o.stateText}` : o.id}</title>
+  // Çizgi türleri (yol, kalem izi; file uç uca nokta çiftleri) noktalarından çizilir.
+  if (o.pointsM) {
+    const pairs = o.type === 10
+    const d = pairs
+      ? o.pointsM.map((p, i) => `${i % 2 ? 'L' : 'M'}${pt(m, proj, p).map(v => v.toFixed(1)).join(' ')}`).join('')
+      : polyline(m, proj, o.pointsM)
+    return <path d={d} fill="none" stroke={color} strokeWidth={o.type === 16 ? 2 : 1} strokeOpacity={o.type === 13 ? 0.6 : 1}
+      strokeDasharray={o.type === 13 ? '3 2' : undefined}>{title}</path>
+  }
   if (view === 'top') {
     const w = sx * m.scale
     const h = sy * m.scale

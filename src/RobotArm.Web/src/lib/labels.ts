@@ -23,8 +23,6 @@ export interface TaskInfo {
   kind: TaskKind
   name: string
   text: string
-  /** Sözleşme 2.2: web sürümünde var mı. Yoksa sunucu reddeder; sayfa sunucunun mesajını gösterir. */
-  available: boolean
 }
 
 export interface TaskCategory {
@@ -35,31 +33,31 @@ export interface TaskCategory {
 
 /**
  * Görevler, hocanın isteğiyle üç grupta: referans hareketler, çizim ve yazı, otomasyon. Numaralar sözleşmedeki
- * TaskKind'dır. Web sürümünde bu hafta yalnız 0, 1, 2 ve 4 vardır.
+ * TaskKind'dır; on ikisi de web sürümünde vardır (sözleşme 2.2) ve hepsi seçilebilir.
  */
 export const TASK_CATEGORIES: TaskCategory[] = [
   {
     name: 'Referans hareketler', color: '#38bdf8', tasks: [
-      { kind: 0, name: 'Eklem basamağı', text: 'Hedef açılara anında atlayan referans', available: true },
-      { kind: 1, name: 'Beşinci derece yörünge', text: 'Hedef açılara yumuşak eklem hareketi', available: true },
-      { kind: 2, name: 'Kartezyen hedef', text: 'Uç noktasını bir noktaya götürür (ters kinematik sunucuda)', available: true },
+      { kind: 0, name: 'Eklem basamağı', text: 'Hedef açılara anında atlayan referans' },
+      { kind: 1, name: 'Beşinci derece yörünge', text: 'Hedef açılara yumuşak eklem hareketi' },
+      { kind: 2, name: 'Kartezyen hedef', text: 'Uç noktasını bir noktaya götürür (ters kinematik sunucuda)' },
     ],
   },
   {
     name: 'Çizim ve yazı', color: '#a78bfa', tasks: [
-      { kind: 3, name: 'Çember', text: 'Uç noktası bir çember izler', available: false },
-      { kind: 5, name: 'Şekil ve yazı çizme', text: 'Kalemle kâğıda şekil ya da yazı çizer', available: false },
+      { kind: 3, name: 'Çember', text: 'Uç noktası bir çember izler' },
+      { kind: 5, name: 'Şekil ve yazı çizme', text: 'Kalemle kâğıda şekil ya da yazı çizer' },
     ],
   },
   {
     name: 'Otomasyon', color: '#f59e0b', tasks: [
-      { kind: 4, name: 'A→B taşıma', text: 'Bloğu A alanından alıp B alanına bırakır', available: true },
-      { kind: 7, name: 'Kutuya bırakma', text: 'Bloğu kaidenin üstündeki kutuya bırakır', available: false },
-      { kind: 8, name: 'Engelden kaçınma', text: 'Bloğu engelin üstünden aşırır', available: false },
-      { kind: 9, name: 'Üst üste dizme', text: 'Üç bloktan kule yapar', available: false },
-      { kind: 10, name: 'Reçel paketleme', text: 'Banttan dört kavanozu koliye dizer', available: false },
-      { kind: 11, name: 'Restoran kapısı', text: 'Zil çalınca kapıyı açar, tutar, kapatır', available: false },
-      { kind: 6, name: 'Basket atışı', text: 'Topu potaya atar', available: false },
+      { kind: 4, name: 'A→B taşıma', text: 'Bloğu A alanından alıp B alanına bırakır' },
+      { kind: 7, name: 'Kutuya bırakma', text: 'Bloğu kaidenin üstündeki kutuya bırakır' },
+      { kind: 8, name: 'Engelden kaçınma', text: 'Bloğu engelin üstünden aşırır' },
+      { kind: 9, name: 'Üst üste dizme', text: 'Üç bloktan kule yapar' },
+      { kind: 10, name: 'Reçel paketleme', text: 'Banttan dört kavanozu koliye dizer' },
+      { kind: 11, name: 'Restoran kapısı', text: 'Zil çalınca kapıyı açar, tutar, kapatır' },
+      { kind: 6, name: 'Basket atışı', text: 'Topu potaya atar' },
     ],
   },
 ]
@@ -72,8 +70,3 @@ export function taskName(kind: TaskKind): string {
 export function controllerShort(kind: ControllerType): string {
   return CONTROLLER_SHORT[kind]
 }
-
-/** Sözleşme 2.2: A→B taşımanın bir turu, yaklaşmayla birlikte (s). Varsayılan 5 s'lik süre buna yetmez. */
-export const PICK_PLACE_ROUND_S = 16.8
-/** A→B seçilince süre en az buna çıkarılır (s). */
-export const PICK_PLACE_DURATION_S = 17

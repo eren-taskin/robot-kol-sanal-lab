@@ -1,20 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchDefaults, fetchExperimentSheet, isUnreachable, RefusedError, runWhole, validate } from './api/robotArmApi'
+import { fetchDefaults, fetchExperimentSheet, fetchPlan, isUnreachable, RefusedError, runWhole, validate } from './api/robotArmApi'
 import { useSimulationConnection } from './hooks/useSimulationConnection'
 import { ParameterPanel, type Edit } from './components/params/ParameterPanel'
 import { LiveInputs } from './components/params/LiveInputs'
-import { ArmView } from './components/animation/ArmView'
+import { ArmPanel } from './components/animation/ArmPanel'
 import { Scope } from './components/charts/Scope'
 import { Readouts } from './components/Readouts'
 import { TopBar } from './components/TopBar'
 import { FilePanel } from './components/files/FilePanel'
 import { StatusBand, type StatusMessage } from './components/status/StatusBand'
-import { controllerShort, PICK_PLACE_DURATION_S, taskName } from './lib/labels'
-import type { Frame, RobotArmParameters } from './types/robotArm'
+import { controllerShort, taskName } from './lib/labels'
+import type { Frame, PlanInfo, RobotArmParameters, RunInfo } from './types/robotArm'
 
-/** PS-STSMC'nin ve A→B taşımanın numaraları (types/robotArm.ts: ControllerType 5, TaskKind 4). */
+/** PS-STSMC'nin numarası (types/robotArm.ts: ControllerType 5). */
 const PS_STSMC = 5
-const PICK_PLACE = 4
 /** Ayar değişikliğinden sonra sunucuya sormadan önce beklenen süre. */
 const ASK_DELAY_MS = 300
 
@@ -23,20 +22,25 @@ const UNREACHABLE = 'Sunucuya ulaşılamıyor (http://localhost:5063). API çal�
 
 interface Run { id: number; parameters: RobotArmParameters }
 
+/** Başlat'tan önce gösterilen: ilk kare ve koşunun başında bilinenler (tek karelik POST /run). */
+interface Preview { frame: Frame | null; info: RunInfo }
+
 /**
  * Laboratuvarın sayfası. Sayfa yalnız çizer: varsayılanlar, denetim ve her kare sunucudan gelir; sayfada fizik, kontrol
  * ya da integrasyon hesabı yoktur.
  * Akış: ayarlar → (sunucu denetler) → Başlat → kareler hub'dan gelir → kol çizimi ve grafikler güncellenir.
- * Düzen: solda parametre paneli (altında Dosya), ortada canlı girişler, kol ve okumalar, sağda grafikler.
+ * Düzen: solda parametre paneli (altında Dosya), ortada canlı girişler, kolun 3B görünümü (köşedeki düğmeyle eski iki 2B
+ * görünüş) ve okumalar, sağda grafikler.
  */
 export default function App() {
   const sim = useSimulationConnection()
   const [parameters, setParameters] = useState<RobotArmParameters | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [problems, setProblems] = useState<string[]>([])
-  const [preview, setPreview] = useState<Frame | null>(null)
+  const [preview, setPreview] = useState<Preview | null>(null)
+  // Görevin bir turu ve canlı koşunun gerçek süresi: sunucudan (POST /plan), sayfa hesaplamaz.
+  const [plan, setPlan] = useState<PlanInfo | null>(null)
   const [run, setRun] = useState<Run | null>(null)
-  const [notice, setNotice] = useState<string | null>(null)
   // Son koşudan beri ayarlar değişti mi: değiştiyse "reddedildi" iletisi artık yeni ayarlar için değildir, gizlenir.
   const [editedSinceRun, setEditedSinceRun] = useState(false)
   const [sheetNote, setSheetNote] = useState<string | null>(null)
@@ -55,24 +59,35 @@ export default function App() {
   useEffect(load, [load])
 
   // Ayarlar değişince (biraz bekleyerek) sunucu denetler. Geçerliyse kolun başlangıç pozu için tek karelik bir koşu
-  // istenir (POST /run, süre = bir kare aralığı): kol ve sahne Başlat'tan önce de görünür.
+  // istenir (POST /run, süre = bir kare aralığı): kol ve sahne Başlat'tan önce de görünür. Aynı anda koşunun süresi
+  // sorulur (POST /plan: görevin bir turu ve StartSimulation'ın koşacağı süre).
   const asked = useRef(0)
   useEffect(() => {
     if (!parameters) return
     const id = ++asked.current
+    const refused = (e: unknown) => (e instanceof RefusedError ? e.problems : [isUnreachable(e) ? UNREACHABLE : String(e)])
     const handle = window.setTimeout(() => {
       void (async () => {
         try {
           await validate(parameters)
-          const first = await runWhole({ ...parameters, durationS: parameters.outputIntervalS })
-          if (id !== asked.current) return
-          setProblems([])
-          setPreview(first.frames[0] ?? null)
         } catch (e: unknown) {
           if (id !== asked.current) return
-          setProblems(e instanceof RefusedError ? e.problems : [isUnreachable(e) ? UNREACHABLE : String(e)])
+          setProblems(refused(e))
           setPreview(null)
+          setPlan(null)
+          return
         }
+        const [first, planned] = await Promise.allSettled([
+          runWhole({ ...parameters, durationS: parameters.outputIntervalS }),
+          fetchPlan(parameters),
+        ])
+        if (id !== asked.current) return
+        const found: string[] = []
+        if (first.status === 'fulfilled') setPreview({ frame: first.value.frames[0] ?? null, info: first.value.runInfo })
+        else { setPreview(null); found.push(...refused(first.reason)) }
+        if (planned.status === 'fulfilled') setPlan(planned.value)
+        else { setPlan(null); found.push(...refused(planned.reason)) }
+        setProblems([...new Set(found)])
       })()
     }, ASK_DELAY_MS)
     return () => window.clearTimeout(handle)
@@ -82,12 +97,6 @@ export default function App() {
     if (!parameters) return
     const next = structuredClone(parameters)
     change(next)
-    // A→B taşımanın bir turu 16,8 s; panel süreyi 17 s'ye çıkarır, kullanıcı da bunu görür.
-    if (parameters.taskKind !== PICK_PLACE && next.taskKind === PICK_PLACE && next.durationS !== parameters.durationS) {
-      setNotice(`A→B taşımanın bir turu 16,8 s sürer: koşunun süresi ${parameters.durationS} s'den ${PICK_PLACE_DURATION_S} s'ye çıkarıldı.`)
-    } else if (next.taskKind !== PICK_PLACE) {
-      setNotice(null)
-    }
     setParameters(next)
     setEditedSinceRun(true)
   }
@@ -142,9 +151,13 @@ export default function App() {
 
   // Koşu karesi varsa o, yoksa başlangıç pozu. Gösterilen ayarlar da koşu varsa koşununkiler.
   const hasRun = sim.frameCount > 0
-  const frame = hasRun ? sim.latest : preview
+  const frame = hasRun ? sim.latest : preview?.frame ?? null
+  const runInfo = hasRun || busy ? sim.runInfo : preview?.info ?? null
   const shown = (hasRun || busy) && run ? run.parameters : parameters
   const closed = shown.loopMode === 1
+  // Gösterilen süre: koşu varsa sunucunun RunStarted'da bildirdiği, yoksa POST /plan'ın söylediği (plan görevinde uzar).
+  const durationS = (hasRun || busy) && sim.runInfo ? sim.runInfo.runDurationS : plan?.runDurationS ?? shown.durationS
+  const bell = frame?.sceneObjects.find(o => o.type === 15)
 
   const messages: StatusMessage[] = []
   if (sim.error) messages.push({ tone: 'error', text: sim.error })
@@ -153,14 +166,14 @@ export default function App() {
   if (sim.status === 'finished' && sim.endReason) messages.push({ tone: 'error', text: `Koşu erken durdu: ${sim.endReason}` })
   // Denetimin sorunları; reddetme iletisi aynı sorunu zaten söylüyorsa bir daha yazılmaz.
   if (!busy) problems.filter(text => !(rejected && sim.endReason?.includes(text))).forEach(text => messages.push({ tone: 'warning', text }))
-  if (notice && !busy) messages.push({ tone: 'info', text: notice })
 
   return (
     <div className="flex h-full flex-col">
       <TopBar
         subtitle={`4 eklemli kol · ${closed ? `${controllerShort(shown.controller)} · ${taskName(shown.taskKind)}` : 'açık çevrim'}`}
         status={sim.status} endReason={sim.endReason} connection={sim.connectionState} frame={frame}
-        durationS={shown.durationS} canStart={sim.connectionState === 'connected'}
+        durationS={durationS}
+        canStart={sim.connectionState === 'connected'}
         onStart={start} onPause={() => void sim.pause()} onResume={() => void sim.resume()} onStop={() => void sim.stop()}
         onSheet={() => void downloadSheet()} sheetBusy={sheetBusy} sheetNote={sheetNote} />
 
@@ -170,16 +183,18 @@ export default function App() {
         <aside className="flex min-h-[420px] flex-col rounded-xl border border-slate-800 bg-slate-900/50 lg:min-h-0">
           <div className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Deney ayarları</div>
           <div className="min-h-0 flex-1">
-            <ParameterPanel parameters={parameters} onEdit={edit} locked={busy} />
+            <ParameterPanel parameters={parameters} onEdit={edit} locked={busy} plan={plan} />
           </div>
           <FilePanel parameters={parameters} onLoad={setParameters} locked={busy} />
         </aside>
 
         <section className="flex min-h-[520px] min-w-0 flex-col gap-2 lg:min-h-0">
           <LiveInputs key={run?.id ?? 0} running={busy} run={run?.parameters ?? parameters} problems={sim.liveProblems}
-            onReference={sim.setReference} onPayload={sim.setPayload} onSpeed={sim.setSpeed} />
+            onReference={sim.setReference} onPayload={sim.setPayload} onBell={sim.pressBell}
+            bellLit={bell ? bell.stateText === 'yanıyor' : null} />
           <div className="min-h-0 flex-1">
-            <ArmView frame={frame} readFrames={sim.readFrames} receivedCount={sim.receivedCount} />
+            <ArmPanel frame={frame} runInfo={runInfo} readFrames={sim.readFrames} receivedCount={sim.receivedCount}
+              beltSpeedMps={shown.taskSettings.jamPacking.beltSpeedMps} />
           </div>
           <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-2">
             <div className="mb-1 flex justify-between px-1 text-[11px] text-slate-500">
@@ -191,7 +206,8 @@ export default function App() {
         </section>
 
         <section className="min-h-0 min-w-0 lg:overflow-y-auto lg:pr-1">
-          <Scope key={run?.id ?? 0} readFrames={sim.readFrames} receivedCount={sim.receivedCount} durationS={shown.durationS}
+          <Scope key={run?.id ?? 0} readFrames={sim.readFrames} receivedCount={sim.receivedCount}
+            durationS={durationS}
             showPayload={closed && shown.controller === PS_STSMC} />
         </section>
       </main>

@@ -157,7 +157,7 @@ public enum SceneObjectType
     /// <summary>1: masadaki hedef alanı.</summary>
     Spot,
 
-    /// <summary>2: kutu (ve kaidesi).</summary>
+    /// <summary>2: kutu (ağzı açık). Altındaki kaide ayrı bir nesnedir (14).</summary>
     Box,
 
     /// <summary>3: engel.</summary>
@@ -192,4 +192,25 @@ public enum SceneObjectType
 
     /// <summary>13: izlenecek yol ya da kılavuz çizgisi (pointsM).</summary>
     Path,
+
+    /// <summary>14: kutunun altındaki kaide.</summary>
+    Pedestal,
+
+    /// <summary>15: kapının zil düğmesi.</summary>
+    Bell,
+
+    /// <summary>16: kalem izi, kâğıttaki mürekkep (pointsM; her kalem inişi ayrı nesne).</summary>
+    Ink,
+
+    /// <summary>17: laboratuvar masası (üst yüzü z = 0). Yalnız RunInfo.staticObjects'te gelir.</summary>
+    Table,
+
+    /// <summary>18: çizim kâğıdı (z = 0'da, kalınlıksız). Yalnız RunInfo.staticObjects'te gelir.</summary>
+    Paper,
+
+    /// <summary>19: referans hareketin o anki hedef noktası. Her karede gelir; canlı SetReference'tan sonraki karede yeni yerde.</summary>
+    Target,
+
+    /// <summary>20: süs; fiziğe ve çarpışmaya girmez (zemin, kaldırım, paspas, menteşe, takoz, tabela). Yalnız RunInfo.staticObjects'te.</summary>
+    Decor,
 }

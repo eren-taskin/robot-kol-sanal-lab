@@ -25,11 +25,10 @@ public sealed class RunSession
     // Durdurma, yeni koşu ya da bağlantının kopması (ConnectionAborted) koşuyu iptal eder.
     private readonly CancellationTokenSource _cancel;
 
-    // Hub'ın iş parçacıkları (Pause, Resume, SetSpeed) ile koşu döngüsünün paylaştığı durum; hep _state kilidiyle.
+    // Hub'ın iş parçacıkları (Pause, Resume) ile koşu döngüsünün paylaştığı durum; hep _state kilidiyle.
     private readonly Lock _state = new();
     private readonly Stopwatch _active = Stopwatch.StartNew(); // yalnız koşu beklemiyorken işler: tempo duraklamayı saymaz
     private TaskCompletionSource? _resumed; // koşu beklerken dolu; Resume tamamlar
-    private double _speed;
 
     // Gönderim kapısı: bir yığın yoldayken Pause onu bekler. Böylece PauseSimulation döndükten sonra hiçbir yığın gelmez.
     private readonly SemaphoreSlim _sendGate = new(1, 1);
@@ -44,7 +43,6 @@ public sealed class RunSession
         _engine = engine;
         _client = client;
         _logger = logger;
-        _speed = parameters.SpeedFactor;
         _cancel = CancellationTokenSource.CreateLinkedTokenSource(connectionAborted);
     }
 
@@ -124,12 +122,6 @@ public sealed class RunSession
         }
     }
 
-    /// <summary>Yeni oynatma hızı (denetlenmiş). Tempo hemen, yığın boyu sonraki yığından itibaren değişir.</summary>
-    public void SetSpeed(double speedFactor)
-    {
-        lock (_state) _speed = speedFactor;
-    }
-
     // Gövdenin tamamı try içindedir: bu görev beklenmez, dışarı kaçan bir istisna kaybolur ve sayfa sonsuza dek kare
     // beklerdi (kılavuz Tablo 7).
     private async Task RunLoopAsync()
@@ -137,8 +129,11 @@ public sealed class RunSession
         CancellationToken cancel = _cancel.Token;
         try
         {
-            var pace = new Pace(Parameters.OutputIntervalS, Parameters.DurationS, Parameters.SpeedFactor);
+            var pace = new Pace(Parameters.OutputIntervalS, Parameters.DurationS); // hep gerçek zaman (1×)
             using IEnumerator<Frame> frames = _engine.Run(cancel).GetEnumerator();
+
+            // Koşunun başında bir kez: gerçek süre, plan süresi, sabit sahne (sözleşme 4.2). İlk yığından önce gider.
+            await _client.SendAsync("RunStarted", _engine.Info, cancel);
             var batch = new List<Frame>();
             long next = 0; // sıradaki karenin numarası; ilk kare 0 (t = 0)
             bool more = true;
@@ -180,18 +175,17 @@ public sealed class RunSession
         }
     }
 
-    // Duraklamayı ve hız değişikliğini gözeterek kare frameIndex'in vadesine kadar bekler.
+    // Duraklamayı gözeterek kare frameIndex'in vadesine kadar bekler.
     private async Task WaitUntilDueAsync(Pace pace, long frameIndex, CancellationToken cancel)
     {
         while (true)
         {
             Task? resumed;
-            double activeMs, speed;
+            double activeMs;
             lock (_state)
             {
                 resumed = _resumed?.Task;
                 activeMs = _active.Elapsed.TotalMilliseconds;
-                speed = _speed;
             }
             if (resumed is not null)
             {
@@ -199,7 +193,6 @@ public sealed class RunSession
                 continue;
             }
 
-            pace.ChangeSpeed(speed, activeMs);
             double waitMs = pace.DueMs(frameIndex) - activeMs;
             if (waitMs < 1.0) return;
             await Task.Delay(TimeSpan.FromMilliseconds(Math.Min(waitMs, MaxSliceMs)), cancel);
