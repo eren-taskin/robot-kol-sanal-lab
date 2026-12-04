@@ -1,0 +1,472 @@
+{
+ "web: RobotArm.Simulation": {
+  "files": 140,
+  "lines": 14485,
+  "long_files": [
+   {
+    "file": "src/RobotArm.Simulation/RobotArmEngine.Scene.cs",
+    "lines": 425
+   },
+   {
+    "file": "src/RobotArm.Simulation/RobotArmParameters.cs",
+    "lines": 292
+   },
+   {
+    "file": "src/RobotArm.Simulation/TaskSettings.cs",
+    "lines": 310
+   },
+   {
+    "file": "src/RobotArm.Simulation/Session/StackState.cs",
+    "lines": 269
+   }
+  ],
+  "long_methods": [
+   {
+    "file": "src/RobotArm.Simulation/RobotArmEngine.Core.cs",
+    "line": 107,
+    "name": "Snapshot",
+    "lines": 43
+   },
+   {
+    "file": "src/RobotArm.Simulation/RobotArmParameters.cs",
+    "line": 128,
+    "name": "CheckRun",
+    "lines": 41
+   },
+   {
+    "file": "src/RobotArm.Simulation/SessionBuilder.cs",
+    "line": 92,
+    "name": "Task",
+    "lines": 64
+   },
+   {
+    "file": "src/RobotArm.Simulation/SessionBuilder.cs",
+    "line": 165,
+    "name": "Gains",
+    "lines": 41
+   },
+   {
+    "file": "src/RobotArm.Simulation/TaskSettings.cs",
+    "line": 53,
+    "name": "Problems",
+    "lines": 58
+   }
+  ],
+  "missing_summary": [
+   "src/RobotArm.Simulation/Checks.cs:10: internal static class Checks",
+   "src/RobotArm.Simulation/Checks.cs:12: public static void Positive(List<string> problems, string field, double value, double max)",
+   "src/RobotArm.Simulation/Checks.cs:18: public static void InRange(List<string> problems, string field, double value, double min, ",
+   "src/RobotArm.Simulation/Checks.cs:24: public static void NotNegative(List<string> problems, string field, double value)",
+   "src/RobotArm.Simulation/Checks.cs:30: public static void PositiveFinite(List<string> problems, string field, double value)",
+   "src/RobotArm.Simulation/Checks.cs:36: public static bool Known<T>(List<string> problems, string field, T value) where T : struct",
+   "src/RobotArm.Simulation/Checks.cs:44: public static void Gains(List<string> problems, string field, double[]? values)",
+   "src/RobotArm.Simulation/Checks.cs:52: public static void JointAngles(List<string> problems, string field, double[]? values)",
+   "src/RobotArm.Simulation/Checks.cs:60: public static bool Finite(List<string> problems, string field, double[]? values, int count",
+   "src/RobotArm.Simulation/Checks.cs:77: public static bool IsWholeMultiple(double value, double step)",
+   "src/RobotArm.Simulation/Checks.cs:83: public static string Text(double value) => value.ToString(\"0.######\", CultureInfo.Invarian"
+  ],
+  "non_turkish_summary": []
+ },
+ "web: RobotArm.Api": {
+  "files": 10,
+  "lines": 693,
+  "long_files": [],
+  "long_methods": [
+   {
+    "file": "src/RobotArm.Api/Hubs/RunSession.cs",
+    "line": 127,
+    "name": "RunLoopAsync",
+    "lines": 49
+   }
+  ],
+  "missing_summary": [
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:47: private sealed class Adapter(RobotArmEngine engine) : ISimulationEngine",
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:49: public string? StopReason => engine.StopReason;",
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:51: public IEnumerable<Frame> Run(CancellationToken cancel) => engine.Run(cancel);",
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:53: public void SetReference(TaskKind taskKind, ReferenceSettings reference) => engine.SetRefe",
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:55: public void SetPayload(double payloadKg) => engine.SetPayload(payloadKg);",
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:57: public void PressBell() => engine.PressBell();",
+   "src/RobotArm.Api/Engine/ISimulationEngine.cs:59: public RunInfo Info => engine.Info;"
+  ],
+  "non_turkish_summary": []
+ },
+ "web: RobotArm.Web (TypeScript)": {
+  "files": 32,
+  "lines": 4619,
+  "long_files": [
+   {
+    "file": "src/RobotArm.Web/src/components/animation/ArmView3D.tsx",
+    "lines": 338
+   },
+   {
+    "file": "src/RobotArm.Web/src/components/animation/scene3d/renderer.ts",
+    "lines": 381
+   },
+   {
+    "file": "src/RobotArm.Web/src/components/animation/scene3d/sceneBuilder.ts",
+    "lines": 520
+   },
+   {
+    "file": "src/RobotArm.Web/src/components/params/ParameterPanel.tsx",
+    "lines": 312
+   },
+   {
+    "file": "src/RobotArm.Web/src/types/robotArm.ts",
+    "lines": 323
+   }
+  ],
+  "long_methods": [],
+  "missing_summary": [],
+  "non_turkish_summary": []
+ },
+ "WinForms: RobotArmLab.Core": {
+  "files": 122,
+  "lines": 11713,
+  "long_files": [],
+  "long_methods": [],
+  "missing_summary": [],
+  "non_turkish_summary": []
+ },
+ "WinForms: RobotArmLab.Forms": {
+  "files": 80,
+  "lines": 8292,
+  "long_files": [],
+  "long_methods": [],
+  "missing_summary": [],
+  "non_turkish_summary": []
+ },
+ "IN.2 core": [],
+ "IN.2 legacy core": [],
+ "IN.5 core": [
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/RobotArmEngine.Scene.cs",
+   "line": 182,
+   "text": "\"−y yönünde \" + Math.Round(c.BeltSpeedMps * 1000.0).ToString(\"0\", System.Globalization.CultureInfo.InvariantCulture) + \""
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Collision/ArmBody.cs",
+   "line": 69,
+   "text": "double shift = GripperGeometry.FingerShift(opening) * 1000.0;"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Model/ArmParameters.cs",
+   "line": 129,
+   "text": "p.ComAngleRad = new double[] { Deg(-90.4), Deg(-84.2), Deg(-0.1), Deg(-11.4) };"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Model/ArmParameters.cs",
+   "line": 170,
+   "text": "private static double Deg(double degrees)"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 50,
+   "text": "errors.Add(\"Örnekleme süresi Ts 0 ile 50 ms arasında olmalıdır (şu an \" + Fmt(ts * 1000.0) + \" ms).\");"
+  },
+  {
+   "rule": "to milliseconds",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 50,
+   "text": "errors.Add(\"Örnekleme süresi Ts 0 ile 50 ms arasında olmalıdır (şu an \" + Fmt(ts * 1000.0) + \" ms).\");"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 57,
+   "text": "errors.Add(\"Ts, çözücü adımı h'nin tam katı olmalıdır (Ts = \" + Fmt(ts * 1000.0) + \" ms, h = \""
+  },
+  {
+   "rule": "to milliseconds",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 57,
+   "text": "errors.Add(\"Ts, çözücü adımı h'nin tam katı olmalıdır (Ts = \" + Fmt(ts * 1000.0) + \" ms, h = \""
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 58,
+   "text": "+ Fmt(s.StepSizeS * 1000.0) + \" ms).\");"
+  },
+  {
+   "rule": "to milliseconds",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 58,
+   "text": "+ Fmt(s.StepSizeS * 1000.0) + \" ms).\");"
+  },
+  {
+   "rule": "to milliseconds",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 60,
+   "text": "errors.Add(\"Motor eyleyicisinde h en çok 0,2 ms olabilir: zıt EMK hafif bileği çok sertleştirir, \""
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 147,
+   "text": "errors.Add(\"Kaide yüksekliği 0 ile 300 mm arasında olmalıdır.\");"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 149,
+   "text": "errors.Add(\"Bant hızı 5 ile 100 mm/s arasında olmalıdır.\");"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ClosedLoopValidator.cs",
+   "line": 151,
+   "text": "errors.Add(\"Engel yüksekliği 0 ile 300 mm arasında olmalıdır.\");"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ComparisonCsv.cs",
+   "line": 43,
+   "text": "return new double[] { m.RmsErrorRad, m.MaxErrorRad, m.FinalErrorRad, m.MaxToolErrorMm, m.FinalToolErrorMm,"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControlMetrics.cs",
+   "line": 34,
+   "text": "public double MaxToolErrorMm;"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControlMetrics.cs",
+   "line": 37,
+   "text": "public double FinalToolErrorMm;"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControlMetrics.cs",
+   "line": 73,
+   "text": "public static double ToolErrorMm(ArmParameters parameters, SimulationSample s)"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControlMetrics.cs",
+   "line": 96,
+   "text": "m.MaxToolErrorMm = Math.Max(m.MaxToolErrorMm, ToolErrorMm(p, s));"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControlMetrics.cs",
+   "line": 103,
+   "text": "m.FinalToolErrorMm = ToolErrorMm(p, samples[samples.Count - 1]);"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControllerComparison.cs",
+   "line": 23,
+   "text": "public List<double> ToolErrorMm = new List<double>();"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/ControllerComparison.cs",
+   "line": 75,
+   "text": "r.ToolErrorMm.Add(ControlMetrics.ToolErrorMm(s.Parameters, s.History[n]));"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/PresentationScript.cs",
+   "line": 50,
+   "text": "list.Add(Step(\"Engel: kaçınma açık\", \"Kol tutucuyu 45° eğip bloğu engelin üstünden aşırıyor; çarpışma yok.\","
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/PresentationScript.cs",
+   "line": 54,
+   "text": "list.Add(Step(\"Kule\", \"Üç blok sırayla üst üste konuyor; blok alttakinden 12,5 mm'den fazla kayarsa kule devrilir.\","
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/SettingsValidator.cs",
+   "line": 110,
+   "text": "errors.Add(\"Adım boyu h sıfırdan büyük olmalıdır (şu an \" + Fmt(s.StepSizeS * 1000.0) + \" ms).\");"
+  },
+  {
+   "rule": "to milliseconds",
+   "file": "src/RobotArm.Simulation/Session/SettingsValidator.cs",
+   "line": 110,
+   "text": "errors.Add(\"Adım boyu h sıfırdan büyük olmalıdır (şu an \" + Fmt(s.StepSizeS * 1000.0) + \" ms).\");"
+  },
+  {
+   "rule": "to milliseconds",
+   "file": "src/RobotArm.Simulation/Session/SettingsValidator.cs",
+   "line": 112,
+   "text": "errors.Add(\"Adım boyu h en çok 50 ms olabilir.\");"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/SettingsValidator.cs",
+   "line": 156,
+   "text": "errors.Add(\"Eklem \" + (i + 1) + \" başlangıç açısı \" + Fmt(Deg(q)) + \"° eklem sınırlarının dışında [\""
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/SettingsValidator.cs",
+   "line": 157,
+   "text": "+ Fmt(Deg(p.LowerLimitRad[i])) + \"°, \" + Fmt(Deg(p.UpperLimitRad[i])) + \"°].\");"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/SettingsValidator.cs",
+   "line": 169,
+   "text": "private static double Deg(double rad) { return rad * 180.0 / Math.PI; }"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/StackState.cs",
+   "line": 128,
+   "text": "+ (max * 1000.0).ToString(\"0.0\", CultureInfo.InvariantCulture).Replace('.', ',') + \" mm\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 55,
+   "text": "return \"Kartezyen hedef masanın altında (z = \" + Mm(t.Z) + \" mm): takım noktası masanın içine giremez.\";"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 58,
+   "text": "double r = Reach.RadiusOf(t), rMin, rMax, deg = c.PitchRad * 180.0 / Math.PI;"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 59,
+   "text": "string tilt = \"ψ = \" + deg.ToString(\"0\", System.Globalization.CultureInfo.InvariantCulture) + \"° eğimle\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 61,
+   "text": "return \"Kartezyen hedef: kol \" + Mm(t.Z) + \" mm yükseklikte \" + tilt + \" hiçbir yere uzanamaz: yüksekliği ya da takım eğ"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 62,
+   "text": "return \"Kartezyen hedefe uzanılamıyor: hedef tabandan \" + Mm(r) + \" mm uzakta; \" + Mm(t.Z) + \" mm yükseklikte \" + tilt +"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 63,
+   "text": "+ Mm(rMin) + \"–\" + Mm(rMax) + \" mm arasına uzanır.\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.Load.cs",
+   "line": 92,
+   "text": "return Math.Round(kg * 1000.0).ToString(\"0\", System.Globalization.CultureInfo.InvariantCulture);"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 74,
+   "text": "return \"Blok tabana çok yakın: tabandan \" + Mm(r) + \" mm uzakta. Kol bloğu dik tutucuyla ancak \" + Mm(rMin)"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 75,
+   "text": "+ \"–\" + Mm(rMax) + \" mm arasında kavrayabilir (daha yakında tutucu tabanın gövdesine çarpar).\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 77,
+   "text": "return \"Kol bloğa uzanamıyor: blok tabandan \" + Mm(r) + \" mm uzakta, kol dik tutucuyla en çok \" + Mm(rMax)"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 78,
+   "text": "+ \" mm'ye erişir (kavrama aralığı \" + Mm(rMin) + \"–\" + Mm(rMax) + \" mm).\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 81,
+   "text": "return \"Blok \" + otherName + \" çok yakın (\" + Mm(d) + \" mm): aralarında en az \" + Mm(gap) + \" mm olmalı.\";"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 98,
+   "text": ": \"Kutu çok yüksek: kaide \" + Mm(c.BoxPedestalM) + \" mm iken kol bloğu kutunun ağzına uzatamıyor; 45° eğik tutucuyla \""
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 98,
+   "text": ": \"Kutu çok yüksek: kaide \" + Mm(c.BoxPedestalM) + \" mm iken kol bloğu kutunun ağzına uzatamıyor; 45° eğik tutucuyla \""
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 99,
+   "text": "+ \"en çok \" + Mm(best) + \" mm'lik kaidedeki kutuya bırakabilir.\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 121,
+   "text": ": \"Engel çok yüksek: \" + Mm(c.ObstacleHeightM) + \" mm'lik engelin üstünden blok aşırılamıyor; kol en çok \""
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 122,
+   "text": "+ Mm(best) + \" mm'lik engeli aşabilir (ya da kaçınmayı kapatın: kol çarpar).\";"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 131,
+   "text": "private static string Mm(double m)"
+  },
+  {
+   "rule": "to millimetres",
+   "file": "src/RobotArm.Simulation/Session/TaskFeasibility.cs",
+   "line": 133,
+   "text": "return Math.Round(m * 1000.0).ToString(\"0\", System.Globalization.CultureInfo.InvariantCulture);"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Tasks/CircleTask.cs",
+   "line": 73,
+   "text": "return \"Çember φ = \" + k + \"° noktasında erişim alanının veya eklem sınırlarının dışına çıkıyor.\";"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Tasks/DoorTask.Status.cs",
+   "line": 65,
+   "text": "double deg = Door.AngleRad * 180.0 / Math.PI;"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Tasks/DoorTask.Status.cs",
+   "line": 66,
+   "text": "string door = deg < 2.0 ? \"kapı kapalı\" : \"kapı \" + Math.Round(deg).ToString(\"0\") + \"° açık\";"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Tasks/DoorTask.cs",
+   "line": 161,
+   "text": "int n = (int)Math.Round(DoorPlan.OpenAngleRad * 180.0 / Math.PI) * ValidationStepsPerDegree;"
+  },
+  {
+   "rule": "to degrees",
+   "file": "src/RobotArm.Simulation/Tasks/DoorTask.cs",
+   "line": 165,
+   "text": "return \"Kapı tutamağının yayı \" + (k / ValidationStepsPerDegree) + \"° açıda erişim alanının veya eklem sınırlarının dışı"
+  }
+ ]
+}

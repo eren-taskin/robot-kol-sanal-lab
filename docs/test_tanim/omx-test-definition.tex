@@ -1,0 +1,652 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,longtable}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small OpenMANIPULATOR-X Virtual Lab $\bullet$ Test Definition Document}
+\rhead{\small OMX-TST $\bullet$ version 1.0 (draft)}
+\cfoot{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\definecolor{hdr}{gray}{0.82}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Acceptance test block: #1 code, #2 title, #3 verifies, #4 purpose, #5 setup, #6 procedure, #7 expected, #8 pass
+\newcommand{\acctest}[8]{%
+\par\medskip\noindent
+\begin{tabularx}{\linewidth}{@{}L{2.6cm}Y@{}}
+\rowcolor{hdr}\textbf{#1} & #2 \\
+\textbf{Verifies} & #3 \\ \midrule[0.2pt]
+\textbf{Purpose} & #4 \\ \midrule[0.2pt]
+\textbf{Setup} & #5 \\ \midrule[0.2pt]
+\textbf{Procedure} & #6 \\ \midrule[0.2pt]
+\textbf{Expected} & #7 \\ \midrule[0.2pt]
+\textbf{Pass} & #8 \\ \midrule[0.2pt]
+\end{tabularx}\par}
+
+\newcommand{\steps}[1]{\vspace{-\baselineskip}\begin{enumerate}[leftmargin=1.4em,topsep=0pt]#1\end{enumerate}\vspace{-0.6\baselineskip}}
+
+\begin{document}
+
+\begin{center}
+{\large KON 445E $\bullet$ Integrated Software Solutions for Control and Visualization}\\[4pt]
+{\huge\bfseries OpenMANIPULATOR-X Virtual Lab}\\[4pt]
+{\LARGE Test Definition Document}\\[4pt]
+{\itshape Term project document, Team 4}
+\end{center}
+
+\vspace{4pt}
+\begin{center}
+\begin{tabular}{@{}L{3.6cm}L{9.4cm}@{}}
+\toprule
+Document & OMX-TST, version 1.0 (draft for review) \\
+Date & 29 October 2026 \\
+Status & Draft. Requirement codes are provisional until OMX-REQ is released (Appendix A). \\
+Prepared by & Team 4: H.\,A.~Yılmaz, Y.\,T.~Okutan, E.~Taşkın, Y.\,S.~Al, M.\,A.~Demetçiçek, M.~Yılmaz \\
+Related documents & OMX-REQ Requirements document $\bullet$ OMX-CON Concept design document \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Introduction}
+
+\subsection{Purpose and scope}
+This document defines the tests that verify version 1.0 of the OpenMANIPULATOR-X Virtual Lab, a
+Windows Forms simulator of the four-joint ROBOTIS OpenMANIPULATOR-X arm, against the requirements of
+OMX-REQ and the concept design of OMX-CON. It holds no results: the test report of the next stage
+(OMX-TRP) runs every test defined here and records what was measured. It defines four kinds of
+verification, one for each validation method of OMX-REQ.
+
+\begin{center}
+\begin{tabular}{@{}L{2.4cm}L{7.2cm}L{4.2cm}@{}}
+\toprule
+Code & Kind & Validation method in OMX-REQ \\
+\midrule
+OMX.IT.$n$ & integration test, automated, without the window & Test, Analysis \\
+OMX.AT.$n$ & acceptance test, in the application & Test \\
+OMX.DM.$n$ & demonstration & Demonstration \\
+OMX.IN.$n$ & inspection & Inspection \\
+\bottomrule
+\end{tabular}
+\end{center}
+Section~\ref{sec:trace} shows that every requirement is covered.
+
+\subsection{Test levels}
+\begin{center}
+\begin{tabular}{@{}L{2.3cm}L{7.4cm}L{4.1cm}@{}}
+\toprule
+Level & What it checks & How it runs \\
+\midrule
+Unit & One class against its description in the design document. & Defined in OMX-DES. \\
+Integration & Components of OMX-CON connected through their interfaces (plant, solver,
+controller, sensor, task, session), with the real model or with a test double. &
+Automated, xUnit, one command, no window. \\
+Acceptance & A requirement of OMX-REQ, with the whole application as a user sees it. &
+By hand, on the reference computer. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Test approach}
+
+\subsection{Environment}
+\begin{itemize}
+  \item \textbf{Computer.} The reference computer of OMX.C.3: Windows 11, .NET 10 SDK and
+        Visual Studio 2026. Its processor, memory and Windows version are recorded in the test report.
+  \item \textbf{Build.} The Release build of the version under test, identified by its repository tag
+        (OMX.Q.4). The solution is \texttt{lab/RobotArmLab.sln}.
+  \item \textbf{Integration tests.} Run by the single command
+        \texttt{dotnet test lab/RobotArmLab.sln}. No window is opened.
+  \item \textbf{Acceptance tests.} Run in \texttt{RobotArmLab.Forms} on the reference computer.
+        Signals are taken from the CSV export of the run (OMX.F.18); the quantities in the expected
+        results are computed from that file.
+\end{itemize}
+
+\subsection{Test data}
+All tests start from the reference configuration: the default settings of the application,
+restored with \emph{Varsayılana dön} and \emph{Sıfırla}. These are the arm parameters of Report~2
+(Tables~2 and~3), Earth gravity $g = 9.81~\mathrm{m/s^2}$, no payload, RK4 with
+$h = 0.5$~ms, torque input mode with all inputs zero, initial angles $q_0 = 0$, run time 10~s,
+playback speed $1\times$; in closed loop the sample time is $T_s = 2$~ms, the sensor is ideal, the
+actuator is the ideal torque source, the estimated payload is 0 and the noise seed is 1. A test changes
+only what its setup names. The scenarios of Table~\ref{tab:scen} are kept as named settings with the
+test data.
+
+\begin{longtable}{@{}L{1.0cm}L{11.6cm}L{1.6cm}@{}}
+\caption{Scenarios}\label{tab:scen}\\
+\rowcolor{hdr}\textbf{Name} & \textbf{Settings that differ from the reference configuration} & \textbf{Run time} \\
+\endhead
+S1 & Open loop, zero input from $q_0 = 0$. Run on Earth, Mars and Moon. & 2~s \\
+S2 & As S1 with joint friction off ($f_v = f_c = 0$). Earth and Moon. & 2~s \\
+S3 & As S1 on Earth with a 0.5~kg payload. & 2~s \\
+S4 & Orbit ($g = 0$), voltage input, joint 1 constant 12~V (then 6~V), $q_{0,1} = -170^\circ$,
+     other inputs 0~V, $h = 0.1$~ms. & 1~s \\
+S5 & Earth, friction off, $q_0 = (0^\circ, -60^\circ, 30^\circ, 30^\circ)$, zero input,
+     $h = 5$~ms; once with forward Euler, once with RK4. & until a stop \\
+S6 & Orbit, torque input, joint 1 constant 10~N\,m, $q_{0,1} = -170^\circ$. & 1~s \\
+S7 & Closed loop, quintic joint-space move from $q_0 = 0$ to
+     $(28.6^\circ, -11.5^\circ, 11.5^\circ, 45.8^\circ)$ in 2~s. & 10~s \\
+S8 & As S7 with the encoder sensor (4096 counts per revolution) and Gaussian noise of 1~mrad, seed 1. & 10~s \\
+S9 & Closed loop, computed torque, drawing task: a square of 60~mm side centred at
+     $(200, 0)$~mm on the table plane, pen pointing down. & until done \\
+S10 & As S9 with the text task, the word \texttt{ITU}, letter height 40~mm. & until done \\
+S11 & Closed loop, pick and place of one block from spot A to spot B and back. & until done \\
+\end{longtable}
+
+\subsection{Where the expected values come from}
+An expected value is never copied from the application under test. It comes from one of three places,
+and each test says which.
+
+\textbf{Requirement.} A limit stated in OMX-REQ, such as a joint error of at most $10^{-3}$~rad.
+
+\textbf{Analysis.} A value computed by hand or in closed form, such as the tool position at $q = 0$,
+the no-load speed of the motor from its data sheet, or the outputs of the PID for a given input sequence.
+
+\textbf{Reference computation.} A value from the team's independent Python prototype
+(\texttt{reference/arm\_reference.py}), extended with joint friction, the DC-motor model, the joint
+limits and the floor check (\texttt{reference/acceptance\_reference.py}), run with RK4 and a step of
+0.05~ms, ten times smaller than the application's default. These values are given to four significant
+digits, with a tolerance wide enough to cover the difference in step size.
+
+Where a test gives a reference value next to a requirement limit, the limit decides pass or fail and
+the reference value says what to expect.
+
+\subsection{Pass, fail and retest}
+A test passes when every criterion in its pass row holds; a test with one failed criterion fails. A
+failed test is reported with its code, the build, what was measured and the CSV file of the run. After
+a fix the test is run again, together with every test that verifies the same requirement. Version 1.0
+is accepted when every test of this document passes, or when the reviewer has accepted each remaining
+failure in writing.
+
+\section{Integration tests}
+The integration tests are listed in Table~\ref{tab:it}. They are automated, so the test code itself is
+the detailed procedure; each row gives the setup, the expected result with its tolerance and its source.
+
+\begin{longtable}{@{}L{1.7cm}L{10.4cm}L{2.0cm}@{}}
+\caption{Integration tests}\label{tab:it}\\
+\rowcolor{hdr}\textbf{Num.} & \textbf{Test, setup and expected result} & \textbf{Verifies} \\
+\endhead
+OMX.IT.1 & \textbf{Forward kinematics.} At $q = 0$ the tool point is at $(274.0, 0, 187.5)$~mm:
+$r = a_{2x} + L_3 + L_4$, $z = d_1 + a_{2z}$ (analysis), within $10^{-9}$~m. At the poses of
+\texttt{reference/test\_vectors.json} the tool position equals the prototype's within $10^{-12}$~m
+(reference computation). & OMX.F.2 \\
+OMX.IT.2 & \textbf{Inverse kinematics.} 200 random reachable targets (seed 445), both elbow solutions:
+forward kinematics of the solution returns the target within $10^{-9}$~m. A target 0.5~m from the
+shoulder is rejected with a message (analysis: reach $L_2 + L_3 + L_4 = 0.380$~m). & OMX.F.2 \\
+OMX.IT.3 & \textbf{Dynamic model against the prototype.} $M(q)$, $c(q,\dot q) + g(q)$ and $\ddot q$
+at the states of \texttt{test\_vectors.json}, payload 0, 0.3 and 0.5~kg, Earth and Moon, equal the
+prototype's within $10^{-9}$ relative (reference computation). & OMX.F.1, F.7 \\
+OMX.IT.4 & \textbf{Model properties.} On 200 random poses $M(q)$ is symmetric within $10^{-12}$ and
+its Cholesky factorisation succeeds; $g(q)$ equals the numerical gradient of the potential energy within
+$10^{-6}$ relative. With $\tau = g(q_0)$ applied at rest the joint speeds stay below
+$10^{-9}$~rad/s for 1~s (analysis: equilibrium). & OMX.F.1 \\
+OMX.IT.5 & \textbf{Energy.} Scenario S5. Initial energy $E_0 = 0.7575$~J. RK4: largest
+$|E - E_0|$ is $8.6 \times 10^{-9}$~J; forward Euler: $1.04 \times 10^{-2}$~J and the energy grows;
+both runs stop at a joint limit at 0.140~s (reference computation). Pass: RK4 below $10^{-6}$~J
+(requirement), Euler above $10^{-3}$~J and increasing. & OMX.F.3, P.1 \\
+OMX.IT.6 & \textbf{Order of the solvers.} From scenario S1 on Earth, state at 0.1~s compared with RK4 at
+1~$\mu$s. The error ratio when $h$ is halved from 0.5~ms is 2 for Euler, 4 for Heun and 16 for RK4
+(analysis); the test passes if each ratio is within 20\,\% of these values (requirement).
+Dormand--Prince keeps the state error below its tolerance. & OMX.F.3, P.2 \\
+OMX.IT.7 & \textbf{Motor model.} At 12~V and $\dot q = 0$ the torque is 4.100~N\,m (data-sheet stall
+torque); at $\dot q = 12 / (N K_e) = 4.8171$~rad/s it is 0 within $10^{-9}$~N\,m (data-sheet no-load
+speed, 46~rpm); the inverse model gives back the voltage within $10^{-12}$~V; a request of 20~V is
+applied as 12~V (analysis). & OMX.F.5 \\
+OMX.IT.8 & \textbf{Torque limit.} A test-double controller asks for 10~N\,m, then $-10$~N\,m. The plant
+receives 4.1 and $-4.1$~N\,m and the log records the applied values (requirement). & OMX.F.6 \\
+OMX.IT.9 & \textbf{Sampling and hold.} $h = 0.5$~ms, $T_s = 2$~ms, 1~s, a counting test-double
+controller. It is called exactly 500 times, at 0, 2, \dots, 998~ms, and the command is constant within
+each sample. $T_s = 2.2$~ms is rejected with a message naming $T_s$ and $h$ (requirement). & OMX.F.10 \\
+OMX.IT.10 & \textbf{PID algorithm.} The PID of joint 1 with $K_p = 6$, $K_i = 5$, $K_d = 0.3$ and
+$T_s = 2$~ms is fed the sequence of Table~\ref{tab:pid}. Its outputs match the table within $10^{-12}$
+(analysis). & OMX.F.11 \\
+OMX.IT.11 & \textbf{Computed torque with an exact model.} Scenario S7, controller model equal to the
+plant. Largest joint error at most $10^{-3}$~rad and no stop (requirement). & OMX.F.11, P.3 \\
+OMX.IT.12 & \textbf{Super-twisting term.} A test double holds $s = +0.01$~rad/s for 10 samples with
+$k_1 = 10$, $k_2 = 100$, $T_s = 2$~ms. After $n$ samples $v = 0.2\,n$ and the term is
+$1.0 + 0.2\,n$~rad/s$^2$ (analysis). When the output is clamped, $v$ is not updated. & OMX.F.11 \\
+OMX.IT.13 & \textbf{Controller model separate from the plant.} Estimated payload 0.3~kg, true payload 0:
+the controller's dynamic model carries 0.3~kg, the plant's carries none, and changing the estimate
+does not change the plant (requirement). & OMX.F.12 \\
+OMX.IT.14 & \textbf{Sensor model.} True angle fixed at 0.5~rad, noise 1~mrad, 4096 counts per revolution,
+10\,000 samples. Every value is a whole multiple of $2\pi/4096 = 1.5340$~mrad; the mean is within
+$\pm 0.1$~mrad of 0.5~rad and the standard deviation is $\sqrt{1^2 + q^2/12} = 1.094$~mrad within
+$\pm 3\,\%$ (analysis). With the ideal sensor the measurement equals the true angle. & OMX.F.13 \\
+OMX.IT.15 & \textbf{Determinism.} Scenario S8 run twice with seed 1 gives logs equal value for value;
+with seed 2 at least one logged angle differs (requirement). & OMX.F.20 \\
+OMX.IT.16 & \textbf{Non-finite state.} A test-double plant whose derivatives become not a number from
+0.5~s. The simulator stops after the first step that produces a non-finite state, reports 0.5~s within
+one step and names the cause, and a new run can be started afterwards (requirement). & OMX.F.9 \\
+OMX.IT.17 & \textbf{Stops.} Scenario S1 on Earth stops with the reason \emph{floor}. Scenario S6
+stops with the reason \emph{joint limit} naming joint 1. No logged state lies outside the joint
+limits (requirement). & OMX.F.9 \\
+OMX.IT.18 & \textbf{Settings validation.} A negative link mass, a payload of 0.6~kg, $h \le 0$, a
+sample time that is not a whole multiple of $h$ and an initial angle outside the joint limits are each
+rejected with a Turkish message naming the value; the settings in use are unchanged after each
+(requirement). & OMX.F.17 \\
+OMX.IT.19 & \textbf{Cartesian path task.} Scenario S9 with an exact model. The reference tool path,
+forward kinematics of the reference joint angles, lies on the square's edges within $10^{-6}$~m while
+the pen is down, passes each corner, and rises by at least 10~mm on every pen-up move (analysis). &
+OMX.F.15 \\
+OMX.IT.20 & \textbf{CSV format.} Under the Turkish culture (tr-TR) the export uses a decimal point and a
+comma separator, its header names each signal with its unit, and it holds one row per logged sample
+(requirement). & OMX.F.18 \\
+OMX.IT.21 & \textbf{Core without the window.} The whole integration suite runs with
+\texttt{dotnet test} without opening a window and reports pass or fail for each test; the core project
+references no other project (requirement). & OMX.Q.1, Q.3 \\
+\end{longtable}
+
+\begin{table}[h]
+\centering
+\caption{Input sequence and expected outputs for OMX.IT.10 (joint 1, $\tau_{\max} = 4.1$~N\,m).
+$\Delta t$ is 0 at the first sample. The candidate integral is $I + e\,\Delta t$; it is kept only
+while $|u| \le \tau_{\max}$.}\label{tab:pid}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+Sample & $e$ (rad) & $\dot e$ (rad/s) & $I$ after (rad\,s) & $u$ (N\,m) & $\tau$ (N\,m) & Note \\
+\midrule
+0 & 0.1 & 0.0 & 0.0000 & 0.6000 & 0.6000 & first sample, $\Delta t = 0$ \\
+1 & 0.1 & 0.0 & 0.0002 & 0.6010 & 0.6010 & \\
+2 & 0.1 & 0.5 & 0.0004 & 0.7520 & 0.7520 & derivative term 0.15 \\
+3 & 1.0 & 0.0 & 0.0004 & 6.0120 & 4.1000 & at the limit, integral held \\
+4 & 1.0 & 0.0 & 0.0004 & 6.0120 & 4.1000 & at the limit, integral held \\
+5 & $-1.0$ & 0.0 & 0.0004 & $-6.0080$ & $-4.1000$ & lower limit, integral held \\
+6 & 0.1 & 0.0 & 0.0006 & 0.6030 & 0.6030 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Acceptance tests}
+The acceptance tests are summarised in Table~\ref{tab:at} and defined one by one below. Each runs the
+whole application on the reference computer. Unless a test says otherwise it uses the reference
+configuration and speed $1\times$, and every changed setting is applied with \emph{Sıfırla}.
+
+\begin{longtable}{@{}L{1.9cm}L{8.2cm}L{4.0cm}@{}}
+\caption{Acceptance tests}\label{tab:at}\\
+\rowcolor{hdr}\textbf{Num.} & \textbf{Test} & \textbf{Verifies} \\
+\endhead
+OMX.AT.1 & Open-loop free fall on three planets & OMX.F.1, F.8, F.9, P.8 \\
+OMX.AT.2 & Free fall without friction & OMX.F.1, F.8 \\
+OMX.AT.3 & Free fall with a payload & OMX.F.7, P.8 \\
+OMX.AT.4 & Motor voltage step on the base & OMX.F.4, F.5, P.8 \\
+OMX.AT.5 & Torque saturation & OMX.F.6 \\
+OMX.AT.6 & Forward Euler and RK4 energy & OMX.F.3, P.1 \\
+OMX.AT.7 & Stiff voltage mode and the step size & OMX.F.3, F.9 \\
+OMX.AT.8 & Closed-loop tracking with an exact model & OMX.F.10, F.11, P.3 \\
+OMX.AT.9 & Controller comparison & OMX.F.19, P.7 \\
+OMX.AT.10 & Controller with an over-estimated payload & OMX.F.12, P.4 \\
+OMX.AT.11 & Encoder and measurement noise & OMX.F.13 \\
+OMX.AT.12 & Drawing a shape & OMX.F.15, P.5 \\
+OMX.AT.13 & Writing text & OMX.F.15 \\
+OMX.AT.14 & Pick and place & OMX.F.14, I.3 \\
+OMX.AT.15 & Invalid input & OMX.F.17, I.4, I.6 \\
+OMX.AT.16 & Signal export & OMX.F.18 \\
+OMX.AT.17 & Run control and playback speed & OMX.F.16, P.6 \\
+OMX.AT.18 & Repeatability & OMX.F.20 \\
+\end{longtable}
+
+\acctest{OMX.AT.1}{Open-loop free fall on three planets}
+{OMX.F.1, F.8, F.9, P.8}
+{Show that without input the arm falls under its own weight, and that the fall time follows gravity.}
+{Scenario S1: open loop, zero input, $q_0 = 0$, on Earth, Mars and Moon.}
+{\steps{\item Start on Earth and let the run stop. Note the status message and export the signals.
+\item Repeat on Mars and on Moon.}}
+{The tool reaches the floor at 168.97~ms on Earth, 294.85~ms on Mars and 515.08~ms on Moon (reference
+computation). Each run stops with the message \emph{Takım noktası zemine çarptı} and its time.}
+{Each floor time within $\pm 2$~ms of the reference value (requirement OMX.P.8). Stop reason stated.}
+
+\acctest{OMX.AT.2}{Free fall without friction}
+{OMX.F.1, F.8}
+{Show that, without friction, the motion only changes its time scale with gravity.}
+{Scenario S2: friction off, Earth and Moon.}
+{\steps{\item Run on Earth, then on Moon; read both floor times.}}
+{180.74~ms on Earth and 444.76~ms on Moon (reference computation). Their ratio is
+$\sqrt{9.81/1.62} = 2.4608$ (analysis): without friction the equations of motion scale with
+$\sqrt{g}$.}
+{Ratio of the two floor times within 1\,\% of 2.4608.}
+
+\acctest{OMX.AT.3}{Free fall with a payload}
+{OMX.F.7, P.8}
+{Show that a payload at the tool changes the dynamics as a rigidly attached point mass.}
+{Scenario S3: Earth, payload 0.5~kg.}
+{\steps{\item Start, let the run stop, read the floor time.}}
+{The payload sphere is drawn at the tool. Floor at 191.85~ms (reference computation), later than
+without payload, because the payload raises the inertia about the shoulder faster than the gravity
+torque.}
+{Floor time within $\pm 2$~ms of 191.85~ms and later than in OMX.AT.1 on Earth.}
+
+\acctest{OMX.AT.4}{Motor voltage step on the base}
+{OMX.F.4, F.5, P.8}
+{Show the open-loop response of a joint to a motor voltage, with the back-EMF of the DC-motor model.}
+{Scenario S4: orbit, voltage input, joint 1 constant 12~V from $q_{0,1} = -170^\circ$, $h = 0.1$~ms,
+1~s. A second run with 6~V.}
+{\steps{\item Start, let the run finish, export the signals.
+\item Repeat with 6~V.}}
+{12~V: the base speed settles at $(kV - f_c)/(k N K_e + f_v) = 4.738$~rad/s ($271.5^\circ$/s,
+45.2~rpm) with $k = N K_t / R$ (analysis), 2\,\% below the data-sheet no-load speed of 46~rpm because
+of joint friction. Speed at 1~s 4.730~rad/s, 65\,\% of it reached at 9~ms, $q_1(1~\mathrm{s}) =
+98.6^\circ$ (reference computation). The other joints move slightly, pushed by the centrifugal coupling.
+6~V: 2.357~rad/s (analysis), $q_1(1~\mathrm{s}) = -36.2^\circ$ (reference computation).}
+{Speed at 1~s within 1\,\% and $q_1(1~\mathrm{s})$ within $\pm 1^\circ$ of the reference values, for
+both voltages (requirement OMX.P.8).}
+
+\acctest{OMX.AT.5}{Torque saturation}
+{OMX.F.6}
+{Show that the joint torque never exceeds the actuator limit.}
+{Scenario S6: orbit, torque input, joint 1 constant 10~N\,m.}
+{\steps{\item Start, open the torque plot, export the signals.}}
+{The applied torque of joint 1 is 4.1~N\,m for the whole run (requirement).}
+{Largest applied $|\tau|$ of every joint at most 4.1~N\,m.}
+
+\acctest{OMX.AT.6}{Forward Euler and RK4 energy}
+{OMX.F.3, P.1}
+{Show the difference between the two required solvers on a conserved quantity.}
+{Scenario S5: Earth, friction off, $q_0 = (0^\circ, -60^\circ, 30^\circ, 30^\circ)$, zero input,
+$h = 5$~ms.}
+{\steps{\item Select forward Euler, start, open the energy plot, export the signals.
+\item Select RK4 and repeat.}}
+{$E_0 = 0.7575$~J. Euler: the total energy grows; largest $|E - E_0| = 1.04 \times 10^{-2}$~J.
+RK4: $8.6 \times 10^{-9}$~J. Both runs stop at a joint limit at 0.140~s (reference computation).}
+{RK4 drift below $10^{-6}$~J (requirement OMX.P.1); Euler drift above $10^{-3}$~J with the energy
+increasing; both stops between 0.135 and 0.145~s.}
+
+\acctest{OMX.AT.7}{Stiff voltage mode and the step size}
+{OMX.F.3, F.9}
+{Show that the explicit solvers need a small step in voltage mode and that the application handles a
+step that is too large.}
+{As scenario S4, forward Euler, first with $h = 0.5$~ms, then with $h = 0.1$~ms.}
+{\steps{\item Start with $h = 0.5$~ms and note what the application does.
+\item Repeat with $h = 0.1$~ms.}}
+{The back-EMF acts on every joint as a damping $(N K_t)(N K_e)/R \approx 0.85$~N\,m\,s/rad. On the
+light wrist this gives an eigenvalue $\lambda$ of several thousand per second (analysis), so forward
+Euler, stable only for $h|\lambda| < 2$, diverges at 0.5~ms. At 0.1~ms the run completes.}
+{At 0.5~ms the run is either rejected with a message naming the step or stopped with a stated reason;
+it never ends with a wrong result shown as valid. At 0.1~ms the results meet OMX.AT.4.}
+
+\acctest{OMX.AT.8}{Closed-loop tracking with an exact model}
+{OMX.F.10, F.11, P.3}
+{Show that the sampled closed loop tracks a reference when the controller's model is exact.}
+{Scenario S7, controller \emph{Hesaplanmış tork (CT)}.}
+{\steps{\item Start, watch the angle and error plots, export the signals at the end.}}
+{The four joints follow the dashed reference curves and settle at the target in about 2~s; the
+status shows \emph{Süre doldu}.}
+{Largest joint error at most $10^{-3}$~rad (requirement OMX.P.3); no stop before 10~s.}
+
+\acctest{OMX.AT.9}{Controller comparison}
+{OMX.F.19, P.7}
+{Show that all controllers can be compared on the same experiment.}
+{Scenario S7.}
+{\steps{\item Open the comparison tab and press \emph{Karşılaştır (aynı deney)}. Measure the time until
+the table appears.
+\item Save the table as CSV.}}
+{One row per controller (PID, CT, CTC + STSMC, FF-STSMC) with RMS, largest and final error, tool error,
+overshoot, largest torque, saturation time and the chattering index.}
+{All rows present, none with a stop note; the CT row meets OMX.P.3; the table appears within 10~s
+(requirement OMX.P.7).}
+
+\acctest{OMX.AT.10}{Controller with an over-estimated payload}
+{OMX.F.12, P.4}
+{Show that the robust controller tolerates a wrong payload belief.}
+{Scenario S7, true payload 0, estimated payload 0.3~kg.}
+{\steps{\item Run the comparison. Then run CTC + STSMC alone and export the signals.}}
+{The controller-side payload is 0.3~kg while the arm carries none. CTC + STSMC keeps the arm on the
+path.}
+{CTC + STSMC: no stop and largest joint error at most 0.05~rad (requirement OMX.P.4).}
+
+\acctest{OMX.AT.11}{Encoder and measurement noise}
+{OMX.F.13}
+{Show the effect of a quantised, noisy measurement on the controllers.}
+{Scenario S8.}
+{\steps{\item Run the comparison and save the table.}}
+{The measured angles in the export are whole multiples of 1.534~mrad plus noise. Every controller row
+has a chattering index and a saturation time.}
+{All four rows present; the export's measured angles show the quantisation step.}
+
+\acctest{OMX.AT.12}{Drawing a shape}
+{OMX.F.15, P.5}
+{Show that the arm draws a shape in Cartesian space.}
+{Scenario S9: square of 60~mm side, controller CT, exact model.}
+{\steps{\item Start; watch the 3D and 2D views and the tool trail.
+\item Export the signals and compute the distance of the tool to the square while the pen is down.}}
+{The tool trail is a square with its corners at the commanded points; the pen-up moves are visibly
+lifted.}
+{Largest distance of the tool to the commanded path at most 1~mm while the pen is down (requirement
+OMX.P.5).}
+
+\acctest{OMX.AT.13}{Writing text}
+{OMX.F.15}
+{Show that the arm writes text entered by the user.}
+{Scenario S10: the word \texttt{ITU}, letter height 40~mm.}
+{\steps{\item Enter the text, start, watch the tool trail.
+\item Change the text to \texttt{KON} and repeat.}}
+{The letters are drawn in order and can be read in the 3D view; the arm lifts the pen between
+letters.}
+{Both words readable; tool error as in OMX.AT.12.}
+
+\acctest{OMX.AT.14}{Pick and place}
+{OMX.F.14, I.3}
+{Show the pick-and-place task with its phases.}
+{Scenario S11.}
+{\steps{\item Start and follow the status label and the block in the 3D view until the block is back at A.}}
+{The status label shows the phases in order: reach down, close gripper, lift, carry, lower, open
+gripper, retreat. The block leaves A with the gripper and is placed on B, then carried back.}
+{All phases shown in order; the block ends on its target spot in both legs.}
+
+\acctest{OMX.AT.15}{Invalid input}
+{OMX.F.17, I.4, I.6}
+{Show that invalid settings are refused without changing the configuration in use.}
+{Reference configuration, idle.}
+{\steps{\item Check that every parameter shows its unit; enter the lowest and highest allowed value of
+some and apply.
+\item Enter an initial angle of $100^\circ$ for joint 2 and apply.
+\item Restore; enter a payload of 0.6~kg and apply.
+\item Restore; in closed loop enter $T_s = 2.2$~ms with $h = 0.5$~ms and press start.}}
+{Step 1: every edge value is accepted. Steps 2 to 4: a Turkish message names the offending value,
+nothing is applied, and in step 4 the run does not start.}
+{All as expected; the application never closes.}
+
+\acctest{OMX.AT.16}{Signal export}
+{OMX.F.18}
+{Show that a run can be exported and read by another program.}
+{Scenario S7.}
+{\steps{\item Run, export, open the file in a text editor.
+\item Set Windows to the Turkish region and repeat.}}
+{A header row naming each signal with its unit, then one row per sample, comma-separated, with
+decimal points.}
+{All as expected, in both regional settings.}
+
+\acctest{OMX.AT.17}{Run control and playback speed}
+{OMX.F.16, P.6}
+{Show that the user controls the run and its speed.}
+{Scenario S7 with run time 30~s.}
+{\steps{\item Start at $1\times$; after about 5~s pause, read the simulated time twice 5~s apart, resume.
+\item Set $0.25\times$ for 20~s of wall-clock time, then $4\times$.
+\item Reset.}}
+{While paused the two readings are equal. At $0.25\times$ the simulated time advances a quarter of the
+wall-clock time, at $4\times$ four times. After reset the plots are empty.}
+{Simulated-to-wall-clock ratio within 2\,\% of the selected speed (requirement OMX.P.6).}
+
+\acctest{OMX.AT.18}{Repeatability}
+{OMX.F.20}
+{Show that a run with the same settings and seed is reproduced exactly.}
+{Scenario S8.}
+{\steps{\item Run and export twice. Compare the two files.}}
+{The two files are identical byte for byte.}
+{All as expected.}
+
+\section{Demonstrations}
+Requirements whose validation method is demonstration are shown to the reviewer as described in
+Table~\ref{tab:dm}. A demonstration succeeds when everything in its row is seen.
+
+\begin{longtable}{@{}L{1.9cm}L{10.2cm}L{2.0cm}@{}}
+\caption{Demonstrations}\label{tab:dm}\\
+\rowcolor{hdr}\textbf{Num.} & \textbf{What is shown} & \textbf{Verifies} \\
+\endhead
+OMX.DM.1 & During scenario S11: the OpenMANIPULATOR-X drawn in 3D with its real link shapes and gripper,
+the table, spots A and B, the block and the tool trail; the view can be turned and zoomed; the 2D side
+view shows the same pose. & OMX.I.1 \\
+OMX.DM.2 & During scenario S7: the joint angles with their references, the tracking error and the tool
+position visible at the same time, each axis labelled with quantity and unit; pointing at a plot shows
+the values at that time. & OMX.I.2 \\
+OMX.DM.3 & During scenario S11: the status label shows the run state and the task phase; the readout
+shows the tool position, the shoulder error, the shoulder torque and where the block is, updated while
+the arm moves. & OMX.I.3 \\
+OMX.DM.4 & Every arm parameter is shown with its unit and can be edited; after several changes one
+action restores the reference configuration. & OMX.I.4 \\
+OMX.DM.5 & The window at 1366 by 768 pixels: every panel, the views and the plots are reachable without
+horizontal scrolling. & OMX.I.5 \\
+OMX.DM.6 & Labels, status messages and error messages of the application are in Turkish. & OMX.I.6 \\
+\end{longtable}
+
+\section{Inspections}
+\begin{longtable}{@{}L{1.9cm}L{10.2cm}L{2.0cm}@{}}
+\caption{Inspections}\label{tab:in}\\
+\rowcolor{hdr}\textbf{Num.} & \textbf{What is read and what it must show} & \textbf{Verifies} \\
+\endhead
+OMX.IN.1 & The PID and super-twisting code: the integral term is not updated while the output is at
+its limit. & OMX.F.11 \\
+OMX.IN.2 & The core project file and source folder: no reference to the Forms project, and no use of
+Windows Forms, a timer or the clock in the core. & OMX.Q.1 \\
+OMX.IN.3 & The source files: every class and public member has a Turkish summary comment; no file
+exceeds 250 lines and no hand-written method 40 lines. & OMX.Q.2 \\
+OMX.IN.4 & The repository: version 1.0 and these documents are tagged. & OMX.Q.4 \\
+OMX.IN.5 & The core source: quantities are in SI units; conversions to display units (degrees,
+millimetres) occur only in the Forms code. & OMX.C.2 \\
+OMX.IN.6 & The project files: C\#, .NET 10, Windows Forms. & OMX.C.1 \\
+OMX.IN.7 & The test computer against OMX.C.3, recorded in the test report. & OMX.C.3 \\
+\end{longtable}
+
+\section{Traceability from requirements to tests}\label{sec:trace}
+Table~\ref{tab:trace} lists every provisional requirement of Appendix~A with the tests that verify it.
+All 41 requirements are covered.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Requirements and the tests that verify them. Codes are shortened: F.1 stands for OMX.F.1 and
+IT.1 for OMX.IT.1.}\label{tab:trace}
+\begin{tabular}{@{}ll@{\hspace{2.2em}}ll@{\hspace{2.2em}}ll@{}}
+\toprule
+Req. & Tests & Req. & Tests & Req. & Tests \\
+\midrule
+F.1 & IT.3, IT.4, AT.1, AT.2 & F.15 & IT.19, AT.12, AT.13 & P.8 & AT.1, AT.3, AT.4 \\
+F.2 & IT.1, IT.2 & F.16 & AT.17 & I.1 & DM.1 \\
+F.3 & IT.5, IT.6, AT.6, AT.7 & F.17 & IT.18, AT.15 & I.2 & DM.2 \\
+F.4 & AT.4 & F.18 & IT.20, AT.16 & I.3 & AT.14, DM.3 \\
+F.5 & IT.7, AT.4 & F.19 & AT.9 & I.4 & AT.15, DM.4 \\
+F.6 & IT.8, AT.5 & F.20 & IT.15, AT.18 & I.5 & DM.5 \\
+F.7 & IT.3, AT.3 & P.1 & IT.5, AT.6 & I.6 & AT.15, DM.6 \\
+F.8 & AT.1, AT.2 & P.2 & IT.6 & Q.1 & IT.21, IN.2 \\
+F.9 & IT.16, IT.17, AT.1, AT.7 & P.3 & IT.11, AT.8 & Q.2 & IN.3 \\
+F.10 & IT.9, AT.8 & P.4 & AT.10 & Q.3 & IT.21 \\
+F.11 & IT.10--IT.12, AT.8, IN.1 & P.5 & AT.12 & Q.4 & IN.4 \\
+F.12 & IT.13, AT.10 & P.6 & AT.17 & C.1 & IN.6 \\
+F.13 & IT.14, AT.11 & P.7 & AT.9 & C.2 & IN.5 \\
+F.14 & AT.14 & & & C.3 & IN.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The test report of the next stage}
+After implementation, the test report OMX-TRP runs every test of this document on a tagged build and
+records the outcome in a table of the following form, one row per test.
+
+\begin{center}
+\begin{tabular}{@{}L{1.9cm}L{1.6cm}L{1.6cm}L{6.8cm}L{1.4cm}@{}}
+\toprule
+Num. & Date & Build & Measured values & Result \\
+\midrule
+OMX.AT.1 & & & floor times on Earth, Mars and Moon & \\
+OMX.AT.4 & & & base speed and $q_1$ at 1~s, both voltages & \\
+\dots & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each failed test gets a defect entry with the CSV file of the run, and each fix is followed by the
+retest rule of Section~2.4.
+
+\appendix
+\section{Provisional requirement codes}
+The requirement codes used in this document, to be confirmed or replaced by OMX-REQ. Limits marked as
+requirements in the tests come from this list.
+
+\begin{longtable}{@{}L{1.4cm}L{12.6cm}@{}}
+\rowcolor{hdr}\textbf{Code} & \textbf{Requirement} \\
+\endhead
+\multicolumn{2}{@{}l}{\textbf{Functional}} \\
+F.1 & The plant is the rigid-body model $M(q)\ddot q + c(q,\dot q) + g(q) + \tau_f(\dot q) = \tau$ with the
+OpenMANIPULATOR-X parameters of Report~2. \\
+F.2 & The application provides forward kinematics and closed-form inverse kinematics with both elbow
+solutions, and rejects unreachable targets. \\
+F.3 & The user selects the solver: forward Euler, Heun, RK4 or Dormand--Prince, and the step $h$. \\
+F.4 & In open loop each joint takes a torque or a motor-voltage input that is constant, a step or a sine. \\
+F.5 & Voltage inputs drive the DYNAMIXEL XM430-W350 DC-motor model with back-EMF and a 12~V limit. \\
+F.6 & The applied joint torque never exceeds 4.1~N\,m in magnitude. \\
+F.7 & A payload of 0 to 0.5~kg can be attached at the tool as a point mass. \\
+F.8 & The user selects the gravity: Earth, Moon, Mars, high gravity, orbit or a custom value. \\
+F.9 & A run stops with a stated reason at a joint limit, at the floor or on a non-finite state. \\
+F.10 & The controller runs at a sample time $T_s$, a whole multiple of $h$, with a zero-order hold. \\
+F.11 & Controllers: independent-joint PID, computed torque and computed torque with super-twisting sliding
+mode (CTC + STSMC). \\
+F.12 & The controller uses its own model with an estimated payload, separate from the true payload. \\
+F.13 & The sensor is ideal or an encoder of 4096 counts per revolution with Gaussian noise and a seed. \\
+F.14 & Reference tasks: joint step, quintic joint move, Cartesian target, circle and pick and place. \\
+F.15 & The arm draws shapes and writes text entered by the user. \\
+F.16 & The user starts, pauses, resumes, resets and advances the run by one sample, at a playback speed
+from $0.25\times$ to $4\times$. \\
+F.17 & Invalid settings are refused with a message naming the value; the configuration in use is
+unchanged. \\
+F.18 & The signals of a run are exported as CSV with units and a decimal point in every locale. \\
+F.19 & All controllers can be run on the same experiment and compared in one table of metrics. \\
+F.20 & The same settings and seed reproduce a run exactly. \\
+\multicolumn{2}{@{}l}{\textbf{Performance}} \\
+P.1 & With RK4 at the default step, the energy drift in frictionless free motion is below $10^{-6}$~J. \\
+P.2 & The observed orders of Euler, Heun and RK4 are 1, 2 and 4, within 20\,\% in the error ratio. \\
+P.3 & With an exact model, computed torque tracks scenario S7 with a joint error of at most $10^{-3}$~rad. \\
+P.4 & With the payload over-estimated by 0.3~kg, CTC + STSMC tracks scenario S7 within 0.05~rad without a
+stop. \\
+P.5 & In the drawing task the tool stays within 1~mm of the path while the pen is down. \\
+P.6 & At each playback speed the simulated time advances at that rate within 2\,\%. \\
+P.7 & The controller comparison of scenario S7 completes within 10~s on the reference computer. \\
+P.8 & Open-loop responses agree with the team's independent reference model: event times within 2~ms,
+speeds within 1\,\%, angles within $1^\circ$. \\
+\multicolumn{2}{@{}l}{\textbf{Interface}} \\
+I.1 & The arm is drawn in 3D with its real link shapes, a gripper, the scene and the tool trail, and in a
+2D side view. \\
+I.2 & Angles with references, tracking error and tool position are plotted at the same time, with
+values shown on pointing. \\
+I.3 & A status label shows the run state and the task phase; a readout shows live values. \\
+I.4 & Every parameter is shown with its unit and can be edited; one action restores the reference
+configuration. \\
+I.5 & At 1366 by 768 pixels every panel is reachable without horizontal scrolling. \\
+I.6 & The application's texts and messages are in Turkish. \\
+\multicolumn{2}{@{}l}{\textbf{Quality}} \\
+Q.1 & The simulation core does not depend on the user interface. \\
+Q.2 & Every class and public member has a Turkish summary comment; files at most 250 lines, methods at
+most 40. \\
+Q.3 & The automated tests run with one command and report each result. \\
+Q.4 & Each released version and its documents are tagged in the repository. \\
+\multicolumn{2}{@{}l}{\textbf{Constraints}} \\
+C.1 & C\#, .NET 10, Windows Forms. \\
+C.2 & The core uses SI units; display units only in the user interface. \\
+C.3 & The reference computer runs Windows 11 with Visual Studio 2026. \\
+\end{longtable}
+
+\end{document}
