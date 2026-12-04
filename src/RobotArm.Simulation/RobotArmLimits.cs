@@ -1,16 +1,14 @@
 #nullable enable
-using System;
-
 namespace RobotArm.Simulation;
 
 /// <summary>
 /// Problems() denetimlerinin sınırları. Değerler eski çekirdekten alındı (SettingsValidator, ClosedLoopValidator, Payload,
-/// ArmParameters.Default). Eren: çekirdek taşınınca yük ve eklem sınırları doğrudan oradan okunsun, burada kopya kalmasın.
+/// ArmParameters.Default); yük ve eklem sınırları doğrudan çekirdekten okunur, kopyası yoktur.
 /// </summary>
 public static class RobotArmLimits
 {
     /// <summary>Üreticinin taşıma kapasitesi, kg.</summary>
-    public const double MaxPayloadKg = 0.5;
+    public const double MaxPayloadKg = Model.Payload.MaxMassKg;
 
     /// <summary>Özel yerçekiminin üst sınırı, m/s².</summary>
     public const double MaxGravityMps2 = 100.0;
@@ -42,8 +40,8 @@ public static class RobotArmLimits
     /// <summary>Açık çevrimde Dormand–Prince'in örnek aralığı, s (eski LabSession ile aynı).</summary>
     public const double DormandPrinceSampleS = 0.005;
 
-    private static readonly double[] LowerRad = [-Math.PI, -1.5, -1.5, -1.7];
-    private static readonly double[] UpperRad = [Math.PI, 1.5, 1.4, 1.97];
+    private static readonly double[] LowerRad = Model.ArmParameters.Default().LowerLimitRad;
+    private static readonly double[] UpperRad = Model.ArmParameters.Default().UpperLimitRad;
 
     /// <summary>Eklemin alt açı sınırı, rad (joint: 0–3).</summary>
     public static double LowerLimitRad(int joint) => LowerRad[joint];

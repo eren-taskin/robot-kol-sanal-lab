@@ -28,7 +28,7 @@ public sealed record ReferenceSettings
     /// <summary>Beşinci derece ve Kartezyen hareketin süresi, s.</summary>
     public double MotionDurationS { get; init; } = 2.0;
 
-    /// <summary>Kurallar; boş liste geçerli demektir. Erişilebilirlik (ters kinematik) çekirdek taşınınca eklenecek (Eren).</summary>
+    /// <summary>Kurallar; boş liste geçerli demektir. Kartezyen hedefin erişilebilirliğini çekirdek denetler (ters kinematik).</summary>
     public List<string> Problems(TaskKind taskKind)
     {
         var problems = new List<string>();
@@ -42,8 +42,13 @@ public sealed record ReferenceSettings
             Checks.Positive(problems, "reference.motionDurationS", MotionDurationS, RobotArmLimits.MaxDurationS);
         if (taskKind == TaskKind.Cartesian)
         {
-            Checks.Finite(problems, "reference.targetPosM", TargetPosM, 3);
+            bool pointOk = Checks.Finite(problems, "reference.targetPosM", TargetPosM, 3);
             if (!double.IsFinite(PitchRad)) problems.Add("reference.pitchRad: sonlu bir sayı olmalıdır.");
+            else if (pointOk)
+            {
+                string unreachable = CoreRules.CartesianProblem(this);
+                if (unreachable.Length > 0) problems.Add(unreachable);
+            }
         }
         else
         {

@@ -8,13 +8,9 @@ using RobotArm.Simulation.Contract;
 namespace RobotArm.Simulation;
 
 /// <summary>
-/// DİKKAT, GEÇİCİ: motor şu an SAHTE MODDA çalışır (RobotArmEngine.Fake.cs). Kareler gerçek modelden değil, sinüslerden
-/// gelir; yalnız Api ve Web geliştirmesi içindir, hiçbir sayısı sonuç olarak kullanılamaz. Eren gerçek çekirdeği
-/// bağlayınca Fake dosyası silinecek ve bu not kalkacak.
-/// <para>
 /// Bir koşu. Run, istendikçe bir kare verir; saati, iş parçacığını, sayfayı ve ağı bilmez. Bir motor bir kez koşulur.
-/// Dosyanın üst yarısı (kuyruk ve Run) kalıcıdır; "Eren dolduracak" başlığının altı gerçek modelle değişecek.
-/// </para>
+/// Kareleri eski WinForms çekirdeği hesaplar (LabSession; ayrıntı RobotArmEngine.Core.cs): aynı ayarla WinForms
+/// laboratuvarıyla basamağı basamağına aynı sonucu verir (EqualityTests).
 /// </summary>
 public sealed partial class RobotArmEngine
 {
@@ -58,27 +54,4 @@ public sealed partial class RobotArmEngine
             yield return Snapshot();
         }
     }
-
-    // ---- Eren dolduracak: gerçek modelle değişecek kısım. Şimdilik hepsi sahte moda gider. ----
-
-    // Not: çekirdek gelince Session.TaskKind ile karışmaması için "using CoreTask = RobotArm.Simulation.Session.TaskKind;"
-    // takma adını kullanın; üye sırası aynı olduğundan (CoreTask)(int)taskKind yeterlidir.
-
-    // Koşuyu kurar: model, çözücü, kontrolcü, başlangıç durumu.
-    private void BuildRun() => FakeBuild();
-
-    // Süre doldu mu ya da koşu durdu mu.
-    private bool Finished => FakeFinished;
-
-    // Bir kare aralığı (outputIntervalS) ilerletir; model durursa StopReason özelliğini yazar.
-    private void AdvanceOneFrame() => FakeAdvance();
-
-    // Yeni referans: hareket o andaki referanstan hemen başlar (startTimeS kullanılmaz).
-    private void ApplyReference(TaskKind taskKind, ReferenceSettings reference) => FakeApplyReference(taskKind, reference);
-
-    // Yeni gerçek yük (taşınan nesne hariç); kontrolcünün tahmini yükü değişmez.
-    private void ApplyPayload(double payloadKg) => FakeApplyPayload(payloadKg);
-
-    // Sayfanın gösterdiği değerleri o anki durumdan okur.
-    private Frame Snapshot() => FakeSnapshot();
 }

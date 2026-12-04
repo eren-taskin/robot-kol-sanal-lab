@@ -102,8 +102,8 @@ public sealed record RobotArmParameters
 
     /// <summary>
     /// Sunucunun koşudan önce denetlediği kurallar; boş liste "başlat" demektir. Her mesaj JSON alan adıyla başlar.
-    /// Çekirdek gerektiren kurallar (başlangıç pozunun zeminin üstünde olması, Kartezyen hedefin
-    /// ve bloğun erişilebilirliği) taşıma sırasında eklenecek (Eren).
+    /// Bu kurallar geçince çekirdeğin kuralları da çalışır (CoreRules: başlangıç pozunun zeminin üstünde olması,
+    /// Kartezyen hedefin ve bloğun erişilebilirliği, bloğun B alanına uzaklığı, yükün taşınabilmesi).
     /// </summary>
     public List<string> Problems()
     {
@@ -112,6 +112,7 @@ public sealed record RobotArmParameters
         CheckPlant(problems);
         if (LoopMode == LoopMode.ClosedLoop) CheckClosedLoop(problems);
         else CheckInputs(problems);
+        if (problems.Count == 0) problems.AddRange(CoreRules.Problems(this));
         return problems;
     }
 
