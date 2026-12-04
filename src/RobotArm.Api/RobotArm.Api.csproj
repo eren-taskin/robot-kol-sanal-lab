@@ -12,9 +12,7 @@
     <ProjectReference Include="..\RobotArm.Simulation\RobotArm.Simulation.csproj" />
   </ItemGroup>
 
-  <!-- Deney föyü hazır olunca (Merve) derlemede çıktı klasörüne kopyalanır; DocsController oradan okur. -->
-  <ItemGroup>
-    <None Include="..\..\docs\deney_foyu\deney_foyu.pdf" Link="deney_foyu.pdf" CopyToOutputDirectory="PreserveNewest" Condition="Exists('..\..\docs\deney_foyu\deney_foyu.pdf')" />
-  </ItemGroup>
+  <!-- Deney föyü kopyalanmaz: DocsController onu appsettings.json'daki ExperimentSheet:Path yolundan okur
+       (varsayılan docs/deney_foyu/deney_foyu.pdf). Merve föyü koyunca yeniden derlemeden indirilebilir. -->
 
 </Project>

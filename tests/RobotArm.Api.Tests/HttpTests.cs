@@ -3,6 +3,9 @@ using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using RobotArm.Api.Controllers;
 using RobotArm.Simulation;
 
 namespace RobotArm.Api.Tests;
@@ -45,6 +48,68 @@ public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<W
         }
         Assert.Equal(HttpStatusCode.NotFound, (await _http.GetAsync("/api/docs/experiment-sheet")).StatusCode);
     }
+
+    [Fact]
+    public async Task ExperimentSheetIsDownloadedAsAPdfFile()
+    {
+        string pdf = Path.Combine(Path.GetTempPath(), $"foy_{Guid.NewGuid():N}.pdf");
+        byte[] content = "%PDF-1.4 deneme föyü"u8.ToArray();
+        await File.WriteAllBytesAsync(pdf, content);
+        try
+        {
+            await using var app = WithSheetAt(pdf);
+            var answer = await app.CreateClient().GetAsync("/api/simulation/experiment-sheet");
+
+            Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+            Assert.Equal("application/pdf", answer.Content.Headers.ContentType!.MediaType);
+            Assert.Equal("attachment", answer.Content.Headers.ContentDisposition!.DispositionType);
+            Assert.Equal("RobotArm_Deney_Foyu.pdf", answer.Content.Headers.ContentDisposition.FileNameStar);
+            Assert.Equal(content, await answer.Content.ReadAsByteArrayAsync());
+        }
+        finally
+        {
+            File.Delete(pdf);
+        }
+    }
+
+    [Fact]
+    public async Task MissingExperimentSheetIs404WithAMessage()
+    {
+        await using var app = WithSheetAt(Path.Combine(Path.GetTempPath(), "olmayan_foy.pdf"));
+        var answer = await app.CreateClient().GetAsync("/api/simulation/experiment-sheet");
+
+        Assert.Equal(HttpStatusCode.NotFound, answer.StatusCode);
+        Assert.Contains("experiment-sheet", (await answer.Content.ReadFromJsonAsync<List<string>>())!.Single());
+    }
+
+    [Fact]
+    public async Task RunUsesTheRegisteredEngineAndReportsAnEarlyStop()
+    {
+        var probes = new ProbeEngineFactory(new ProbeOptions(StopAfter: 10));
+        await using var app = factory.WithEngines(probes);
+        var answer = await app.CreateClient().PostAsJsonAsync("/api/simulation/run", new { durationS = 1.0 });
+        var json = await answer.Content.ReadFromJsonAsync<JsonElement>();
+
+        Assert.Single(probes.Created);
+        Assert.Equal(10, json.GetProperty("frames").GetArrayLength());
+        Assert.Equal(ProbeOptions.StopReasonText, json.GetProperty("stopReason").GetString());
+    }
+
+    [Fact]
+    public async Task InvalidRunNeverBuildsAnEngine()
+    {
+        var probes = new ProbeEngineFactory(new ProbeOptions());
+        await using var app = factory.WithEngines(probes);
+        var answer = await app.CreateClient().PostAsJsonAsync("/api/simulation/run", new { durationS = 601.0 });
+
+        Assert.Equal(HttpStatusCode.BadRequest, answer.StatusCode);
+        Assert.Contains("durationS", (await answer.Content.ReadFromJsonAsync<List<string>>())!.Single());
+        Assert.Empty(probes.Created);
+    }
+
+    private WebApplicationFactory<Program> WithSheetAt(string path) =>
+        factory.WithWebHostBuilder(b => b.ConfigureTestServices(s =>
+            s.PostConfigure<ExperimentSheetOptions>(o => o.Path = path)));
 
     [Theory]
     [InlineData("/api/simulation/validate", "{\"taskKind\":6}", "henüz yok")]

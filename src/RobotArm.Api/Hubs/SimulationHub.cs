@@ -1,21 +1,30 @@
-using System.Collections.Concurrent;
 using Microsoft.AspNetCore.SignalR;
+using RobotArm.Api.Engine;
 using RobotArm.Simulation;
 using RobotArm.Simulation.Contract;
 
 namespace RobotArm.Api.Hubs;
 
 /// <summary>
-/// Canlı koşunun mesajları (docs/web_sozlesme.md, bölüm 4). Sorumlu: Alper. Hub nesnesi tek çağrı yaşar; koşuya ait
-/// hiçbir şey alanında tutulmaz. Koşular bağlantı kimliğiyle statik sözlüktedir, kareler IHubContext ile gönderilir.
+/// Canlı koşunun mesajları (docs/web_sozlesme.md, bölüm 4). Sorumlu: Alper.
+/// <para>
+/// Hub nesnesi tek çağrı yaşar: ASP.NET Core her mesaj için yenisini kurar, metot dönünce atar. Bu yüzden koşuya ait
+/// hiçbir şey hub'ın alanında tutulmaz; koşular <see cref="RunRegistry"/>'dedir, kareler IHubContext ile gönderilir.
+/// Sunucu her girişi kendisi denetler, sayfanın denetimine güvenmez (WEB.S.8).
+/// </para>
 /// </summary>
-public sealed class SimulationHub(IHubContext<SimulationHub> hubContext) : Hub
+public sealed class SimulationHub(
+    IHubContext<SimulationHub> hubContext,
+    RunRegistry runs,
+    ISimulationEngineFactory engines,
+    ILogger<SimulationHub> logger) : Hub
 {
     private const string NoRun = "Çalışan bir koşu yok.";
 
-    private static readonly ConcurrentDictionary<string, RunSession> Sessions = new();
-
-    /// <summary>Denetler, varsa eski koşuyu durdurur, yenisini başlatır. Geçersizse SimulationError gönderir.</summary>
+    /// <summary>
+    /// Denetler, varsa eski koşuyu durdurur, yenisini başlatır ve hemen döner. Geçersizse SimulationError gönderir ve
+    /// eski koşu sürer.
+    /// </summary>
     public async Task StartSimulation(RobotArmParameters parameters)
     {
         List<string> problems = parameters is null ? ["parameters: boş olamaz."] : parameters.Problems();
@@ -25,85 +34,84 @@ public sealed class SimulationHub(IHubContext<SimulationHub> hubContext) : Hub
             return;
         }
 
-        string id = Context.ConnectionId;
-        StopSession(id);
-        RunSession session;
+        ISimulationEngine engine;
         try
         {
-            session = new RunSession(parameters!);
+            engine = engines.Create(parameters!);
         }
         catch (Exception ex)
         {
-            // Motor kurulurken çıkan hata da sayfaya mesaj olarak ulaşır.
-            Console.WriteLine($"Koşu kurulamadı: {ex}");
-            await Clients.Caller.SendAsync("SimulationError", ex.Message);
+            // Motor kurulurken çıkan hata da sayfaya mesaj olarak ulaşır; eski koşu sürer.
+            logger.LogError(ex, "Motor kurulamadı.");
+            await Clients.Caller.SendAsync("SimulationError", $"Motor kurulamadı: {ex.Message}");
             return;
         }
-        Sessions[id] = session;
 
-        // Hub metodu hemen döner; koşu kendi görevinde sürer.
-        var client = hubContext.Clients.Client(id);
-        _ = Task.Run(async () =>
-        {
-            await session.RunLoop(client);
-            Sessions.TryRemove(new KeyValuePair<string, RunSession>(id, session)); // yenisi başladıysa ona dokunmaz
-        });
+        string id = Context.ConnectionId;
+        await StopRunAsync(id); // eski koşunun hiçbir karesi yenisininkilere karışmaz
+        var session = new RunSession(parameters!, engine, hubContext.Clients.Client(id), logger, Context.ConnectionAborted);
+        runs.Add(id, session);
+        session.Start(() => runs.RemoveIfSame(id, session));
     }
 
-    /// <summary>Koşuyu bekletir; koşu yoksa ya da zaten bekliyorsa etkisizdir.</summary>
-    public void PauseSimulation()
+    /// <summary>Koşuyu bekletir; koşu yoksa ya da zaten bekliyorsa etkisizdir. Döndükten sonra kare gelmez.</summary>
+    public async Task PauseSimulation()
     {
-        if (Sessions.TryGetValue(Context.ConnectionId, out var s)) s.Pause();
+        if (runs.TryGet(Context.ConnectionId, out var session)) await session.PauseAsync();
     }
 
     /// <summary>Bekleyen koşuyu sürdürür; beklemiyorsa etkisizdir.</summary>
     public void ResumeSimulation()
     {
-        if (Sessions.TryGetValue(Context.ConnectionId, out var s)) s.Resume();
+        if (runs.TryGet(Context.ConnectionId, out var session)) session.Resume();
     }
 
-    /// <summary>Koşuyu bitirir; ardından hiçbir mesaj gelmez.</summary>
-    public void StopSimulation() => StopSession(Context.ConnectionId);
+    /// <summary>Koşuyu bitirir; döndükten sonra hiçbir mesaj (SimulationComplete dahil) gelmez.</summary>
+    public Task StopSimulation() => StopRunAsync(Context.ConnectionId);
 
-    /// <summary>Canlı referans hareket (taskKind 0–2); plan görevinde ve açık çevrimde reddedilir. Dönüş: sorun listesi; boş liste "kabul edildi".</summary>
+    /// <summary>
+    /// Canlı referans hareket (taskKind 0–2); açık çevrimde ve plan görevinde reddedilir. Dönüş: sorun listesi; boş
+    /// liste "kabul edildi".
+    /// </summary>
     public List<string> SetReference(TaskKind taskKind, ReferenceSettings reference)
     {
-        if (!Sessions.TryGetValue(Context.ConnectionId, out var s)) return [NoRun];
-        if (s.Parameters.LoopMode != LoopMode.ClosedLoop) return ["reference: açık çevrimde referans yoktur."];
-        if (!TaskSettings.IsReference(s.Parameters.TaskKind)) return ["taskKind: bu görevde referans canlı değiştirilmez."];
+        if (!runs.TryGet(Context.ConnectionId, out var session)) return [NoRun];
+        if (session.Parameters.LoopMode != LoopMode.ClosedLoop) return ["reference: açık çevrimde referans yoktur."];
+        if (!TaskSettings.IsReference(session.Parameters.TaskKind))
+            return ["taskKind: bu görevde referans canlı değiştirilmez."];
         if (reference is null) return ["reference: boş olamaz."];
         var problems = reference.Problems(taskKind);
-        if (problems.Count == 0) s.Engine.SetReference(taskKind, reference);
+        if (problems.Count == 0) session.Engine.SetReference(taskKind, reference);
         return problems;
     }
 
     /// <summary>Canlı gerçek yük, kg. Dönüş: sorun listesi; boş liste "kabul edildi".</summary>
     public List<string> SetPayload(double payloadKg)
     {
-        if (!Sessions.TryGetValue(Context.ConnectionId, out var s)) return [NoRun];
-        var problems = s.Parameters.PayloadProblems(payloadKg);
-        if (problems.Count == 0) s.Engine.SetPayload(payloadKg);
+        if (!runs.TryGet(Context.ConnectionId, out var session)) return [NoRun];
+        var problems = session.Parameters.PayloadProblems(payloadKg);
+        if (problems.Count == 0) session.Engine.SetPayload(payloadKg);
         return problems;
     }
 
     /// <summary>Canlı oynatma hızı; motoru değil tempoyu değiştirir. Dönüş: sorun listesi; boş liste "kabul edildi".</summary>
     public List<string> SetSpeed(double speedFactor)
     {
-        if (!Sessions.TryGetValue(Context.ConnectionId, out var s)) return [NoRun];
+        if (!runs.TryGet(Context.ConnectionId, out var session)) return [NoRun];
         var problems = RobotArmParameters.SpeedProblems(speedFactor);
-        if (problems.Count == 0) s.SetSpeed(speedFactor);
+        if (problems.Count == 0) session.SetSpeed(speedFactor);
         return problems;
     }
 
     /// <summary>Kapanan sekme arkasında koşu bırakmaz.</summary>
-    public override Task OnDisconnectedAsync(Exception? exception)
+    public override async Task OnDisconnectedAsync(Exception? exception)
     {
-        StopSession(Context.ConnectionId);
-        return base.OnDisconnectedAsync(exception);
+        await StopRunAsync(Context.ConnectionId);
+        await base.OnDisconnectedAsync(exception);
     }
 
-    private static void StopSession(string connectionId)
+    private async Task StopRunAsync(string connectionId)
     {
-        if (Sessions.TryRemove(connectionId, out var old)) old.Cancel.Cancel();
+        if (runs.TryRemove(connectionId, out var old)) await old.StopAsync();
     }
 }

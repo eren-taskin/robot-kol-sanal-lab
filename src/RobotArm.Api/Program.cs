@@ -1,9 +1,23 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Mvc;
+using RobotArm.Api.Controllers;
+using RobotArm.Api.Engine;
 using RobotArm.Api.Hubs;
 
+// Üç katman: sayfa (RobotArm.Web) ↔ bu sunucu (uygulama katmanı) ↔ RobotArm.Simulation (alan katmanı). Port 5063
+// appsettings.json'daki "Urls" ve launchSettings.json'dan gelir (WEB.S.9).
 var builder = WebApplication.CreateBuilder(args);
+
+// Motor tek yerde seçilir. Şu an RobotArmEngine sahte modda; Eren gerçek çekirdeği bağlayınca bu satır aynı kalır.
+// Başka bir motor denemek için yalnız bu satır değişir (testler de kendi motorlarını burada değiştirir).
+builder.Services.AddSingleton<ISimulationEngineFactory, RobotArmEngineFactory>();
+
+// Çalışan canlı koşular, bağlantı başına bir tane (hub nesnesi tek çağrı yaşadığı için koşular burada tutulur).
+builder.Services.AddSingleton<RunRegistry>();
+
+// Deney föyünün yolu ve indirme adı.
+builder.Services.Configure<ExperimentSheetOptions>(builder.Configuration.GetSection(ExperimentSheetOptions.Section));
 
 // İki kapıda tek JSON kuralı: camelCase adlar; NaN istisna yerine "NaN" yazılır (yazılamayan bir NaN, SignalR
 // bağlantısını koparır). Bu bir emniyet ağıdır: tanımsız değer null olmalıdır.

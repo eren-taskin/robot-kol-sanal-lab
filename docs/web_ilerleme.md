@@ -11,9 +11,11 @@ Son güncelleme: 4 Aralık 2026. Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 | `Problems()` | WEB.S.8 | Bitti: sözleşmenin kuralları ve çekirdeğin kuralları (başlangıç pozu zeminin üstünde, Kartezyen hedefe ve bloğa erişim, yükün taşınabilmesi, bir karede en çok 20 000 adım) |
 | Çekirdeğin taşınması ve gerçek motor | Tablo 6 adım 2 | Bitti (4 Aralık, `web-core`): sahte motor silindi; WinForms ile eşitlik 5 sette, her karede tam 0 ([ölçümler](web_olcumler.md)) |
 | Görevler | – | 12 görev sözleşmede; 0, 1, 2 (referans hareketler) ve 4 (A→B taşıma) gerçek motorla çalışır, diğer 8'ini `Problems()` reddeder |
-| HTTP uçları ve hub | adım 3, 4 | En basit hali çalışıyor, artık gerçek motorla; adım 4 ölçümleri yapılmadı |
+| HTTP uçları (`defaults`, `run`, föy) | adım 3 | Bitti (4 Aralık, `web-api`): motor DI ile tek yerden (`ISimulationEngineFactory`); föyün yolu ve indirme adı `appsettings.json`'da; föy yokken 404 + mesaj |
+| Hub ve koşu döngüsü | adım 4 | Bitti (4 Aralık, `web-api`): tempo vadeden hesaplanır (`Pace`), duraklama ve hız tempoya doğru yansır; Pause/Stop döndükten sonra yığın gelmez; yeni koşu eskisinin karelerine karışmaz; motor istisnası, erken durma ve NaN bağlantıyı düşürmez |
+| Adım 4 ölçümleri | WEB.D.4 | Bitti, gerçek motorla: 30 s'lik koşu 30,003 s, tempo farkı en çok 0,030 s, 2 s duraklama bitişi 2,002 s kaydırdı ([ölçümler](web_olcumler.md)) |
 
-Yapılan denetimler (4 Aralık, gerçek motorla): `dotnet build RobotArm.slnx` 0 uyarı, `dotnet test RobotArm.slnx` 158 test geçti. (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden). Bu sayılar sahte motorladır, WEB.D.4 için kullanılamaz; adım 4 ölçümleri gerçek motorla yeniden yapılmalı.
+Yapılan denetimler (4 Aralık, gerçek motorla, `web-api` + `main`): `dotnet build RobotArm.slnx` 0 uyarı, `dotnet test RobotArm.slnx` 187 test geçti (Simulation 105, Api 82; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü). (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
 
 ## Bu hafta
 
@@ -76,7 +78,7 @@ projesinden başvurulur, `RobotArm.slnx`'te yoktur.
 | Kişi | İş | Yer |
 |---|---|---|
 | Eren | Çekirdeği taşımak, motorun içini doldurmak (referans hareketler, A→B taşıma, sahne nesneleri, çarpışma), sahte modu silmek, kalan `Problems()` kuralları, WinForms ile eşitlik testi (adım 2) | `src/RobotArm.Simulation`, `tests/RobotArm.Simulation.Tests` |
-| Alper | Hub ve koşu döngüsü, toplu koşu, adım 4 ölçümleri (30 s tempo, duraklatma, durdurma, sekme kapama) | `src/RobotArm.Api`, `tests/RobotArm.Api.Tests` |
+| Alper | Hub ve koşu döngüsü, toplu koşu, adım 4 ölçümleri (30 s tempo, duraklatma, durdurma, sekme kapama). **Bitti, `web-api` dalında**; ölçümler gerçek motorla yapıldı | `src/RobotArm.Api`, `tests/RobotArm.Api.Tests` |
 | Hasan Ata | `useSimulation`, parametre ve görev paneli, osiloskop, kol ve sahne çizimi | `src/RobotArm.Web` |
 | Yavuz Selim | Dosya kaydet/yükle, durum ve hata iletileri, `ParametersController`, hata yolları (adım 7), 500 gövdesi | `components/files`, `components/status`, `src/RobotArm.Api` |
 | Merve | Deney föyü (`deney_foyu.pdf`) | `docs/deney_foyu` |
