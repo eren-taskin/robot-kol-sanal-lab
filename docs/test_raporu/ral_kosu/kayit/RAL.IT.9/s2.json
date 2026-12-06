@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.9",
+  "step": 2,
+  "ok": true,
+  "measured": "h = 0.5 ms, Ts = 2 ms, run of 1 s driven like LabSession.Advance (a sample starts while t \u003C 1 s - Ts/2); test-double controller that records the time of each call",
+  "files": []
+}

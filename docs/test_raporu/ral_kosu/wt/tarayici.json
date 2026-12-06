@@ -1,0 +1,467 @@
+{
+ "date": "2026-12-06T20:44:03.395Z",
+ "steps": {
+  "WT.7.7": {
+   "clicks": 1,
+   "file": "RobotArm_Deney_Foyu.pdf",
+   "bytes": 2628780,
+   "sha256": "419dd190a609422247db4699821f8227a4ff66a0b65ed8452f241af2f9579cd2",
+   "pdf_magic": "%PDF-",
+   "same_as_docs": true,
+   "sheet_note": null
+  },
+  "WT.8.1": {
+   "note_A": "wt8_A.json yüklendi: sunucu dosyayı denetledi ve kabul etti.\n×",
+   "saved_file": "robotarm_parametreler_2026-12-06_23-44-10.json",
+   "file_header": {
+    "fileFormat": "robotarm-parametreler",
+    "fileVersion": 1,
+    "savedAt": "2026-12-06T20:44:10.307Z"
+   },
+   "saved_equals_server_read_of_A": true,
+   "payload_saved": 0.2,
+   "target_saved": [
+    0.4,
+    -0.3,
+    0.3,
+    0.6
+   ],
+   "note_B": "robotarm_parametreler_2026-12-06_23-44-10.json yüklendi: sunucu dosyayı denetledi ve kabul etti.\n×",
+   "frames_A": 301,
+   "frames_B": 301,
+   "frames_differing": 0,
+   "last_t": [
+    3,
+    3
+   ],
+   "last_q_A": [
+    0.39999948124764373,
+    -0.29999959481832517,
+    0.29999923539126466,
+    0.600004059947683
+   ],
+   "last_q_B": [
+    0.39999948124764373,
+    -0.29999959481832517,
+    0.29999923539126466,
+    0.600004059947683
+   ]
+  },
+  "WT.8.2": {
+   "note": "wt8_3kg.json yüklenmedi; sunucu reddetti:\n×\npayloadKg0 ile 0.5 arasında olmalıdır (şu an 3).",
+   "run_started": false
+  },
+  "WT.8.3": {
+   "field": "Süre = -1 s (Çözücü sekmesi)",
+   "typed": "-1",
+   "shown": "-1",
+   "band_before_start": "UYARI\ndurationS0'dan büyük ve en çok 600 olmalıdır (şu an -1).\n×",
+   "start_enabled": true,
+   "status": "Reddedildi",
+   "band": "HATA\nSunucu koşuyu reddetti: durationS: 0'dan büyük ve en çok 600 olmalıdır (şu an -1).\n×",
+   "sent": [
+    "StartSimulation"
+   ],
+   "frames_after_start": 0,
+   "run_started": false,
+   "errors": [
+    "durationS: 0'dan büyük ve en çok 600 olmalıdır (şu an -1)."
+   ]
+  },
+  "WT.7.1": {
+   "note": "wt7_ab.json yüklendi: sunucu dosyayı denetledi ve kabul etti.\n×",
+   "growing": [
+    {
+     "t": 3.07,
+     "buffer": "308 kare tamponda",
+     "phase": "kavrıyor"
+    },
+    {
+     "t": 3.56,
+     "buffer": "364 kare tamponda",
+     "phase": "kaldırıyor"
+    },
+    {
+     "t": 4.12,
+     "buffer": "420 kare tamponda",
+     "phase": "kaldırıyor"
+    }
+   ],
+   "view": {
+    "fps": "24",
+    "elements": "1124"
+   },
+   "batches_before_pause": 154,
+   "t_paused": [
+    4.82,
+    4.82
+   ],
+   "status_paused": "Duraklatıldı",
+   "batches_during_pause": 0,
+   "t_one_s_after_resume": 5.8,
+   "status_after_stop": "Bitti: kullanıcı durdurdu",
+   "messages_after_stop": [],
+   "phases": [
+    "başlangıç noktasına gidiyor",
+    "uzanıyor",
+    "kavrıyor",
+    "kaldırıyor",
+    "taşıyor",
+    "indiriyor"
+   ]
+  },
+  "WT.7.2": {
+   "payload": {
+    "sent": [
+     0.2
+    ],
+    "before_kg": 0,
+    "after_kg": 0.2,
+    "phase": "başlangıç noktasına gidiyor",
+    "sent_after_batch": 96,
+    "shown_in_batch": 98,
+    "delay_ms": 33,
+    "batches_later": 2
+   },
+   "payload_trials": [
+    {
+     "kg": 0.2,
+     "missed": [],
+     "sent_after_batch": 238,
+     "shown_in_batch": 239,
+     "batches_later": 1,
+     "delay_ms": 93,
+     "index_in_batch": 0,
+     "t_first_frame_s": 3.22
+    },
+    {
+     "kg": 0.1,
+     "missed": [],
+     "sent_after_batch": 246,
+     "shown_in_batch": 247,
+     "batches_later": 1,
+     "delay_ms": 90,
+     "index_in_batch": 0,
+     "t_first_frame_s": 3.7800000000000002
+    },
+    {
+     "kg": 0.25,
+     "missed": [
+      {
+       "batch": 254,
+       "after_send_ms": 1,
+       "first_t_s": 4.2700000000000005
+      },
+      {
+       "batch": 255,
+       "after_send_ms": 1,
+       "first_t_s": 4.34
+      }
+     ],
+     "sent_after_batch": 253,
+     "shown_in_batch": 256,
+     "batches_later": 3,
+     "delay_ms": 117,
+     "index_in_batch": 0,
+     "t_first_frame_s": 4.41
+    },
+    {
+     "kg": 0.05,
+     "missed": [
+      {
+       "batch": 265,
+       "after_send_ms": 58,
+       "first_t_s": 5.04
+      }
+     ],
+     "sent_after_batch": 264,
+     "shown_in_batch": 266,
+     "batches_later": 2,
+     "delay_ms": 97,
+     "index_in_batch": 0,
+     "t_first_frame_s": 5.11
+    },
+    {
+     "kg": 0.15,
+     "missed": [
+      {
+       "batch": 273,
+       "after_send_ms": 1,
+       "first_t_s": 5.6000000000000005
+      }
+     ],
+     "sent_after_batch": 272,
+     "shown_in_batch": 274,
+     "batches_later": 2,
+     "delay_ms": 91,
+     "index_in_batch": 0,
+     "t_first_frame_s": 5.67
+    }
+   ],
+   "reference": {
+    "q1_ref_before_rad": 0.5,
+    "sent": [
+     1,
+     {
+      "targetQRad": [
+       0.3490658503988659,
+       -0.2,
+       0.2,
+       0.8
+      ],
+      "targetPosM": [
+       0.2,
+       0.05,
+       0.15
+      ],
+      "pitchRad": 0,
+      "elbowUp": true,
+      "startTimeS": 0,
+      "motionDurationS": 2
+     }
+    ],
+    "sent_after_batch": 280,
+    "shown_in_batch": 282,
+    "batches_later": 2,
+    "delay_ms": 103,
+    "final_q1_ref_rad": 0.3490658503988659
+   },
+   "bell": {
+    "before": "sönük",
+    "phase_at_press": "müşteri bekliyor",
+    "t_at_press_s": 14.76,
+    "delay_ms": 98,
+    "sent_after_batch": 575,
+    "shown_in_batch": 577,
+    "batches_later": 2,
+    "phases_after": [
+     "müşteri bekliyor",
+     "tutamağa uzanıyor",
+     "tutamağa yaklaşıyor"
+    ],
+    "after": "yanıyor",
+    "bell_lit_text": "● zil yanıyor",
+    "live_problems": null
+   }
+  },
+  "WT.7.6": {
+   "charts": 4,
+   "pngs": [
+    {
+     "chart": "eklem_acilari",
+     "name": "eklem_acilari_2026-12-06_23-44.png",
+     "width": 1600,
+     "height": 900,
+     "depth": 8,
+     "colorType": 6,
+     "corners": [
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    },
+    {
+     "chart": "takip_hatasi",
+     "name": "takip_hatasi_2026-12-06_23-44.png",
+     "width": 1600,
+     "height": 900,
+     "depth": 8,
+     "colorType": 6,
+     "corners": [
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    },
+    {
+     "chart": "eklem_torklari",
+     "name": "eklem_torklari_2026-12-06_23-44.png",
+     "width": 1600,
+     "height": 900,
+     "depth": 8,
+     "colorType": 6,
+     "corners": [
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    },
+    {
+     "chart": "yuk_kestirimi",
+     "name": "yuk_kestirimi_2026-12-06_23-44.png",
+     "width": 1600,
+     "height": 900,
+     "depth": 8,
+     "colorType": 6,
+     "corners": [
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ],
+      [
+       255,
+       255,
+       255
+      ]
+     ]
+    }
+   ]
+  },
+  "WT.8.4": {
+   "start_enabled": false,
+   "status": "Bitti: kullanıcı durdurdu",
+   "connection": "● yeniden bağlanıyor…",
+   "band": "UYARI\nSunucu bağlantısı koptu, yeniden bağlanılıyor… Sunucu kopan bağlantının koşusunu durdurur; bağlantı gelince koşuyu yeniden başlatın.\n×"
+  }
+ },
+ "console": [
+  {
+   "type": "log",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:5173/favicon.ico"
+  },
+  {
+   "type": "log",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request) http://localhost:5063/api/simulation/validate"
+  },
+  {
+   "type": "log",
+   "text": "Failed to load resource: the server responded with a status of 400 (Bad Request) http://localhost:5063/api/simulation/validate"
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:44:59.545Z] Error: Connection disconnected with error 'Error: WebSocket closed with status code: 1006 (no reason given).'."
+  },
+  {
+   "type": "log",
+   "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED http://localhost:5063/hubs/simulation/negotiate?negotiateVersion=1"
+  },
+  {
+   "type": "warning",
+   "text": "[2026-12-06T20:44:59.601Z] Warning: Error from HTTP request. TypeError: Failed to fetch."
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:44:59.601Z] Error: Failed to complete negotiation with the server: TypeError: Failed to fetch"
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:44:59.601Z] Error: Failed to start the connection: Error: Failed to complete negotiation with the server: TypeError: Failed to fetch"
+  },
+  {
+   "type": "log",
+   "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED http://localhost:5063/hubs/simulation/negotiate?negotiateVersion=1"
+  },
+  {
+   "type": "warning",
+   "text": "[2026-12-06T20:45:00.611Z] Warning: Error from HTTP request. TypeError: Failed to fetch."
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:45:00.612Z] Error: Failed to complete negotiation with the server: TypeError: Failed to fetch"
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:45:00.612Z] Error: Failed to start the connection: Error: Failed to complete negotiation with the server: TypeError: Failed to fetch"
+  },
+  {
+   "type": "log",
+   "text": "Failed to load resource: net::ERR_CONNECTION_REFUSED http://localhost:5063/hubs/simulation/negotiate?negotiateVersion=1"
+  },
+  {
+   "type": "warning",
+   "text": "[2026-12-06T20:45:02.617Z] Warning: Error from HTTP request. TypeError: Failed to fetch."
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:45:02.617Z] Error: Failed to complete negotiation with the server: TypeError: Failed to fetch"
+  },
+  {
+   "type": "error",
+   "text": "[2026-12-06T20:45:02.618Z] Error: Failed to start the connection: Error: Failed to complete negotiation with the server: TypeError: Failed to fetch"
+  }
+ ],
+ "requests": [
+  "GET /api/simulation/defaults",
+  "POST /hubs/simulation/negotiate",
+  "OPTIONS /hubs/simulation/negotiate",
+  "GET /api/simulation/experiment-sheet",
+  "POST /api/simulation/validate",
+  "OPTIONS /api/simulation/validate",
+  "OPTIONS /api/simulation/run",
+  "POST /api/simulation/run",
+  "POST /api/simulation/plan",
+  "OPTIONS /api/simulation/plan"
+ ],
+ "browser": "Chrome/158.0.8127.108",
+ "opened": {
+  "status": "Hazır",
+  "connection": "● sunucuya bağlı",
+  "scroll": [
+   1366,
+   1366
+  ]
+ },
+ "console_errors": 16
+}

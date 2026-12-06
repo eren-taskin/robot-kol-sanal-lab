@@ -1,0 +1,189 @@
+{
+  "name": "AT.16_E10_0mm_CT",
+  "started": true,
+  "errors": [],
+  "settings": {
+    "closed_loop": true,
+    "controller": "CT",
+    "task": "BoxDrop",
+    "duration_s": 12,
+    "speed": 1,
+    "solver": "Rk4",
+    "step_s": 0.0005,
+    "sample_s": 0.002,
+    "gravity": 9.81,
+    "payload_kg": 0,
+    "controller_payload_kg": 0,
+    "task_payload_oracle": false,
+    "actuator": "IdealTorque",
+    "mode": "Torque"
+  },
+  "status_message": "S\u00FCre doldu.",
+  "stopped": false,
+  "stop_reason": "None",
+  "finished": true,
+  "t_end": 12,
+  "samples": 24001,
+  "final": {
+    "phase": "kutuda!",
+    "block": "blok kutuda!",
+    "kind": "Idle",
+    "status": "S\u00FCre doldu \u00B7 CT",
+    "collision": "",
+    "tool_mm": [
+      81.9043415965477,
+      -68.72590282548443,
+      94.5814754514093
+    ],
+    "estimate_kg": "NaN",
+    "gain_scale": "NaN",
+    "true_payload_kg": 0
+  },
+  "ink_strokes": 0,
+  "ink_points": 0,
+  "timeline": [
+    {
+      "t": 0,
+      "phase": "ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Idle",
+      "status": "Haz\u0131r \u00B7 CT",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 0.01,
+      "phase": "ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 2,
+      "phase": "uzan\u0131yor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 uzan\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 3,
+      "phase": "kavr\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kavr\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 3.5,
+      "phase": "kald\u0131r\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kald\u0131r\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 4.5,
+      "phase": "y\u00FCkseliyor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 y\u00FCkseliyor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 5.3,
+      "phase": "kutuya ta\u015F\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kutuya ta\u015F\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 6.3,
+      "phase": "kutuya iniyor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kutuya iniyor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 6.7,
+      "phase": "kutunun \u00FCst\u00FCnde ni\u015Fan al\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kutunun \u00FCst\u00FCnde ni\u015Fan al\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 7.2,
+      "phase": "b\u0131rak\u0131yor",
+      "block": "blok d\u00FC\u015F\u00FCyor",
+      "kind": "Good",
+      "status": "CT \u00B7 b\u0131rak\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 7.36,
+      "phase": "kutuda!",
+      "block": "blok kutuda!",
+      "kind": "Good",
+      "status": "CT \u00B7 kutuda!",
+      "collision": "",
+      "gripper": 0.3174,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 12,
+      "phase": "kutuda!",
+      "block": "blok kutuda!",
+      "kind": "Idle",
+      "status": "S\u00FCre doldu \u00B7 CT",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    }
+  ],
+  "extra": {
+    "release_s": 7.2,
+    "block_center_above_rim_mm": 12.040405256863764,
+    "block_bottom_above_rim_mm": -0.4595947431362407,
+    "tool_above_rim_mm": 26.39276303784753,
+    "tool_pitch_deg": 50.87790334307457,
+    "planned_clearance_mm": 10,
+    "rim_z_mm": 49,
+    "in_box": true,
+    "dropped": "kutuda!"
+  }
+}

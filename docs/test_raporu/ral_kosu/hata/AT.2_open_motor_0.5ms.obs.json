@@ -1,0 +1,80 @@
+{
+  "name": "AT.2_open_motor_0.5ms",
+  "started": true,
+  "errors": [],
+  "settings": {
+    "closed_loop": false,
+    "controller": "open loop",
+    "task": "",
+    "duration_s": 1,
+    "speed": 1,
+    "solver": "Rk4",
+    "step_s": 0.0005,
+    "sample_s": 0.002,
+    "gravity": 9.81,
+    "payload_kg": 0,
+    "controller_payload_kg": 0,
+    "task_payload_oracle": false,
+    "actuator": "IdealTorque",
+    "mode": "Voltage"
+  },
+  "status_message": "Tak\u0131m noktas\u0131 zemine \u00E7arpt\u0131 (t = 0,967 s).",
+  "stopped": true,
+  "stop_reason": "Floor",
+  "finished": false,
+  "t_end": 0.967,
+  "samples": 1935,
+  "final": {
+    "phase": "giri\u015Fler uygulan\u0131yor",
+    "block": "blok yok",
+    "kind": "Fault",
+    "status": "Tak\u0131m noktas\u0131 zemine \u00E7arpt\u0131 (t = 0,967 s).",
+    "collision": "",
+    "tool_mm": [
+      277.57301908068763,
+      0,
+      -0.023125069543286636
+    ],
+    "estimate_kg": "NaN",
+    "gain_scale": "NaN",
+    "true_payload_kg": 0
+  },
+  "ink_strokes": 0,
+  "ink_points": 0,
+  "timeline": [
+    {
+      "t": 0,
+      "phase": "giri\u015Fler uygulan\u0131yor",
+      "block": "blok yok",
+      "kind": "Idle",
+      "status": "Haz\u0131r \u00B7 A\u00E7\u0131k \u00E7evrim",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 0.01,
+      "phase": "giri\u015Fler uygulan\u0131yor",
+      "block": "blok yok",
+      "kind": "Good",
+      "status": "A\u00E7\u0131k \u00E7evrim \u00B7 giri\u015Fler uygulan\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 0.967,
+      "phase": "giri\u015Fler uygulan\u0131yor",
+      "block": "blok yok",
+      "kind": "Fault",
+      "status": "Tak\u0131m noktas\u0131 zemine \u00E7arpt\u0131 (t = 0,967 s).",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    }
+  ],
+  "extra": {}
+}

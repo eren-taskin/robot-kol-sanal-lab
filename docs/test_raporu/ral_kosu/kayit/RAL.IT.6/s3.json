@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.6",
+  "step": 3,
+  "ok": true,
+  "measured": "12 V: stall torque 4.1000 N m (\u002B0.00 % of 4.1, limit 2 %), no-load speed 46.00 rpm (\u002B0.00 % of 46, limit 5 %); 30 V gives 3.248867 N m = 12 V 3.248867 N m (at 1 rad/s); back-driven at 3 rad/s: 4.1000 N m (at most 4.1)",
+  "files": []
+}

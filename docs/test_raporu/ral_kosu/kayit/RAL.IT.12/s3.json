@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.12",
+  "step": 3,
+  "ok": true,
+  "measured": "readings off the 1.5340 mrad grid: 0; mean 0.299999 rad (-0.0008 mrad from 0.3, limit 0.05 mrad); standard deviation 1.0938 mrad against 1.0937 (\u002B0.02 %, limit 3 %)",
+  "files": []
+}

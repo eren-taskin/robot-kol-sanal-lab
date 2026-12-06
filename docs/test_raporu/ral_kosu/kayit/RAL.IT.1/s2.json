@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.1",
+  "step": 2,
+  "ok": true,
+  "measured": "16 poses: largest position error 2.78E-17 m, pitch error 0E\u002B0 rad (limit 1e-12); q = 0: tool at (274.0000, 0.0000, 187.5000) mm, 0.0000 mm from (274.0, 0, 187.5) mm (stated to 0.1 mm)",
+  "files": []
+}

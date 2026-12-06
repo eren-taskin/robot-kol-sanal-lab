@@ -1,0 +1,20 @@
+{
+ "total": 394,
+ "passed": 383,
+ "failed": 10,
+ "skipped": 1,
+ "failed_tests": [
+  "OMX.AT.11 Encoder and measurement noise",
+  "OMX.AT.7 Stiff voltage mode and the step size",
+  "OMX.IT.17 Stops",
+  "OMX.IT.3 Dynamic model against the prototype",
+  "OMX.IT.6 Order of the solvers",
+  "RAL.IT.14 Non-finite state: NaN test double ",
+  "RAL.IT.16 Feasibility check: the messages and their numbers",
+  "RAL.IT.22 Files: four broken files and the export ",
+  "RAL.IT.26 Long run and memory ",
+  "RAL.IT.9 Sampling and hold: counting test double and sample-time edges "
+ ],
+ "build_warnings": 0,
+ "build_errors": 0
+}

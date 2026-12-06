@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3c3fb380-4634-4315-ba15-ffe0e8ddfa72" name="MONSTER@JARVIS 2026-12-06 23:17:32" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:17:32.9428635+03:00" queuing="2026-12-06T23:17:32.9428636+03:00" start="2026-12-06T23:17:30.2634764+03:00" finish="2026-12-06T23:17:32.9481027+03:00" />
+  <TestSettings name="default" id="de51b1f2-41a4-47da-9870-341ce686f3d4">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_17_32" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="6d2215bc-3294-436f-bdd0-7422985ab424" testId="87eac206-252c-9b00-bf25-bcca12218339" testName="RAL.IT.28 PS-STSMC: measured values of the reference move, orbit and door" computerName="JARVIS" duration="00:00:01.9543236" startTime="2026-12-06T23:17:30.9039096+03:00" endTime="2026-12-06T23:17:32.8650319+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6d2215bc-3294-436f-bdd0-7422985ab424" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RAL.IT.28 PS-STSMC: measured values of the reference move, orbit and door" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="87eac206-252c-9b00-bf25-bcca12218339">
+      <Execution id="6d2215bc-3294-436f-bdd0-7422985ab424" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Integration.RalIt28PayloadSignatureRunTests" name="RAL_IT_28_PayloadSignature" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="87eac206-252c-9b00-bf25-bcca12218339" executionId="6d2215bc-3294-436f-bdd0-7422985ab424" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.08]   Discovering: RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.17]   Discovered:  RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.19]   Starting:    RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:02.18]   Finished:    RobotArm.Simulation.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

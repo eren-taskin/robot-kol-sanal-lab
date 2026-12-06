@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.1",
+  "step": 4,
+  "ok": true,
+  "measured": "200 random reachable targets (seed 1), both elbows: largest |FK(IK(p)) - p| 1.19E-16 m (limit 1e-9 m)",
+  "files": []
+}

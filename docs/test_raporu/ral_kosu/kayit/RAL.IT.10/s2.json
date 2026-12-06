@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.10",
+  "step": 2,
+  "ok": true,
+  "measured": "reference PID, joint 2: Kp = 6 N m/rad, Ki = 20 N m/(rad s), Kd = 0.6 N m s/rad; Ts = 2 ms (t = 0, 2, ..., 14 ms), limit 4.1 N m; inputs e and de/dt of Table 3 on joint 2, 0 on the others",
+  "files": []
+}

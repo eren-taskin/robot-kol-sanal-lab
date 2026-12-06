@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.9",
+  "step": 5,
+  "ok": true,
+  "measured": "closed loop with the motor model, Ts = 2 ms: h = 0.5 ms rejected: \u0022Motor eyleyicisinde h en \u00E7ok 0,2 ms olabilir: z\u0131t EMK hafif bile\u011Fi \u00E7ok sertle\u015Ftirir, daha b\u00FCy\u00FCk ad\u0131mda \u00E7\u00F6z\u00FCc\u00FC kararl\u0131l\u0131k s\u0131n\u0131r\u0131na tak\u0131l\u0131r.\u0022; h = 0.2 ms accepted",
+  "files": []
+}

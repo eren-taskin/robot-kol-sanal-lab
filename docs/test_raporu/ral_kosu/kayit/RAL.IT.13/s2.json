@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.13",
+  "step": 2,
+  "ok": true,
+  "measured": "E1 (CT), encoder 4096 with 1 mrad noise, seed 1, run twice: 6001 and 6001 samples; identical value for value (t, q, qd, tau, command, reference, payload)",
+  "files": []
+}

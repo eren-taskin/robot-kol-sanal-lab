@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5d69dd39-67db-4efb-92cf-977b970381cd" name="MONSTER@JARVIS 2026-12-06 23:16:26" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:16:26.0204035+03:00" queuing="2026-12-06T23:16:26.0204038+03:00" start="2026-12-06T23:16:25.2719980+03:00" finish="2026-12-06T23:16:26.0209009+03:00" />
+  <TestSettings name="default" id="32f5000e-8bfc-4722-8d55-b86c761edb5a">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_16_26" />
+  </TestSettings>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="0" executed="0" passed="0" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.19]   Discovered:  RobotArm.Simulation.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="JARVIS" outcome="Warning" timestamp="2026-12-06T23:16:25.9568886+03:00">
+        <Text>D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll içinde sunulan test çalışması filtresi `(FullyQualifiedName~CollisionTests|FullyQualifiedName~DoorClearanceTests)&amp;Category=RalIntegration` ile eşleşen test yok</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

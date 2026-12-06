@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.10",
+  "step": 3,
+  "ok": true,
+  "measured": "outputs (0.0000, 0.6040, 4.1000, 1.2120, 4.1000, 4.1000, -3.0080, -4.1000) N m; largest deviation from Table 3 2.22E-16 N m (limit 1e-9)",
+  "files": []
+}

@@ -2,7 +2,8 @@ r"""
 OMX-TRP'nin sabit metni (İngilizce, OMX-TST ile aynı LaTeX biçimi). @@AD@@ yer tutucularını rapor_uret.py doldurur.
 """
 
-PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
+PREAMBLE = r"""% SUPERSEDED by RAL-TRP 1.0 (docs/test_raporu/ral-test-report.tex, 6 December 2026). Kept for the record.
+\documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb}
@@ -46,6 +47,11 @@ PREAMBLE = r"""\documentclass[11pt,a4paper]{article}
 """
 
 BODY = r"""\begin{document}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Superseded by RAL-TRP 1.0.} This report was
+written for OMX-TST 1.0. The tests of RAL-TST 2.1 are reported in RAL-TRP 1.0
+(\texttt{docs/test\_raporu/ral-test-report.tex}, 6 December 2026); this document is kept for the record.}}
+\medskip
 
 \begin{center}
 {\large KON 445E $\bullet$ Integrated Software Solutions for Control and Visualization}\\[4pt]

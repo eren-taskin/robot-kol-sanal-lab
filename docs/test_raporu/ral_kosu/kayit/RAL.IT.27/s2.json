@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.27",
+  "step": 2,
+  "ok": true,
+  "measured": "RobotArmLab.Core.csproj: TargetFramework net10.0, 0 project/package references, Windows Forms/WPF off; RobotArmLab.Tests.csproj: net10.0, references RobotArmLab.Core.csproj; System.Windows.Forms loaded in this test host: False",
+  "files": []
+}

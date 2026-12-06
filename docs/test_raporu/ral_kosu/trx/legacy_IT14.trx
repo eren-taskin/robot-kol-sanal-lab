@@ -1,0 +1,82 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="3fa4be1a-893c-46fc-b48b-670cc8325c7e" name="MONSTER@JARVIS 2026-12-06 23:15:38" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:15:38.7586117+03:00" queuing="2026-12-06T23:15:38.7586118+03:00" start="2026-12-06T23:15:37.4210120+03:00" finish="2026-12-06T23:15:38.7636990+03:00" />
+  <TestSettings name="default" id="7a1b5fb4-27e2-4034-b10c-c92aa9b4a1b9">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_15_38" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5d1b633b-fd69-4f5d-a356-3d8302541c94" testId="8ce270bb-adf8-ce12-7723-8f782a5541ff" testName="RobotArmLab.Tests.LabSessionTests.NonFiniteSettingsAreReportedNotThrown" computerName="JARVIS" duration="00:00:00.0002724" startTime="2026-12-06T23:15:38.1607154+03:00" endTime="2026-12-06T23:15:38.1608450+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d1b633b-fd69-4f5d-a356-3d8302541c94" />
+    <UnitTestResult executionId="124bf977-7499-4f53-b189-a45947f1ae82" testId="ec63bcb2-0e99-b694-2efd-b2ea031d0b90" testName="RobotArmLab.Tests.LabSessionTests.AdvanceWithSpeedTwoCoversTwiceTheSimTime" computerName="JARVIS" duration="00:00:00.0142230" startTime="2026-12-06T23:15:38.1114196+03:00" endTime="2026-12-06T23:15:38.1171267+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="124bf977-7499-4f53-b189-a45947f1ae82" />
+    <UnitTestResult executionId="8697c680-0693-4250-a50c-8a9547976c34" testId="56a42a14-0692-748c-7e6a-36dedd6f2199" testName="RobotArmLab.Tests.LabSessionTests.ChangingAParameterThenResetChangesTheResult" computerName="JARVIS" duration="00:00:00.0075047" startTime="2026-12-06T23:15:38.1319021+03:00" endTime="2026-12-06T23:15:38.1393153+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8697c680-0693-4250-a50c-8a9547976c34" />
+    <UnitTestResult executionId="b5e04ac6-7ea0-4aaa-9104-cbf1f1f96bb6" testId="0ede6d6f-7d93-c407-3edd-ba2a1ffe9e34" testName="RobotArmLab.Tests.LabSessionTests.InvalidSettingsGiveTurkishErrorsAndDoNotThrow" computerName="JARVIS" duration="00:00:00.0054770" startTime="2026-12-06T23:15:38.1179275+03:00" endTime="2026-12-06T23:15:38.1226001+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5e04ac6-7ea0-4aaa-9104-cbf1f1f96bb6" />
+    <UnitTestResult executionId="192960de-735e-4d1b-98de-ab68e4451d88" testId="2e7afc5c-1f0e-148a-e06d-65eabb625d7a" testName="RobotArmLab.Tests.LabSessionTests.ParameterChangeWithoutResetDoesNotAffectTheRunningSimulation" computerName="JARVIS" duration="00:00:00.0069093" startTime="2026-12-06T23:15:38.1537644+03:00" endTime="2026-12-06T23:15:38.1605702+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="192960de-735e-4d1b-98de-ab68e4451d88" />
+    <UnitTestResult executionId="50592f55-94b5-4d7e-b9b4-0816d5bf8542" testId="3bb63d81-aeb2-c874-f1d2-bc7aab8658de" testName="RobotArmLab.Tests.LabSessionTests.AdvanceIsCappedSoTheUiCannotFreeze" computerName="JARVIS" duration="00:00:00.4991574" startTime="2026-12-06T23:15:38.1609791+03:00" endTime="2026-12-06T23:15:38.6602640+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="50592f55-94b5-4d7e-b9b4-0816d5bf8542" />
+    <UnitTestResult executionId="db5ffec5-4bad-455d-90df-74e89497ea6d" testId="c78b679a-644b-dc7c-b27a-9ed0e66ae617" testName="RobotArmLab.Tests.LabSessionTests.CsvHasHeaderAndDotDecimalsUnderTurkishCulture" computerName="JARVIS" duration="00:00:00.0414684" startTime="2026-12-06T23:15:38.0519395+03:00" endTime="2026-12-06T23:15:38.1025333+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="db5ffec5-4bad-455d-90df-74e89497ea6d" />
+    <UnitTestResult executionId="fffaf81f-098b-443d-b434-abadbe3d40c0" testId="4ace2ed1-2c90-0a2f-4604-c9abbe21bf0b" testName="RobotArmLab.Tests.LabSessionTests.RunEndsAtTheDurationOrAtTheFloor" computerName="JARVIS" duration="00:00:00.0142259" startTime="2026-12-06T23:15:38.1394546+03:00" endTime="2026-12-06T23:15:38.1536207+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fffaf81f-098b-443d-b434-abadbe3d40c0" />
+    <UnitTestResult executionId="e8399419-f472-4097-9cf8-8ab31a0c1a79" testId="a2b2566c-d594-afbb-c5c5-c68048620cd7" testName="RobotArmLab.Tests.LabSessionTests.ResetReproducesIdenticalRuns" computerName="JARVIS" duration="00:00:00.0091142" startTime="2026-12-06T23:15:38.1227449+03:00" endTime="2026-12-06T23:15:38.1317642+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e8399419-f472-4097-9cf8-8ab31a0c1a79" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.ResetReproducesIdenticalRuns" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="a2b2566c-d594-afbb-c5c5-c68048620cd7">
+      <Execution id="e8399419-f472-4097-9cf8-8ab31a0c1a79" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="ResetReproducesIdenticalRuns" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.RunEndsAtTheDurationOrAtTheFloor" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="4ace2ed1-2c90-0a2f-4604-c9abbe21bf0b">
+      <Execution id="fffaf81f-098b-443d-b434-abadbe3d40c0" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="RunEndsAtTheDurationOrAtTheFloor" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.AdvanceWithSpeedTwoCoversTwiceTheSimTime" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="ec63bcb2-0e99-b694-2efd-b2ea031d0b90">
+      <Execution id="124bf977-7499-4f53-b189-a45947f1ae82" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="AdvanceWithSpeedTwoCoversTwiceTheSimTime" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.NonFiniteSettingsAreReportedNotThrown" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="8ce270bb-adf8-ce12-7723-8f782a5541ff">
+      <Execution id="5d1b633b-fd69-4f5d-a356-3d8302541c94" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="NonFiniteSettingsAreReportedNotThrown" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.ChangingAParameterThenResetChangesTheResult" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="56a42a14-0692-748c-7e6a-36dedd6f2199">
+      <Execution id="8697c680-0693-4250-a50c-8a9547976c34" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="ChangingAParameterThenResetChangesTheResult" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.CsvHasHeaderAndDotDecimalsUnderTurkishCulture" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="c78b679a-644b-dc7c-b27a-9ed0e66ae617">
+      <Execution id="db5ffec5-4bad-455d-90df-74e89497ea6d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="CsvHasHeaderAndDotDecimalsUnderTurkishCulture" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.AdvanceIsCappedSoTheUiCannotFreeze" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="3bb63d81-aeb2-c874-f1d2-bc7aab8658de">
+      <Execution id="50592f55-94b5-4d7e-b9b4-0816d5bf8542" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="AdvanceIsCappedSoTheUiCannotFreeze" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.InvalidSettingsGiveTurkishErrorsAndDoNotThrow" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="0ede6d6f-7d93-c407-3edd-ba2a1ffe9e34">
+      <Execution id="b5e04ac6-7ea0-4aaa-9104-cbf1f1f96bb6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="InvalidSettingsGiveTurkishErrorsAndDoNotThrow" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabSessionTests.ParameterChangeWithoutResetDoesNotAffectTheRunningSimulation" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="2e7afc5c-1f0e-148a-e06d-65eabb625d7a">
+      <Execution id="192960de-735e-4d1b-98de-ab68e4451d88" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabSessionTests" name="ParameterChangeWithoutResetDoesNotAffectTheRunningSimulation" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="8ce270bb-adf8-ce12-7723-8f782a5541ff" executionId="5d1b633b-fd69-4f5d-a356-3d8302541c94" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec63bcb2-0e99-b694-2efd-b2ea031d0b90" executionId="124bf977-7499-4f53-b189-a45947f1ae82" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="56a42a14-0692-748c-7e6a-36dedd6f2199" executionId="8697c680-0693-4250-a50c-8a9547976c34" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ede6d6f-7d93-c407-3edd-ba2a1ffe9e34" executionId="b5e04ac6-7ea0-4aaa-9104-cbf1f1f96bb6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e7afc5c-1f0e-148a-e06d-65eabb625d7a" executionId="192960de-735e-4d1b-98de-ab68e4451d88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3bb63d81-aeb2-c874-f1d2-bc7aab8658de" executionId="50592f55-94b5-4d7e-b9b4-0816d5bf8542" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c78b679a-644b-dc7c-b27a-9ed0e66ae617" executionId="db5ffec5-4bad-455d-90df-74e89497ea6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4ace2ed1-2c90-0a2f-4604-c9abbe21bf0b" executionId="fffaf81f-098b-443d-b434-abadbe3d40c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2b2566c-d594-afbb-c5c5-c68048620cd7" executionId="e8399419-f472-4097-9cf8-8ab31a0c1a79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.19]   Starting:    RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.82]   Finished:    RobotArmLab.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

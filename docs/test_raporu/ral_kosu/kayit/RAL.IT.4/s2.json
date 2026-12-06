@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.4",
+  "step": 2,
+  "ok": true,
+  "measured": "open loop, torque input 0 on every joint, q(0) = 0, fv = fc = 0, RK4 0.5 ms (LabSession as the form drives it)",
+  "files": []
+}

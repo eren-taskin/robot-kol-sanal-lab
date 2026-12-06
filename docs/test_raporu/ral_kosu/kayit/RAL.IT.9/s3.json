@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.9",
+  "step": 3,
+  "ok": false,
+  "measured": "controller called 500 times, at 0, 2, ..., 998.0 ms (largest deviation from k*2 ms 0E\u002B0 s); run ended at 1.0000 s; 2000 plant samples, 0 with a torque different from the first of its sample (expected exactly 501 calls)",
+  "files": []
+}

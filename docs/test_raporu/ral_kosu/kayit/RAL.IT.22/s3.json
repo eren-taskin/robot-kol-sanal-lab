@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.22",
+  "step": 3,
+  "ok": false,
+  "measured": "not_json.json: \u0022Deney dosyas\u0131 okunamad\u0131: \u0027b\u0027 is an invalid start of a property name. Expected a \u0027\u0022\u0027. Path: $ | LineNumber: 0 | BytePositionInLine: 2.\u0022, session unchanged; missing_value.json: \u0022Deney dosyas\u0131 eksik: kol parametreleri, giri\u015Fler veya kapal\u0131 \u00E7evrim ayarlar\u0131 yok.\u0022, session unchanged; mass_3kg.json: ACCEPTED, no message, session CHANGED (Reset then gives: no error, the run starts); version_99.json: ACCEPTED, no message, session unchanged (Reset then gives: no error, the run starts)",
+  "files": []
+}

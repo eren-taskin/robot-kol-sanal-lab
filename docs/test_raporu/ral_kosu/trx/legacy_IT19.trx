@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="fb6002ce-345e-4986-985d-d4364dc54dbf" name="MONSTER@JARVIS 2026-12-06 23:16:19" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:16:19.2321303+03:00" queuing="2026-12-06T23:16:19.2321305+03:00" start="2026-12-06T23:16:17.2377128+03:00" finish="2026-12-06T23:16:24.2541283+03:00" />
+  <TestSettings name="default" id="dde05cf3-fd97-422a-abd3-8521c1880118">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_16_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="d608a6d8-211d-4ac1-bbe6-9e58be25c44f" testId="6ae6b1af-8b10-da18-1302-e76842757690" testName="RobotArmLab.Tests.CollisionTests.CarryingStraightHitsTheObstacle" computerName="JARVIS" duration="00:00:00.6393463" startTime="2026-12-06T23:16:19.9890813+03:00" endTime="2026-12-06T23:16:20.6282998+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d608a6d8-211d-4ac1-bbe6-9e58be25c44f" />
+    <UnitTestResult executionId="044c5622-d898-48da-846b-78a0e378256f" testId="3b7b0f73-2fae-4327-352b-611cb87b0da4" testName="RobotArmLab.Tests.CollisionTests.OtherTasksDoNotTouchTheirScenery(task: PickPlace)" computerName="JARVIS" duration="00:00:00.9740367" startTime="2026-12-06T23:16:18.5644074+03:00" endTime="2026-12-06T23:16:19.5383191+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="044c5622-d898-48da-846b-78a0e378256f" />
+    <UnitTestResult executionId="bddebbb4-a65d-4fae-afaf-d1bfb7edaa19" testId="013504d7-0050-413f-3167-1a368641f139" testName="RobotArmLab.Tests.DoorClearanceTests.ArmNeverPassesThroughTheDoorOrTheWall(controller: ComputedTorque)" computerName="JARVIS" duration="00:00:03.4112323" startTime="2026-12-06T23:16:17.9271561+03:00" endTime="2026-12-06T23:16:21.3422758+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bddebbb4-a65d-4fae-afaf-d1bfb7edaa19" />
+    <UnitTestResult executionId="70102543-d429-4a3e-94f7-0acc202703be" testId="5de7aa9d-0e4e-1e02-8c42-b3c15e6a47dc" testName="RobotArmLab.Tests.CollisionTests.OtherTasksDoNotTouchTheirScenery(task: Basketball)" computerName="JARVIS" duration="00:00:00.4503374" startTime="2026-12-06T23:16:19.5389676+03:00" endTime="2026-12-06T23:16:19.9887721+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70102543-d429-4a3e-94f7-0acc202703be" />
+    <UnitTestResult executionId="d66c0e7f-5446-43f3-b29d-9b5fdd740f5a" testId="145ef32e-b3d5-cfce-5b3a-17fe76e1265a" testName="RobotArmLab.Tests.CollisionTests.OtherTasksDoNotTouchTheirScenery(task: BoxDrop)" computerName="JARVIS" duration="00:00:00.6190645" startTime="2026-12-06T23:16:17.9574044+03:00" endTime="2026-12-06T23:16:18.5641079+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d66c0e7f-5446-43f3-b29d-9b5fdd740f5a" />
+    <UnitTestResult executionId="15b65c7f-b632-406b-b7cf-c6577b7b9360" testId="5617e809-26c5-c59c-fff4-e5ff66354e4d" testName="RobotArmLab.Tests.CollisionTests.ArmReachingIntoABoxIsReportedWithThePart" computerName="JARVIS" duration="00:00:00.0008879" startTime="2026-12-06T23:16:21.2686829+03:00" endTime="2026-12-06T23:16:21.2694532+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15b65c7f-b632-406b-b7cf-c6577b7b9360" />
+    <UnitTestResult executionId="f498c7a7-30ae-4f35-89a8-180d9287be76" testId="47331db8-f596-83ed-553d-c040957f3a3f" testName="RobotArmLab.Tests.CollisionTests.OverTheTopPlanIsReachable(height: 0,10000000000000001)" computerName="JARVIS" duration="00:00:00.0001206" startTime="2026-12-06T23:16:17.9561290+03:00" endTime="2026-12-06T23:16:17.9561884+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f498c7a7-30ae-4f35-89a8-180d9287be76" />
+    <UnitTestResult executionId="20002c3c-b52a-4c29-92a6-503b4be5f062" testId="05afbd0e-38c3-ee8d-1e2e-63de8e57f03e" testName="RobotArmLab.Tests.CollisionTests.OverTheTopPlanIsReachable(height: 0,14000000000000001)" computerName="JARVIS" duration="00:00:00.0003210" startTime="2026-12-06T23:16:17.9553484+03:00" endTime="2026-12-06T23:16:17.9554257+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="20002c3c-b52a-4c29-92a6-503b4be5f062" />
+    <UnitTestResult executionId="856cd188-2f0e-432d-be71-1cc20a561aec" testId="65b5b714-a580-4df9-3ccb-e4d6e39d5b2f" testName="RobotArmLab.Tests.CollisionTests.AvoidingTheObstacleCarriesTheBlockOverItWithoutContact" computerName="JARVIS" duration="00:00:00.6392843" startTime="2026-12-06T23:16:20.6291778+03:00" endTime="2026-12-06T23:16:21.2684514+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="856cd188-2f0e-432d-be71-1cc20a561aec" />
+    <UnitTestResult executionId="88db58f2-08b9-4b83-8460-78a28338947d" testId="2dd78e00-648e-450f-cd25-4f47758adba0" testName="RobotArmLab.Tests.DoorClearanceTests.ArmNeverPassesThroughTheDoorOrTheWall(controller: Pid)" computerName="JARVIS" duration="00:00:02.8505358" startTime="2026-12-06T23:16:21.3424380+03:00" endTime="2026-12-06T23:16:24.1929566+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88db58f2-08b9-4b83-8460-78a28338947d" />
+    <UnitTestResult executionId="63f2f93f-612e-48cd-b97f-63f1fc78bf30" testId="befc3f1d-948a-7b13-3778-30665f70f7a7" testName="RobotArmLab.Tests.CollisionTests.OverTheTopPlanIsReachable(height: 0,050000000000000003)" computerName="JARVIS" duration="00:00:00.0115251" startTime="2026-12-06T23:16:17.9288658+03:00" endTime="2026-12-06T23:16:17.9438268+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="63f2f93f-612e-48cd-b97f-63f1fc78bf30" />
+    <UnitTestResult executionId="06e10e12-9130-4322-b8e4-d443bd69440e" testId="af10ad30-369c-6fe4-854e-ffcdbb25b9ef" testName="RobotArmLab.Tests.DoorClearanceTests.OldLayoutWouldHavePutTheFingersIntoTheDoor" computerName="JARVIS" duration="00:00:00.0045513" startTime="2026-12-06T23:16:24.1936482+03:00" endTime="2026-12-06T23:16:24.1976480+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="06e10e12-9130-4322-b8e4-d443bd69440e" />
+    <UnitTestResult executionId="7d08ce25-ebb2-447e-af58-d03c31d0ef35" testId="1a4a9a8a-8da0-7574-b903-d98dedf31eea" testName="RobotArmLab.Tests.CollisionTests.PointToBoxDistanceIsZeroInsideAndEuclideanOutside" computerName="JARVIS" duration="00:00:00.0006096" startTime="2026-12-06T23:16:20.6285780+03:00" endTime="2026-12-06T23:16:20.6289860+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7d08ce25-ebb2-447e-af58-d03c31d0ef35" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArmLab.Tests.DoorClearanceTests.ArmNeverPassesThroughTheDoorOrTheWall(controller: Pid)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="2dd78e00-648e-450f-cd25-4f47758adba0">
+      <Execution id="88db58f2-08b9-4b83-8460-78a28338947d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DoorClearanceTests" name="ArmNeverPassesThroughTheDoorOrTheWall" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.AvoidingTheObstacleCarriesTheBlockOverItWithoutContact" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="65b5b714-a580-4df9-3ccb-e4d6e39d5b2f">
+      <Execution id="856cd188-2f0e-432d-be71-1cc20a561aec" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="AvoidingTheObstacleCarriesTheBlockOverItWithoutContact" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.OverTheTopPlanIsReachable(height: 0,14000000000000001)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="05afbd0e-38c3-ee8d-1e2e-63de8e57f03e">
+      <Execution id="20002c3c-b52a-4c29-92a6-503b4be5f062" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="OverTheTopPlanIsReachable" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.OtherTasksDoNotTouchTheirScenery(task: Basketball)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="5de7aa9d-0e4e-1e02-8c42-b3c15e6a47dc">
+      <Execution id="70102543-d429-4a3e-94f7-0acc202703be" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="OtherTasksDoNotTouchTheirScenery" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.PointToBoxDistanceIsZeroInsideAndEuclideanOutside" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="1a4a9a8a-8da0-7574-b903-d98dedf31eea">
+      <Execution id="7d08ce25-ebb2-447e-af58-d03c31d0ef35" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="PointToBoxDistanceIsZeroInsideAndEuclideanOutside" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.OverTheTopPlanIsReachable(height: 0,050000000000000003)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="befc3f1d-948a-7b13-3778-30665f70f7a7">
+      <Execution id="63f2f93f-612e-48cd-b97f-63f1fc78bf30" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="OverTheTopPlanIsReachable" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.DoorClearanceTests.ArmNeverPassesThroughTheDoorOrTheWall(controller: ComputedTorque)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="013504d7-0050-413f-3167-1a368641f139">
+      <Execution id="bddebbb4-a65d-4fae-afaf-d1bfb7edaa19" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DoorClearanceTests" name="ArmNeverPassesThroughTheDoorOrTheWall" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.CarryingStraightHitsTheObstacle" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="6ae6b1af-8b10-da18-1302-e76842757690">
+      <Execution id="d608a6d8-211d-4ac1-bbe6-9e58be25c44f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="CarryingStraightHitsTheObstacle" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.OtherTasksDoNotTouchTheirScenery(task: PickPlace)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="3b7b0f73-2fae-4327-352b-611cb87b0da4">
+      <Execution id="044c5622-d898-48da-846b-78a0e378256f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="OtherTasksDoNotTouchTheirScenery" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.OtherTasksDoNotTouchTheirScenery(task: BoxDrop)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="145ef32e-b3d5-cfce-5b3a-17fe76e1265a">
+      <Execution id="d66c0e7f-5446-43f3-b29d-9b5fdd740f5a" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="OtherTasksDoNotTouchTheirScenery" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.ArmReachingIntoABoxIsReportedWithThePart" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="5617e809-26c5-c59c-fff4-e5ff66354e4d">
+      <Execution id="15b65c7f-b632-406b-b7cf-c6577b7b9360" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="ArmReachingIntoABoxIsReportedWithThePart" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.DoorClearanceTests.OldLayoutWouldHavePutTheFingersIntoTheDoor" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="af10ad30-369c-6fe4-854e-ffcdbb25b9ef">
+      <Execution id="06e10e12-9130-4322-b8e4-d443bd69440e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DoorClearanceTests" name="OldLayoutWouldHavePutTheFingersIntoTheDoor" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.CollisionTests.OverTheTopPlanIsReachable(height: 0,10000000000000001)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="47331db8-f596-83ed-553d-c040957f3a3f">
+      <Execution id="f498c7a7-30ae-4f35-89a8-180d9287be76" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.CollisionTests" name="OverTheTopPlanIsReachable" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6ae6b1af-8b10-da18-1302-e76842757690" executionId="d608a6d8-211d-4ac1-bbe6-9e58be25c44f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3b7b0f73-2fae-4327-352b-611cb87b0da4" executionId="044c5622-d898-48da-846b-78a0e378256f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="013504d7-0050-413f-3167-1a368641f139" executionId="bddebbb4-a65d-4fae-afaf-d1bfb7edaa19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5de7aa9d-0e4e-1e02-8c42-b3c15e6a47dc" executionId="70102543-d429-4a3e-94f7-0acc202703be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="145ef32e-b3d5-cfce-5b3a-17fe76e1265a" executionId="d66c0e7f-5446-43f3-b29d-9b5fdd740f5a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5617e809-26c5-c59c-fff4-e5ff66354e4d" executionId="15b65c7f-b632-406b-b7cf-c6577b7b9360" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47331db8-f596-83ed-553d-c040957f3a3f" executionId="f498c7a7-30ae-4f35-89a8-180d9287be76" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="05afbd0e-38c3-ee8d-1e2e-63de8e57f03e" executionId="20002c3c-b52a-4c29-92a6-503b4be5f062" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="65b5b714-a580-4df9-3ccb-e4d6e39d5b2f" executionId="856cd188-2f0e-432d-be71-1cc20a561aec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2dd78e00-648e-450f-cd25-4f47758adba0" executionId="88db58f2-08b9-4b83-8460-78a28338947d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="befc3f1d-948a-7b13-3778-30665f70f7a7" executionId="63f2f93f-612e-48cd-b97f-63f1fc78bf30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af10ad30-369c-6fe4-854e-ffcdbb25b9ef" executionId="06e10e12-9130-4322-b8e4-d443bd69440e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a4a9a8a-8da0-7574-b903-d98dedf31eea" executionId="7d08ce25-ebb2-447e-af58-d03c31d0ef35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="13" executed="13" passed="13" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.15]   Discovered:  RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.18]   Starting:    RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:06.48]   Finished:    RobotArmLab.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.11",
+  "step": 4,
+  "ok": true,
+  "measured": "controller-side parameters (ClosedLoopBuilder.ModelParameters) vs the arm: no difference; CT at rest at qa, arm payload 0: first command with controller-side payload 0.3 kg (0.00000, -0.68260, -1.04548, -0.41733) N m = g(qa) of the arm with 0.3 kg (difference 0E\u002B0); with 0 kg (0.00000, -0.13412, -0.34259, -0.06308) = g of the bare arm (difference 0E\u002B0); plant payload stays 0",
+  "files": []
+}

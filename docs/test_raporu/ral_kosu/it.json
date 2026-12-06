@@ -1,0 +1,1113 @@
+{
+ "tests": [
+  {
+   "num": "RAL.IT.1",
+   "title": "Forward and inverse kinematics",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~KinematicsTests|FullyQualifiedName~LinkFramesTests\": 9 passed, 0 failed of 9; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt01KinematicsTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "16 poses: largest position error 2.78E-17 m, pitch error 0E+0 rad (limit 1e-12); q = 0: tool at (274.0000, 0.0000, 187.5000) mm, 0.0000 mm from (274.0, 0, 187.5) mm (stated to 0.1 mm)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "3 targets, elbow up and down: largest relative error 2.47E-16 (limit 1e-9)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "200 random reachable targets (seed 1), both elbows: largest |FK(IK(p)) - p| 1.19E-16 m (limit 1e-9 m)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 5,
+     "what": "case 4",
+     "measured": "target (1.0, 0, 0) m: success False, failure Unreachable, reason \"Hedef erişim alanının dışında.\", angles none",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT01.trx",
+    "trx/ral_IT01.trx",
+    "kayit/RAL.IT.1/s2.json",
+    "kayit/RAL.IT.1/s3.json",
+    "kayit/RAL.IT.1/s4.json",
+    "kayit/RAL.IT.1/s5.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.2",
+   "title": "Inertia matrix and gravity",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~DynamicsTests\": 5 passed, 0 failed of 5; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt02DynamicsTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "16 reference poses (8 with payload): M 1.74E-16, g 3.13E-16 relative (limit 1e-9); 200 poses: largest |Mij - Mji| 0E+0, Cholesky succeeds 200/200; g vs central differences of V: 2.71E-10 N m (limit 1e-8); dM/dq vs central differences: 4.2E-12 (limit 1e-10)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT02.trx",
+    "trx/ral_IT02.trx",
+    "kayit/RAL.IT.2/s2.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.3",
+   "title": "Free motion",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~DynamicsTests\": 5 passed, 0 failed of 5; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt03DynamicsTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "no friction (fv = fc = 0), g = 9.81 m/s^2 (Earth), x0 = (0.3, 0.3, 0.25, 0.45, 1.5, 0.5, -0.8, 1) of test_vectors.json, RK4 with h = 1 ms, zero torque",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "largest component difference to the reference (RK4, 0.1 ms): t = 0.1 s: 1.12E-9; t = 0.2 s: 3.41E-8; t = 0.4 s: 7.51E-6 (limit 5e-5; RAL-TST: 7.5e-6 measured)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT03.trx",
+    "trx/ral_IT03.trx",
+    "kayit/RAL.IT.3/s2.json",
+    "kayit/RAL.IT.3/s3.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.4",
+   "title": "Fall to the table",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~LabScenarioTests|FullyQualifiedName~OpenLoopTests\": 10 passed, 0 failed of 10; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt04LabScenarioTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "open loop, torque input 0 on every joint, q(0) = 0, fv = fc = 0, RK4 0.5 ms (LabSession as the form drives it)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "Earth: Floor at 0.1810 s (\"Takım noktası zemine çarptı (t = 0,181 s).\"); Moon: Floor at 0.4450 s; ratio 2.4586 against 9.81/1.62 under the root = 2.4608 (-0.09 %, limit 1 %)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "friction on, Earth: Floor at 0.1690 s (near 0.169 s; band 0.16-0.18 s of LabScenarioTests); 0.5 kg payload: Floor at 0.1920 s, later (prototype 0.192 s)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT04.trx",
+    "trx/ral_IT04.trx",
+    "kayit/RAL.IT.4/s2.json",
+    "kayit/RAL.IT.4/s3.json",
+    "kayit/RAL.IT.4/s4.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.5",
+   "title": "Rest in orbit",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~LabScenarioTests|FullyQualifiedName~OpenLoopTests\": 10 passed, 0 failed of 10; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt05OpenLoopTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "orbit, zero input, rest at (0.2, -0.4, 0.3, 0.5) rad, 10 s: run ended at 10.000 s (\"Süre doldu.\"); 20001 logged samples, 0 differ from the initial state (exact comparison)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT05.trx",
+    "trx/ral_IT05.trx",
+    "kayit/RAL.IT.5/s2.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.6",
+   "title": "Torque limit and motor",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~MotorTests|FullyQualifiedName~LabScenarioTests\": 8 passed, 0 failed of 8; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt06MotorTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "request 10 N m on joint 1 (orbit, 0.5 s): applied torque logged 4.100000 to 4.100000 N m in 186 samples (expected 4.1 N m)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "12 V: stall torque 4.1000 N m (+0.00 % of 4.1, limit 2 %), no-load speed 46.00 rpm (+0.00 % of 46, limit 5 %); 30 V gives 3.248867 N m = 12 V 3.248867 N m (at 1 rad/s); back-driven at 3 rad/s: 4.1000 N m (at most 4.1)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT06.trx",
+    "trx/ral_IT06.trx",
+    "kayit/RAL.IT.6/s2.json",
+    "kayit/RAL.IT.6/s3.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.7",
+   "title": "Order of the solvers",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~SolverTests\": 5 passed, 0 failed of 5; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt07SolverTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "reference fall: fv = fc = 0, zero torque, Earth, q(0) = 0, state at 0.1 s; reference RK4 with h = 1 us: q = (0.000000, 0.069188, 0.344623, -0.454594) rad (product's OpenLoopSimulator)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "Euler: error 5.99E-2 at 1 ms, 3E-2 at 0.5 ms, ratio 1.997 (expected 2 within 10 %); Heun: error 1.13E-4 at 1 ms, 2.86E-5 at 0.5 ms, ratio 3.963 (expected 4 within 10 %); RK4: error 9.81E-10 at 1 ms, 6.15E-11 at 0.5 ms, ratio 15.949 (expected 16 within 10 %) (prototype 2.00, 3.96, 15.95)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "rtol 1E-4: decay relative error 6.55E-5, oscillator error 5.13E-9 (amplitude 1), 6 accepted steps on the decay; rtol 1E-6: decay relative error 5.09E-7, oscillator error 5.13E-9 (amplitude 1), 11 accepted steps on the decay; rtol 1E-8: decay relative error 4.34E-9, oscillator error 1.77E-9 (amplitude 1), 23 accepted steps on the decay; judged: each error at most rtol and more steps for a tighter tolerance",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT07.trx",
+    "trx/ral_IT07.trx",
+    "kayit/RAL.IT.7/s2.json",
+    "kayit/RAL.IT.7/s3.json",
+    "kayit/RAL.IT.7/s4.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.8",
+   "title": "Energy conservation",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~EnergyTests|FullyQualifiedName~LabScenarioTests\": 6 passed, 0 failed of 6; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt08EnergyTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "energy reference run (Earth, q(0) = (0, -60, 30, 30) deg, fv = fc = 0, zero input, RK4 0.5 ms): E0 = 0.757516 J, largest |E - E0| 6.86E-13 J over 272 samples until the stop at 0.1355 s (\"Eklem 3 sınırını aştı (t = 0,136 s).\") (limit 1e-9 J; prototype 7e-13)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "forward Euler, same step: largest |E - E0| 1.02E-3 J until 0.1360 s (must exceed 1e-3 J)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT08.trx",
+    "trx/ral_IT08.trx",
+    "kayit/RAL.IT.8/s2.json",
+    "kayit/RAL.IT.8/s3.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.9",
+   "title": "Sampling and hold",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~ClosedLoopTests|FullyQualifiedName~ClosedLoopSessionTests\": 24 passed, 0 failed of 24; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt09ClosedLoopTests): 0 passed, 1 failed",
+     "result": "fail"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "h = 0.5 ms, Ts = 2 ms, run of 1 s driven like LabSession.Advance (a sample starts while t < 1 s - Ts/2); test-double controller that records the time of each call",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "controller called 500 times, at 0, 2, ..., 998.0 ms (largest deviation from k*2 ms 0E+0 s); run ended at 1.0000 s; 2000 plant samples, 0 with a torque different from the first of its sample (expected exactly 501 calls)",
+     "result": "fail",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "h = 0.5 ms; Ts = 2.1 ms rejected: \"Ts, çözücü adımı h'nin tam katı olmalıdır (Ts = 2,1 ms, h = 0,5 ms).\"; Ts = 0 rejected: \"Örnekleme süresi Ts 0 ile 50 ms arasında olmalıdır (şu an 0 ms).\"; Ts = 51 ms rejected: \"Örnekleme süresi Ts 0 ile 50 ms arasında olmalıdır (şu an 51 ms).\"; Ts = 0.5 ms accepted; Ts = 50 ms accepted",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 5,
+     "what": "case 4",
+     "measured": "closed loop with the motor model, Ts = 2 ms: h = 0.5 ms rejected: \"Motor eyleyicisinde h en çok 0,2 ms olabilir: zıt EMK hafif bileği çok sertleştirir, daha büyük adımda çözücü kararlılık sınırına takılır.\"; h = 0.2 ms accepted",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "fail",
+   "runs": [
+    "trx/legacy_IT09.trx",
+    "trx/ral_IT09.trx",
+    "kayit/RAL.IT.9/s2.json",
+    "kayit/RAL.IT.9/s3.json",
+    "kayit/RAL.IT.9/s4.json",
+    "kayit/RAL.IT.9/s5.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.10",
+   "title": "PID algorithm",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~PidTests\": 0 passed, 0 failed of 0; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt10PidTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "reference PID, joint 2: Kp = 6 N m/rad, Ki = 20 N m/(rad s), Kd = 0.6 N m s/rad; Ts = 2 ms (t = 0, 2, ..., 14 ms), limit 4.1 N m; inputs e and de/dt of Table 3 on joint 2, 0 on the others",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "outputs (0.0000, 0.6040, 4.1000, 1.2120, 4.1000, 4.1000, -3.0080, -4.1000) N m; largest deviation from Table 3 2.22E-16 N m (limit 1e-9)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "after the saturated sample 2 the output of sample 3 is 1.2120 N m (with the integral updated it would be 1.2200); after saturated samples 4 and 5 sample 6 gives -3.0080 (updated: -2.9280): the integral is held while the output is at the limit",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT10.trx",
+    "trx/ral_IT10.trx",
+    "kayit/RAL.IT.10/s2.json",
+    "kayit/RAL.IT.10/s3.json",
+    "kayit/RAL.IT.10/s4.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.11",
+   "title": "Model-based controllers",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~ClosedLoopPartsTests|FullyQualifiedName~ClosedLoopTests|FullyQualifiedName~ClosedLoopSessionTests|FullyQualifiedName~PdGravityTests\": 36 passed, 0 failed of 36; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt11ClosedLoopPartsTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "20 random states (0.2 kg payload, friction on): largest relative |ID(q, qd, FD(q, qd, tau)) - tau| 5.08E-15 (limit 1e-9)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "reference move qa -> qb, 2 s quintic, 3 s, controller-side model = arm: largest joint error CT 1.21E-5 rad (below 2E-5); STSMC 1.38E-4 rad (below 2E-4); FF-STSMC 1.38E-4 rad (below 2E-4)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "controller-side parameters (ClosedLoopBuilder.ModelParameters) vs the arm: no difference; CT at rest at qa, arm payload 0: first command with controller-side payload 0.3 kg (0.00000, -0.68260, -1.04548, -0.41733) N m = g(qa) of the arm with 0.3 kg (difference 0E+0); with 0 kg (0.00000, -0.13412, -0.34259, -0.06308) = g of the bare arm (difference 0E+0); plant payload stays 0",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 5,
+     "what": "case 4",
+     "measured": "PD+G with the feed-forward off, holding (0, -0.4, 0.3, 0.6) rad: shoulder error at 6 s -0.04244 rad, g2(q)/Kp2 = -0.2546/6 = -0.04244 rad (-0.00 %, limit 5 %); switched on at 6.000 s without a reset: the shoulder command of the next sample (t = 6.0005 s) changes by -0.25463 N m against g2 = -0.25463 N m",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT11.trx",
+    "trx/ral_IT11.trx",
+    "kayit/RAL.IT.11/s2.json",
+    "kayit/RAL.IT.11/s3.json",
+    "kayit/RAL.IT.11/s4.json",
+    "kayit/RAL.IT.11/s5.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.12",
+   "title": "Sensor model",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~ClosedLoopPartsTests\": 8 passed, 0 failed of 8; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt12ClosedLoopPartsTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "true angle 0.3 rad on every joint, encoder 4096 counts per turn, noise 1 mrad, seed 1, 10000 samples at 2 ms",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "readings off the 1.5340 mrad grid: 0; mean 0.299999 rad (-0.0008 mrad from 0.3, limit 0.05 mrad); standard deviation 1.0938 mrad against 1.0937 (+0.02 %, limit 3 %)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "seed 1 twice: identical sequences; seed 2: 6197 of 10000 readings differ",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 5,
+     "what": "case 4",
+     "measured": "ideal sensor: angles (0.3, -0.2, 0.1, 0.05) = true (0.3, -0.2, 0.1, 0.05), rates (0.5, -1, 2, 0.1) = true (0.5, -1, 2, 0.1)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT12.trx",
+    "trx/ral_IT12.trx",
+    "kayit/RAL.IT.12/s2.json",
+    "kayit/RAL.IT.12/s3.json",
+    "kayit/RAL.IT.12/s4.json",
+    "kayit/RAL.IT.12/s5.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.13",
+   "title": "Determinism",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~LabSessionTests\": 9 passed, 0 failed of 9; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt13LabSessionTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "E1 (CT), encoder 4096 with 1 mrad noise, seed 1, run twice: 6001 and 6001 samples; identical value for value (t, q, qd, tau, command, reference, payload)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "same run at 2x speed in 45 uneven wall-clock slices of 20-50 ms with 6 paused ticks: identical value for value (t, q, qd, tau, command, reference, payload)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "seed 2: 6000 of 6001 logged samples differ in at least one angle",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 5,
+     "what": "case 4",
+     "measured": "at 1 s, without a reset: link-2 mass set to 0.5 kg, payload to 0.4 kg, controller to PID; the run in progress: identical value for value (t, q, qd, tau, command, reference, payload)",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT13.trx",
+    "trx/ral_IT13.trx",
+    "kayit/RAL.IT.13/s2.json",
+    "kayit/RAL.IT.13/s3.json",
+    "kayit/RAL.IT.13/s4.json",
+    "kayit/RAL.IT.13/s5.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.14",
+   "title": "Non-finite state",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~LabSessionTests\": 9 passed, 0 failed of 9; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt14LabSessionTests): 0 passed, 1 failed",
+     "result": "fail"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "test-double controller: holds the arm (gravity of the model) until 0.5 s, then returns NaN on every joint; h = 0.5 ms, Ts = 2 ms",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "no exception; stopped: NotFinite at t = 0.5005 s (last finite logged state 0.5000 s, 1 non-finite logged samples); message \"Durumda NaN veya sonsuz değer oluştu; adım boyunu küçültün.\": time NOT named, variable NOT named; a new run after Reset: 800 finite samples to 0.400 s",
+     "result": "fail",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "g = NaN, input 1 = +inf, h = NaN, q0,3 = -inf, payload NaN: no exception; 4 messages: Yerçekimi ivmesi g 0 ile 100 m/s² arasında olmalıdır (şu an NaN). | Yük kütlesi negatif olamaz. | Adım boyu h sıfırdan büyük olmalıdır (şu an NaN ms). | Eklem 1 girişinde geçersiz sayı var.",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "fail",
+   "runs": [
+    "trx/legacy_IT14.trx",
+    "trx/ral_IT14.trx",
+    "kayit/RAL.IT.14/s2.json",
+    "kayit/RAL.IT.14/s3.json",
+    "kayit/RAL.IT.14/s4.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.15",
+   "title": "References and paths",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~ClosedLoopPartsTests|FullyQualifiedName~PickPlaceTests\": 12 passed, 0 failed of 12",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "quintic move starts and ends at rest; rate and acceleration match numerical derivatives",
+     "measured": "ClosedLoopPartsTests.QuinticStartsAndEndsAtRestAndMatchesNumericalDerivatives: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "circle on the circle at every sample; Cartesian move ends at its target; unreachable circle or target reported",
+     "measured": "ClosedLoopPartsTests.CartesianTaskEndsAtTheTargetAndRejectsUnreachableOnes, ClosedLoopPartsTests.CircleOutsideTheWorkspaceIsReported, ClosedLoopPartsTests.CircleTaskPutsTheToolOnTheCircle: 4 of 4 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "plan segments start and end at zero speed; reference tool point = planned point within 1e-9 m",
+     "measured": "PickPlaceTests.PhasesGripperAndBlockFollowThePlan, PickPlaceTests.ReferenceToolPointMatchesPlanPoint, PickPlaceTests.WholePlanIsReachableWithinJointLimits: 3 of 3 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT15.trx",
+    "trx/ral_IT15.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.16",
+   "title": "Feasibility check",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~FeasibilityTests|FullyQualifiedName~BoxDropTests|FullyQualifiedName~JamPackingTests|FullyQualifiedName~BasketballTests\": 33 passed, 0 failed of 33; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt16FeasibilityTests): 0 passed, 1 failed",
+     "result": "fail"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "block at (300, 100) mm: refused, \"Kol bloğa uzanamıyor: blok tabandan 316 mm uzakta, kol dik tutucuyla en çok 186 mm'ye erişir (kavrama aralığı 70–186 mm).\" || pedestal 120 mm: refused, \"Kutu çok yüksek: kaide 120 mm iken kol bloğu kutunun ağzına uzatamıyor; 45° eğik tutucuyla en çok 115 mm'lik kaidedeki kutuya bırakabilir.\" (missing: 105) || obstacle 250 mm: refused, \"Engel çok yüksek: 250 mm'lik engelin üstünden blok aşırılamıyor; kol en çok 165 mm'lik engeli aşabilir (ya da kaçınmayı kapatın: kol çarpar).\" (missing: 160) || Cartesian target 500 mm away: refused, \"Kartezyen hedefe uzanılamıyor: hedef tabandan 500 mm uzakta; 100 mm yükseklikte ψ = 0° eğimle kol 147–376 mm arasına uzanır.\" || target below the table: refused, \"Kartezyen hedef masanın altında (z = -50 mm): takım noktası masanın içine giremez.\" || load the motors cannot hold (motors limited to 0.6 N m, block 0.4 kg): refused, \"Yük çok ağır: 400 g ile 2. eklem yalnız yerçekimine karşı 1.14 N·m ister, motor en çok 0.6 N·m verir. Kol bu görevde en çok ≈ 74 g taşıyabilir.\" || belt 200 mm/s: refused, \"Bant hızı 5 ile 100 mm/s arasında olmalıdır.\" || hoop at 700 mm: refused, \"Pota bu uzaklık ve yükseklikte atışla erişilemiyor: eklemler en çok 4,8 rad/s dönebilir (uzaklık 0,30–0,52 m, yükseklik 0,15–0,35 m deneyin).\" [also: BasketballTests.UnreachableHoopIsReported, BoxDropTests.TooHighBoxIsReported, FeasibilityTests.BlockCanStartAnywhereReachableAndIsCarriedFromThere, FeasibilityTests.CartesianTargetBelowTheTableOrOutOfReachIsExplained, FeasibilityTests.GraspRangeStartsOutsideTheBaseAndCoversTheDefaultSpots, FeasibilityTests.ImpossibleBlockPlacesAreRefusedWithAReason, FeasibilityTests.LoadTooHeavyForTheMotorsIsRefusedWithTheMaximum, FeasibilityTests.TooHighBoxAndTooTallObstacleTellTheLimit, JamPackingTests.TooFastBeltIsRefused: 11 of 11 passed]",
+     "result": "fail",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "block at (100, 120) mm: accepted; E8 with CT run to 17.00 s, \"Süre doldu.\", block at the end: \"masada, A alanında\" (carrying from there: FeasibilityTests.BlockCanStartAnywhereReachableAndIsCarriedFromThere) [also: FeasibilityTests.BlockCanStartAnywhereReachableAndIsCarriedFromThere: 1 of 1 passed]",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "fail",
+   "runs": [
+    "trx/legacy_IT16.trx",
+    "trx/ral_IT16.trx",
+    "kayit/RAL.IT.16/s2.json",
+    "kayit/RAL.IT.16/s3.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.17",
+   "title": "Push and Jacobian",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~PushTests|FullyQualifiedName~DoorTests\": 18 passed, 0 failed of 18",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "tool Jacobian matches finite differences of the forward kinematics",
+     "measured": "DoorTests.ToolJacobianMatchesFiniteDifferencesOfForwardKinematics: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "torques J^T F do the same virtual work as the force within 1e-12",
+     "measured": "DoorTests.ForceTorqueMappingConservesPower, PushTests.PushTorquesDoTheSameVirtualWorkAsTheForce: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "side push at q = 0 loads only the base with F times the reach",
+     "measured": "PushTests.SidePushTurnsTheBase: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 5,
+     "what": "push at 4 s under CT: deflection 0.05-0.2 rad, error below 1e-4 rad by 6.5 s; live push needs no reset, shows in the state",
+     "measured": "PushTests.LivePushNeedsNoResetAndShowsInStatus, PushTests.ScheduledPushKnocksTheArmAndComputedTorqueRecovers: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT17.trx",
+    "trx/ral_IT17.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.18",
+   "title": "Objects",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~HoopNetTests|FullyQualifiedName~BasketballTests|FullyQualifiedName~BoxDropTests|FullyQualifiedName~StackTests|FullyQualifiedName~DoorTests\": 45 passed, 0 failed of 45",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "ball: through the middle scores and settles, on the rim misses, at the board bounces back, drag slows a little, net slows below free fall, bounces off arm and post",
+     "measured": "BasketballTests.BallDroppedOnTheRimBouncesOffAndMisses, BasketballTests.BallDroppedThroughTheMiddleScoresAndSettles, BasketballTests.BallThrownAtTheBoardBouncesBack, HoopNetTests.AirDragSlowsTheBallALittle, HoopNetTests.BallFallingOnTheArmBouncesOff, HoopNetTests.BallRollingUnderTheBoardBouncesOffThePole, HoopNetTests.BallSwishesThroughTheNetSlowerThanFreeFallAndTheNetSettles, HoopNetTests.NetHangsStillAsADiamondMeshUntilTouched: 8 of 8 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "block over the middle lands in the box, on the wall tips, beside falls to the table",
+     "measured": "BoxDropTests.BlockDroppedOnTheWallTopTipsAndBlockDroppedBesideFallsToTheTable, BoxDropTests.BlockDroppedOverTheMiddleLandsInTheBox: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "tower block off centre topples, centred stays",
+     "measured": "StackTests.OffsetBlockTopplesAndCenteredBlockStays: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 5,
+     "what": "released door closes within its stops; gripper holds the handle only when close and loses it when pulled away",
+     "measured": "DoorTests.GripperGraspsOnlyNearTheHandleAndLosesItWhenPulledAway, DoorTests.ReleasedDoorClosesByItselfAndStaysWithinItsStops: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT18.trx",
+    "trx/ral_IT18.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.19",
+   "title": "Contact detection",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~CollisionTests|FullyQualifiedName~DoorClearanceTests\": 13 passed, 0 failed of 13",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "point-to-box distance zero inside, Euclidean outside",
+     "measured": "CollisionTests.PointToBoxDistanceIsZeroInsideAndEuclideanOutside: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "arm reaching into a box reported with the part",
+     "measured": "CollisionTests.ArmReachingIntoABoxIsReportedWithThePart: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "obstacle task: straight carrying reports gripper-obstacle contact; avoiding reports none",
+     "measured": "CollisionTests.AvoidingTheObstacleCarriesTheBlockOverItWithoutContact, CollisionTests.CarryingStraightHitsTheObstacle: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 5,
+     "what": "no other task touches its own scenery",
+     "measured": "CollisionTests.OtherTasksDoNotTouchTheirScenery: 3 of 3 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 6,
+     "what": "planned door motion keeps the arm clear of door and wall",
+     "measured": "DoorClearanceTests.ArmNeverPassesThroughTheDoorOrTheWall, DoorClearanceTests.OldLayoutWouldHavePutTheFingersIntoTheDoor: 3 of 3 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT19.trx",
+    "trx/ral_IT19.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.20",
+   "title": "Task plans",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~PickPlaceTests|FullyQualifiedName~DrawingTests|FullyQualifiedName~FreehandTests|FullyQualifiedName~ConveyorTests|FullyQualifiedName~JamPackingTests|FullyQualifiedName~DoorTests\": 47 passed, 0 failed of 47",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "pick and place: every planned point reachable; phase, gripper, block follow the plan; payload changes at grasp and release",
+     "measured": "PickPlaceTests.ClosedLoopCarriesTheBlockAndReleasesIt, PickPlaceTests.PhasesGripperAndBlockFollowThePlan, PickPlaceTests.ReferenceToolPointMatchesPlanPoint, PickPlaceTests.WholePlanIsReachableWithinJointLimits: 4 of 4 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "drawing: shapes and texts KON445E, itü robot, 0123456789 reachable; Q and 11 characters rejected; pen down only while drawing, parks beside the paper",
+     "measured": "DrawingTests.EveryShapeIsReachable, DrawingTests.InvalidTextIsReportedInTurkish, DrawingTests.PenIsDownOnlyWhileDrawingAndSquareCornersAreVisited, DrawingTests.PenParksBesideThePaperWhenDone: 9 of 9 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "free hand: straight line reduces to its ends, circle keeps its shape, closed loop inks every stroke",
+     "measured": "FreehandTests.CircleKeepsItsShapeWithinTolerance, FreehandTests.ClosedLoopInksEverySketchStroke, FreehandTests.StraightLineCollapsesToItsEndsAndOutsidePointsAreClamped: 3 of 3 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 5,
+     "what": "packing: jar at the catch point at grasp time, tool at belt speed, fingertips above the crate walls",
+     "measured": "ConveyorTests.FingertipsStayAboveTheCrateWallsThroughoutTheTask, ConveyorTests.JarReachesTheCatchPointExactlyAtGraspTime, ConveyorTests.ToolMatchesTheBeltSpeedAfterCatchingUp: 5 of 5 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 6,
+     "what": "door: without the bell the arm waits; the bell starts the cycle; customers walk only through a wide open door",
+     "measured": "DoorTests.CustomersWalkOnlyThroughAWideOpenDoor, DoorTests.WithoutTheButtonTheArmWaitsAndTheButtonStartsTheCycle: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT20.trx",
+    "trx/ral_IT20.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.21",
+   "title": "Live readings",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~LiveReadoutTests\": 6 passed, 0 failed of 6",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "open loop: tool position, no tracking error",
+     "measured": "LiveReadoutTests.OpenLoopReadoutHasToolPositionButNoError: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "carried block between the fingers; state names the phase",
+     "measured": "LiveReadoutTests.CarriedBlockSitsBetweenTheFingersAndStatusShowsPhase: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "PD+G feed-forward off: the state warns",
+     "measured": "LiveReadoutTests.PdGravityStatusWarnsWhenFeedForwardIsOff: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 5,
+     "what": "numerical fault reported as a fault",
+     "measured": "LiveReadoutTests.FaultIsReportedAsFault: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 6,
+     "what": "tool trail evenly spaced and bounded; ink follows the pen",
+     "measured": "LiveReadoutTests.TrailIsSpacedAndCappedAndInkFollowsThePen: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT21.trx",
+    "trx/ral_IT21.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.22",
+   "title": "Files",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~ScenarioFileTests|FullyQualifiedName~LabSessionTests\": 12 passed, 0 failed of 12; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt22ScenarioFileTests): 0 passed, 1 failed",
+     "result": "fail"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "configuration with changed values (Moon, payload 0.2 kg, Heun 0.25 ms, PID, Ts 1 ms, encoder 2048 / 2 mrad / seed 7, stack task, body-2 mass 140 g, 7 s, speed 2x) saved (5392 characters) and loaded: load message \"\", saved again identical in every value; loaded experiment run: identical value for value [also: ScenarioFileTests.LoadedScenarioRunsExactlyLikeTheOriginal, ScenarioFileTests.SaveThenLoadRestoresEverySetting: 2 of 2 passed]",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "not_json.json: \"Deney dosyası okunamadı: 'b' is an invalid start of a property name. Expected a '\"'. Path: $ | LineNumber: 0 | BytePositionInLine: 2.\", session unchanged; missing_value.json: \"Deney dosyası eksik: kol parametreleri, girişler veya kapalı çevrim ayarları yok.\", session unchanged; mass_3kg.json: ACCEPTED, no message, session CHANGED (Reset then gives: no error, the run starts); version_99.json: ACCEPTED, no message, session unchanged (Reset then gives: no error, the run starts) [also: ScenarioFileTests.BrokenFileLeavesTheSessionUntouched: 1 of 1 passed]",
+     "result": "fail",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "export under tr-TR: 32 columns, every name with its unit (t_s, q1_rad, ..., payload_kg); 28001 data rows for 28001 logged samples; cells not a dot-decimal number: 0; rows with a different column count: none",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "fail",
+   "runs": [
+    "trx/legacy_IT22.trx",
+    "trx/ral_IT22.trx",
+    "kayit/RAL.IT.22/s2.json",
+    "kayit/RAL.IT.22/s3.json",
+    "kayit/RAL.IT.22/s4.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.23",
+   "title": "Metrics and comparison",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~MetricsAndComparisonTests|FullyQualifiedName~PdGravityTests\": 9 passed, 0 failed of 9; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt23MetricsAndComparisonTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "metrics of a hand-made signal equal their known values; settling undefined when the run ends outside the band",
+     "measured": "MetricsAndComparisonTests.MetricsOfAHandMadeSignalAreTheKnownValues, MetricsAndComparisonTests.SettlingIsNaNWhenTheRunEndsOutsideTheBand: 2 of 2 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "E1 compared twice with 6 controllers: 6 rows (PID (taban çizgisi), Hesaplanmış tork (CT), Süper-büküm kayan kip (STSMC), İleri beslemeli süper-büküm (FF-STSMC), PD + yerçekimi (PD+G), Yük imzalı süper-büküm (PS-STSMC)); exported tables equal; session unchanged [also: MetricsAndComparisonTests.CompareControllersIsDeterministicAndLeavesTheSessionAlone, PdGravityTests.ComparisonListsPdGravityAsFifthController: 2 of 2 passed]",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT23.trx",
+    "trx/ral_IT23.trx",
+    "kayit/RAL.IT.23/s3.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.24",
+   "title": "Presentation script",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~PresentationTests\": 2 passed, 0 failed of 2",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "every step of the prepared presentation sets up a valid run",
+     "measured": "PresentationTests.EveryDefaultStepSetsUpAValidRun: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "runner: gravity feed-forward off at 5 s and on at 10 s in step 2, push at 4 s in step 3, each within one sample",
+     "measured": "PresentationTests.RunnerTogglesGravityAndPushesOnTime: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT24.trx",
+    "trx/ral_IT24.trx"
+   ]
+  },
+  {
+   "num": "RAL.IT.26",
+   "title": "Long run and memory",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~PerformanceTests\": 0 passed, 0 failed of 0; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt26PerformanceTests): 0 passed, 1 failed",
+     "result": "fail"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "closed loop, CT, E1 settings with a run of 10 s, h = 0.5 ms: 20001 logged samples; working set 80.7 -> 94.0 MB, 665 B per sample (managed heap 477 B per sample)",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 3,
+     "what": "case 2",
+     "measured": "working set before the run 96 MB + samples x 665 B: h = 0.2 ms: 3,000,001 samples, 2090 MB; h = 0.25 ms: 2,400,001 samples, 1691 MB; h = 0.5 ms: 1,200,001 samples, 894 MB; h = 1 ms: 600,001 samples, 495 MB; h = 2 ms: 300,001 samples, 296 MB; h = 5 ms: 120,001 samples, 176 MB; h = 50 ms: 12,001 samples, 104 MB (limit 1 GB)",
+     "result": "fail",
+     "source": "RAL case"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "600 s at 0.5 ms: completed, 1200001 samples; working set before 92 MB, measured peak 683 MB, analysis 890 MB (-23.3 %, limit 20 %)",
+     "result": "fail",
+     "source": "RAL case"
+    }
+   ],
+   "result": "fail",
+   "runs": [
+    "trx/legacy_IT26.trx",
+    "trx/ral_IT26.trx",
+    "kayit/RAL.IT.26/s2.json",
+    "kayit/RAL.IT.26/s3.json",
+    "kayit/RAL.IT.26/s4.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.27",
+   "title": "Core without a window",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"(whole suite)\": 240 passed, 0 failed of 240; for information, all RAL cases (Category=RalIntegration): 15 passed, 5 failed of 20 (the failures belong to RalIt09ClosedLoopTests, RalIt14LabSessionTests, RalIt16FeasibilityTests, RalIt22ScenarioFileTests, RalIt26PerformanceTests and are judged there); RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt27CoreWithoutWindowTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "case 1",
+     "measured": "RobotArmLab.Core.csproj: TargetFramework net10.0, 0 project/package references, Windows Forms/WPF off; RobotArmLab.Tests.csproj: net10.0, references RobotArmLab.Core.csproj; System.Windows.Forms loaded in this test host: False",
+     "result": "pass",
+     "source": "RAL case"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT27.trx",
+    "trx/ral_IT27.trx",
+    "kayit/RAL.IT.27/s2.json"
+   ]
+  },
+  {
+   "num": "RAL.IT.28",
+   "title": "Payload-signature controller (PS-STSMC)",
+   "steps": [
+    {
+     "n": 1,
+     "what": "build and the filter of the test",
+     "measured": "legacy/updated-interface: build 0 warnings, 0 errors; dotnet test --filter \"FullyQualifiedName~PayloadSignatureTests|FullyQualifiedName~PayloadSignatureRunTests\": 13 passed, 0 failed of 13; RAL cases of this test in tests/RobotArm.Simulation.Tests (RalIt28PayloadSignatureRunTests): 1 passed, 0 failed",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "controller model linear in the payload (20 states, 1e-9 N m); signature = Euler-Lagrange torque of 1 kg at the tool (1e-6)",
+     "measured": "PayloadSignatureTests.RAL.IT.28: ID, PayloadSignatureTests.RAL.IT.28: imza, takım noktasındaki 1 kg'lık kütlenin Euler–Lagrange denklemi , PayloadSignatureTests.RAL.IT.28: sarsıntısız aktarımda tork, kestirim değişmemiş hesaptan 1e-9 N·m'den fazla ayrılmaz: 3 of 3 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 3,
+     "what": "fuzzy supervisor at its four table points (0.4, 1.0, 1.0, 0.7) within 1e-12; inputs saturate at 1",
+     "measured": "PayloadSignatureTests.RAL.IT.28: bulanık tablo: 4 of 4 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 4,
+     "what": "case 3",
+     "measured": "reference move of RAL-NMP, 3 s, Earth, fuzzy supervisor on: arm 0.3 kg / controller-side 0 kg: no stop, final tool error 0.0012 mm (limit 0.5), largest |m^ - m| from 1 s 0.0003 kg (limit 0.03); arm 0 kg / controller-side 0.3 kg: no stop, final tool error 0.0008 mm (limit 0.5), largest |m^ - m| from 1 s 0.0001 kg (limit 0.03) [also: PayloadSignatureRunTests.RAL.IT.28: referans hareket : 2 of 2 passed]",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 5,
+     "what": "case 4",
+     "measured": "orbit, arm at rest (0.3 kg, m^ starts at 0.1): 0 of 4001 samples with m^ != 0.1; door task (15.8 s, 1 cycle): largest m^ 0.00053 kg (limit 0.01); m^ over all these runs between 0.0000 and 0.5000 kg (limit 0-0.5) [also: PayloadSignatureRunTests.RAL.IT.28: kapı görevi, m̂ 0'da kalır , PayloadSignatureRunTests.RAL.IT.28: yörüngede : 2 of 2 passed]",
+     "result": "pass",
+     "source": "RAL case"
+    },
+    {
+     "n": 6,
+     "what": "with the fuzzy supervisor on, steady error after 3 s and mean torque change smaller than off",
+     "measured": "PayloadSignatureRunTests.RAL.IT.28: bulanık açık / kapalı : 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    },
+    {
+     "n": 7,
+     "what": "live readings give m^, gain scale and carried payload; label names PS-STSMC; empty estimate for other controllers",
+     "measured": "PayloadSignatureRunTests.RAL.IT.28: canlı okuma m̂, γ ve gerçek yükü verir; durum etiketinde PS-STSMC yazar: 1 of 1 passed",
+     "result": "pass",
+     "source": "legacy test"
+    }
+   ],
+   "result": "pass",
+   "runs": [
+    "trx/legacy_IT28.trx",
+    "trx/ral_IT28.trx",
+    "kayit/RAL.IT.28/s4.json",
+    "kayit/RAL.IT.28/s5.json"
+   ]
+  }
+ ],
+ "withdrawn": {
+  "RAL.IT.25": "withdrawn in RAL-TST 2.1"
+ }
+}

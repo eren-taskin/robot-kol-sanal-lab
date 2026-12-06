@@ -1,0 +1,919 @@
+{
+ "tests": [
+  {
+   "num": "RAL.AT.1",
+   "title": "Open-loop fall and stops",
+   "runs": [
+    "AT.1_E5",
+    "AT.1_E5_nofriction_Earth",
+    "AT.1_E5_nofriction_Moon",
+    "AT.1_orbit_10Nm"
+   ],
+   "steps": [
+    {
+     "n": 5,
+     "what": "E5: state, stop on the table, pose and signals kept",
+     "measured": "state while running \"Açık çevrim · girişler uygulanıyor\" (green); stopped: Floor at 0.169 s, label (red) \"Takım noktası zemine çarptı (t = 0,169 s).\"; after the stop the session keeps the last pose and all 339 logged samples (the view and plots draw them)",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "fv = fc = 0: Moon stop time / Earth stop time",
+     "measured": "Earth 0.181 s, Moon 0.445 s, ratio 2.4586 (-0.10 % from 2.461, limit 1 %)",
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "what": "orbit, 10 N m requested on joint 1: applied torque logged",
+     "measured": "tau1 logged after t = 0: [np.float64(4.1)] N m in 186 samples; the base turned to q1 = 1.5490 rad by 0.093 s (run then stopped: \"Eklem 3 sınırını aştı (t = 0,093 s).\")",
+     "result": "pass"
+    },
+    {
+     "n": 8,
+     "what": "compare with the limits; gravity presets",
+     "measured": "presets Dünya 9.81, Ay 1.62, Mars 3.71, Yüksek g (Jüpiter düzeyi) 24.79, Yörünge (mikro yerçekimi) 0; stop reason and time shown; ratio -0.10 %; applied torque 4.1 N m; arm and plots kept",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.2",
+   "title": "Motor model",
+   "runs": [
+    "AT.2_voltage_12V",
+    "AT.2_closed_motor_0.5ms",
+    "AT.2_open_motor_0.5ms"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "12 V on joint 1, orbit, RK4 0.2 ms: base speed",
+     "measured": "base speed at the last sample 45.17 rpm (-1.8 % of 46 rpm; prototype 45.2 rpm); the run stopped at 0.673 s: \"Eklem 1 sınırını aştı (t = 0,673 s).\" (the base reached its +180 deg range before 3 s)",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "motor model with h = 0.5 ms: refused naming 0.2 ms",
+     "measured": "closed loop: refused, \"Motor eyleyicisinde h en çok 0,2 ms olabilir: zıt EMK hafif bileği çok sertleştirir, daha büyük adımda çözücü kararlılık sınırına takılır.\"; open loop: ACCEPTED, the run started and ran to 0.967 s (\"Takım noktası zemine çarptı (t = 0,967 s).\"); RAL-REQ open issue 3",
+     "result": "fail"
+    },
+    {
+     "n": 6,
+     "what": "compare with the limit",
+     "measured": "final base speed -1.8 % of 46 rpm (limit 5 %); closed loop refused, open loop accepted",
+     "result": "fail"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.3",
+   "title": "Reference move with the PID",
+   "runs": [
+    "AT.3_E1_PID"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "RMS joint error over the run, tool error at the last sample",
+     "measured": "RMS 0.0084 rad, final tool error 0.231 mm (prototype 0.0084 rad, 0.23 mm)",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "commanded torque constant over each group of four rows",
+     "measured": "command changes every [4] rows after the first sample (runs [4, 5]; 2 ms sample, 0.5 ms step)",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit",
+     "measured": "RMS 0.0084 <= 0.012 rad, final tool 0.231 <= 0.5 mm, torque held",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.4",
+   "title": "Reference circle with the PID",
+   "runs": [
+    "AT.4_E2_PID"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "reference tool point on the 30 mm circle",
+     "measured": "from 4 s: distance of FK(q_ref) from (200, 0, 150) mm between 30.0000 and 30.0000 mm",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "largest and RMS tool error from 4 s",
+     "measured": "largest 2.395 mm, RMS 1.398 mm (prototype 2.4 mm, 1.4 mm)",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit",
+     "measured": "largest 2.395 <= 4 mm, RMS 1.398 <= 2 mm",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.5",
+   "title": "Unknown payload with the PID",
+   "runs": [
+    "AT.5_E1_PID_0.3-0",
+    "AT.5_E1_CT_0-0.3"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "step 1: RMS, final tool error, payload column",
+     "measured": "RMS 0.0377 rad, final tool error 0.190 mm (prototype 0.038 rad, 0.19 mm); payload column [np.float64(0.3)]",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "step 2 (for information): CT, arm 0 / controller-side 0.3 kg",
+     "measured": "stopped at 0.481 s: \"Eklem 3 sınırını aştı (t = 0,481 s).\" (RAL-REQ notes a joint-limit stop near 0.48 s)",
+     "result": "info"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit (step 1)",
+     "measured": "no stop, RMS 0.0377 <= 0.05 rad, final tool 0.190 <= 0.5 mm",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.8",
+   "title": "Super-twisting with an exact model",
+   "runs": [
+    "AT.8_E1_STSMC",
+    "AT.8_E2_STSMC"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "RMS on E1, largest tool error on E2 after 4 s",
+     "measured": "E1 RMS 6e-05 rad; E2 largest tool error from 4 s 0.0087 mm (prototype 6.0e-5 rad, 0.009 mm)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "compare with the limit",
+     "measured": "6e-05 <= 2e-4 rad; 0.0087 <= 0.05 mm",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.9",
+   "title": "Gravity feed-forward switched during a run",
+   "runs": [
+    "AT.9_E1_PDG_toggle"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "while cleared: label orange, shoulder settles a few degrees low",
+     "measured": "cleared at 4.00 s: label ['Warn'] (Warn = orange) with \"PD+G · yerçekimi ileri besleme kapalı · hedefte tutuyor\"; shoulder error q2,ref - q2 at 6.00 s = -3.32 deg (prototype 3.3 deg)",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "after it is ticked the error goes back to zero",
+     "measured": "ticked at 6.00 s (no reset); |shoulder error| below 0.1 deg for good from 6.3700 s; at 8 s 0.0000 deg",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit",
+     "measured": "error while off 3.32 >= 1 deg; back below 0.1 deg 0.370 s after on (limit 2 s); no reset",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.10",
+   "title": "Push",
+   "runs": [
+    "AT.10_E3_CT",
+    "AT.10_E3_PID",
+    "AT.10_E3_CT_button"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "time from the push until the largest joint error stays below 0.005 rad",
+     "measured": "CT: peak 5.73 deg at 3.102 s, back after 0.678 s; PID: peak 2.86 deg at 3.100 s, back after 0.721 s (prototype CT 5.7 deg, 0.68 s; PID 2.9 deg, 0.72 s)",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "arrow in the 3D view; the button gives the same kind of response",
+     "measured": "button pressed at 3.00 s: peak 5.73 deg, back after 0.678 s; the readout gives the push point and force (the arrow the 3D view draws) from 3.00 s; the arrow itself is to be shown on screen",
+     "result": "demo"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit",
+     "measured": "CT: no stop, back in 0.678 s (limit 1 s); PID: no stop, back in 0.721 s (limit 1 s)",
+     "result": "pass"
+    }
+   ],
+   "result": "demo"
+  },
+  {
+   "num": "RAL.AT.11",
+   "title": "Real time, speeds and redraw rate",
+   "runs": [
+    "AT.11_realtime"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "simulated time against wall-clock time (form timer emulated: 30 ms, Advance by the elapsed time)",
+     "measured": "1x: at 10.03 s sim 10.022 s (-0.09 %), at 30.01 s sim 30.004 s (-0.01 %), at 60.03 s sim 60.000 s (-0.05 %); worst of the 60 one-second readings 0.46 %; 23.9 timer ticks/s | 0.25x: at 10.02 s sim 2.504 s (+0.00 %), at 20.03 s sim 5.008 s (-0.00 %); worst of the 20 one-second readings 0.44 %; 26.8 timer ticks/s | 4x: at 10.03 s sim 40.044 s (-0.22 %), at 20 s: not reached, run ended at 15.04 s of wall-clock time (sim 60.00 s); worst of the 15 one-second readings 1.66 %; 18.2 timer ticks/s",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit (1 %)",
+     "measured": "1x at 10, 30, 60 s; 0.25x at 10, 20 s; 4x at 10 s (the 60 s run ends at 15 s of wall-clock time at 4x, so 20 s is not reached)",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "at least 25 new images of the arm per second at 1x",
+     "measured": "needs the screen recording; the form redraws once per timer tick (interval 30 ms, at most about 32 per second, MainForm.Designer.cs)",
+     "result": "demo"
+    }
+   ],
+   "result": "demo"
+  },
+  {
+   "num": "RAL.AT.13",
+   "title": "Drawing",
+   "runs": [
+    "AT.13_E6_CT",
+    "AT.13_E7_CT",
+    "AT.13_text_Q",
+    "AT.13_empty_pad",
+    "AT.13_heart_CT"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "pen lowered, moves along each stroke, lifted between strokes; star and KON445E in ink",
+     "measured": "star: phases başlangıç noktasına gidiyor > kalemi indiriyor > çiziyor > kalemi kaldırıyor > kalemi kenara çekiyor > bitti; ink 1 stroke (856 points); KON445E: 9 strokes (1001 points); no stop in either run",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "text Q and the empty pad: run does not start, message says why",
+     "measured": "Q: not started, \"\"Q\" karakteri çizilemiyor (harfler, rakamlar, boşluk ve - kullanılabilir).\"; empty pad: not started, \"Serbest çizim boş: önce çizim tahtasında bir şey çizin.\"",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "the heart is drawn in ink",
+     "measured": "heart example of the sketch dialog: 1 stroke, 434 ink points, run to 11.0 s, \"Süre doldu.\"",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.14",
+   "title": "Pick and place",
+   "runs": [
+    "AT.14_E8_CT",
+    "AT.14_E8_PID",
+    "AT.14_E8_CT_block_100_120"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "phases shown; block at B at about 7.5 s and back at A at the end",
+     "measured": "CT phases: başlangıç noktasına gidiyor > uzanıyor > kavrıyor > kaldırıyor > taşıyor > indiriyor > bırakıyor > geri çekiliyor > bekliyor > uzanıyor ...; at 7.5 s: CT \"masada, B alanında\", PID \"masada, B alanında\", CT_block_100_120 \"masada, B alanında\"; at the end: CT \"masada, A alanında\", PID \"masada, A alanında\", CT_block_100_120 \"masada, A alanında\"",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "payload column 0.1 between grasp and release, 0 otherwise; controller-side payload 0",
+     "measured": "CT: payload column 0 at start, changes [('3.0005', 0.1), ('7.5005', 0.0), ('10.4005', 0.1), ('14.9005', 0.0)] (grasp phases from [3, 10.4], release from [7.5, 14.9]); controller-side payload 0 kg, task oracle off; PID: payload column 0 at start, changes [('3.0005', 0.1), ('7.5005', 0.0), ('10.4005', 0.1), ('14.9005', 0.0)] (grasp phases from [3, 10.4], release from [7.5, 14.9]); controller-side payload 0 kg, task oracle off",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "the third run takes the block from where it was set",
+     "measured": "block start (100, 120) mm accepted; first grasp at 3.00 s with the block centre at (100.0, 120.0, 12.5) mm, 0.00 mm from the set place",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "compare with the limit",
+     "measured": "CT: one cycle A > B > A, no stop, at the end \"masada, A alanında\"; PID: one cycle A > B > A, no stop, at the end \"masada, A alanında\" (label notes a contact: taşınan blok ↔ masa (t = 3,08 s))",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.15",
+   "title": "Throw",
+   "runs": [
+    "AT.15_E9_CT_300",
+    "AT.15_E9_CT_350",
+    "AT.15_E9_CT_400",
+    "AT.15_E9_PID_400",
+    "AT.15_E9_CT_700"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "CT: ball through the hoop at all three distances, state Basket!; PID misses",
+     "measured": "CT 300 mm: \"top Basket!\", CT 350 mm: \"top Basket!\", CT 400 mm: \"top Basket! · çembere çarptı\"; PID 400 mm: \"top Kaçtı\" (runs at 0.25x)",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "hoop at 700 mm: task does not start, message names 4.8 rad/s",
+     "measured": "not started: \"Pota bu uzaklık ve yükseklikte atışla erişilemiyor: eklemler en çok 4,8 rad/s dönebilir (uzaklık 0,30–0,52 m, yükseklik 0,15–0,35 m deneyin).\"",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "compare with the limit",
+     "measured": "3 of 3 baskets with CT; 700 mm refused with a message",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.16",
+   "title": "Box drop",
+   "runs": [
+    "AT.16_E10_0mm_CT",
+    "AT.16_E10_0mm_PID",
+    "AT.16_E10_60mm_CT",
+    "AT.16_E10_60mm_PID",
+    "AT.16_E10_100mm_CT",
+    "AT.16_E10_100mm_PID",
+    "AT.16_E10_120mm_CT"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "gripper at 45 deg, block released 30 mm above the box, reading in the box",
+     "measured": "0mm_CT: release at 7.200 s, tool pitch 50.9 deg (reference 45), above the rim: block bottom -0.5, block centre 12.0, tool point 26.4 mm; reading \"kutuda!\"; 0mm_PID: release at 7.200 s, tool pitch 44.9 deg (reference 45), above the rim: block bottom 10.2, block centre 22.7, tool point 35.7 mm; reading \"kutuda!\"; 60mm_CT: release at 7.200 s, tool pitch 50.8 deg (reference 45), above the rim: block bottom -0.6, block centre 11.9, tool point 26.2 mm; reading \"kutuda!\"; 60mm_PID: release at 7.200 s, tool pitch 44.8 deg (reference 45), above the rim: block bottom 10.3, block centre 22.8, tool point 35.8 mm; reading \"kutuda!\"; 100mm_CT: release at 7.200 s, tool pitch 50.8 deg (reference 45), above the rim: block bottom -0.7, block centre 11.8, tool point 26.1 mm; reading \"kutuda!\"; 100mm_PID: release at 7.200 s, tool pitch 44.8 deg (reference 45), above the rim: block bottom 10.3, block centre 22.8, tool point 35.9 mm; reading \"kutuda!\". The plan (BoxDropPlan.ClearanceM) puts the block bottom 10 mm above the rim; none of the three heights is 30 mm",
+     "result": "fail"
+    },
+    {
+     "n": 3,
+     "what": "120 mm: task does not start; message names 105 mm",
+     "measured": "not started: \"Kutu çok yüksek: kaide 120 mm iken kol bloğu kutunun ağzına uzatamıyor; 45° eğik tutucuyla en çok 115 mm'lik kaidedeki kutuya bırakabilir.\"",
+     "result": "fail"
+    },
+    {
+     "n": 4,
+     "what": "compare with the limit",
+     "measured": "block in the box in 6 of 6 runs; 120 mm refused",
+     "result": "pass"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.17",
+   "title": "Obstacle and contact",
+   "runs": [
+    "AT.17_E11_PID",
+    "AT.17_E11_CT",
+    "AT.17_E11_STSMC",
+    "AT.17_E11_FF-STSMC",
+    "AT.17_E11_PDG",
+    "AT.17_E11_CT_avoid_off"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "with avoidance: tilted 45 deg, lifted over the obstacle, put down at B, no contact",
+     "measured": "PID: largest tool pitch after the grasp 91.8 deg, end \"masada, B alanında\", contact \"taşınan blok ↔ masa\" at 3.08 s; CT: largest tool pitch after the grasp 90.4 deg, end \"masada, B alanında\", contact none; STSMC: largest tool pitch after the grasp 92.7 deg, end \"masada, B alanında\", contact \"taşınan blok ↔ masa\" at 3.08 s; FF-STSMC: largest tool pitch after the grasp 90.7 deg, end \"masada, B alanında\", contact none; PDG: largest tool pitch after the grasp 93.1 deg, end \"masada, B alanında\", contact \"taşınan blok ↔ masa\" at 3.08 s",
+     "result": "fail"
+    },
+    {
+     "n": 3,
+     "what": "without avoidance: red state with a gripper-obstacle contact at about 5.27 s, marked, kept after the end",
+     "measured": "label red from 5.16 s: \"CT · ÇARPIŞMA: sağ parmak ↔ engel\"; first contact \"sağ parmak ↔ engel\" at 5.16 s (prototype about 5.27 s), mark at (157.6, 19.9, 93.0) mm; after the end: \"Süre doldu · CT · çarpıştı: sağ parmak ↔ engel (t = 5,16 s)\"",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "compare with the limit",
+     "measured": "2 of 5 runs without contact; the contact reported, marked and kept in the last run",
+     "result": "fail"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.18",
+   "title": "Stack",
+   "runs": [
+    "AT.18_E12_PID",
+    "AT.18_E12_CT",
+    "AT.18_E12_STSMC",
+    "AT.18_E12_FF-STSMC",
+    "AT.18_E12_PDG"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "object reading goes through one, two and three blocks",
+     "measured": "PID: reading through 1/3, 2/3, 3/3; end \"kulede 3/3 blok\", no stop; CT: reading through 1/3, 2/3, 3/3; end \"kulede 3/3 blok\", no stop; STSMC: reading through 1/3, 2/3, 3/3; end \"kulede 3/3 blok\", no stop; FF-STSMC: reading through 1/3, 2/3, 3/3; end \"kulede 3/3 blok\", no stop; PDG: reading through 1/3, 2/3, 3/3; end \"kulede 3/3 blok\", no stop",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "compare with the limit",
+     "measured": "three blocks and no stop in 5 of 5 runs",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.19",
+   "title": "Packing",
+   "runs": [
+    "AT.19_E13_PID",
+    "AT.19_E13_CT",
+    "AT.19_E13_STSMC",
+    "AT.19_E13_FF-STSMC",
+    "AT.19_E13_PDG",
+    "AT.19_E13_200mmps"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "each jar set in its cell; the reading ends at four jars, no contact",
+     "measured": "PID: \"kolide 3/4 kavanoz\" at 39 s (phase \"kavanoz 4/4 · koliye taşıyor\"), contact none; CT: \"kolide 3/4 kavanoz\" at 39 s (phase \"kavanoz 4/4 · koliye taşıyor\"), contact none; STSMC: \"kolide 3/4 kavanoz\" at 39 s (phase \"kavanoz 4/4 · koliye taşıyor\"), contact none; FF-STSMC: \"kolide 3/4 kavanoz\" at 39 s (phase \"kavanoz 4/4 · koliye taşıyor\"), contact none; PDG: \"kolide 3/4 kavanoz\" at 39 s (phase \"kavanoz 4/4 · koliye taşıyor\"), contact \"taşınan kavanoz ↔ bant\" at 4.92 s. The plan of E13 lasts 43.80 s; for information, CT with the task-bar duration (45 s): \"kolide 4/4 kavanoz\"",
+     "result": "fail"
+    },
+    {
+     "n": 3,
+     "what": "200 mm/s: the task does not start",
+     "measured": "not started: \"Bant hızı 5 ile 100 mm/s arasında olmalıdır.\"",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "compare with the limit",
+     "measured": "four jars and no contact in 4 of 5 runs; 200 mm/s refused",
+     "result": "fail"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.20",
+   "title": "Door",
+   "runs": [
+    "AT.20_E14_PID",
+    "AT.20_E14_CT",
+    "AT.20_E14_STSMC",
+    "AT.20_E14_FF-STSMC",
+    "AT.20_E14_PDG",
+    "AT.20_E14_CT_manual_bell",
+    "AT.20_E14_DormandPrince"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "door opens to about 89 deg, both customers pass, reading door closed, 2/2 inside",
+     "measured": "PID: widest 89.9 deg, 1 cycle, \"kapı kapalı · müşteri 2/2 içeride\"; CT: widest 88.8 deg, 1 cycle, \"kapı kapalı · müşteri 2/2 içeride\"; STSMC: widest 89.9 deg, 1 cycle, \"kapı kapalı · müşteri 2/2 içeride\"; FF-STSMC: widest 89.9 deg, 1 cycle, \"kapı kapalı · müşteri 2/2 içeride\"; PDG: widest 89.3 deg, 1 cycle, \"kapı kapalı · müşteri 2/2 içeride\"",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "largest tool error after the approach (2 s)",
+     "measured": "PID 5.069 mm, CT 2.132 mm, STSMC 0.024 mm, FF-STSMC 0.023 mm, PDG 2.607 mm (prototype CT 2.4, PID 5.1, STSMC 0.02 mm)",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "bell by hand: the cycle starts at the press; a second press is ignored with a message",
+     "measured": "no automatic bell, 60 s: arm waits (\"müşteri bekliyor\"); press at 3.00 s accepted, next phases ['tutamağa uzanıyor', 'tutamağa yaklaşıyor']; second press at 6.79 s with the door 60 deg open: refused by the core (PressDoorButton false), the form then writes \"Zil şimdi sayılmadı: kol bir döngüdeyken ya da koşu bitmişken yeni basış kabul edilmez.\" (MainForm.Door.cs)",
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "what": "Dormand-Prince: the run does not start",
+     "measured": "not started: \"Kapı görevi sabit adımlı bir çözücü ister (Euler, Heun veya RK4): kapı her adımda kolla eşlenir.\"",
+     "result": "pass"
+    },
+    {
+     "n": 8,
+     "what": "compare with the limit",
+     "measured": "every controller completes the cycle; CT 2.132 <= 4 mm, PID 5.069 <= 8 mm, STSMC 0.024 <= 0.1 mm; second press ignored; Dormand-Prince refused",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.21",
+   "title": "Invalid input",
+   "runs": [
+    "AT.21_edges",
+    "AT.21_body_mass_3000g",
+    "AT.21_Ts_2.1ms_h_0.5ms",
+    "AT.21_start_pose_below_table",
+    "AT.21_block_300_100"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "every edge value accepted; every field shows its unit",
+     "measured": "42 of 42 edge values of RAL-REQ Table 2 accepted (Başlat starts the run); that each field shows its unit and range is to be shown on screen",
+     "result": "demo"
+    },
+    {
+     "n": 5,
+     "what": "3000 g, Ts 2.1 ms with h 0.5 ms, start pose below the table: marked with a message, not applied, no start",
+     "measured": "body mass 3000 g: ACCEPTED without a message (applied); Ts 2.1 ms: refused, \"Ts, çözücü adımı h'nin tam katı olmalıdır (Ts = 2,1 ms, h = 0,5 ms).\"; start pose (0, 1.0, 0.5, 0.5) rad, tool z = -129.8 mm: refused, \"Başlangıç pozunda takım noktası zeminin altında; açıları değiştirin.\"",
+     "result": "fail"
+    },
+    {
+     "n": 6,
+     "what": "block at (300, 100) mm: red banner with 316 mm against 186 mm; reach drawn",
+     "measured": "not started; banner text \"Kol bloğa uzanamıyor: blok tabandan 316 mm uzakta, kol dik tutucuyla en çok 186 mm'ye erişir (kavrama aralığı 70–186 mm).\"; the red banner and the reach drawn in the view are to be shown on screen",
+     "result": "demo"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.22",
+   "title": "Configuration files",
+   "runs": [
+    "AT.22_files",
+    "AT.22_config_invariant.json",
+    "AT.22_config_tr-TR.json"
+   ],
+   "steps": [
+    {
+     "n": 5,
+     "what": "readable JSON with a format version, decimal points in both regions",
+     "measured": "invariant: JSON (5088 characters, indented), \"Version\": 1, numbers with a decimal point (e.g. body-2 mass 0.14), 0 decimal commas; tr-TR: JSON (5088 characters, indented), \"Version\": 1, numbers with a decimal point (e.g. body-2 mass 0.14), 0 decimal commas",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "every field shows its saved value after Deney aç",
+     "measured": "invariant: opened without message, saved again identical in every value (stack Stack, Pid, 2x, body-2 0.14 kg, seed 7); tr-TR: opened without message, saved again identical in every value (stack Stack, Pid, 2x, body-2 0.14 kg, seed 7)",
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "what": "each broken file: message naming the problem, configuration unchanged",
+     "measured": "not_json.json: \"Deney dosyası okunamadı: 'b' is an invalid start of a property name. Expected a '\"'. Path:\", unchanged; missing_value.json: \"Deney dosyası eksik: kol parametreleri, girişler veya kapalı çevrim ayarları yok.\", unchanged; mass_3kg.json: NO message, CHANGED; version_99.json: NO message, CHANGED",
+     "result": "fail"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.23",
+   "title": "Signal export",
+   "runs": [
+    "AT.23_E1_CT",
+    "AT.23_E1_CT_trTR"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "header with units; 6001 rows 0.000 to 3.000 s at 0.5 ms; commas, decimal points, both regions",
+     "measured": "header: 32 names with units (t_s, q1_rad, q2_rad, ..., payload_kg); 6001 rows from 0.0 to 3.0 s, step 0.0005 s; comma-separated with decimal points; the Turkish-region export is identical byte for byte",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.24",
+   "title": "Repeatability",
+   "runs": [
+    "AT.24_run1",
+    "AT.24_run2",
+    "AT.24_run3_4x_paused",
+    "AT.24_run4_seed2"
+   ],
+   "steps": [
+    {
+     "n": 3,
+     "what": "first three identical byte for byte; the fourth differs",
+     "measured": "sizes [2345509, 2345509, 2345509, 2345175] bytes; identical to run 1: run 2 True, run 3 (4x, uneven ticks, 2 pauses) True, run 4 (seed 2) False",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.AT.25",
+   "title": "Run states and stepping",
+   "runs": [
+    "AT.25_E8_CT"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "states idle, running CT with phase, paused, running, finished, idle",
+     "measured": "label sequence ['Hazır', 'CT', 'Süre doldu', 'Hazır']; while paused the label still reads \"CT · kavrıyor\" (Good): Duraklat only stops the form timer and no paused state exists (MainForm.btnPause_Click, LabSession.SetStatus)",
+     "result": "fail"
+    },
+    {
+     "n": 5,
+     "what": "paused readings equal; one sample advances 2 ms (closed loop), one step 0.5 ms (open loop)",
+     "measured": "readings at 3 s and 5 s later equal: True (t = 3 s, tool (130.23, 109.27, 31.00) mm); advancing by one sample or one step: no such control (the header has Başlat, Duraklat, Sıfırla only); RAL-REQ open issue 9",
+     "result": "fail"
+    },
+    {
+     "n": 6,
+     "what": "after reset the plots are empty",
+     "measured": "Sıfırla: 34001 logged samples -> 1 (the initial state; the plots are cleared and redrawn from it), label \"Hazır · CT\"",
+     "result": "pass"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.26",
+   "title": "Controller comparison",
+   "runs": [
+    "AT.26_comparison"
+   ],
+   "steps": [
+    {
+     "n": 2,
+     "what": "one row per controller with every metric of RAL.F.31; errors on common axes",
+     "measured": "6 rows: PID (taban çizgisi); Hesaplanmış tork (CT); Süper-büküm kayan kip (STSMC); İleri beslemeli süper-büküm (FF-STSMC); PD + yerçekimi (PD+G); Yük imzalı süper-büküm (PS-STSMC); metrics of RAL.F.31 present: RMS, largest, final, largest tool, settling, overshoot, peak torque, time at the limit (8 of 8; exported columns controller,rms_rad,max_rad,final_rad,max_tool_mm,final_tool_mm,settling_s,overshoot_pct,max_tau_Nm,saturation_s,tau2_integral,chattering_Nmps,message); the plot of their errors on common axes is to be shown on screen",
+     "result": "demo"
+    },
+    {
+     "n": 3,
+     "what": "the PID row gives the RMS error of AT.3",
+     "measured": "PID row RMS 0.00844946 rad; AT.3 (tst/evaluate.py) 0.00844946 rad; difference 6.0e-14 rad",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "compare: exported table equals the one shown",
+     "measured": "6 exported rows x 11 metrics against the values the comparison panel shows (ComparisonCsv.Values, the same call the form table uses), at the 6 significant digits of the export: equal; all as expected",
+     "result": "pass"
+    }
+   ],
+   "result": "demo"
+  },
+  {
+   "num": "RAL.AT.27",
+   "title": "Readings, views, settings and task bar",
+   "runs": [
+    "AT.27_readings"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "I.3, F.11: readings during E8 and at q = 0",
+     "measured": "at q = 0 the readout gives the tool at (274.0, 0.0, 187.5) mm (reference (274.0, 0, 187.5) mm); label \"Hazır · Açık çevrim\"; during E8 the readout carries time, tool, shoulder error and torque, phase and block place (AT.14 timeline); the coloured label and the numbers on screen are to be shown",
+     "result": "demo"
+    },
+    {
+     "n": 2,
+     "what": "I.1, F.12",
+     "measured": "to be shown on screen: arm from the part models with the task objects during E8, E9 at 0.25x, E11, E13, E14; trail, ink, push arrow, contact mark, swinging net; turn, pan, zoom; simplified body and note without the part-model folder",
+     "result": "demo"
+    },
+    {
+     "n": 3,
+     "what": "I.2",
+     "measured": "to be shown on screen: side view to scale with the table and 3D view during E1",
+     "result": "demo"
+    },
+    {
+     "n": 4,
+     "what": "I.4",
+     "measured": "to be shown on screen: three live plots on one time axis and the further plots during E2, axes with quantity and unit",
+     "result": "demo"
+    },
+    {
+     "n": 5,
+     "what": "I.5",
+     "measured": "to be shown on screen: cursor on all three live plots after E2",
+     "result": "demo"
+    },
+    {
+     "n": 6,
+     "what": "I.8",
+     "measured": "to be shown on screen: Varsayılana dön restores the reference configuration in one action",
+     "result": "demo"
+    },
+    {
+     "n": 7,
+     "what": "I.10",
+     "measured": "to be shown on screen: window maximised at 1366 x 768, every panel usable without scrolling",
+     "result": "demo"
+    },
+    {
+     "n": 8,
+     "what": "I.13",
+     "measured": "to be shown on screen: language switch to English and back, decimal mark follows the language",
+     "result": "demo"
+    },
+    {
+     "n": 9,
+     "what": "I.14",
+     "measured": "to be shown on screen: light and dark scheme; restart keeps scheme and language",
+     "result": "demo"
+    },
+    {
+     "n": 10,
+     "what": "I.16",
+     "measured": "to be shown on screen: each task-bar button sets up and starts its task; push and bell act at once",
+     "result": "demo"
+    },
+    {
+     "n": 11,
+     "what": "F.45: presentation mode",
+     "measured": "10 steps, 116 s of wall-clock time in all (1 min 56 s; RAL-TST: about 2 min 20 s), each with a title and a caption; step 2 events [(5, 'GravityOff'), (10, 'GravityOn')], step 3 [(4, 'Push')]; previous, next and end at any time are to be shown on screen",
+     "result": "demo"
+    },
+    {
+     "n": 12,
+     "what": "Q.2",
+     "measured": "to be shown in a branch: a zero-torque controller added as one class implementing the controller interface, appearing in the selection and running",
+     "result": "demo"
+    }
+   ],
+   "result": "demo"
+  },
+  {
+   "num": "RAL.AT.28",
+   "title": "Code, build and delivery package",
+   "runs": [],
+   "steps": [
+    {
+     "n": 1,
+     "what": "F.26: controllers against the sources named in RAL-REQ",
+     "measured": "the controller code names: Şen and Öke Günel 2023 (computed torque); Saied et al. 2023, IEEE T-RO (FF-STSMC); Levant 1998, Automatica (super-twisting). Neither Eltayeb et al. (PID) nor Ma et al. (CT with super-twisting) is named in RobotArmLab.Core/Controllers; matching the equations against the two papers is to be done by a person",
+     "result": "demo"
+    },
+    {
+     "n": 2,
+     "what": "F.27: PID integral not updated while the output is at its limit",
+     "measured": "PidController.cs: candidate integral, kept only when the output is inside +-tau_max (remarks and code); RAL.IT.10 step 4: after the saturated sample 2 the output of sample 3 is 1.2120 N m (with the integral updated it would be 1.2200); after saturated samples 4 and 5 sample 6 gives",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "F.28: model-based controllers use only the controller-side model",
+     "measured": "ClosedLoopBuilder.cs builds SuperTwistingController(model, ...), FeedForwardStsmcController(model, ...), PayloadSignatureController(own, ...), PdGravityController(model, ...), ComputedTorqueController(model, ...) with own = ModelParameters(settings, parameters), the controller-side copy, and model = ArmDynamics(Payload(estimate).ApplyTo(own)) (PS-STSMC builds its own dynamics from own); RAL.IT.11 step 4: controller-side parameters (ClosedLoopBuilder.ModelParameters) vs the arm: no difference; CT at rest at qa, arm payload ",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "F.49: PS-STSMC against RAL-NMP",
+     "measured": "PayloadSignatureController.cs: estimate held in 0-0.5 kg (3 lines: double next = Math.Max(0.0, Math.Min(gains.MaxPayloadKg, mHat + dt * r / time));); fuzzy scale gamma applied to k1, k2 only; RAL.IT.28 steps 4-5 pass; that the controller-side payload is replaced every sample by m^ is shown by RAL.IT.28 (estimate followed within 0.03 kg)",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "F.33: inverse kinematics at every controller sample for the circle and the plan tasks",
+     "measured": "CircleTask.cs:133; SegmentPlanTask.cs:216; CartesianTask.cs:20 (called from the reference at time t, once per controller sample)",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "I.11: saved configuration is readable JSON with a format version",
+     "measured": "AT.22_config_invariant.json: indented JSON, \"Version\": 1, sections Version, Parameters, EnvironmentName, GravityMps2, PayloadKg, Solver, ...",
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "what": "I.15: about page",
+     "measured": "AboutPanel.cs (and AboutPanel.English.cs) present; headings in the source: Sistem hakkında, Nedir, Durum, Giriş, Ölçüm, Kontrol hedefi, Zorluklar, Yazılım, Önerilen deney; that each heading of the reference page is covered is to be read on screen",
+     "result": "demo"
+    },
+    {
+     "n": 8,
+     "what": "Q.1: core without Forms, timer or window; net10.0",
+     "measured": "RobotArmLab.Core.csproj: net10.0, no project or package reference; 0 uses of Windows Forms, timers or clocks in the core source; RAL.IT.27 step 2 pass",
+     "result": "pass"
+    },
+    {
+     "n": 9,
+     "what": "Q.3: version 1.0, RAL-REQ and RAL-TST tagged",
+     "measured": "git tag --list: no tags (RAL-REQ open issue 9)",
+     "result": "fail"
+    },
+    {
+     "n": 10,
+     "what": "Q.5: ownership list docs/anlatim/SAHIPLIK.md",
+     "measured": "docs/anlatim/SAHIPLIK.md does not exist in the repository (RAL-REQ open issue 9: no file owners)",
+     "result": "fail"
+    },
+    {
+     "n": 11,
+     "what": "Q.6: no file over 250 lines, no method over 40 lines (designer code excepted)",
+     "measured": "docs/test_raporu/araclar/inceleme.py: RobotArmLab.Core 122 files, 0 over 250 lines, 0 methods over 40; RobotArmLab.Forms 80 files, 0 and 0 (for information, the web version: RobotArm.Simulation 4 files, 5 methods, RobotArm.Api 0 files, 1 methods, RobotArm.Web (TypeScript) 5 files, 0 methods; open issue 10)",
+     "result": "pass"
+    },
+    {
+     "n": 12,
+     "what": "C.1: Windows 10 and 11 with the .NET 10 desktop runtime; a run without network",
+     "measured": "0 uses of networking in the core and Forms source; to be shown: the product started on Windows 10 and Windows 11 with the network disconnected (only Windows 11 was available for this report)",
+     "result": "demo"
+    },
+    {
+     "n": 13,
+     "what": "C.2: C# on .NET 10, Windows Forms for the interface",
+     "measured": "RobotArmLab.Forms.csproj: net10.0-windows10.0.19041.0, UseWindowsForms true; core net10.0; all sources C#",
+     "result": "pass"
+    },
+    {
+     "n": 14,
+     "what": "C.3: SI units in the core; conversions to display units only in the Forms project",
+     "measured": "quantities in the core are SI (names end in M, Kg, Rad, S, Nm); but 11 conversions to millimetres or degrees in 7 core files build message and reading texts (Collision/ArmBody.cs, Session/ClosedLoopValidator.cs, Session/SettingsValidator.cs, Session/TaskFeasibility.Load.cs, Session/TaskFeasibility.cs, Tasks/DoorTask.Status.cs, ...)",
+     "result": "fail"
+    },
+    {
+     "n": 15,
+     "what": "C.4: reference parameters against the OpenMANIPULATOR-X URDF and the XM430-W350 data sheet",
+     "measured": "ArmParameters.Default(): masses 0.0984, 0.1385, 0.1327, 0.1433 kg (URDF, as reference/arm_reference.py 0.0984, 0.1385, 0.1327, 0.1433); d1 0.0595, a2 (0.024, 0.128), L3 0.124, L4 0.126 m; centres of mass and inertia tensors as the URDF; gear ratio 353.5, stall torque 4.1 N m; no-load speed 46 rpm at 12 V (RAL.IT.6 step 3: 12 V: stall torque 4.1000 N m (+0.00 % of 4.1, limit 2 %), no-load spe)",
+     "result": "pass"
+    },
+    {
+     "n": 16,
+     "what": "C.5: test computer: four cores of at least 2 GHz, 8 GB, 1920 x 1080, Windows 11",
+     "measured": "Intel Core i7-11800H, 8 cores / 16 threads at 2.30 GHz; 15.8 GB; display 1920 x 1080 (Intel UHD Graphics, CurrentHorizontal/VerticalResolution and Screen.Bounds); Windows 11 Home Single Language 10.0.26300",
+     "result": "pass"
+    },
+    {
+     "n": 17,
+     "what": "C.6: licence files of ScottPlot, HelixToolkit and the ROBOTIS part models shipped",
+     "measured": "licence files in the product and its build output: ['RobotArmLab.Forms/Assets/OpenManipulatorX/LICENSE.txt', 'RobotArmLab.Forms/bin/Debug/net10.0-windows10.0.19041.0/Assets/OpenManipulatorX/LICENSE.txt']; ScottPlot NO, HelixToolkit NO, ROBOTIS part models yes (the two NuGet packages carry only a licence expression; no licence file is copied with the product)",
+     "result": "fail"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.AT.29",
+   "title": "Payload learned by PS-STSMC",
+   "runs": [
+    "AT.29_E1_PS_nofuzzy_0,3-0,0",
+    "AT.29_E1_PS_nofuzzy_0,0-0,3",
+    "AT.29_E1_PS_fuzzy_0,3-0,0",
+    "AT.29_E1_PS_fuzzy_0,0-0,3"
+   ],
+   "steps": [
+    {
+     "n": 4,
+     "what": "estimate shown next to the carried payload, moves towards it, stays within 0-0.5 kg",
+     "measured": "nofuzzy_0.3-0.0: m^ shown with the carried payload (0.3 kg) at every tick, final m^ 0.3008 kg, range 0.0000-0.5000 kg; nofuzzy_0.0-0.3: m^ shown with the carried payload (0 kg) at every tick, final m^ 0.0000 kg, range 0.0000-0.3000 kg; fuzzy_0.3-0.0: m^ shown with the carried payload (0.3 kg) at every tick, final m^ 0.3002 kg, range 0.0000-0.5000 kg; fuzzy_0.0-0.3: m^ shown with the carried payload (0 kg) at every tick, final m^ 0.0000 kg, range 0.0000-0.3000 kg",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "final tool errors; estimate within 5 % of 0.3 kg after about 0.30 s",
+     "measured": "nofuzzy_0.3-0.0: final tool error 0.0218 mm, m^ within 5 % of 0.3 kg from 0.31 s; nofuzzy_0.0-0.3: final tool error 0.0038 mm; fuzzy_0.3-0.0: final tool error 0.0012 mm, m^ within 5 % of 0.3 kg from 0.31 s; fuzzy_0.0-0.3: final tool error 0.0008 mm (prototype 0.022, 0.0039 mm; 0.0012, 0.0008 mm with the supervisor)",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "compare with the limit",
+     "measured": "no stop in any run; final tool error <= 0.1 mm in all four runs",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  }
+ ],
+ "withdrawn": {
+  "RAL.AT.6": "withdrawn in RAL-TST 2.1",
+  "RAL.AT.7": "withdrawn in RAL-TST 2.1",
+  "RAL.AT.12": "withdrawn in RAL-TST 2.1"
+ }
+}

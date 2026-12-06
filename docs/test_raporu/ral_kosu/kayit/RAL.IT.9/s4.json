@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.9",
+  "step": 4,
+  "ok": true,
+  "measured": "h = 0.5 ms; Ts = 2.1 ms rejected: \u0022Ts, \u00E7\u00F6z\u00FCc\u00FC ad\u0131m\u0131 h\u0027nin tam kat\u0131 olmal\u0131d\u0131r (Ts = 2,1 ms, h = 0,5 ms).\u0022; Ts = 0 rejected: \u0022\u00D6rnekleme s\u00FCresi Ts 0 ile 50 ms aras\u0131nda olmal\u0131d\u0131r (\u015Fu an 0 ms).\u0022; Ts = 51 ms rejected: \u0022\u00D6rnekleme s\u00FCresi Ts 0 ile 50 ms aras\u0131nda olmal\u0131d\u0131r (\u015Fu an 51 ms).\u0022; Ts = 0.5 ms accepted; Ts = 50 ms accepted",
+  "files": []
+}

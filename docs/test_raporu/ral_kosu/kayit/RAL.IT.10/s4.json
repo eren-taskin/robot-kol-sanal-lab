@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.10",
+  "step": 4,
+  "ok": true,
+  "measured": "after the saturated sample 2 the output of sample 3 is 1.2120 N m (with the integral updated it would be 1.2200); after saturated samples 4 and 5 sample 6 gives -3.0080 (updated: -2.9280): the integral is held while the output is at the limit",
+  "files": []
+}

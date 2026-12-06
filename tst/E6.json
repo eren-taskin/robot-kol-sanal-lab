@@ -1,0 +1,301 @@
+{
+  "Version": 1,
+  "Parameters": {
+    "D1M": 0.0595,
+    "A2xM": 0.024,
+    "A2zM": 0.128,
+    "L3M": 0.124,
+    "L4M": 0.126,
+    "L2M": 0.13023056476879766,
+    "BetaRad": 1.3854483767992019,
+    "MassKg": [
+      0.0984,
+      0.1385,
+      0.1327,
+      0.1433
+    ],
+    "ComDistanceM": [
+      0.0474,
+      0.1022,
+      0.0909,
+      0.0451
+    ],
+    "ComAngleRad": [
+      -1.5777776438028739,
+      -1.4695672301792253,
+      -0.0017453292519943296,
+      -0.1989675347273536
+    ],
+    "IxxKgM2": [
+      3.45E-05,
+      0.0003306,
+      3.07E-05,
+      8.09E-05
+    ],
+    "IyyKgM2": [
+      3.27E-05,
+      0.0003429,
+      0.0002423,
+      7.6E-05
+    ],
+    "IzzKgM2": [
+      1.89E-05,
+      6.03E-05,
+      0.0002516,
+      9.31E-05
+    ],
+    "IxzKgM2": [
+      -4E-07,
+      -3.85E-05,
+      -3E-07,
+      -1E-06
+    ],
+    "RotorInertiaKgM2": 0,
+    "GearRatio": 353.5,
+    "ViscousFrictionNmsPerRad": 0.01,
+    "CoulombFrictionNm": 0.02,
+    "FrictionSmoothingRadPerS": 0.1,
+    "TorqueLimitNm": 4.1,
+    "LowerLimitRad": [
+      -3.141592653589793,
+      -1.5,
+      -1.5,
+      -1.7
+    ],
+    "UpperLimitRad": [
+      3.141592653589793,
+      1.5,
+      1.4,
+      1.97
+    ],
+    "ReflectedRotorInertiaKgM2": 0
+  },
+  "EnvironmentName": "Dünya",
+  "GravityMps2": 9.81,
+  "PayloadKg": 0,
+  "Solver": "Rk4",
+  "StepSizeS": 0.0005,
+  "RelativeTolerance": 1E-06,
+  "AbsoluteTolerance": 1E-09,
+  "Mode": "Torque",
+  "Inputs": [
+    {
+      "Shape": "Constant",
+      "Amplitude": 0,
+      "StepTimeS": 0,
+      "FrequencyHz": 0
+    },
+    {
+      "Shape": "Constant",
+      "Amplitude": 0,
+      "StepTimeS": 0,
+      "FrequencyHz": 0
+    },
+    {
+      "Shape": "Constant",
+      "Amplitude": 0,
+      "StepTimeS": 0,
+      "FrequencyHz": 0
+    },
+    {
+      "Shape": "Constant",
+      "Amplitude": 0,
+      "StepTimeS": 0,
+      "FrequencyHz": 0
+    }
+  ],
+  "InitialQRad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "InitialQdRadPerS": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "ClosedLoop": true,
+  "Closed": {
+    "Controller": "ComputedTorque",
+    "Pid": {
+      "Kp": [
+        6,
+        6,
+        6,
+        2
+      ],
+      "Ki": [
+        5,
+        20,
+        20,
+        8
+      ],
+      "Kd": [
+        0.3,
+        0.6,
+        0.3,
+        0.05
+      ]
+    },
+    "ComputedTorque": {
+      "Kp": [
+        1600,
+        1600,
+        1800,
+        1800
+      ],
+      "Kd": [
+        350,
+        350,
+        350,
+        350
+      ],
+      "PredictHalfSample": true
+    },
+    "SuperTwisting": {
+      "Lambda": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "K1": [
+        14.53,
+        14.53,
+        21.16,
+        47.74
+      ],
+      "K2": [
+        103.2,
+        103.2,
+        218.9,
+        1114.3
+      ],
+      "PredictHalfSample": true
+    },
+    "FeedForward": {
+      "Lambda": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "K1": [
+        14.53,
+        14.53,
+        21.16,
+        47.74
+      ],
+      "K2": [
+        103.2,
+        103.2,
+        218.9,
+        1114.3
+      ],
+      "PredictHalfSample": true
+    },
+    "PdGravity": {
+      "Kp": [
+        6,
+        6,
+        6,
+        2
+      ],
+      "Kd": [
+        0.3,
+        0.6,
+        0.3,
+        0.05
+      ]
+    },
+    "PayloadSignature": {
+      "Lambda": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "K1": [
+        14.53,
+        14.53,
+        21.16,
+        47.74
+      ],
+      "K2": [
+        103.2,
+        103.2,
+        218.9,
+        1114.3
+      ],
+      "RiseTimeS": 0.02,
+      "FallTimeS": 0.1,
+      "FilterTimeS": 0.02,
+      "MaxPayloadKg": 0.5,
+      "MinSignature": 0.2,
+      "StartAtMax": false,
+      "FuzzyEnabled": true,
+      "BumplessTransfer": false
+    },
+    "GravityFeedForward": true,
+    "EstimatedPayloadKg": 0,
+    "ModelMassScale": 1,
+    "ModelFrictionScale": 1,
+    "TaskPayloadOracle": false,
+    "SamplePeriodS": 0.002,
+    "Sensor": "Perfect",
+    "EncoderCounts": 4096,
+    "NoiseStdDevRad": 0,
+    "NoiseSeed": 1,
+    "Actuator": "IdealTorque",
+    "Task": "Drawing",
+    "TargetQRad": [
+      0.5,
+      -0.2,
+      0.2,
+      0.8
+    ],
+    "StartTimeS": 0,
+    "MotionDurationS": 2,
+    "CartesianTarget": {
+      "X": 0.2,
+      "Y": 0.05,
+      "Z": 0.15
+    },
+    "PitchRad": 0,
+    "ElbowUp": true,
+    "CircleCenter": {
+      "X": 0.2,
+      "Y": 0,
+      "Z": 0.15
+    },
+    "CircleRadiusM": 0.03,
+    "CirclePlane": "Vertical",
+    "CirclePeriodS": 4,
+    "CircleApproachS": 2,
+    "CircleRampS": 2,
+    "PickAndPlace": false,
+    "PickTimeS": 1,
+    "PlanApproachS": 2,
+    "BlockMassKg": 0.1,
+    "DrawingShape": "Star",
+    "DrawingText": "KON445E",
+    "Sketch": [],
+    "HoopDistanceM": 0.4,
+    "HoopHeightM": 0.25,
+    "BallMassKg": 0.03,
+    "ObstacleHeightM": 0.1,
+    "AvoidObstacle": true,
+    "BeltSpeedMps": 0.04,
+    "PushEnabled": false,
+    "PushTimeS": 3,
+    "BlockStartXM": 0.13022755533022626,
+    "BlockStartYM": 0.10927389364671168,
+    "BoxPedestalM": 0.06,
+    "DoorAutoPressS": 1,
+    "DoorCustomers": 2
+  },
+  "DurationS": 14,
+  "SpeedFactor": 1
+}

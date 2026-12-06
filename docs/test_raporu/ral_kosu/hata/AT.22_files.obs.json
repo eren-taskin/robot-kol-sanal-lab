@@ -1,0 +1,44 @@
+{
+  "invariant": {
+    "file": "AT.22_config_invariant.json",
+    "message": "",
+    "same_when_saved_again": true,
+    "speed": 2,
+    "body2_kg": 0.14,
+    "seed": 7,
+    "controller": "Pid",
+    "task": "Stack"
+  },
+  "tr-TR": {
+    "file": "AT.22_config_tr-TR.json",
+    "message": "",
+    "same_when_saved_again": true,
+    "speed": 2,
+    "body2_kg": 0.14,
+    "seed": 7,
+    "controller": "Pid",
+    "task": "Stack"
+  },
+  "broken": [
+    {
+      "file": "not_json.json",
+      "message": "Deney dosyas\u0131 okunamad\u0131: \u0027b\u0027 is an invalid start of a property name. Expected a \u0027\u0022\u0027. Path: $ | LineNumber: 0 | BytePositionInLine: 2.",
+      "unchanged": true
+    },
+    {
+      "file": "missing_value.json",
+      "message": "Deney dosyas\u0131 eksik: kol parametreleri, giri\u015Fler veya kapal\u0131 \u00E7evrim ayarlar\u0131 yok.",
+      "unchanged": true
+    },
+    {
+      "file": "mass_3kg.json",
+      "message": "",
+      "unchanged": false
+    },
+    {
+      "file": "version_99.json",
+      "message": "",
+      "unchanged": false
+    }
+  ]
+}

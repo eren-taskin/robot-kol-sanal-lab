@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="55b84680-de46-4711-8b6c-4ef86f781d54" name="MONSTER@JARVIS 2026-12-06 23:33:56" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:33:56.1191436+03:00" queuing="2026-12-06T23:33:56.1191440+03:00" start="2026-12-06T23:33:54.0976357+03:00" finish="2026-12-06T23:33:59.1707815+03:00" />
+  <TestSettings name="default" id="31a37841-c918-48d0-9820-087e3642e599">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_33_56" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="8bb07a1c-37ee-4058-b517-d38e31440532" testId="be97fd12-6221-1c42-0381-e63e28fb5cea" testName="RobotArm.Simulation.Tests.LiveInputTests.InvalidPayloadIsIgnored" computerName="JARVIS" duration="00:00:00.0032104" startTime="2026-12-06T23:33:55.1423184+03:00" endTime="2026-12-06T23:33:55.1439977+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8bb07a1c-37ee-4058-b517-d38e31440532" />
+    <UnitTestResult executionId="18826b4c-b648-4b94-be5d-396557dc65d4" testId="ddffcfa4-56ce-f34a-3183-9fa42dd14cf0" testName="RobotArm.Simulation.Tests.LiveInputTests.QuinticReferenceStartsFromTheReferenceOfThatMoment" computerName="JARVIS" duration="00:00:00.3047126" startTime="2026-12-06T23:33:56.3401409+03:00" endTime="2026-12-06T23:33:56.6446612+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="18826b4c-b648-4b94-be5d-396557dc65d4" />
+    <UnitTestResult executionId="c4fca5de-33b8-4ba1-a9c3-7c810cc17b78" testId="7ffbe39b-9802-4bf7-cd0e-51a451450dfc" testName="RobotArm.Simulation.Tests.LiveInputTests.JointTargetObjectIsWhereTheArmArrives" computerName="JARVIS" duration="00:00:00.3884310" startTime="2026-12-06T23:33:55.7556779+03:00" endTime="2026-12-06T23:33:56.1438520+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4fca5de-33b8-4ba1-a9c3-7c810cc17b78" />
+    <UnitTestResult executionId="b48a1904-57b4-4e05-bfc6-f8c69a572f46" testId="154d16f4-b657-dfb1-2283-d318239a9a7a" testName="RobotArm.Simulation.Tests.LiveInputTests.PayloadTakesEffectAtTheNextFrameInOpenLoop" computerName="JARVIS" duration="00:00:00.0035007" startTime="2026-12-06T23:33:56.6448559+03:00" endTime="2026-12-06T23:33:56.6482159+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b48a1904-57b4-4e05-bfc6-f8c69a572f46" />
+    <UnitTestResult executionId="35b268aa-4107-4c29-8373-ec56be377074" testId="17a328c8-f917-a912-8794-e13e58bdbbd3" testName="RobotArm.Simulation.Tests.LiveInputTests.GainScaleIsOneWhenFuzzyIsOff" computerName="JARVIS" duration="00:00:00.0804232" startTime="2026-12-06T23:33:56.6483238+03:00" endTime="2026-12-06T23:33:56.7288188+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35b268aa-4107-4c29-8373-ec56be377074" />
+    <UnitTestResult executionId="4b5caca4-90e8-4eeb-8e1b-6350dfc844ff" testId="d2d0d27a-1935-eaf6-2ab4-510567104819" testName="RobotArm.Simulation.Tests.Scene3DTests.JamLiveRunLastsOneRoundPlusOneSecond" computerName="JARVIS" duration="00:00:04.1942278" startTime="2026-12-06T23:33:54.9077233+03:00" endTime="2026-12-06T23:33:59.1065521+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4b5caca4-90e8-4eeb-8e1b-6350dfc844ff" />
+    <UnitTestResult executionId="9f6b443e-f991-425e-95f7-a5e5ef92d7c8" testId="8682a28e-c117-e040-7338-346e38e0cf73" testName="RobotArm.Simulation.Tests.LiveInputTests.EstimatorFollowsTheNewPayloadButTheModelPayloadDoesNotChange" computerName="JARVIS" duration="00:00:00.3447725" startTime="2026-12-06T23:33:55.1822015+03:00" endTime="2026-12-06T23:33:55.5268662+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f6b443e-f991-425e-95f7-a5e5ef92d7c8" />
+    <UnitTestResult executionId="0f1e7d6a-bd21-4218-ac52-cdd58c5ac147" testId="7d4f304b-b769-2d97-c6e6-91286c05d096" testName="RobotArm.Simulation.Tests.LiveInputTests.UnreachableCartesianTargetLeavesTheTargetObject" computerName="JARVIS" duration="00:00:00.0378213" startTime="2026-12-06T23:33:55.1441253+03:00" endTime="2026-12-06T23:33:55.1819721+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f1e7d6a-bd21-4218-ac52-cdd58c5ac147" />
+    <UnitTestResult executionId="b05439ab-d51f-41de-880a-89a6a93fc925" testId="e2cadcad-eb4d-2864-24e2-e1b422c1c172" testName="RobotArm.Simulation.Tests.EngineTests.LiveInputIsAppliedBeforeTheNextFrame" computerName="JARVIS" duration="00:00:00.0641789" startTime="2026-12-06T23:33:54.9093910+03:00" endTime="2026-12-06T23:33:54.9786213+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b05439ab-d51f-41de-880a-89a6a93fc925" />
+    <UnitTestResult executionId="44e069c6-2b97-4d6a-a105-1cd49062aa9d" testId="5e38d08b-1a34-b633-11ee-8699f483118c" testName="RobotArm.Simulation.Tests.LiveInputTests.CartesianReferenceBringsTheToolToThePoint" computerName="JARVIS" duration="00:00:00.2284714" startTime="2026-12-06T23:33:54.9094470+03:00" endTime="2026-12-06T23:33:55.1408626+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44e069c6-2b97-4d6a-a105-1cd49062aa9d" />
+    <UnitTestResult executionId="62153598-2a2a-4434-963e-2cfb1d0c3130" testId="5ea271f9-286f-7ef0-02f1-0d52c787431d" testName="RobotArm.Simulation.Tests.LiveInputTests.CartesianTargetObjectMovesAtTheNextFrame" computerName="JARVIS" duration="00:00:00.1574378" startTime="2026-12-06T23:33:56.1824303+03:00" endTime="2026-12-06T23:33:56.3398309+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62153598-2a2a-4434-963e-2cfb1d0c3130" />
+    <UnitTestResult executionId="bc246e99-24ec-460a-860a-4ca4d6c09d18" testId="287500df-7777-bc05-37e9-3f3f94ac1ff7" testName="RobotArm.Simulation.Tests.LiveInputTests.ReferenceIsIgnoredInOpenLoopAndInPlanTasks" computerName="JARVIS" duration="00:00:00.0079483" startTime="2026-12-06T23:33:55.7474075+03:00" endTime="2026-12-06T23:33:55.7553374+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc246e99-24ec-460a-860a-4ca4d6c09d18" />
+    <UnitTestResult executionId="c3362401-d8e0-4e0b-827f-6d5f5776bffb" testId="c8ba0cea-8797-be48-643d-b9ef2ff4b92c" testName="RobotArm.Simulation.Tests.LiveInputTests.JointStepReferenceTakesEffectAtTheNextFrame" computerName="JARVIS" duration="00:00:00.0381547" startTime="2026-12-06T23:33:56.1444779+03:00" endTime="2026-12-06T23:33:56.1821619+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3362401-d8e0-4e0b-827f-6d5f5776bffb" />
+    <UnitTestResult executionId="a41f9095-b668-49b1-a308-8ac0b0d1f8eb" testId="492d8afb-8398-a8bd-7a42-7587124c963a" testName="RobotArm.Simulation.Tests.LiveInputTests.PayloadAddsToTheCarriedBlock" computerName="JARVIS" duration="00:00:00.2200696" startTime="2026-12-06T23:33:55.5270902+03:00" endTime="2026-12-06T23:33:55.7471557+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a41f9095-b668-49b1-a308-8ac0b0d1f8eb" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.InvalidPayloadIsIgnored" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="be97fd12-6221-1c42-0381-e63e28fb5cea">
+      <Execution id="8bb07a1c-37ee-4058-b517-d38e31440532" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="InvalidPayloadIsIgnored" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.CartesianTargetObjectMovesAtTheNextFrame" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="5ea271f9-286f-7ef0-02f1-0d52c787431d">
+      <Execution id="62153598-2a2a-4434-963e-2cfb1d0c3130" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="CartesianTargetObjectMovesAtTheNextFrame" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.EstimatorFollowsTheNewPayloadButTheModelPayloadDoesNotChange" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="8682a28e-c117-e040-7338-346e38e0cf73">
+      <Execution id="9f6b443e-f991-425e-95f7-a5e5ef92d7c8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="EstimatorFollowsTheNewPayloadButTheModelPayloadDoesNotChange" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.QuinticReferenceStartsFromTheReferenceOfThatMoment" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="ddffcfa4-56ce-f34a-3183-9fa42dd14cf0">
+      <Execution id="18826b4c-b648-4b94-be5d-396557dc65d4" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="QuinticReferenceStartsFromTheReferenceOfThatMoment" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.GainScaleIsOneWhenFuzzyIsOff" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="17a328c8-f917-a912-8794-e13e58bdbbd3">
+      <Execution id="35b268aa-4107-4c29-8373-ec56be377074" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="GainScaleIsOneWhenFuzzyIsOff" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.Scene3DTests.JamLiveRunLastsOneRoundPlusOneSecond" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="d2d0d27a-1935-eaf6-2ab4-510567104819">
+      <Execution id="4b5caca4-90e8-4eeb-8e1b-6350dfc844ff" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Scene3DTests" name="JamLiveRunLastsOneRoundPlusOneSecond" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.PayloadTakesEffectAtTheNextFrameInOpenLoop" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="154d16f4-b657-dfb1-2283-d318239a9a7a">
+      <Execution id="b48a1904-57b4-4e05-bfc6-f8c69a572f46" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="PayloadTakesEffectAtTheNextFrameInOpenLoop" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.JointStepReferenceTakesEffectAtTheNextFrame" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="c8ba0cea-8797-be48-643d-b9ef2ff4b92c">
+      <Execution id="c3362401-d8e0-4e0b-827f-6d5f5776bffb" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="JointStepReferenceTakesEffectAtTheNextFrame" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.EngineTests.LiveInputIsAppliedBeforeTheNextFrame" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="e2cadcad-eb4d-2864-24e2-e1b422c1c172">
+      <Execution id="b05439ab-d51f-41de-880a-89a6a93fc925" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.EngineTests" name="LiveInputIsAppliedBeforeTheNextFrame" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.JointTargetObjectIsWhereTheArmArrives" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="7ffbe39b-9802-4bf7-cd0e-51a451450dfc">
+      <Execution id="c4fca5de-33b8-4ba1-a9c3-7c810cc17b78" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="JointTargetObjectIsWhereTheArmArrives" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.PayloadAddsToTheCarriedBlock" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="492d8afb-8398-a8bd-7a42-7587124c963a">
+      <Execution id="a41f9095-b668-49b1-a308-8ac0b0d1f8eb" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="PayloadAddsToTheCarriedBlock" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.CartesianReferenceBringsTheToolToThePoint" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="5e38d08b-1a34-b633-11ee-8699f483118c">
+      <Execution id="44e069c6-2b97-4d6a-a105-1cd49062aa9d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="CartesianReferenceBringsTheToolToThePoint" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.ReferenceIsIgnoredInOpenLoopAndInPlanTasks" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="287500df-7777-bc05-37e9-3f3f94ac1ff7">
+      <Execution id="bc246e99-24ec-460a-860a-4ca4d6c09d18" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="ReferenceIsIgnoredInOpenLoopAndInPlanTasks" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Simulation.Tests.LiveInputTests.UnreachableCartesianTargetLeavesTheTargetObject" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="7d4f304b-b769-2d97-c6e6-91286c05d096">
+      <Execution id="0f1e7d6a-bd21-4218-ac52-cdd58c5ac147" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.LiveInputTests" name="UnreachableCartesianTargetLeavesTheTargetObject" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="be97fd12-6221-1c42-0381-e63e28fb5cea" executionId="8bb07a1c-37ee-4058-b517-d38e31440532" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ddffcfa4-56ce-f34a-3183-9fa42dd14cf0" executionId="18826b4c-b648-4b94-be5d-396557dc65d4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7ffbe39b-9802-4bf7-cd0e-51a451450dfc" executionId="c4fca5de-33b8-4ba1-a9c3-7c810cc17b78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="154d16f4-b657-dfb1-2283-d318239a9a7a" executionId="b48a1904-57b4-4e05-bfc6-f8c69a572f46" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17a328c8-f917-a912-8794-e13e58bdbbd3" executionId="35b268aa-4107-4c29-8373-ec56be377074" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d2d0d27a-1935-eaf6-2ab4-510567104819" executionId="4b5caca4-90e8-4eeb-8e1b-6350dfc844ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8682a28e-c117-e040-7338-346e38e0cf73" executionId="9f6b443e-f991-425e-95f7-a5e5ef92d7c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7d4f304b-b769-2d97-c6e6-91286c05d096" executionId="0f1e7d6a-bd21-4218-ac52-cdd58c5ac147" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2cadcad-eb4d-2864-24e2-e1b422c1c172" executionId="b05439ab-d51f-41de-880a-89a6a93fc925" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e38d08b-1a34-b633-11ee-8699f483118c" executionId="44e069c6-2b97-4d6a-a105-1cd49062aa9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ea271f9-286f-7ef0-02f1-0d52c787431d" executionId="62153598-2a2a-4434-963e-2cfb1d0c3130" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="287500df-7777-bc05-37e9-3f3f94ac1ff7" executionId="bc246e99-24ec-460a-860a-4ca4d6c09d18" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c8ba0cea-8797-be48-643d-b9ef2ff4b92c" executionId="c3362401-d8e0-4e0b-827f-6d5f5776bffb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="492d8afb-8398-a8bd-7a42-7587124c963a" executionId="a41f9095-b668-49b1-a308-8ac0b0d1f8eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="14" executed="14" passed="14" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.22]   Discovered:  RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.26]   Starting:    RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:04.49]   Finished:    RobotArm.Simulation.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.12",
+  "step": 5,
+  "ok": true,
+  "measured": "ideal sensor: angles (0.3, -0.2, 0.1, 0.05) = true (0.3, -0.2, 0.1, 0.05), rates (0.5, -1, 2, 0.1) = true (0.5, -1, 2, 0.1)",
+  "files": []
+}

@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.11",
+  "step": 5,
+  "ok": true,
+  "measured": "PD\u002BG with the feed-forward off, holding (0, -0.4, 0.3, 0.6) rad: shoulder error at 6 s -0.04244 rad, g2(q)/Kp2 = -0.2546/6 = -0.04244 rad (-0.00 %, limit 5 %); switched on at 6.000 s without a reset: the shoulder command of the next sample (t = 6.0005 s) changes by -0.25463 N m against g2 = -0.25463 N m",
+  "files": []
+}

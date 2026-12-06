@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.13",
+  "step": 4,
+  "ok": true,
+  "measured": "seed 2: 6000 of 6001 logged samples differ in at least one angle",
+  "files": []
+}

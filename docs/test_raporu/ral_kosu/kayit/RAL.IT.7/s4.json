@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.7",
+  "step": 4,
+  "ok": true,
+  "measured": "rtol 1E-4: decay relative error 6.55E-5, oscillator error 5.13E-9 (amplitude 1), 6 accepted steps on the decay; rtol 1E-6: decay relative error 5.09E-7, oscillator error 5.13E-9 (amplitude 1), 11 accepted steps on the decay; rtol 1E-8: decay relative error 4.34E-9, oscillator error 1.77E-9 (amplitude 1), 23 accepted steps on the decay; judged: each error at most rtol and more steps for a tighter tolerance",
+  "files": []
+}

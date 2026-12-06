@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.4",
+  "step": 3,
+  "ok": true,
+  "measured": "Earth: Floor at 0.1810 s (\u0022Tak\u0131m noktas\u0131 zemine \u00E7arpt\u0131 (t = 0,181 s).\u0022); Moon: Floor at 0.4450 s; ratio 2.4586 against 9.81/1.62 under the root = 2.4608 (-0.09 %, limit 1 %)",
+  "files": []
+}

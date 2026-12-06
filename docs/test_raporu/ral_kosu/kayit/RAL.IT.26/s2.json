@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.26",
+  "step": 2,
+  "ok": true,
+  "measured": "closed loop, CT, E1 settings with a run of 10 s, h = 0.5 ms: 20001 logged samples; working set 80.7 -\u003E 94.0 MB, 665 B per sample (managed heap 477 B per sample)",
+  "files": []
+}

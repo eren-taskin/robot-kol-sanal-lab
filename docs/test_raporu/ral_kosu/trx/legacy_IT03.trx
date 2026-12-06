@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ab5f64f3-8f92-4348-bb28-019392163bcc" name="MONSTER@JARVIS 2026-12-06 23:14:43" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:14:43.6359270+03:00" queuing="2026-12-06T23:14:43.6359272+03:00" start="2026-12-06T23:14:42.9017234+03:00" finish="2026-12-06T23:14:43.6407683+03:00" />
+  <TestSettings name="default" id="abc04299-fb05-4348-b1ba-0b88e558cb00">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_14_43" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="9ef41b2e-116a-4551-9a43-790c05dc99cf" testId="38f3eb06-fdd0-25b1-16a5-16bfcf6a520b" testName="RobotArmLab.Tests.DynamicsTests.MassMatrixIsSymmetricPositiveDefinite" computerName="JARVIS" duration="00:00:00.0049764" startTime="2026-12-06T23:14:43.5420689+03:00" endTime="2026-12-06T23:14:43.5430914+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ef41b2e-116a-4551-9a43-790c05dc99cf" />
+    <UnitTestResult executionId="645a2051-c4b5-4118-818b-20ec47df0706" testId="40fe3c4a-f2cc-efb8-003a-b5d7b151dd73" testName="RobotArmLab.Tests.DynamicsTests.AnalyticMassMatrixDerivativeMatchesCentralDifferences" computerName="JARVIS" duration="00:00:00.0070763" startTime="2026-12-06T23:14:43.5151654+03:00" endTime="2026-12-06T23:14:43.5286469+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="645a2051-c4b5-4118-818b-20ec47df0706" />
+    <UnitTestResult executionId="33cbb98d-17b5-4b85-8443-fdeea321aee0" testId="adc397bb-e277-2caa-a580-ca15a6abfb80" testName="RobotArmLab.Tests.DynamicsTests.GravityIsGradientOfPotentialEnergy" computerName="JARVIS" duration="00:00:00.0012767" startTime="2026-12-06T23:14:43.5418742+03:00" endTime="2026-12-06T23:14:43.5419302+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="33cbb98d-17b5-4b85-8443-fdeea321aee0" />
+    <UnitTestResult executionId="75e1916f-daa3-413d-bcae-06fe521a4c04" testId="77093005-b79d-5a33-fe78-c4d39e3e3eb6" testName="RobotArmLab.Tests.DynamicsTests.PotentialEnergyAtFreeMotionStartMatchesTestVectors" computerName="JARVIS" duration="00:00:00.0006360" startTime="2026-12-06T23:14:43.5432293+03:00" endTime="2026-12-06T23:14:43.5437732+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="75e1916f-daa3-413d-bcae-06fe521a4c04" />
+    <UnitTestResult executionId="ddde95e4-405b-4dfe-ae35-df41c49a00e1" testId="7e23d348-468b-d32c-16dd-48168873ed16" testName="RobotArmLab.Tests.DynamicsTests.MassMatrixAndGravityMatchTestVectors" computerName="JARVIS" duration="00:00:00.0076732" startTime="2026-12-06T23:14:43.5410984+03:00" endTime="2026-12-06T23:14:43.5411889+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ddde95e4-405b-4dfe-ae35-df41c49a00e1" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArmLab.Tests.DynamicsTests.PotentialEnergyAtFreeMotionStartMatchesTestVectors" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="77093005-b79d-5a33-fe78-c4d39e3e3eb6">
+      <Execution id="75e1916f-daa3-413d-bcae-06fe521a4c04" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DynamicsTests" name="PotentialEnergyAtFreeMotionStartMatchesTestVectors" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.DynamicsTests.AnalyticMassMatrixDerivativeMatchesCentralDifferences" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="40fe3c4a-f2cc-efb8-003a-b5d7b151dd73">
+      <Execution id="645a2051-c4b5-4118-818b-20ec47df0706" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DynamicsTests" name="AnalyticMassMatrixDerivativeMatchesCentralDifferences" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.DynamicsTests.GravityIsGradientOfPotentialEnergy" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="adc397bb-e277-2caa-a580-ca15a6abfb80">
+      <Execution id="33cbb98d-17b5-4b85-8443-fdeea321aee0" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DynamicsTests" name="GravityIsGradientOfPotentialEnergy" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.DynamicsTests.MassMatrixAndGravityMatchTestVectors" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="7e23d348-468b-d32c-16dd-48168873ed16">
+      <Execution id="ddde95e4-405b-4dfe-ae35-df41c49a00e1" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DynamicsTests" name="MassMatrixAndGravityMatchTestVectors" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.DynamicsTests.MassMatrixIsSymmetricPositiveDefinite" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="38f3eb06-fdd0-25b1-16a5-16bfcf6a520b">
+      <Execution id="9ef41b2e-116a-4551-9a43-790c05dc99cf" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.DynamicsTests" name="MassMatrixIsSymmetricPositiveDefinite" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="38f3eb06-fdd0-25b1-16a5-16bfcf6a520b" executionId="9ef41b2e-116a-4551-9a43-790c05dc99cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40fe3c4a-f2cc-efb8-003a-b5d7b151dd73" executionId="645a2051-c4b5-4118-818b-20ec47df0706" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adc397bb-e277-2caa-a580-ca15a6abfb80" executionId="33cbb98d-17b5-4b85-8443-fdeea321aee0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="77093005-b79d-5a33-fe78-c4d39e3e3eb6" executionId="75e1916f-daa3-413d-bcae-06fe521a4c04" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e23d348-468b-d32c-16dd-48168873ed16" executionId="ddde95e4-405b-4dfe-ae35-df41c49a00e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.17]   Starting:    RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.22]   Finished:    RobotArmLab.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

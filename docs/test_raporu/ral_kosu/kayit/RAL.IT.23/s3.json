@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.23",
+  "step": 3,
+  "ok": true,
+  "measured": "E1 compared twice with 6 controllers: 6 rows (PID (taban \u00E7izgisi), Hesaplanm\u0131\u015F tork (CT), S\u00FCper-b\u00FCk\u00FCm kayan kip (STSMC), \u0130leri beslemeli s\u00FCper-b\u00FCk\u00FCm (FF-STSMC), PD \u002B yer\u00E7ekimi (PD\u002BG), Y\u00FCk imzal\u0131 s\u00FCper-b\u00FCk\u00FCm (PS-STSMC)); exported tables equal; session unchanged",
+  "files": []
+}

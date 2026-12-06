@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.13",
+  "step": 5,
+  "ok": true,
+  "measured": "at 1 s, without a reset: link-2 mass set to 0.5 kg, payload to 0.4 kg, controller to PID; the run in progress: identical value for value (t, q, qd, tau, command, reference, payload)",
+  "files": []
+}

@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.14",
+  "step": 3,
+  "ok": false,
+  "measured": "no exception; stopped: NotFinite at t = 0.5005 s (last finite logged state 0.5000 s, 1 non-finite logged samples); message \u0022Durumda NaN veya sonsuz de\u011Fer olu\u015Ftu; ad\u0131m boyunu k\u00FC\u00E7\u00FClt\u00FCn.\u0022: time NOT named, variable NOT named; a new run after Reset: 800 finite samples to 0.400 s",
+  "files": []
+}
