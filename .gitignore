@@ -4,3 +4,9 @@ obj/
 node_modules/
 dist/
 *.user
+
+# Deney föyünün LaTeX derleme artıkları
+docs/deney_foyu/*.aux
+docs/deney_foyu/*.log
+docs/deney_foyu/*.out
+docs/deney_foyu/*.synctex.gz

@@ -1,0 +1,466 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage[margin=2.3cm, top=2.6cm, bottom=2.4cm, headsep=0.8cm]{geometry}
+
+\usetikzlibrary{arrows.meta, positioning, calc}
+
+% ------------------------------------------------------------ colours
+\definecolor{itublue}{RGB}{38,40,44}
+\definecolor{accent}{RGB}{52,24,112}
+\definecolor{covergrey}{RGB}{125,128,134}
+\definecolor{softbg}{RGB}{242,242,243}
+\definecolor{warnbg}{RGB}{238,238,240}
+\definecolor{warnbar}{RGB}{52,24,112}
+\definecolor{greytext}{RGB}{90,90,90}
+
+\renewcommand{\familydefault}{\sfdefault}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\let\oldenumerate\enumerate\renewcommand{\enumerate}{\oldenumerate\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\renewcommand{\arraystretch}{1.18}
+
+\newcommand{\todo}[1]{\textcolor{red!70!black}{\textbf{[TODO: #1]}}}
+
+% ------------------------------------------------------------ section style
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.0ex \@plus -1ex \@minus -.2ex}{1.4ex \@plus .2ex}%
+  {\normalfont\Large\bfseries\color{itublue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.2ex \@plus -1ex \@minus -.2ex}{0.8ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{accent}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {2.0ex \@plus 1ex \@minus .2ex}{-1em}%
+  {\normalfont\normalsize\bfseries\color{itublue}}}
+\renewcommand\@seccntformat[1]{%
+  \ifnum\pdfstrcmp{#1}{section}=0
+    {\setlength{\fboxsep}{3pt}\colorbox{itublue}{\makebox[1.1em]{\color{white}\csname the#1\endcsname}}}\hspace{0.6em}%
+  \else\csname the#1\endcsname\quad\fi}
+
+% ------------------------------------------------------------ header / footer
+\def\ps@labsheet{%
+  \def\@oddhead{\small\color{greytext}KON 445E \,|\, OpenMANIPULATOR-X Virtual Lab\hfill Experiment Sheet v1.0}%
+  \def\@oddfoot{\small\color{greytext}İTÜ Control and Automation Engineering\hfill \textcolor{itublue}{\bfseries\thepage}}%
+  \let\@evenhead\@oddhead \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{labsheet}
+
+% ------------------------------------------------------------ boxes
+\newcommand{\infobox}[2]{\par\smallskip\noindent
+  \begin{tikzpicture}
+    \node[fill=softbg, draw=accent, line width=0.6pt, rounded corners=3pt,
+          text width=\dimexpr\linewidth-14pt\relax, inner sep=7pt] (b)
+      {{\color{accent}\bfseries #1}\par\smallskip #2};
+  \end{tikzpicture}\par\smallskip}
+\newcommand{\warnbox}[1]{\par\smallskip\noindent
+  \begin{tikzpicture}
+    \node[fill=warnbg, text width=\dimexpr\linewidth-16pt\relax, inner sep=7pt] (b)
+      {{\color{warnbar}\bfseries Note.}\ #1};
+    \fill[warnbar] (b.north west) rectangle ([xshift=3pt]b.south west);
+  \end{tikzpicture}\par\smallskip}
+
+
+% ------------------------------------------------------------ UI labels and screenshots
+\newcommand{\ui}[1]{\tikz[baseline=(u.base)]\node[draw=covergrey!70, fill=softbg, rounded corners=1.5pt, inner xsep=3pt, inner ysep=1.5pt, font=\small](u){#1};}
+\newcommand{\plainui}[1]{\textbf{#1}}
+\newcommand{\key}[1]{\textcolor{accent}{\bfseries #1}}
+\newcommand{\gloss}[1]{\textcolor{greytext}{(#1)}}
+% \screenshot{file}{caption}{label}{what to capture}
+\def\shoth{0.30}
+\newcommand{\screenshot}[4]{%
+  \begin{figure}[!ht]\centering
+  \IfFileExists{figures/#1}{%
+    \includegraphics[width=\linewidth,height=\shoth\textheight,keepaspectratio]{figures/#1}}{%
+    \let\ui\plainui
+    \begin{tikzpicture}
+      \node[draw=covergrey, dashed, line width=0.9pt, fill=softbg!60, rounded corners=4pt,
+            minimum width=0.92\linewidth, minimum height=4.0cm, text width=0.80\linewidth, align=center] (s)
+        {{\color{itublue}\Large\bfseries SCREENSHOT}\\[0.25em]
+         {\small\ttfamily docs/deney\_foyu/figures/\detokenize{#1}}\\[0.7em]
+         \small #4};
+    \end{tikzpicture}}
+  \caption{#2}\label{#3}
+  \end{figure}}
+\newcommand{\step}[1]{\item #1}
+\begin{document}
+
+% ================================================================ COVER
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % top band
+  \fill[itublue] (current page.north west) rectangle ([yshift=-8.2cm]current page.north east);
+  \fill[covergrey]  ([yshift=-8.2cm]current page.north west) rectangle ([yshift=-8.5cm]current page.north east);
+  % schematic 4-DOF arm (decorative)
+  \begin{scope}[shift={([xshift=-4.6cm,yshift=-7.4cm]current page.north east)}, line cap=round]
+    \fill[white!85!itublue] (-0.9,0) rectangle (0.9,0.35);
+    \draw[white, line width=5pt] (0,0.35) -- (0,1.3) -- (1.1,3.0) -- (2.6,2.6) -- (3.3,1.8);
+    \foreach \p in {(0,0.35),(0,1.3),(1.1,3.0),(2.6,2.6)} \fill[covergrey] \p circle (0.17);
+    \draw[white, line width=2.5pt] (3.3,1.8) -- (3.75,1.65) (3.3,1.8) -- (3.45,1.3);
+  \end{scope}
+  % title block
+  \node[anchor=north west, text=white, text width=12cm, align=left]
+    at ([xshift=2.3cm,yshift=-1.9cm]current page.north west)
+    {{\large\bfseries KON 445E\par}\vspace{0.15cm}
+     {\small Integrated Software Solutions for Control and Visualization\par}\vspace{1.0cm}
+     {\fontsize{24}{29}\selectfont\bfseries OpenMANIPULATOR-X\\Virtual Lab\par}\vspace{0.35cm}
+     {\Large Closed-Loop Control of a 4-DOF Arm\par}};
+  % bottom band
+  \fill[softbg] (current page.south west) rectangle ([yshift=2.6cm]current page.south east);
+  \node[anchor=west, text=greytext, font=\small, text width=15cm]
+    at ([xshift=2.3cm,yshift=1.3cm]current page.south west)
+    {Istanbul Technical University \textperiodcentered{} Faculty of Electrical and Electronics Engineering\\
+     Department of Control and Automation Engineering};
+\end{tikzpicture}
+
+\vspace*{7.6cm}
+
+{\color{covergrey}\Large\bfseries EXPERIMENT SHEET\par}
+\vspace{0.2cm}
+{\color{greytext} Version 1.0 \textperiodcentered{} December 2026\par}
+\vspace{1.0cm}
+
+{\color{itublue}\large\bfseries Prepared by\par}
+\vspace{0.3cm}
+\begin{tabular}{@{}l@{}}
+  \toprule
+  Hasan Ata Yılmaz \\
+  Yusuf Taha Okutan \\
+  Eren Taşkın \\
+  Yavuz Selim Al \\
+  Muhammed Alper Demetçiçek \\
+  Merve Yılmaz \\
+  \bottomrule
+\end{tabular}
+
+\vspace{0.9cm}
+{\color{itublue}\large\bfseries Instructor\par}
+\vspace{0.2cm}
+Dr.\ Emre Dinçel
+
+\vfill
+{\colorlet{accent}{covergrey}\infobox{Before you start}{Read this sheet fully before you open the laboratory. Each experiment is done from start to end in the web laboratory at \texttt{http://localhost:5173}. Bring the filled measurement table and the saved plots to your report.}}
+\vspace{2.2cm}
+\end{titlepage}
+
+\infobox{Conventions used in this sheet}{Boxed words such as \ui{Kontrolcü} are the Turkish labels on the page, with the English meaning in grey. The page shows angles in degrees (1\,rad $=57.3^\circ$).}
+
+% ================================================================ 1
+\section{Objectives and learning outcomes}
+
+Central question: \emph{how much should a controller rely on a model of the arm, and what happens when that model is wrong?} The model error studied is an unknown payload at the gripper. After the experiment you will be able to:
+\begin{enumerate}
+  \item choose a numerical solver and explain why the step size matters;
+  \item compare a model-free controller (PID) with a model-based one (computed torque) in closed loop;
+  \item show how a wrong payload model changes tracking, torque and stopping behaviour;
+  \item explain how a payload estimator and a fuzzy gain supervisor make a sliding-mode controller robust to an unknown payload.
+\end{enumerate}
+
+% ================================================================ 2
+\section{Apparatus and parameters}
+
+The virtual arm is a model of the ROBOTIS OpenMANIPULATOR-X\footnote{ROBOTIS, \emph{OpenMANIPULATOR-X e-Manual}, \texttt{emanual.robotis.com/docs/en/platform/openmanipulator\_x/overview/}}: four revolute joints (base yaw $q_1$, shoulder $q_2$, elbow $q_3$, wrist $q_4$) and a gripper. Joints 2--4 move in one vertical plane, so gravity acts on them; joint 1 turns this plane about the vertical axis.
+
+Each joint is driven by a DYNAMIXEL XM430-W350 servo.\footnote{ROBOTIS, \emph{DYNAMIXEL XM430-W350-T/R e-Manual}, \texttt{emanual.robotis.com/docs/en/dxl/x/xm430-w350/}} The motor model of the laboratory is derived from the manufacturer data sheet: at 12.0\,V the stall torque is 4.1\,N$\cdot$m and the stall current is 2.3\,A; 12\,V is the recommended operating voltage. \key{The torque command of every joint is therefore limited to $\pm$4.1\,N$\cdot$m.} \key{A run stops automatically when a joint reaches its limit, when the arm hits the ground, or when the numbers become unstable;} the reason is shown on the page.
+
+
+
+\begin{table}[!ht]
+  \centering
+  \caption{Geometry, limits and run settings.}
+  \label{tab:limits}
+  \begin{tabular}{lll}
+    \toprule
+    Item & Value & Note \\
+    \midrule
+    Base height $d_1$ & 0.0595\,m & kinematics \\
+    Link lengths $L_2$, $L_3$, $L_4$ & 0.1302\,m, 0.124\,m, 0.126\,m & $L_2$: $a_{2x}=0.024$, $a_{2z}=0.128$\,m \\
+    Joint limits $q_1$ / $q_2$ & $[-\pi,\,\pi]$ / $[-1.5,\,1.5]$\,rad & \\
+    Joint limits $q_3$ / $q_4$ & $[-1.5,\,1.4]$ / $[-1.7,\,1.97]$\,rad & \\
+    Link masses 1--4 & 0.0984 / 0.1385 / 0.1327 / 0.1433\,kg & \\
+    Torque limit & $\pm4.1$\,N$\cdot$m & every joint \\
+    Motor supply voltage & 12\,V & XM430-W350 \\
+    Payload at the gripper & 0--0.5\,kg & \ui{Gerçek yük} \gloss{true payload} \\
+    Gravity (Earth) & 9.81\,m/s$^2$ & \ui{Yerçekimi g} \\
+    Controller sample time $T_s$ & 2\,ms & \ui{Örnekleme Ts} \\
+    Solver and step $h$ & RK4, 0.5\,ms & \ui{Çözücü}, \ui{Adım boyu h} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ================================================================ 3
+\section{Software architecture and how to start the laboratory}
+
+The laboratory has three layers (Figure~\ref{fig:arch}). The \textbf{web page} (React, port 5173) only shows settings, the animated arm and the plots. The \textbf{API} (ASP.NET Core, port 5063) receives the settings over HTTP, starts the run, and streams the results back over SignalR, one frame at a time. The \textbf{simulation library} is the only place where the dynamics, the controllers and the motor model are computed.
+
+\key{The page never computes physics}, so every number comes from the tested simulation code.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=itublue, fill=softbg, line width=0.8pt, rounded corners=3pt, align=center, minimum width=3.1cm, minimum height=1.35cm, font=\small},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=itublue}]
+    \node[box] (web) {\textbf{Web page}\\React \textperiodcentered{} :5173\\[-0.1em]{\scriptsize settings, plots, 3D arm}};
+    \node[box, right=2.7cm of web] (api) {\textbf{API}\\ASP.NET Core \textperiodcentered{} :5063\\[-0.1em]{\scriptsize runs, streams frames}};
+    \node[box, right=1.6cm of api] (sim) {\textbf{Simulation}\\C\# library\\[-0.1em]{\scriptsize model, solvers, controllers}};
+    \draw[arr] ([yshift=3mm]web.east) -- node[above, font=\scriptsize] {HTTP: settings} ([yshift=3mm]api.west);
+    \draw[arr] ([yshift=-3mm]api.west) -- node[below, font=\scriptsize] {SignalR: frames} ([yshift=-3mm]web.east);
+    \draw[arr, <->] (api) -- node[above, font=\scriptsize] {calls} (sim);
+  \end{tikzpicture}
+  \caption{Three-layer structure of the virtual laboratory.}
+  \label{fig:arch}
+\end{figure}
+
+\paragraph{Starting the laboratory.}\sloppy With the .NET 10 SDK and Node.js installed, run \texttt{dotnet run -{}-project} \texttt{src/RobotArm.Api} in one terminal and \texttt{npm run dev} in \texttt{src/RobotArm.Web} in a second one (run \texttt{npm install} the first time), then open \texttt{http://localhost:5173}. \key{The top bar must show} \ui{sunucuya bağlı} \gloss{connected to server}.
+
+\screenshot{main_window.png}{Main window of the laboratory after a default run (PS-STSMC, no payload).}{fig:main}{Open the page, keep all defaults and press \ui{Başlat}. When the status shows \ui{Bitti: süre doldu}, capture the \textbf{whole browser window}: top bar, parameter panel on the left, 3D arm, the four plots and the readout tiles.}
+
+Figure~\ref{fig:main} shows the page: the \textbf{top bar} (\ui{Başlat}, \ui{Duraklat}, \ui{Devam}, \ui{Durdur}, status, time), the \textbf{settings panel} with six tabs (\ui{Görev}, \ui{Kontrolcü}, \ui{Çözücü}, \ui{Ortam ve yük}, \ui{Algılayıcı}, \ui{Giriş}), the \textbf{3D view}, the \textbf{plots} (each with \ui{PNG indir}) and the \textbf{readout tiles} for the current frame: \ui{Uç x / y / z}, \ui{Kestirilen / gerçek yük} with $\gamma$, \ui{En büyük hata} and \ui{Durum}.
+
+% ================================================================ 4
+\section{Dynamic model and numerical methods}
+
+The arm obeys the manipulator equation
+\begin{equation}
+  M(q)\,\ddot q + c(q,\dot q) + g(q) + \tau_f(\dot q) = \tau ,
+  \label{eq:model}
+\end{equation}
+where $M$ is the inertia matrix, $c$ the Coriolis and centrifugal torques, $g$ gravity, $\tau_f$ friction and $\tau$ the motor torques (saturated at $\pm4.1$\,N$\cdot$m). A payload of mass $m$ at the gripper adds the torque $\tau_p = m\,Y$, where $Y$ is the \emph{payload signature} defined in Section~\ref{sec:ps}. A controller that does not know $m$ sees $\tau_p$ as a disturbance.
+
+\paragraph{Solvers.} Equation~\eqref{eq:model} is solved for $\ddot q$ and integrated in time. Four solvers are available under \ui{Çözücü}: \textbf{Euler} (first order, one model evaluation per step), \textbf{Heun} (second order, two), \textbf{RK4} (fourth order, four) and \textbf{Dormand--Prince} (order 5(4), adaptive step controlled by \ui{Bağıl tolerans} and \ui{Mutlak tolerans}). Higher order gives a much smaller error for the same step $h$, at a higher cost per step. The default is RK4 with $h=0.5$\,ms.
+
+In closed loop the controller runs every $T_s=2$\,ms, i.e.\ once every four solver steps, and holds its torque constant in between (zero-order hold), as a digital controller on the real robot would. After the controller, the torque is saturated at $\pm4.1$\,N$\cdot$m; during saturation the PID integral is frozen (anti-windup).
+
+% ================================================================ 5
+\section{Controller architecture}
+
+All controllers share the loop of Figure~\ref{fig:loop}. The reference $q_{\mathrm{ref}}(t)$, $\dot q_{\mathrm{ref}}$, $\ddot q_{\mathrm{ref}}$ comes from the selected task; the default task is a fifth-order (minimum-jerk) move between two joint configurations. The tracking error is $e = q_{\mathrm{ref}} - q$. Model-based controllers use their \emph{own} copy of the model, written with a hat ($\hat M$, $\hat g$, \dots); it contains the \ui{Tahmini yük} \gloss{estimated payload} $\hat m$, which may differ from the \ui{Gerçek yük} \gloss{true payload} $m$ used by the plant.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    blk/.style={draw=itublue, fill=white, line width=0.8pt, rounded corners=3pt, align=center, minimum width=2.7cm, minimum height=1.05cm, font=\small},
+    est/.style={blk, fill=softbg, draw=accent},
+    sum/.style={draw=itublue, circle, minimum size=5mm, inner sep=0pt, line width=0.8pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=itublue}]
+    \node[blk] (ref) {Reference\\[-0.1em]$q_{\mathrm{ref}},\dot q_{\mathrm{ref}},\ddot q_{\mathrm{ref}}$};
+    \node[blk, right=1.3cm of ref, minimum width=3.3cm] (ctrl) {Controller\\[-0.1em]{\scriptsize PID, PD+G, CT, STSMC,}\\[-0.3em]{\scriptsize FF-STSMC, PS-STSMC}};
+    \node[blk, right=0.8cm of ctrl, minimum width=2.0cm] (sat) {Saturation\\[-0.1em]$\pm4.1$\,N$\cdot$m};
+    \node[blk, right=0.8cm of sat] (arm) {Arm + motor\\[-0.1em]true payload $m$};
+    \node[blk, below=1.1cm of arm] (sens) {Sensor\\[-0.1em]{\scriptsize ideal or encoder}};
+    \node[est, above=1.0cm of ctrl, xshift=-1.9cm, minimum width=3.4cm] (est) {Payload estimator $\hat m$\\[-0.1em]{\scriptsize PS-STSMC only}};
+    \node[est, above=1.0cm of ctrl, xshift=2.1cm, minimum width=2.4cm] (fz) {Fuzzy gain\\[-0.1em]$\gamma\in[0.4,1]$};
+    \draw[arr] (ref) -- (ctrl);
+    \draw[arr] (ctrl) -- (sat);
+    \draw[arr] (sat) -- node[above, font=\scriptsize] {$\tau$} (arm);
+    \draw[arr] (arm) -- node[right, font=\scriptsize] {$q,\dot q$} (sens);
+    \draw[arr] (sens.south) -- ++(0,-0.45) -| node[pos=0.2, below, font=\scriptsize] {measured state, every $T_s=2$\,ms} (ctrl.south);
+    \draw[arr] ([xshift=6mm]est.south) -- node[left, font=\scriptsize] {$\hat m$} ([xshift=-1.3cm]ctrl.north);
+    \draw[arr] ([xshift=-0.3cm]ctrl.north) -- node[right, font=\scriptsize] {$\bar u$} ([xshift=1.3cm]est.south);
+    \draw[arr] ([xshift=-6mm]fz.south) -- node[right, font=\scriptsize] {$\gamma$} ([xshift=1.0cm]ctrl.north);
+  \end{tikzpicture}
+  \caption{Closed loop. Shaded blocks belong to PS-STSMC only.}
+  \label{fig:loop}
+\end{figure}
+
+You select a controller under \ui{Kontrolcü} and change its gains under \ui{Kazançlar} \gloss{gains}. The values below are the defaults of the laboratory.
+
+\subsection{PID (baseline, model-free)}
+\begin{equation}
+  \tau_i = K_{p,i}\,e_i + K_{i,i}\!\int_0^t e_i\,dt + K_{d,i}\,\dot e_i , \qquad i=1,\dots,4 .
+\end{equation}
+\[
+  K_p = [6,\,6,\,6,\,2]\ \tfrac{\mathrm{N\,m}}{\mathrm{rad}},\quad
+  K_i = [5,\,20,\,20,\,8]\ \tfrac{\mathrm{N\,m}}{\mathrm{rad\,s}},\quad
+  K_d = [0.3,\,0.6,\,0.3,\,0.05]\ \tfrac{\mathrm{N\,m\,s}}{\mathrm{rad}}.
+\]
+Each joint is controlled on its own; coupling between joints and gravity are treated as disturbances that the integral term must remove.
+\emph{Strength:} needs no model, so it cannot be misled by a wrong model. \emph{Weakness:} gravity must be built up by the integral, so the response is slow, and the gains must be retuned when the load changes.
+
+\subsection{PD with gravity compensation (PD+G)}
+\begin{equation}
+  \tau = K_p\,e + K_d\,\dot e + \hat g(q) .
+\end{equation}
+Same $K_p$, $K_d$ as PID; the gravity feed-forward can be switched off with \ui{Yerçekimi ileri beslemesi $\hat g(q)$}. \emph{Strength:} the steady gravity load is cancelled, so no integral is needed. \emph{Weakness:} inertia and Coriolis effects are not compensated, and a wrong $\hat m$ leaves a steady error.
+
+\subsection{Computed torque (CT)}\label{sec:ct}
+\begin{equation}
+  \tau = \hat M(q)\bigl(\ddot q_{\mathrm{ref}} + K_d\,\dot e + K_p\,e\bigr) + \hat c(q,\dot q) + \hat g(q) + \hat f(\dot q) .
+\end{equation}
+See Şen and Öke Günel (2023).\footnote{G.\,D.\ Şen and G.\ Öke Günel, ``NARMA-L2-based online computed torque control for robotic manipulators,'' \emph{Trans.\ Inst.\ Meas.\ Control}, vol.~45, no.~13, pp.~2446--2458, 2023, DOI:\,\allowbreak 10.1177/\allowbreak 01423312231153255.} Defaults: $K_p = [1600,\,1600,\,1800,\,1800]$\,s$^{-2}$, $K_d = 350$\,s$^{-1}$. If the model is exact, the closed loop becomes four decoupled linear systems $\ddot e + K_d\dot e + K_p e = 0$. The model is evaluated half a sample ahead to compensate the delay of the zero-order hold.
+\emph{Strength:} the best tracking of all controllers when the model is correct. \emph{Weakness:} sensitive to model error in both directions: an under-estimated payload leaves a large error, and an over-estimated one can drive a joint into its limit.
+
+\subsection{Super-twisting sliding mode (STSMC)}
+With the sliding variable $s = \dot e + \Lambda e$, $\Lambda = \mathrm{diag}(20,20,20,20)$\,s$^{-1}$:
+\begin{align}
+  \tau &= \hat M(q)\bigl(\ddot q_{\mathrm{ref}} + \Lambda\dot e + u\bigr) + \hat c(q,\dot q) + \hat g(q) + \hat f(\dot q), \\
+  u &= k_1\,|s|^{1/2}\,\mathrm{sign}(s) + v, \qquad \dot v = k_2\,\mathrm{sign}(s).
+\end{align}
+Defaults: $k_1 = [14.53,\,14.53,\,21.16,\,47.74]$, $k_2 = [103.2,\,103.2,\,218.9,\,1114.3]$. The super-twisting term $u$ drives $s$ to zero in finite time and its integral part $v$ absorbs slowly varying disturbances, such as a constant payload, without the chattering of a classical sliding-mode controller.
+\emph{Strength:} robust to bounded model errors. \emph{Weakness:} the gains must exceed the disturbance; a large payload error saturates the motors and the joint reaches its limit before sliding is established.
+
+\subsection{Feed-forward super-twisting (FF-STSMC)}
+Following Saied et al.\ (2023),\footnote{H.\ Saied, A.\ Chemori, M.\ Bouri, M.\ El Rafei and C.\ Francis, ``Feedforward super-twisting sliding mode control for robotic manipulators: Application to PKMs,'' \emph{IEEE Trans.\ Robot.}, vol.~39, no.~4, pp.~3167--3184, 2023, DOI:\,\allowbreak 10.1109/\allowbreak TRO.2023.3255586.} it uses the same law as STSMC, but $\hat M$, $\hat c$, $\hat g$, $\hat f$ are evaluated on the reference $(q_{\mathrm{ref}},\dot q_{\mathrm{ref}})$ instead of the measured state, so measurement noise enters only through $e$ and $\dot e$.
+\emph{Strength:} smoother torque command with a noisy sensor. \emph{Weakness:} when the arm is far from the reference, the model term belongs to the wrong configuration and acts as an extra disturbance.
+
+\subsection{Payload-signature super-twisting (PS-STSMC)}
+\label{sec:ps}
+PS-STSMC, proposed by the project team,\footnote{Robot Arm Virtual Lab project team (2026), \emph{Novel Methodology and Feasibility Proposal (RAL-NMP)}, revision 2, 23 November 2026. Project document.} is STSMC with an on-line payload estimate $\hat m$ inside its model. A point mass $m$ at the tool point $p(q)$ produces exactly the torque
+\begin{equation}
+  \tau_p = m\,Y(q,\dot q,\ddot q), \qquad
+  Y = J_p^{T}(q)\bigl(J_p(q)\,\ddot q + \dot J_p(q)\,\dot q + g\,e_z\bigr),
+\end{equation}
+where $J_p$ is the tool Jacobian and $e_z$ the vertical unit vector. $Y$ (in N$\cdot$m/kg) is the \emph{payload signature}: the joint torque that one kilogram at the gripper needs in the current motion.
+
+\textbf{Estimator.} When $\hat m \neq m$, the super-twisting output $u$ must supply the missing torque. Its low-pass filtered value $\bar u$ (time constant $T_f$) is projected onto $Y$:
+\begin{equation}
+  r = \frac{Y^{T}\hat M(q)\,\bar u}{Y^{T}Y}, \qquad
+  \dot{\hat m} = \begin{cases} r/T_{\uparrow}, & r > 0,\\ r/T_{\downarrow}, & r \le 0,\end{cases} \qquad \hat m \in [0,\,m_{\max}] .
+\end{equation}
+\key{Only the part of $\bar u$ that looks like a payload changes $\hat m$.} The rise is faster than the fall ($T_{\uparrow}=0.02$\,s, $T_{\downarrow}=0.1$\,s) because under-estimating a load is the dangerous direction. Further settings: $T_f=0.02$\,s, $m_{\max}=0.5$\,kg (\ui{En büyük yük}), and an \emph{observability gate}: when $|Y|<0.2$\,N$\cdot$m/kg the payload has almost no effect on the torques, so $\hat m$ is held. $\Lambda$, $k_1$, $k_2$ are those of STSMC.
+
+\textbf{Fuzzy gain supervisor.} Switched with \ui{Bulanık kazanç denetleyicisi}. It scales $k_1$ and $k_2$ by $\gamma\in[0.4,\,1]$ using two inputs, the sliding magnitude $|s|$ and the rate of change of $\hat m$, and three rules: small $|s|$ with a steady $\hat m$ gives $\gamma=0.4$ (less chattering); large $|s|$, or a changing $\hat m$, gives $\gamma=1$ (full robustness).
+
+
+
+% ================================================================ 6
+\section{Experimental procedure}
+
+\warnbox{Before each experiment, reload the page so that all settings return to their defaults, then change only what the experiment asks for. \key{Do not change $T_s$, $h$ or the gains unless asked.} If a run is rejected, the reason is shown in the message area; correct the setting and start again.}
+
+\textbf{Default run.} Closed loop, PS-STSMC with the fuzzy supervisor on, Earth, true and estimated payload 0, a 2\,s fifth-order move from $q_0=0$ to $q_{\mathrm{target}}=[0.5,\,-0.2,\,0.2,\,0.8]$\,rad, total duration 5\,s.
+
+\key{For every run:} wait until the status shows \ui{Bitti: \dots} \gloss{finished}. Write down the status text (it names the reason and time if the run stopped early), the final \ui{Uç x / y / z}, and the \key{peak error read from the tracking-error plot} (the \ui{En büyük hata} tile shows only the current frame, i.e.\ the final error), and save the plots asked for with \ui{PNG indir}. Name each file as \texttt{D2\_CT\_under.png}, i.e.\ experiment, controller, case.
+
+\def\shoth{0.21}\screenshot{settings_panel.png}{Parameter panel: (a) controller tab with PS-STSMC gains and the fuzzy switch, (b) environment and payload tab with $m=0.3$\,kg, $\hat m=0$.}{fig:settings}{Scroll the left panel \ui{Deney ayarları} so that \ui{Mod}, \ui{Kontrolcü}, \ui{Kazançlar}, \ui{Ortam ve yük} with \ui{Gerçek yük} / \ui{Tahmini yük}, and \ui{Bulanık kazanç denetleyicisi} are visible. Select \textbf{PS-STSMC}, set true payload 0.3\,kg and estimated payload 0. Capture \textbf{only the left panel}; mark the fields with red boxes if possible.}
+\def\shoth{0.30}
+
+% ---------------------------------------------------------------- D1
+\subsection{D1 -- Open-loop free fall: Euler vs.\ RK4}
+\key{Aim:} see how the solver changes the result of the same model; without control the arm falls under gravity.
+\begin{enumerate}
+  \item In \ui{Görev}, set the mode to \ui{Açık çevrim} \gloss{open loop}. In \ui{Giriş} keep \ui{Giriş türü} = \ui{Tork (N$\cdot$m)} with all amplitudes 0 and $q_0=0$. In \ui{Çözücü} set \ui{Süre} to 2\,s.
+  \item In \ui{Çözücü}, select \textbf{Euler} with \ui{Adım boyu h} 0.5\,ms. Press \ui{Başlat}. Record $q$ at the end (joint-angle plot) and save the joint-angle plot.
+  \item Repeat with \textbf{RK4}, same step.
+\end{enumerate}
+\key{Expect:} the two solvers agree at first and separate over time; the difference grows with $h$. The run may stop early when a joint reaches its limit or the arm hits the ground; note the reason.
+
+% ---------------------------------------------------------------- D2
+\subsection{D2 -- Closed loop with a correct model: PID vs.\ CT}
+\begin{enumerate}
+  \item Keep the default move. In \ui{Ortam ve yük}, set \ui{Gerçek yük} $=$ \ui{Tahmini yük} $=0.3$\,kg.
+  \item In \ui{Kontrolcü}, select \textbf{PID}, press \ui{Başlat}; save the tracking-error and torque plots.
+  \item Select \textbf{CT} and repeat.
+\end{enumerate}
+\key{Expect:} both reach the target, but CT keeps the error far smaller during the move, because it supplies the gravity and inertia torques directly instead of waiting for the error to build up.
+
+\screenshot{d2_error_pid_ct.png}{D2: tracking error with a correct payload model, (a) PID and (b) CT. Note the different vertical scales.}{fig:d2}{}
+
+
+
+% ---------------------------------------------------------------- D3
+\subsection{D3 -- Payload uncertainty}
+\key{Aim:} see what a wrong payload does to each controller, and how PS-STSMC corrects it.
+\begin{enumerate}
+  \item \emph{Under-estimation:} \ui{Gerçek yük} 0.3\,kg, \ui{Tahmini yük} 0. Run \textbf{CT}, \textbf{STSMC}, \textbf{FF-STSMC} and \textbf{PS-STSMC} (fuzzy on). For each, record the peak error from the plot, the final tool position and the status.
+  \item \emph{Over-estimation:} \ui{Gerçek yük} 0, \ui{Tahmini yük} 0.3\,kg. Repeat for CT, STSMC and FF-STSMC.
+  \item For PS-STSMC save the error, torque and payload plots, in particular \textit{PS-STSMC: kestirilen ve gerçek yük} \gloss{estimated and true payload}.
+\end{enumerate}
+
+\def\shoth{0.21}\screenshot{d3_payload_estimate.png}{D3: PS-STSMC with true payload 0.3\,kg and initial estimate 0: tracking error (top) and payload estimate $\hat m$ with the fuzzy factor $\gamma$ (bottom).}{fig:d3}{}
+\def\shoth{0.30}
+
+
+
+
+
+% ---------------------------------------------------------------- D4
+\subsection{D4 -- Fuzzy gain supervision}
+\begin{enumerate}
+  \item \ui{Gerçek yük} 0.3\,kg, \ui{Tahmini yük} 0, controller \textbf{PS-STSMC}.
+  \item Run with \ui{Bulanık kazanç denetleyicisi} \textbf{off}, then \textbf{on}; note $\gamma$ in the payload tile.
+  \item Save the joint-torque and payload plots of both runs; to see the ripple, drag a box over 4--5\,s on the torque plot before exporting.
+\end{enumerate}
+\key{Expect:} with the supervisor on, the gains drop once $\hat m$ has settled, so the high-frequency ripple in the torque becomes smaller; while $\hat m$ changes, the full gain is kept. Judge the ripple from the torque plot.
+
+\screenshot{d4_torque_fuzzy.png}{D4: joint torques of PS-STSMC with the fuzzy supervisor (a) off and (b) on; $m=0.3$\,kg, $\hat m(0)=0$.}{fig:d4}{}
+
+
+
+% ---------------------------------------------------------------- table
+\subsection{D5 (optional) -- Picking up an unknown block}
+\key{Aim:} see the payload estimator react when the arm grasps a block it does not know about.
+\begin{enumerate}
+  \item In \ui{Görev}, open \ui{Otomasyon} and select \ui{A$\to$B taşıma} \gloss{A-to-B transfer}; keep \ui{Blok kütlesi} at 0.1\,kg. In \ui{Çözücü}, set \ui{Süre} long enough for one A$\to$B leg (the panel shows the duration of a full turn).
+  \item In \ui{Ortam ve yük}, keep \ui{Tahmini yük} at 0. Run with \textbf{PS-STSMC}, then repeat with \textbf{STSMC}.
+  \item Save the payload and tracking-error plots; note how far the tool point sags just after the grasp.
+\end{enumerate}
+\key{Expect:} $\hat m$ stays near 0 until the grasp and then moves towards the block mass; compare the sag with and without the estimator.
+
+\subsection{Measurement table}
+Fill in during the experiment. Copy this table into your report.
+\begin{table}[!ht]
+  \centering
+  \caption{Measurements.}
+  \label{tab:meas}
+  \small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.25}
+  \begin{tabular}{llcccc}
+    \toprule
+    \shortstack{Exp.} & \shortstack{Controller / case} & \shortstack{Payload\\true / est.\\(kg)} & \shortstack{Peak error\\from plot ($^\circ$)} & \shortstack{Final tool\\$x,y,z$ (mm)} & \shortstack{Status\\(reason, time)} \\
+    \midrule
+    D1 & open loop, Euler & 0 / -- & & & \\
+    D1 & open loop, RK4 & 0 / -- & & & \\
+    D2 & PID & 0.3 / 0.3 & & & \\
+    D2 & CT & 0.3 / 0.3 & & & \\
+    D3 & CT, under & 0.3 / 0 & & & \\
+    D3 & STSMC, under & 0.3 / 0 & & & \\
+    D3 & FF-STSMC, under & 0.3 / 0 & & & \\
+    D3 & PS-STSMC, under & 0.3 / 0 & & & \\
+    D3 & CT, over & 0 / 0.3 & & & \\
+    D3 & STSMC, over & 0 / 0.3 & & & \\
+    D3 & FF-STSMC, over & 0 / 0.3 & & & \\
+    D4 & PS-STSMC, fuzzy off & 0.3 / 0 & & & \\
+    D4 & PS-STSMC, fuzzy on & 0.3 / 0 & & & \\
+    D5 & PS-STSMC, block & 0.1 / 0 & & & \\
+    D5 & STSMC, block & 0.1 / 0 & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% ================================================================ 7
+\section{Questions}
+Answer the questions in the Discussion section of your report. \key{Support each answer with a plot or a value from Table~\ref{tab:meas}.}
+
+\begin{enumerate}\itemsep0pt
+  \item \textbf{D1.} Why do Euler and RK4 give different angles after 2\,s, although the model is the same?
+  \item \textbf{D1.} How does the difference change when $h$ is made ten times larger? Relate this to the order of each method.
+  \item \textbf{D2.} Why does PID need more time than CT to reduce the error, even with a correct payload?
+  \item \textbf{D2.} Which term of the CT law would you remove to obtain PD+G, and what would you expect to lose?
+  \item \textbf{D3.} Why does CT stop when the payload is over-estimated? Use the term $\hat g(q)$ and the joint that reaches its limit.
+  \item \textbf{D3.} Why does STSMC stop in the under-estimated case, while PS-STSMC does not? Use the torque limit in your answer.
+  \item \textbf{D3.} Describe the shape of $\hat m(t)$. Why does it change mainly during the move and not when the arm is at rest? (Hint: $Y$.)
+  \item \textbf{D4.} What happens to the torque ripple after $\hat m$ settles, with and without the supervisor? Explain with the rule table.
+  \item \textbf{D4.} Why must the supervisor return to full gain when $\hat m$ changes?
+  \item \textbf{D5 (optional).} When does $\hat m$ start to change, and why not before the grasp? How does the sag differ between PS-STSMC and STSMC?
+\end{enumerate}
+
+% ================================================================ 8
+\section{Report template and references}
+
+\key{Submit one report per group, as PDF, at most 10 pages without appendices.}
+\begin{enumerate}\itemsep0pt
+  \item \textbf{Title page} -- course, experiment title, names and student numbers, date.
+  \item \textbf{Objectives} -- in your own words, 3--5 lines.
+  \item \textbf{Setup} -- solver, $h$, $T_s$, move, and any setting you changed; a screenshot of the parameter panel.
+  \item \textbf{Results} -- one subsection per experiment (D1--D4, D5 if done) with the saved plots (captioned, axes readable) and the filled Table~\ref{tab:meas}.
+  \item \textbf{Discussion} -- answers to Section~7, with reference to your plots and values.
+  \item \textbf{Conclusion and references} -- your controller choice for an unknown payload, and why.
+\end{enumerate}
+
+\end{document}
