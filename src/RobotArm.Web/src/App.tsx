@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { fetchDefaults, fetchExperimentSheet, fetchPlan, isUnreachable, RefusedError, runWhole, validate } from './api/robotArmApi'
+import {
+  fetchDefaults, fetchExperimentSheet, fetchPlan, isUnreachable, problemsOf, RefusedError, runWhole, ServerError, validate,
+} from './api/robotArmApi'
 import { useSimulationConnection } from './hooks/useSimulationConnection'
 import { ParameterPanel, type Edit } from './components/params/ParameterPanel'
 import { LiveInputs } from './components/params/LiveInputs'
@@ -8,7 +10,7 @@ import { Scope } from './components/charts/Scope'
 import { Readouts } from './components/Readouts'
 import { TopBar } from './components/TopBar'
 import { FilePanel } from './components/files/FilePanel'
-import { StatusBand, type StatusMessage } from './components/status/StatusBand'
+import { StatusBand, type StatusMessage, type StatusTone } from './components/status/StatusBand'
 import { controllerShort, taskName } from './lib/labels'
 import type { Frame, PlanInfo, RobotArmParameters, RunInfo } from './types/robotArm'
 
@@ -21,6 +23,20 @@ const UNREACHABLE = 'Sunucuya ulaşılamıyor (http://localhost:5063). API çal�
   + 'dotnet run --project src/RobotArm.Api'
 
 interface Run { id: number; parameters: RobotArmParameters }
+
+const say = (tone: StatusTone) => (text: string): StatusMessage => ({ tone, text })
+
+/** Bir isteğin hatası bantta: ayar sorunları (400) uyarı, sunucunun beklenmeyen hatası (500) hata olarak. */
+function refusal(e: unknown): StatusMessage[] {
+  if (e instanceof RefusedError) return e.problems.map(say('warning'))
+  if (e instanceof ServerError) return e.problems.map(say('error'))
+  return [say('warning')(isUnreachable(e) ? UNREACHABLE : String(e))]
+}
+
+/** Varsayılanlar ya da föy alınamadıysa yazılacak tek satır. */
+function failureText(e: unknown, unreachable: string): string {
+  return isUnreachable(e) ? unreachable : problemsOf(e)?.join(' ') ?? String(e)
+}
 
 /** Başlat'tan önce gösterilen: ilk kare ve koşunun başında bilinenler (tek karelik POST /run). */
 interface Preview { frame: Frame | null; info: RunInfo }
@@ -36,7 +52,7 @@ export default function App() {
   const sim = useSimulationConnection()
   const [parameters, setParameters] = useState<RobotArmParameters | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [problems, setProblems] = useState<string[]>([])
+  const [problems, setProblems] = useState<StatusMessage[]>([])
   const [preview, setPreview] = useState<Preview | null>(null)
   // Görevin bir turu ve canlı koşunun gerçek süresi: sunucudan (POST /plan), sayfa hesaplamaz.
   const [plan, setPlan] = useState<PlanInfo | null>(null)
@@ -53,7 +69,7 @@ export default function App() {
         setLoadError(null)
         setParameters(d)
       },
-      () => setLoadError(UNREACHABLE),
+      (e: unknown) => setLoadError(failureText(e, UNREACHABLE)),
     )
   }, [])
   useEffect(load, [load])
@@ -65,14 +81,13 @@ export default function App() {
   useEffect(() => {
     if (!parameters) return
     const id = ++asked.current
-    const refused = (e: unknown) => (e instanceof RefusedError ? e.problems : [isUnreachable(e) ? UNREACHABLE : String(e)])
     const handle = window.setTimeout(() => {
       void (async () => {
         try {
           await validate(parameters)
         } catch (e: unknown) {
           if (id !== asked.current) return
-          setProblems(refused(e))
+          setProblems(refusal(e))
           setPreview(null)
           setPlan(null)
           return
@@ -82,12 +97,12 @@ export default function App() {
           fetchPlan(parameters),
         ])
         if (id !== asked.current) return
-        const found: string[] = []
+        const found: StatusMessage[] = []
         if (first.status === 'fulfilled') setPreview({ frame: first.value.frames[0] ?? null, info: first.value.runInfo })
-        else { setPreview(null); found.push(...refused(first.reason)) }
+        else { setPreview(null); found.push(...refusal(first.reason)) }
         if (planned.status === 'fulfilled') setPlan(planned.value)
-        else { setPlan(null); found.push(...refused(planned.reason)) }
-        setProblems([...new Set(found)])
+        else { setPlan(null); found.push(...refusal(planned.reason)) }
+        setProblems(found.filter((m, i) => found.findIndex(o => o.text === m.text) === i))
       })()
     }, ASK_DELAY_MS)
     return () => window.clearTimeout(handle)
@@ -128,7 +143,7 @@ export default function App() {
       window.setTimeout(() => URL.revokeObjectURL(url), 1000)
       setSheetNote(null)
     } catch (e: unknown) {
-      setSheetNote(isUnreachable(e) ? 'Sunucuya ulaşılamıyor; föy indirilemedi.' : String(e))
+      setSheetNote(failureText(e, 'Sunucuya ulaşılamıyor; föy indirilemedi.'))
     } finally {
       setSheetBusy(false)
     }
@@ -165,7 +180,7 @@ export default function App() {
   if (rejected) messages.push({ tone: 'error', text: `Sunucu koşuyu reddetti: ${sim.endReason}` })
   if (sim.status === 'finished' && sim.endReason) messages.push({ tone: 'error', text: `Koşu erken durdu: ${sim.endReason}` })
   // Denetimin sorunları; reddetme iletisi aynı sorunu zaten söylüyorsa bir daha yazılmaz.
-  if (!busy) problems.filter(text => !(rejected && sim.endReason?.includes(text))).forEach(text => messages.push({ tone: 'warning', text }))
+  if (!busy) problems.filter(m => !(rejected && sim.endReason?.includes(m.text))).forEach(m => messages.push(m))
 
   return (
     <div className="flex h-full flex-col">
@@ -177,7 +192,8 @@ export default function App() {
         onStart={start} onPause={() => void sim.pause()} onResume={() => void sim.resume()} onStop={() => void sim.stop()}
         onSheet={() => void downloadSheet()} sheetBusy={sheetBusy} sheetNote={sheetNote} />
 
-      <StatusBand messages={messages} />
+      {/* Bant bağlantının durumunu ve karede NaN/∞ gelen alanı da kendisi yazar. */}
+      <StatusBand messages={messages} connection={sim.connectionState} frame={frame} />
 
       <main className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto overflow-x-hidden p-3 lg:grid-cols-[300px_minmax(0,1fr)_minmax(0,1.1fr)] lg:overflow-hidden">
         <aside className="flex min-h-[420px] flex-col rounded-xl border border-slate-800 bg-slate-900/50 lg:min-h-0">

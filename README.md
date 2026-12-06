@@ -77,7 +77,7 @@ rahat denemek için önce panelde süreyi 20–30 s yapın.
 | 3 | **⏸ Duraklat** | Durum "Duraklatıldı"; `t` ve grafikler durur, sunucudan paket gelmez. |
 | 4 | **⏵ Devam** | Durum yeniden "Koşuyor"; `t` kaldığı yerden sürer, koşunun bitişi duraklama kadar kayar. |
 | 5 | **⏹ Durdur** | "Bitti: kullanıcı durdurdu"; sonrasında hiçbir paket gelmez. |
-| 6 | Canlı giriş, **Hedef**: türü seçin (basamak, beşinci derece, Kartezyen), değeri girip **Gönder** | Bir sonraki pakette açılar grafiğindeki kesikli referans yeni hedefe döner, 3B'de hedef işareti yer değiştirir, kol oraya gider. Erişilemeyen hedefte sunucunun mesajı girişlerin altında yazar, koşu sürer. |
+| 6 | Canlı giriş, **Hedef**: türü seçin (Basamak, 5. derece, Kartezyen), değeri girip **Gönder** | Bir sonraki pakette açılar grafiğindeki kesikli referans yeni hedefe döner, 3B'de hedef işareti yer değiştirir, kol oraya gider. Erişilemeyen hedefte sunucunun mesajı girişlerin altında yazar, koşu sürer. |
 | 7 | Canlı giriş, **Yük**: 0,3 kg → **Uygula** | "✓ Yük gönderildi"; yük grafiğinde gerçek yük 0,3 kg'a çıkar, PS-STSMC'nin kestirdiği yük onu izler. 0,9 kg girilirse girişlerin altında "payloadKg: 0 ile 0.5 arasında olmalıdır (şu an 0.9)." yazar, koşu sürer. |
 | 8 | Kapı görevinde **Zile bas** | "✓ Zil isteği iletildi; basış sayıldıysa zil yanar"; kol beklerken basıldıysa yanında "● zil yanıyor" görünür ve kol kapıya gider. Düğme yalnız kapı görevinde (kapalı çevrim) çıkar. |
 | 9 | Bir grafiğin **⤓ PNG indir** düğmesi | `eklem_acilari_2026-12-07_10-15.png` gibi bir dosya iner: 1600×900, beyaz zemin. |
@@ -86,7 +86,7 @@ rahat denemek için önce panelde süreyi 20–30 s yapın.
 | 12 | Sayfayı yenileyin, **Parametreleri yükle** → kaydedilen dosya, sonra **▶ Başlat** | Yeşil "… yüklendi: sunucu dosyayı denetledi ve kabul etti."; panel dosyadaki ayarları gösterir; koşu kaydedilenle aynıdır (aynı kareler). |
 | 13 | Dosyada `"payloadKg"` değerini elle `3` yapıp yükleyin | Kırmızı "… yüklenmedi; sunucu reddetti:" ve altında "`payloadKg`: 0 ile 0.5 arasında olmalıdır (şu an 3)."; panel değişmez, koşu başlamaz. Bozuk JSON'da hangi satırda, hangi alanda ne beklendiği yazar. |
 | 14 | Geçersiz ayar: panelde ör. çözücü adımını 0 yapın, **▶ Başlat** | Üstteki bantta "Uyarı" etiketiyle "`stepS`: 0'dan büyük ve en çok 0.05 olmalıdır (şu an 0)."; Başlat'a basılırsa sunucu reddeder: durum "Reddedildi", bantta "Sunucu koşuyu reddetti: …". Her ileti × ile kapatılabilir. |
-| 15 | Sunucu kapalıyken: API terminalinde **Ctrl+C** | Sağ üstte "yeniden bağlanıyor…" / "sunucu bağlantısı yok", Başlat kapalı. Koşu sürüyorsa bantta "Sunucu bağlantısı koptu; koşu sunucuda durdu." Sayfa yenilenirse "Sunucuya ulaşılamıyor (http://localhost:5063) …" ve "Yeniden dene". Sunucu yeniden açılınca sayfa kendiliğinden bağlanır. |
+| 15 | Sunucu kapalıyken: API terminalinde **Ctrl+C** | Sağ üstte "yeniden bağlanıyor…" / "sunucu bağlantısı yok", Başlat kapalı. Üstteki bantta "Sunucu bağlantısı koptu, yeniden bağlanılıyor…", bağlantı kurulamayınca "Sunucuya ulaşılamıyor: canlı bağlantı (SignalR, /hubs/simulation) kurulamadı. …"; koşu sürüyorsa ayrıca "Sunucu bağlantısı koptu; koşu sunucuda durdu." Sayfa yenilenirse "Sunucuya ulaşılamıyor (http://localhost:5063) …" ve "Yeniden dene". Sunucu yeniden açılınca sayfa kendiliğinden bağlanır. |
 
 Görevler (12): referans hareketler (eklem basamağı, beşinci derece, Kartezyen), çember, A→B taşıma, çizim ve yazı,
 basket, kutuya bırakma, engel, üst üste dizme, reçel paketleme, kapı. Kontrolcüler: PID, PD+G, CT, STSMC, FF-STSMC,
@@ -105,7 +105,7 @@ Deponun kökünde:
 | Adım 2: WinForms ile eşitlik | `dotnet test RobotArm.slnx --filter "FullyQualifiedName~EqualityTests"` | 22 sette her karede fark 0 |
 | Adım 4: 30 s'lik koşu (Alper) | `dotnet test tests/RobotArm.Api.Tests --filter Category=Slow --logger "console;verbosity=detailed"` | 30 s ± 0,1 s, ~15 paket/s |
 | Adım 4: otomatik ölçüm, belgeye yazar | PowerShell: `$env:ROBOTARM_TIMING="1"; dotnet test tests/RobotArm.Api.Tests --filter Category=Timing --logger "console;verbosity=detailed"` (bash: `ROBOTARM_TIMING=1 dotnet test …`) | Sonuçlar `docs/web_olcumler.md`'ye tarih ve makine bilgisiyle yazılır |
-| Dosya ve hata yolları | `dotnet test tests/RobotArm.Api.Tests --filter "FullyQualifiedName~ParameterFile\|FullyQualifiedName~HubTests"` | – |
+| Dosya ve hata yolları (400, 500) | `dotnet test tests/RobotArm.Api.Tests --filter "FullyQualifiedName~ParameterFile\|FullyQualifiedName~HubTests\|FullyQualifiedName~HttpTests"` | – |
 
 Not: `Category=Slow` ve `Timing` testleri duvar saatini ölçer. Makine meşgulken (ör. Simulation testleri aynı anda
 koşarken) sınırlarını aşabilirler; o zaman ayrı çalıştırın. Ölçümlerin sayıları ve onları ölçen kod:

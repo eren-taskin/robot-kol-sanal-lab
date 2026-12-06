@@ -19,7 +19,7 @@ gösterim, teknoloji soruları; `web-extra`). Önceki: 4 Aralık (oynatma hızı
 | 3B çizimin verisi, koşu süresi, zil | WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): uzuv çerçeveleri, nesnelerin yönü ve ek ölçüleri, koşu başında sabit sahne (`RunStarted`), plan görevinde süre ⌈tur⌉ + 1 s, `POST plan`, `PressBell`; aşağıda "3B sahne verisi" |
 | Dosya kaydet/yükle | 7.7, Tablo 6 adım 6, WEB.S.8 | Bitti (6 Aralık, `web-extra`): `robotarm_parametreler_<tarih-saat>.json`, `fileVersion` 1; yüklenen dosya olduğu gibi `validate`'e gider, sayfa denetlemez; kaydedilen dosya aynı koşuyu verir (testle); aşağıda "Dosya, durum, validate" |
 | `validate` ve okunamayan gövde | WEB.S.8, adım 7 | Bitti (6 Aralık, `web-extra`): 200 + sunucunun okuduğu ayarlar, 400 + alan adıyla mesajlar; bozuk JSON'da satır/sütun, yanlış türde alan adı + beklenen tür (Türkçe) |
-| Durum ve hata iletileri | adım 7 | Bileşen bitti (6 Aralık, `web-extra`): sunucuya ulaşılamıyor / yeniden bağlanıyor, koşu hatası, alan adıyla geçersiz ayar, karede NaN; kapatılabilir. Sayfaya bağlanması `App.tsx`'te (Hasan Ata), aşağıda |
+| Durum ve hata iletileri | adım 7 | Bitti (6 Aralık, `web-extra`): sunucuya ulaşılamıyor / yeniden bağlanıyor, koşu hatası, alan adıyla geçersiz ayar, karede NaN; kapatılabilir. Sayfaya bağlı (`App.tsx`: `connection`, `frame`); her uçta 500 + `string[]` (`Program.cs`), sayfa 500'ün mesajlarını gösterir |
 | Adım 4, otomatik ölçüm | WEB.D.4 | Bitti (6 Aralık, `web-extra`): `Timing/TimingMeasurements.cs` ölçer ve [ölçümler](web_olcumler.md)'e tarih ve makineyle yazar: 30 s'lik koşu 30,020 s, 14,29 paket/s, 2 s duraklama bitişi 2,020 s kaydırdı |
 | README, gösterim, ölçüm özeti, teknoloji soruları | WEB.D.2–D.4 | Bitti (6 Aralık, `web-extra`): README'de gereksinimler, 5 komut, mimari şeması, 15 adımlık gösterim; [ölçümler](web_olcumler.md)'in başında özet (22 set eşitlik, adım 4, bellek, ölçen kod); [teknoloji_sorulari.md](teknoloji_sorulari.md) |
 | Sayfa: 3B görünüm, bütün görevlerin ayarları | 7.5, 7.7, WEB.S.4, WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): WinForms `ArmView3D`'nin SVG karşılığı (ROBOTIS parçaları, bütün sahne nesneleri), "3B \| 2B" düğmesi, 12 görevin ayar alanları, süre `POST plan`'dan; sunucuda canlı hedef karede; aşağıda "3B görünüm" |
@@ -405,8 +405,7 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 
 ### Sonraki iş (sunum katmanı)
 
-- ~~Yavuz Selim'in Dosya ve durum bileşenleri~~: 6 Aralık'ta geldi (`web-extra`). Kalan: `App.tsx`'te `StatusBand`'e
-  `connection` ve `frame` vermek (yukarıda "Sahiplerine düşen değişiklikler").
+- ~~Yavuz Selim'in Dosya ve durum bileşenleri~~: 6 Aralık'ta geldi ve `App.tsx`'e bağlandı (`web-extra`).
 - ~~Kalan 8 görevin ayar alanları, tur süresi ve sahne çizimi~~: 4 Aralık'ta bitti (aşağıda "3B görünüm").
 
 ## Dosya, durum, validate, zamanlama ölçümü (Yavuz Selim, `web-extra`, 6 Aralık)
@@ -440,7 +439,7 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 - README (gereksinimler, 5 komut, 3 katman şeması, gösterim, testler), [ölçüm özeti](web_olcumler.md),
   [teknoloji_sorulari.md](teknoloji_sorulari.md).
 
-**Sahiplerine düşen değişiklikler** (bu dal başkasının dosyasına dokunmadı):
+**Sahiplerine düşen değişiklikler** (6 Aralık'ta `web-extra`'da yapıldı; aşağıdaki "Yapıldı"):
 
 - `src/RobotArm.Web/src/App.tsx` (Hasan Ata): `<StatusBand messages={messages} connection={sim.connectionState}
   frame={frame} />`; bağlantı iletisi o zaman bantta görünür, NaN uyarısı çalışır. İsteğe bağlı: dosya yüklenince
@@ -452,6 +451,25 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 - `docs/web_sozlesme.md` bölüm 3 (Yusuf Taha): `validate`'in 200 cevabı artık "boş gövde" değil, sunucunun okuduğu
   `RobotArmParameters`; parametre dosyasının biçimi (`fileFormat`, `fileVersion`, `savedAt` + kayıt) ve okunamayan
   gövdenin mesaj biçimi eklensin.
+
+**Yapıldı** (6 Aralık, `web-extra`, yukarıdaki dört madde):
+
+- `App.tsx`: `<StatusBand messages={messages} connection={sim.connectionState} frame={frame} />`; bağlantı iletisi ve NaN
+  uyarısı bantta. 400'ün mesajları "Uyarı", 500'ünkiler "Hata" olarak çıkar. (İsteğe bağlı `setEditedSinceRun(true)`
+  yapılmadı.)
+- `api/robotArmApi.ts`: `post()` (ve `fetchDefaults`, föy) başarısız cevabın gövdesindeki `string[]`'i `ServerError`
+  ile taşır; gövde liste değilse yine `yol: HTTP durum`.
+- `Program.cs`: tek hata ara katmanı (`UseExceptionHandler`), bütün HTTP uçlarında beklenmeyen hata
+  `["sunucu: beklenmeyen bir hata oluştu (Tür: ileti)."]`; CORS başlığı 500'de de var. `validate`'in kendi 500'ü ve
+  200/400 cevapları değişmedi. Testler: `HttpTests` +3 (motor kurulamazken ve kare hesaplanırken istisna → 500 + mesaj +
+  CORS; `validate` hâlâ 200/400), `ParameterFileTests` +1 (görev ayarları dosyada kalır, iç içe eski alanlar atılır).
+- [Sözleşme](web_sozlesme.md) bölüm 3: hatalar (400'ün uçlara göre mesajı, 500), `validate`'in normalize cevabı,
+  parametre dosyasının biçimi (`fileFormat`, `fileVersion` 1, `savedAt` + RobotArmParameters).
+- Hız kalıntısı denetlendi: sayfada, sözleşme kayıtlarında ve hub'da yok; `RunSession.cs`'in iki yorumundaki "hız"
+  silindi. README'de gösterim 6. ve 15. satırları sayfanın metinlerine göre düzeltildi.
+- Denetim: `dotnet build RobotArm.slnx` 0 uyarı 0 hata; `RobotArm.Api.Tests` 123 test, 122 geçti, 1 atlandı (zamanlama
+  ölçümü); `RobotArm.Simulation.Tests` 228 test, 223 geçti, 5 kaldı (bilinen D-1…D-5, bu iş dokunmadı); `npm run build`
+  ve `npm run lint` temiz.
 
 ## Kim ne yapıyor
 

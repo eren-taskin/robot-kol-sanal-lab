@@ -154,6 +154,42 @@ public class HttpTests(WebApplicationFactory<Program> factory) : IClassFixture<W
         Assert.Equal(allowed, answer.Headers.Contains("Access-Control-Allow-Origin"));
     }
 
+    // Beklenmeyen hata, hangi uçta olursa olsun: 500 + Türkçe mesaj listesi (sözleşme 3). Sayfanın gövdeyi okuyabilmesi
+    // için CORS başlığı 500'de de vardır (yoksa tarayıcı onu "sunucuya ulaşılamıyor" sanardı).
+    [Theory]
+    [InlineData(true, null, "deneme: motor kurulamadı")]
+    [InlineData(false, 3, "deneme istisnası")]
+    public async Task UnexpectedErrorIsAnsweredWith500AndMessages(bool failToBuild, int? throwAt, string cause)
+    {
+        await using var app = factory.WithEngines(new ProbeEngineFactory(new ProbeOptions(ThrowAt: throwAt, FailToBuild: failToBuild)));
+        var request = new HttpRequestMessage(HttpMethod.Post, "/api/simulation/run")
+        {
+            Content = new StringContent("{\"durationS\":1}", Encoding.UTF8, "application/json"),
+        };
+        request.Headers.Add("Origin", "http://localhost:5173");
+        var answer = await app.CreateClient().SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.InternalServerError, answer.StatusCode);
+        Assert.Equal("application/json", answer.Content.Headers.ContentType!.MediaType);
+        Assert.True(answer.Headers.Contains("Access-Control-Allow-Origin"));
+        var problems = (await answer.Content.ReadFromJsonAsync<List<string>>())!;
+        Assert.Equal($"sunucu: beklenmeyen bir hata oluştu (InvalidOperationException: {cause}).", Assert.Single(problems));
+    }
+
+    // Hata ara katmanı öbür cevapları değiştirmez: validate yine 200 + ayarlar ya da 400 + mesajlar.
+    [Fact]
+    public async Task ValidateStillAnswers200Or400()
+    {
+        await using var app = factory.WithEngines(new ProbeEngineFactory(new ProbeOptions(FailToBuild: true)));
+        var http = app.CreateClient();
+        var ok = await http.PostAsync("/api/simulation/validate", new StringContent("{\"payloadKg\":0.2}", Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
+        Assert.Equal(0.2, (await ok.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("payloadKg").GetDouble());
+        var bad = await http.PostAsync("/api/simulation/validate", new StringContent("{\"payloadKg\":3}", Encoding.UTF8, "application/json"));
+        Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
+        Assert.Contains("payloadKg", Assert.Single((await bad.Content.ReadFromJsonAsync<List<string>>())!));
+    }
+
     [Fact]
     public void EveryContractTypeRoundTrips()
     {

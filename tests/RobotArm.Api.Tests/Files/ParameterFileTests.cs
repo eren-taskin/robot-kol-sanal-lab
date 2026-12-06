@@ -117,6 +117,32 @@ public class ParameterFileTests(WebApplicationFactory<Program> factory) : IClass
         Assert.Equal(301, JsonDocument.Parse(runLoaded).RootElement.GetProperty("frames").GetArrayLength());
     }
 
+    // Dosya görevi ve görev ayarlarını da taşır: yüklenince hepsi aynen döner. Eski bir dosyanın iç içe kayıtlardaki
+    // bilinmeyen alanları da (üst düzeydekiler gibi) hata vermeden atılır.
+    [Fact]
+    public async Task SavedFileKeepsTheTaskSettingsAndOldUnknownFieldsAreIgnored()
+    {
+        JsonObject original = JsonNode.Parse(await _http.GetStringAsync("/api/simulation/defaults"))!.AsObject();
+        original["taskKind"] = 4;
+        original["durationS"] = 18.0;
+        JsonNode settings = original["taskSettings"]!;
+        settings["pickPlace"]!["blockMassKg"] = 0.2;
+        settings["pickPlace"]!["approachS"] = 2.5;
+        settings["circle"]!["radiusM"] = 0.04;
+        settings["drawing"]!["text"] = "ABC";
+        settings["door"]!["customerCount"] = 3;
+
+        JsonObject file = JsonNode.Parse(SaveAsFile(original))!.AsObject();
+        Assert.Equal(original["taskSettings"]!.ToJsonString(), file["taskSettings"]!.ToJsonString());
+        file["speedFactor"] = 2.0;
+        file["taskSettings"]!["circle"]!["oldField"] = 1;
+        file["reference"]!["oldField"] = "eski";
+        var answer = await Validate(file.ToJsonString(Indented));
+
+        Assert.Equal(HttpStatusCode.OK, answer.StatusCode);
+        Assert.Equal(Canonical(original.ToJsonString()), Canonical(await answer.Content.ReadAsStringAsync()));
+    }
+
     // ----- yardımcılar -----
 
     private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
