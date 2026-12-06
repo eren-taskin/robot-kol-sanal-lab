@@ -25,4 +25,10 @@
     <ProjectReference Include="..\..\legacy\updated-interface\RobotArmLab.Core\RobotArmLab.Core.csproj" />
   </ItemGroup>
 
+  <!-- OMX-TRP (test raporu): entegrasyon testlerinin referans verileri çıktı klasörüne kopyalanır. -->
+  <ItemGroup>
+    <None Include="..\..\reference\test_vectors.json" Link="Integration\test_vectors.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Integration\it3_reference.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

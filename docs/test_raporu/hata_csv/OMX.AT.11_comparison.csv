@@ -1,0 +1,5 @@
+controller,rms_rad,max_rad,final_rad,max_tool_mm,final_tool_mm,settling_s,overshoot_pct,max_tau_Nm,saturation_s,tau2_integral,chattering_Nmps,message
+"PID (taban çizgisi)",0.00660808,0.0610073,0.000953376,33.1572,0.155076,9.669,2.11089,2.42678,0,6.17155,701.022,""
+"Hesaplanmış tork (CT)",0.016512,0.112971,0.0285058,6.70125,2.71628,NaN,10.2387,4.1,3.128,163.012,4803.82,""
+"Süper-büküm kayan kip (STSMC)",0.00372698,0.0248458,0.00171227,5.28293,0.69154,2.1425,2.4788,1.89297,0,3.93599,463.913,""
+"İleri beslemeli süper-büküm (FF-STSMC)",0.00364179,0.0187219,0.00286537,5.07807,0.779269,4.812,7.09526,1.65994,0,4.19192,509.683,""
