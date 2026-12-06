@@ -1,6 +1,81 @@
 # Web sürümü: ölçümler (WEB.D.4)
 
-Kılavuz Tablo 6'daki denetimlerin sayıları ve onları ölçen kod. Adım 2: Eren, adım 4: Alper, sayfa: Hasan Ata.
+Kılavuz Tablo 6'daki denetimlerin sayıları ve onları ölçen kod. Adım 2: Eren, adım 4: Alper (otomatik zamanlama
+ölçümü ve bu özet: Yavuz Selim), sayfa: Hasan Ata.
+
+## Özet
+
+Ayrıntılı tablolar ve ölçüm koşulları aşağıdaki bölümlerdedir; bu özet yalnız sonuçları ve onları üreten kodu toplar.
+
+### Adım 2: WinForms ile eşitlik, 22 ayar seti
+
+İki yol aynı C# çekirdeğini koşar: WinForms yolu `legacy/updated-interface/RobotArmLab.Core` (`LabSession`, 20–50 ms'lik
+değişen dilimlerle `Advance`), web yolu `RobotArmEngine.Run()` (10 ms'lik kareler). Her karede t, q, q̇ ve τ bit bit
+karşılaştırılır (`Assert.Equal`, tolerans yok). Aşağıda son q 6 haneye yuvarlanmıştır; tam değerler (`"R"` biçimi) alttaki
+tablolardadır. Kare ile Advance sayısının farklı olması beklenir (yukarıdaki notlar).
+
+| # | Ayar seti; süre | WinForms: son q (rad) | Web: son q (rad) | Fark (her karede t, q, q̇, τ) | Test |
+|---|---|---|---|---|---|
+| 1 | Açık çevrim serbest düşüş (Dünya, giriş 0, 2 s) | [0,000000; 0,317166; 0,450809; 0,000281] (6 Advance) | [0,000000; 0,317166; 0,450809; 0,000281] (18 kare) | **0** | `EqualityTests` |
+| 2 | CT (kol 0,3 kg / model 0,3 kg; 4 s) | [0,500000; −0,200000; 0,200000; 0,800000] (117 Advance) | [0,500000; −0,200000; 0,200000; 0,800000] (401 kare) | **0** | `EqualityTests` |
+| 3 | STSMC (kol 0,3 kg / model 0; 4 s) | [0,500000; −0,175420; 0,202125; 0,982710] (117 Advance) | [0,500000; −0,175420; 0,202125; 0,982710] (401 kare) | **0** | `EqualityTests` |
+| 4 | PS-STSMC bulanık açık (kol 0,3 kg / model 0; 4 s) | [0,500000; −0,199999; 0,200000; 0,800004] (117 Advance) | [0,500000; −0,199999; 0,200000; 0,800004] (401 kare) | **0** | `EqualityTests` |
+| 5 | A→B taşıma, PS-STSMC (blok 0,1 kg; 20 s) | [0,369772; 0,222299; −0,524810; 1,873303] (572 Advance) | [0,369772; 0,222299; −0,524810; 1,873303] (2001 kare) | **0** | `EqualityTests` |
+| 6 | Çember (r = 30 mm, düşey, tur 4 s); 12 s | [0,000000; −0,579400; 0,577383; 0,002023] (345 Advance) | [0,000000; −0,579400; 0,577383; 0,002023] (1201 kare) | **0** | `TaskEqualityTests` |
+| 7 | Çizim: yıldız; 15 s | [−1,308996; −0,528807; 0,140308; 1,173902] (431 Advance) | [−1,308996; −0,528807; 0,140308; 1,173902] (1501 kare) | **0** | `TaskEqualityTests` |
+| 8 | Çizim: yazı "KON445E"; 26 s | [−1,308998; −0,528808; 0,140319; 1,173892] (741 Advance) | [−1,308998; −0,528808; 0,140319; 1,173892] (2601 kare) | **0** | `TaskEqualityTests` |
+| 9 | Çizim: serbest (iki çizgi); 13 s | [−1,308997; −0,528807; 0,140319; 1,173892] (375 Advance) | [−1,308997; −0,528807; 0,140319; 1,173892] (1301 kare) | **0** | `TaskEqualityTests` |
+| 10 | Basket (pota 400 mm, çember 250 mm, top 30 g); 8 s | [0,000000; 0,000000; −0,000012; 0,599998] (232 Advance) | [0,000000; 0,000000; −0,000012; 0,599998] (801 kare) | **0** | `TaskEqualityTests` |
+| 11 | Basket (pota 450 mm, top 50 g); 8 s | [0,000000; −0,000001; 0,000000; 0,599998] (232 Advance) | [0,000000; −0,000001; 0,000000; 0,599998] (801 kare) | **0** | `TaskEqualityTests` |
+| 12 | Kutuya bırakma (kaide 60 mm, blok 0,1 kg); 12 s | [−0,698131; −0,821704; 0,126398; 1,480701] (345 Advance) | [−0,698131; −0,821704; 0,126398; 1,480701] (1201 kare) | **0** | `TaskEqualityTests` |
+| 13 | Kutuya bırakma (kaide 100 mm, blok 0,15 kg); 12 s | [−0,698132; −0,578468; −0,414674; 1,778544] (345 Advance) | [−0,698132; −0,578468; −0,414674; 1,778544] (1201 kare) | **0** | `TaskEqualityTests` |
+| 14 | Engel 100 mm, kaçınma açık; 13 s | [−0,698131; 0,222303; −0,524809; 1,873304] (375 Advance) | [−0,698131; 0,222303; −0,524809; 1,873304] (1301 kare) | **0** | `TaskEqualityTests` |
+| 15 | Engel 100 mm, kaçınma kapalı; 11 s | [−0,698133; 0,222306; −0,524809; 1,873301] (315 Advance) | [−0,698133; 0,222306; −0,524809; 1,873301] (1101 kare) | **0** | `TaskEqualityTests` |
+| 16 | Yığma (3 blok, 0,1 kg); 28 s | [−0,698132; −0,073902; −0,298148; 1,942850] (799 Advance) | [−0,698132; −0,073902; −0,298148; 1,942850] (2801 kare) | **0** | `TaskEqualityTests` |
+| 17 | Reçel paketleme (bant 40 mm/s, kavanoz 0,1 kg); 45 s | [0,511861; 0,065141; −0,448086; 1,953747] (1290 Advance) | [0,511861; 0,065141; −0,448086; 1,953747] (4501 kare) | **0** | `TaskEqualityTests` |
+| 18 | Reçel paketleme (bant 25 mm/s, kavanoz 0,05 kg); 45 s | [0,511860; 0,065138; −0,448086; 1,953745] (1290 Advance) | [0,511860; 0,065138; −0,448086; 1,953745] (4501 kare) | **0** | `TaskEqualityTests` |
+| 19 | Kapı (zil 1 s, 2 müşteri); 17 s | [0,686818; −0,755590; 1,346906; −0,591309] (487 Advance) | [0,686818; −0,755590; 1,346906; −0,591309] (1701 kare) | **0** | `TaskEqualityTests` |
+| 20 | Kapı (zil 2 s, 3 müşteri); 19 s | [0,686818; −0,755592; 1,346901; −0,591313] (544 Advance) | [0,686818; −0,755592; 1,346901; −0,591313] (1901 kare) | **0** | `TaskEqualityTests` |
+| 21 | Eklem basamağı, PS-STSMC bulanık açık; 4 s | [0,500001; −0,200001; 0,199999; 0,799998] (117 Advance) | [0,500001; −0,200001; 0,199999; 0,799998] (401 kare) | **0** | `Web/WebEqualityTests` |
+| 22 | Kartezyen hedef, PS-STSMC bulanık açık; 4 s | [0,244979; −0,490919; 0,766133; −0,275214] (117 Advance) | [0,244979; −0,490919; 0,766133; −0,275214] (401 kare) | **0** | `Web/WebEqualityTests` |
+
+Komut: `dotnet test RobotArm.slnx --filter "FullyQualifiedName~EqualityTests"` (22 set). 21 ve 22. setler
+6 Aralık 2026'da Windows 11'de yeniden koşuldu (`bin/.../omx/WEB.1_*.txt`); öbürleri 4 Aralık ölçümleridir.
+
+### Adım 4: hub ile 30 s'lik koşu
+
+| Ölçüm | Sonuç (Timing, 6 Ara, i5-12450H) | Sonuç (Step4, 4 Ara) | Beklenen |
+|---|---|---|---|
+| 30 s'lik koşunun duvar saati süresi | 30,020 s | 30,003 s | 30 s ± 0,1 s |
+| kareler | 3001, atlanan 0 | 3001, atlanan 0 | her kare |
+| paket hızı | 429 paket, 14,29 paket/s | 14,30 yığın/s | yaklaşık 15/s |
+| paket başına kare | ortalama 7,00, en az 5, en çok 7 | 428 × 7, 1 × 5 | 10 ms'de 7 |
+| tempo (paketin gelişi − son karesinin zamanı) | en çok 0,052 s | en çok 0,030 s | 0,1 s'nin altında |
+| 2 s duraklama | bitiş 2,020 s kaydı (duraklama 2,007 s), duraklarken paket 0 | 32,002 s = 30 + 2,002 s | duraklama kadar kayar |
+| Stop'tan sonra gelen mesaj | 0 (2 s izlendi) | 0 (0,5 s izlendi) | hiçbiri |
+| bağlantı kapanınca | koşu 3 ms'de bitti, sunucudaki koşu 1 → 0 | motor bırakıldı, koşu 0 | koşu sunucuda biter |
+
+### Sayfa: 10 dakikalık koşuda bellek
+
+| Görünüm | JS yığını, tampon dolduktan sonra | Eğilim | DOM düğümü |
+|---|---|---|---|
+| 2B, varsayılan koşu (Chromium, 4 Ara) | 48,3 – 51,7 MB (ortalama 50,2) | artış yok | 1591 – 1607 |
+| 3B, A→B taşıma (Chrome, 4 Ara) | 73,0 – 80,3 MB | artış yok | 2182 – 2431 (duruşa göre) |
+
+Tampon 60 s'lik kareyi (6001) tutar, sonra en eskiler atılır; bu yüzden bellek ilk dakikadan sonra sabit kalır.
+
+### Ölçen kod
+
+| Ne | Kod |
+|---|---|
+| Adım 2, eşitlik | `tests/RobotArm.Simulation.Tests/EqualityTests.cs`, `TaskEqualityTests.cs`, `Web/WebEqualityTests.cs` |
+| Adım 4, 30 s'lik koşu (Alper) | `tests/RobotArm.Api.Tests/Step4Tests.cs` (`Category=Slow`) |
+| Adım 4, otomatik ölçüm, bu belgeye yazar | `tests/RobotArm.Api.Tests/Timing/TimingMeasurements.cs` (`Category=Timing`, `ROBOTARM_TIMING=1`; komut dosyanın başında) |
+| Stop ve sekme kapama | `tests/RobotArm.Api.Tests/HubTests.cs` (`NothingArrivesAfterStop`, `ClosingTheTabEndsTheRunOnTheServer`) |
+| Sayfayı taklit eden istemci | `tests/RobotArm.Api.Tests/TestPage.cs` |
+| Kare boyu | `tests/RobotArm.Api.Tests/FrameSizeTests.cs`, `tests/RobotArm.Simulation.Tests/TaskSceneTests.cs` (`DrawingFramesStaySmall`) |
+| Ölçülen döngü | `src/RobotArm.Api/Hubs/RunSession.cs`, `src/RobotArm.Api/Hubs/Pace.cs` |
+| Tarayıcı ve bellek | Playwright / DevTools betikleri; depoda değil (yöntem aşağıdaki bölümlerde) |
 
 ## Adım 2: WinForms ile web motorunun eşitliği (kılavuz Tablo 6, adım 2)
 
@@ -241,6 +316,33 @@ Notlar:
 - Gerçek sunucuyla çapraz denetim (sahte motorla, 4 Aralık): `dotnet run --project src/RobotArm.Api` ile açılan
   sunucuya sayfanın kullandığı `@microsoft/signalr` paketiyle (Node.js, WebSocket) bağlanıldı. 3 s'lik koşu 301 kare,
   43 yığın, 3,001 s; geçersiz `SetPayload(0.9)` mesaj listesiyle reddedildi.
+
+<!-- TIMING:BEGIN (tests/RobotArm.Api.Tests/Timing/TimingMeasurements.cs yazar; elle değiştirmeyin) -->
+### Adım 4: otomatik zamanlama ölçümü (`Timing/`)
+
+Ölçüm: 6 Aralık 2026 19:37 (UTC+03:00). Makine: Microsoft Windows 10.0.26300 (X64), 12th Gen Intel(R) Core(TM) i5-12450H, 12 mantıksal çekirdek, .NET 10.0.15.
+Kod: `tests/RobotArm.Api.Tests/Timing/TimingMeasurements.cs` (nasıl çalıştırılacağı dosyanın başında). Bellek-içi
+sunucu, sayfanın yaptığını yapan WebSocket istemcisi (`TestPage.cs`), gerçek motor, varsayılan parametreler (kapalı
+çevrim, PS-STSMC bulanık açık, RK4, h = 0,5 ms, Ts = 2 ms, kare aralığı 10 ms), 30 s; ölçümden önce 0,3 s'lik ısınma
+koşusu. Paket = bir `FrameBatch` mesajı. Tempo = paketin geldiği an − paketteki son karenin zamanı.
+
+| Ölçüm | Sonuç | Beklenen (kılavuz) | |
+|---|---|---|---|
+| 30 s'lik koşunun duvar saati süresi | 30,020 s (`StartSimulation` → `SimulationComplete`) | 30 s ± 0,1 s | geçti |
+| kareler | 3001 kare, atlanan 0 | 3001, atlanan yok | geçti |
+| paket sayısı ve hızı | 429 paket, 14,29 paket/s | yaklaşık 15/s | |
+| paket başına kare | ortalama 7,00, en az 5, en çok 7 | 10 ms'de 7 | |
+| tempo | en küçük 0,004 s, en büyük 0,052 s, ortalama 0,022 s | 0,1 s'nin altında | geçti |
+| ilk paket | 0,077 s'de geldi | – | |
+| 2 s duraklama (10. s'de) | duraklama 2,007 s; bu sürede gelen paket 0 | paket gelmez | geçti |
+| duraklamalı koşunun bitişi | 32,020 s: bitiş 2,020 s kaydı (duraklamadan 0,013 s fazla) | duraklama kadar kayar (± 0,1 s) | geçti |
+| tempo, duraklamadan sonra | 2,017 – 2,060 s | duraklama kadar büyür | |
+| Stop'tan sonra gelen mesaj | 0 (3,02 s'de durduruldu, 2,0 s izlendi); sunucuda kalan koşu 0 | hiçbiri, `SimulationComplete` bile | geçti |
+| bağlantı kapanınca (sekme kapandı) | koşu bitti, 3 ms içinde; motor 140 karede durdu, 0,5 s sonra 140; sunucudaki koşu 1 → 0 | koşu sunucuda biter | geçti |
+
+Paket hızı burada *paket sayısı / koşunun süresi*dir; Alper'in `Step4Tests`'i aynı koşuda *(paket − 1) / ilk ile son
+paket arası* kullanır, iki sayı yüzde birkaç farklı çıkabilir.
+<!-- TIMING:END -->
 
 ## Sayfa: tarayıcıda canlı koşu, PNG, bellek (kılavuz 7.4–7.7)
 

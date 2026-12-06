@@ -6,7 +6,7 @@ using RobotArm.Simulation;
 namespace RobotArm.Api.Hubs;
 
 /// <summary>
-/// Bir tarayıcı sekmesinin canlı koşusu: motoru, iptali, beklemesi, hızı ve koşu döngüsü (kılavuz 6.3, sözleşme 4).
+/// Bir tarayıcı sekmesinin canlı koşusu: motoru, iptali, beklemesi ve koşu döngüsü (hep 1×) (kılavuz 6.3, sözleşme 4).
 /// <para>
 /// Döngü motordan kareleri duvar saatine göre çeker. Bir yığın, son karesinin vadesi gelince hesaplanır ve gönderilir:
 /// sayfa hiçbir kareyi zamanından önce görmez, canlı girişler bir sonraki yığında görünür. Vade <see cref="Pace"/>
@@ -15,7 +15,7 @@ namespace RobotArm.Api.Hubs;
 /// </summary>
 public sealed class RunSession
 {
-    // Uzun bir beklemede bile duraklatma ve hız değişikliği en geç bu kadar sonra fark edilir.
+    // Uzun bir beklemede bile duraklatma en geç bu kadar sonra fark edilir.
     private const double MaxSliceMs = 50.0;
 
     private readonly ISimulationEngine _engine;

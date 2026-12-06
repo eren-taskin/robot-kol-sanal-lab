@@ -256,13 +256,47 @@ Tente, lambalar, saksılar, menü tahtası, insan figürünün uzuvları gibi Wi
 
 | Yöntem ve yol | Gövde | 200 | Hata |
 |---|---|---|---|
-| `GET /api/simulation/defaults` | – | RobotArmParameters | – |
-| `POST /api/simulation/run` | RobotArmParameters | RunResult (bütün kareler) | 400 + `string[]` |
-| `POST /api/simulation/validate` | RobotArmParameters | boş gövde; koşu başlatmaz | 400 + `string[]` |
-| `POST /api/simulation/plan` (**4 Aralık**) | RobotArmParameters | PlanInfo `{ planDurationS, runDurationS }`; koşu başlatmaz | 400 + `string[]` (canlı koşunun kuralları, uzatılmış süre dahil) |
-| `GET /api/simulation/experiment-sheet` | – | `application/pdf` | 404 + `string[]` (föy yokken) |
+| `GET /api/simulation/defaults` | – | RobotArmParameters | 500 |
+| `POST /api/simulation/run` | RobotArmParameters | RunResult (bütün kareler) | 400 + `string[]`; 500 |
+| `POST /api/simulation/validate` | RobotArmParameters ya da parametre dosyası (aşağıda) | **normalize edilmiş RobotArmParameters** (aşağıda); koşu başlatmaz | 400 + `string[]`; 500 |
+| `POST /api/simulation/plan` (**4 Aralık**) | RobotArmParameters | PlanInfo `{ planDurationS, runDurationS }`; koşu başlatmaz | 400 + `string[]` (canlı koşunun kuralları, uzatılmış süre dahil); 500 |
+| `GET /api/simulation/experiment-sheet` | – | `application/pdf` | 404 + `string[]` (föy yokken); 500 |
 
-Okunamayan gövde (bozuk JSON, yanlış tür, `null`) de 400 + `string[]` döner. 500'ün gövdesi de `string[]` olacak; henüz yazılmadı (Yavuz Selim). Sayfa, sunucuya hiç ulaşamadığında bunu açıkça yazar.
+**Hatalar.** Her hata gövdesi `string[]`'dir (bölüm 1'deki `alanAdı: Türkçe açıklama` biçimi).
+
+- **400**: kurala uymayan ya da okunamayan gövde (bozuk JSON, yanlış tür, `null`). Okunamayan gövdenin mesajı uca göre değişir. `validate` gövdeyi kendisi okur ve yeri, alanı, beklenen türü söyler: `gövde: geçerli bir JSON değil (satır 3, sütun 3); eksik ya da fazla virgül, tırnak veya parantez olabilir.`, `stepS: bir sayı (ondalık ayırıcı nokta, ör. 0.5) bekleniyordu, metin "abc" bulundu (satır 1, sütun 15).`, `q0Rad[2]: …`, `taskSettings.circle.radiusM: …`, `gövde: bir JSON nesnesi ({ … }) bekleniyordu, null bulundu.`, `gövde: boş; …`. `run` ve `plan` daha kısa yazar: `$.stepS: okunamadı; JSON biçimini denetleyin.` (`$` gövdenin kendisidir; `null` gövdede `gövde: okunamadı; …`).
+- **500** (**6 Aralık**): beklenmeyen her hata, bütün uçlarda tek bir hata ara katmanıyla (`Program.cs`, `UseExceptionHandler`) `["sunucu: beklenmeyen bir hata oluştu (InvalidOperationException: …)."]` döner (hata türü ve iletisiyle). `validate` kuralları denetlerken çıkan hatayı kendisi yazar: `["sunucu: ayarlar denetlenirken beklenmeyen bir hata oluştu (…)."]`. CORS başlığı 500'de de gelir, sayfa gövdeyi okuyabilir. Hub yöntemleri bu yoldan geçmez; onların hatası `SimulationError`'dur (bölüm 4).
+- Sayfa 400'ün mesajlarını uyarı, 500'ünkileri hata olarak gösterir (`api/robotArmApi.ts`: `RefusedError`, `ServerError`). Sunucuya hiç ulaşamadığında bunu açıkça yazar.
+
+**`validate`'in 200 cevabı** (**6 Aralık**; önceden boş gövdeydi). Gövde sunucunun okuyup denetlediği `RobotArmParameters`'tır, normalize edilmiş haliyle: eksik alanlar varsayılanını almış (bölüm 2.1), bilinmeyen alanlar her düzeyde atılmış (parametre dosyasının bilgi alanları, eski dosyalardaki `speedFactor`, iç içe kayıtlardaki eski alanlar), bütün alanlar `GET defaults`'taki adlar ve sırayla yazılmış. Örnek: `{ "payloadKg": 0.25, "eskiAlan": 1 }` gövdesine cevap, `payloadKg` 0.25 olan ve öbür alanları varsayılan bir `RobotArmParameters`'tır; `eskiAlan` yoktur. Sayfa dosya yüklerken panele dosyayı değil bu cevabı koyar; böylece panelde görünen, sunucunun anladığıyla aynıdır. Ayar değişikliklerinin denetiminde sayfa cevabın yalnız durum kodunu kullanır. `validate` gövdeyi ham metin olarak okur (`ParameterReader`).
+
+**Parametre dosyası** (**6 Aralık**; "Parametreleri kaydet" / "Parametreleri yükle", `components/files/parameterFile.ts`). Bir JSON nesnesidir: önce üç bilgi alanı, ardından o anki `RobotArmParameters`'ın **bütün** alanları (bölüm 2.1; görev ve görev ayarları dahil: `taskKind`, `reference`, `taskSettings`'in dokuz kaydı). Ayrı bir C# kaydı yoktur: dosya = bilgi alanları + RobotArmParameters.
+
+| Alan | Tür | Anlam |
+|---|---|---|
+| `fileFormat` | metin | hep `"robotarm-parametreler"` (TS `FILE_FORMAT`) |
+| `fileVersion` | tam sayı | dosya biçiminin sürümü, şu an **1** (TS `FILE_VERSION`); sözleşmenin sürümü değildir. Biçim uyumsuz değişirse artar |
+| `savedAt` | metin | kaydedildiği an, ISO 8601, UTC (ör. `"2026-12-06T20:30:05.123Z"`) |
+| (geri kalan) | RobotArmParameters | o anki ayarların hepsi, adlar ve birimler bölüm 2'deki gibi |
+
+Dosyanın adı `robotarm_parametreler_YYYY-AA-GG_ss-dd-sn.json` (yerel saat), UTF-8, iki boşluk girintili; sayılarda ondalık ayırıcı noktadır. Kısaltılmış örnek:
+
+```json
+{
+  "fileFormat": "robotarm-parametreler",
+  "fileVersion": 1,
+  "savedAt": "2026-12-06T20:30:05.123Z",
+  "loopMode": 1,
+  "solver": 2,
+  "stepS": 0.0005,
+  "…": "…",
+  "taskKind": 4,
+  "reference": { "targetQRad": [0.5, -0.2, 0.2, 0.8], "…": "…" },
+  "taskSettings": { "circle": { "…": "…" }, "pickPlace": { "blockMassKg": 0.1, "…": "…" }, "…": "…" }
+}
+```
+
+Yüklemede sayfa dosyayı ayrıştırmaz, denetlemez, tamamlamaz: içeriği olduğu gibi `validate`'e gönderir (WEB.S.8). Sunucu üç bilgi alanını bilinmeyen alan olarak yok sayar; **`fileVersion` bugün denetlenmez** (tek sürüm 1). Bu yüzden bilgi alanı olmayan bir dosya (`GET defaults`'un çıktısı gibi), eksik alanlı ya da eski `speedFactor`'lü bir dosya da yüklenir. Biçim değişip sürüm 2 olursa sürümü okuyan kural sunucuya eklenir, sayfaya değil. Kaydedilen dosya yüklenince aynı koşuyu verir (`ParameterFileTests`: `POST run`'ın cevabı bayt bayt aynı; görev ayarları ve iç içe eski alanlar ayrıca sınanır).
 
 ## 4. Hub mesajları: `/hubs/simulation`
 
