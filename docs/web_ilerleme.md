@@ -471,6 +471,17 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
   ölçümü); `RobotArm.Simulation.Tests` 228 test, 223 geçti, 5 kaldı (bilinen D-1…D-5, bu iş dokunmadı); `npm run build`
   ve `npm run lint` temiz.
 
+## Deney föyü v1.0 eklendi (Merve, `deney-foyu`, 6 Aralık)
+
+- `docs/deney_foyu/`: `deney_foyu.pdf`, `deney_foyu.tex` ve beş ekran görüntüsü `figures/` altında; `.tex` şekilleri
+  `figures/...` yoluyla alır. LaTeX derleme artıkları (`.aux`, `.log`, `.out`, `.synctex.gz`) `.gitignore`'da.
+- [Föy README](deney_foyu/README.md): sunucu PDF'i doğrudan bu klasörden okur (kopyalama yok); derleme Overleaf ya da
+  yerelde pdfLaTeX; dosya adı `deney_foyu.pdf` kalmalı.
+- Ürün kodu değişmedi; `appsettings.json`'daki `ExperimentSheet:Path` zaten bu dosyayı gösteriyor.
+- Denetim: `GET /api/simulation/experiment-sheet` 200, `application/pdf`, `RobotArm_Deney_Foyu.pdf` adıyla iniyor ve
+  inen dosya depodakiyle bayt bayt aynı. `dotnet build RobotArm.slnx` 0 uyarı 0 hata; `RobotArm.Api.Tests` 122 geçti,
+  1 atlandı; `RobotArm.Simulation.Tests` 223 geçti, 5 kaldı (bilinen D-1…D-5).
+
 ## Kim ne yapıyor
 
 | Kişi | İş | Yer |
