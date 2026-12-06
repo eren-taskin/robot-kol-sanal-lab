@@ -9,10 +9,14 @@
 \usepackage{fancyhdr}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\usepackage{fvextra}
+\urlstyle{tt}
 
 \setlist{nosep}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.2}
 \titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
 \titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
@@ -55,10 +59,9 @@
 Document & OMX-TRP, version 1.0 \\
 Date & 5 December 2026 \\
 Tests defined in & OMX-TST, version 1.0 (draft), \texttt{docs/test\_tanim/omx-test-definition.tex} \\
-Build under test & Commit \texttt{1f6ad16e07959b9aaa881a009ed9aa023c2a1761} (branch \texttt{test-raporu}, merge of pull
-                   request \#4). Marked \texttt{1f6ad16*} in the tables: the product code is that commit unchanged; the test code
-                   of this report (Section~\ref{sec:repro}) was added on top and is not yet committed. No repository tag
-                   exists (OMX.IN.4). \\
+Build under test & Commit \texttt{1f6ad16e07959b9aaa881a009ed9aa023c2a1761} (merge of pull request \#4). Marked \texttt{1f6ad16*} in the tables: the product code is that commit unchanged; the
+                   test code of this report (Section~\ref{sec:repro}) was added on top of it in branch \texttt{test-raporu}.
+                   No repository tag exists (OMX.IN.4). \\
 Test computer & Windows 11 Home Single Language, version 10.0.26300 (build 26300) \\
               & Intel Core i7-11800H at 2.30~GHz, 8 cores and 16 threads, 15.8~GB memory \\
               & .NET SDK 10.0.402, runtimes Microsoft.NETCore.App and Microsoft.AspNetCore.App 10.0.13 \\
@@ -76,7 +79,7 @@ This report runs every test defined in OMX-TST and records what was measured, in
 one row per test with its date, build, measured values and result, followed by a defect entry for each failed test.
 It covers the 21 integration tests, the 18 acceptance tests, the 6 demonstrations and the 7 inspections of OMX-TST, and in
 an additional section the checks of the web version of the laboratory (Web port guide, Table~6). The application under
-test exists in two forms in the repository: the Windows Forms laboratory (\texttt{legacy/updated-interface}) and its web
+test exists in two forms in the repository: the Windows Forms laboratory (\path{legacy/updated-interface}) and its web
 port (\texttt{src/}), whose simulation core is the same C\# code. Where a test runs on the core, it was also run on the web
 engine with the same settings whenever the setting exists in the web contract; the two gave identical frames in every
 such case.
@@ -85,20 +88,20 @@ such case.
 \begin{itemize}
   \item \textbf{Build.} \texttt{dotnet build RobotArm.slnx}: 0 warnings, 0 errors (\texttt{TreatWarningsAsErrors} is on in
         every project). The solution of OMX-TST, \texttt{lab/RobotArmLab.sln}, is now \texttt{RobotArm.slnx}; the WinForms
-        solution is \texttt{legacy/updated-interface/RobotArmLab.sln}.
-  \item \textbf{Integration tests.} Automated with xUnit in \texttt{tests/RobotArm.Simulation.Tests/Integration}, one test
+        solution is \path{legacy/updated-interface/RobotArmLab.sln}.
+  \item \textbf{Integration tests.} Automated with xUnit in \path{tests/RobotArm.Simulation.Tests/Integration}, one test
         per row of OMX-TST, named after it (\texttt{OMX.IT.n}). The existing tests consulted for each row are listed in
         Appendix~\ref{app:existing}; where none matched the setup and the tolerance of OMX-TST a new test was written. The
         expected values and tolerances are those of OMX-TST, unchanged.
   \item \textbf{Acceptance tests.} OMX-TST plans them by hand in the application. Here an experiment runner
-        (\texttt{tests/RobotArm.Simulation.Tests/Acceptance}, \texttt{[Trait("Category", "Acceptance")]}) runs the
+        (\path{tests/RobotArm.Simulation.Tests/Acceptance}, \path{[Trait("Category", "Acceptance")]}) runs the
         laboratory session that both user interfaces drive (\texttt{LabSession}) without a window: the scenario settings are
         written, \emph{Sıfırla} (Reset) is applied, and the run is advanced in 10~ms frames to its end. Signals are taken
         from the run, and every run is exported as CSV (OMX.F.18), as OMX-TST asks. Parts that can only be seen on the
         screen are marked \emph{by demonstration} with what is to be shown.
   \item \textbf{One command.} \texttt{dotnet test RobotArm.slnx} runs 326 tests (Debug build): 321 pass and 5 fail, the 5
         failed tests of this report (OMX.IT.3, IT.6, IT.17, AT.7, AT.11). The WinForms test project
-        \texttt{legacy/updated-interface/RobotArmLab.Tests} was also run: 240 of 240 pass.
+        \path{legacy/updated-interface/RobotArmLab.Tests} was also run: 240 of 240 pass.
   \item \textbf{Timing.} OMX.AT.9 and AT.17 depend on the computer; their values are from the full run above
         (Debug build, all test projects in parallel). The web timing checks (WEB.2--4) were run alone.
 \end{itemize}
@@ -129,14 +132,15 @@ Web version (WEB) & 6 & 6 & 0 & 0 \\
 Failed: OMX.IT.3, OMX.IT.6, OMX.IT.17, OMX.AT.7, OMX.AT.11, OMX.IN.3, OMX.IN.4, OMX.IN.5, OMX.IN.7. Acceptance tests left for the demonstration: OMX.AT.13, OMX.AT.15, OMX.AT.16; the six demonstrations are shown in the
 presentation. Of the 9 failures, three come from the expected values or the setup of OMX-TST rather than from the
 behaviour of the application (D-1, D-2, and the joint named in D-3); they are reported as failures because the pass rows
-are not met as written.
+are not met as written. The comparison of the proposed controller PS-STSMC, which is newer than
+OMX-TST, is summarised in Section~\ref{sec:controllers}.
 
 \section{Integration tests}
 Expected values, tolerances and sources as in Table~2 of OMX-TST. The reference values of OMX.IT.3 come from the team's
 prototype \texttt{reference/arm\_reference.py}, run by \texttt{reference/it3\_reference.py} at the states of
 \texttt{test\_vectors.json}.
 
-\begin{longtable}{@{}L{2.3cm}L{1.35cm}L{1.35cm}L{8.6cm}L{1.6cm}@{}}
+\begin{longtable}{@{}L{2.3cm}L{1.3cm}L{1.6cm}L{8.1cm}L{1.6cm}@{}}
 \caption{Integration tests}\label{tab:it}\\
 \rowcolor{hdr}\textbf{Num.} & \textbf{Date} & \textbf{Build} & \textbf{Measured values} & \textbf{Result} \\
 \endhead
@@ -169,7 +173,7 @@ settings gave every 10~ms frame equal to this run in $t$, $q$, $\dot q$ and $\ta
 does not offer as settings were replaced by the application's own values, and this is stated in the row (S9, S10).
 Scenario S11 and the closed-loop scenarios use the default controller of the laboratory, computed torque (CT).
 
-\begin{longtable}{@{}L{2.3cm}L{1.35cm}L{1.35cm}L{8.6cm}L{1.6cm}@{}}
+\begin{longtable}{@{}L{2.3cm}L{1.3cm}L{1.6cm}L{8.1cm}L{1.6cm}@{}}
 \caption{Acceptance tests}\label{tab:at}\\
 \rowcolor{hdr}\textbf{Num.} & \textbf{Date} & \textbf{Build} & \textbf{Measured values} & \textbf{Result} \\
 \endhead
@@ -197,7 +201,7 @@ OMX.AT.18\newline{\footnotesize Repeatability} & 5 Dec 2026 & \texttt{1f6ad16*} 
 Each row names the version and the screen where the demonstration is to be seen; the result is left for the
 presentation.
 
-\begin{longtable}{@{}L{2.3cm}L{1.35cm}L{1.35cm}L{8.6cm}L{1.6cm}@{}}
+\begin{longtable}{@{}L{2.3cm}L{1.3cm}L{1.6cm}L{8.1cm}L{1.6cm}@{}}
 \caption{Demonstrations}\label{tab:dm}\\
 \rowcolor{hdr}\textbf{Num.} & \textbf{Date} & \textbf{Build} & \textbf{Measured values} & \textbf{Result} \\
 \endhead
@@ -205,7 +209,7 @@ OMX.DM.1\newline{\footnotesize 3D arm and scene (S11)} & -- & \texttt{--} & Both
 OMX.DM.2\newline{\footnotesize Plots during S7} & -- & \texttt{--} & WinForms: right card \emph{Canlı grafikler} (joint angles with dashed references, tracking error, tool position), hover cursor ``imleç $\cdot$ t = \dots''. Web: right column (angles and references, tracking error, torques, payload estimate) with hover values; the tool position is a readout tile there, not a plot, so the full check is shown in WinForms. & To be shown \\ \midrule[0.2pt]
 OMX.DM.3\newline{\footnotesize Status and readout (S11)} & -- & \texttt{--} & WinForms: status chip above the 3D scene (``CT $\cdot$ uzanıyor'' \dots) and the readout strip (tool position, shoulder error, shoulder torque, block). Web: tiles under the arm (tool x/y/z, largest error, phase, status) and the scene text in the 3D corner; shoulder error and torque as separate values only in WinForms. & To be shown \\ \midrule[0.2pt]
 OMX.DM.4\newline{\footnotesize Parameters with units, restore} & -- & \texttt{--} & WinForms: left card \emph{Deney ayarları}, page \emph{Kol} (PropertyGrid, unit in every name) and the button \emph{Varsayılana dön}. Web: parameter tabs with units; the web has no single restore action (defaults come from \texttt{GET defaults} on load), so the restore is shown in WinForms. & To be shown \\ \midrule[0.2pt]
-OMX.DM.5\newline{\footnotesize 1366 $	imes$ 768 window} & -- & \texttt{--} & Both. Web measured on 4 Dec: \texttt{scrollWidth} = \texttt{clientWidth} = 1366 (no horizontal scroll). WinForms: the main window set to 1366 $\times$ 768. & To be shown \\ \midrule[0.2pt]
+OMX.DM.5\newline{\footnotesize 1366 $\times$ 768 window} & -- & \texttt{--} & Both. Web measured on 4 Dec: \texttt{scrollWidth} = \texttt{clientWidth} = 1366 (no horizontal scroll). WinForms: the main window set to 1366 $\times$ 768. & To be shown \\ \midrule[0.2pt]
 OMX.DM.6\newline{\footnotesize Turkish texts} & -- & \texttt{--} & Both: labels, status and error messages (e.g.\ AT.15, IT.18). WinForms also has an English option (title bar); it is shown in Turkish. & To be shown \\ \midrule[0.2pt]
 \end{longtable}
 
@@ -215,14 +219,14 @@ of display units) and by hand (project files, anti-windup code, tags). A method'
 its closing brace; \texttt{*.Designer.cs} files are generated and excluded; tests are not part of the inspected source. A
 summary counts as English when it has no Turkish letter and at least two common English words.
 
-\begin{longtable}{@{}L{2.3cm}L{1.35cm}L{1.35cm}L{8.6cm}L{1.6cm}@{}}
+\begin{longtable}{@{}L{2.3cm}L{1.3cm}L{1.6cm}L{8.1cm}L{1.6cm}@{}}
 \caption{Inspections}\label{tab:in}\\
 \rowcolor{hdr}\textbf{Num.} & \textbf{Date} & \textbf{Build} & \textbf{Measured values} & \textbf{Result} \\
 \endhead
 OMX.IN.1\newline{\footnotesize Anti-windup} & 5 Dec 2026 & \texttt{1f6ad16*} & \texttt{PidController.Compute} keeps the candidate integral only while $|u| \le \tau_{max}$. \texttt{SuperTwistingTerm} computes a candidate $v$; \texttt{CommitUnclamped} commits it only when $|\tau| \le$ limit (STSMC, FF-STSMC, PS-STSMC). Same code in the web and WinForms cores. & Pass \\ \midrule[0.2pt]
 OMX.IN.2\newline{\footnotesize Core independent of the UI} & 5 Dec 2026 & \texttt{1f6ad16*} & \texttt{RobotArm.Simulation.csproj} and \texttt{RobotArmLab.Core.csproj}: no project or package reference. Search of both cores for \texttt{System.Windows}, \texttt{Forms.}, \texttt{Timer}, \texttt{DateTime.}, \texttt{Stopwatch}, \texttt{TickCount}, \texttt{Thread.Sleep}, \texttt{Task.Delay}: 0 hits. & Pass \\ \midrule[0.2pt]
 OMX.IN.3\newline{\footnotesize Comments and sizes} & 5 Dec 2026 & \texttt{1f6ad16*} & WinForms (Core 122 files, Forms 80; \texttt{*.Designer.cs} excluded): no violation. Web: \textbf{4 C\# files and 5 TypeScript files over 250 lines, 6 C\# methods over 40 lines}; 2 classes without a summary (\texttt{Checks}, 10 members; \texttt{Adapter}, 6 members). No English summary found. List in D-6. & \textbf{Fail} (D-6) \\ \midrule[0.2pt]
-OMX.IN.4\newline{\footnotesize Repository tags} & 5 Dec 2026 & \texttt{1f6ad16*} & \texttt{git tag -l} and \texttt{git ls-remote --tags origin}: \textbf{no tag}. Version 1.0 and the documents are not tagged. & \textbf{Fail} (D-7) \\ \midrule[0.2pt]
+OMX.IN.4\newline{\footnotesize Repository tags} & 5 Dec 2026 & \texttt{1f6ad16*} & \texttt{git tag -l} and \texttt{git ls-remote -{}-tags origin}: \textbf{no tag}. Version 1.0 and the documents are not tagged. & \textbf{Fail} (D-7) \\ \midrule[0.2pt]
 OMX.IN.5\newline{\footnotesize SI units in the core} & 5 Dec 2026 & \texttt{1f6ad16*} & Core state and parameters are SI (names end in Rad, M, S, Kg, Nm), but \textbf{the core also uses display units}: tool error in mm (\texttt{ControlMetrics}, \texttt{ComparisonResult}, \texttt{ComparisonCsv}), collision bodies in mm (\texttt{ArmBody}), and Turkish messages built with ms, mm and $^\circ$ in 10 core files. List in D-8. & \textbf{Fail} (D-8) \\ \midrule[0.2pt]
 OMX.IN.6\newline{\footnotesize Language and framework} & 5 Dec 2026 & \texttt{1f6ad16*} & \texttt{RobotArmLab.Forms.csproj}: C\#, \texttt{net10.0-windows10.0.19041.0}, \texttt{UseWindowsForms} true (plus WPF for the 3D view); \texttt{RobotArmLab.Core}: \texttt{net10.0}. The web port (ASP.NET Core and React + TypeScript) is outside C.1 by design. & Pass \\ \midrule[0.2pt]
 OMX.IN.7\newline{\footnotesize Test computer} & 5 Dec 2026 & \texttt{1f6ad16*} & Windows 11 Home Single Language 10.0.26300; Intel Core i7-11800H 2.30~GHz, 8 cores / 16 threads; 15.8~GB; .NET SDK 10.0.402 (runtime 10.0.13); Node 26.13.1. \textbf{Visual Studio 2026 is not installed} (only the installer; \texttt{vswhere} lists no instance). & \textbf{Fail} (D-9) \\ \midrule[0.2pt]
@@ -237,7 +241,7 @@ measurements). WEB.5--6 are browser measurements of 4 December on the build \tex
 then only by the removal of the playback-speed controls, which touches neither the 3D view nor the frame buffer, so they
 were not repeated.
 
-\begin{longtable}{@{}L{2.3cm}L{1.35cm}L{1.35cm}L{8.6cm}L{1.6cm}@{}}
+\begin{longtable}{@{}L{2.3cm}L{1.3cm}L{1.6cm}L{8.1cm}L{1.6cm}@{}}
 \caption{Web version}\label{tab:web}\\
 \rowcolor{hdr}\textbf{Num.} & \textbf{Date} & \textbf{Build} & \textbf{Measured values} & \textbf{Result} \\
 \endhead
@@ -251,14 +255,14 @@ WEB.6\newline{\footnotesize 3D frame rate} & 4 Dec 2026 & \texttt{0aac306} & A$\
 
 \section{Defect entries}\label{sec:defects}
 The run files are in \texttt{docs/test\_raporu/hata\_csv}; every test rewrites its runs to
-\texttt{tests/RobotArm.Simulation.Tests/bin/Debug/net10.0/omx/csv} and its measured values to \texttt{.../omx/<code>.txt}.
+\path{tests/RobotArm.Simulation.Tests/bin/Debug/net10.0/omx/csv} and its measured values to \path{.../omx/<code>.txt}.
 After a fix, the test is run again together with every test that verifies the same requirement (OMX-TST, Section~2.4).
 
 \defect{D-1}{OMX.IT.3 Dynamic model against the prototype (OMX.F.1, F.7)}
 {Relative error of $\ddot q$ $4.4\times10^{-9}$ against the limit $10^{-9}$; $M$ ($2.0\times10^{-16}$) and $c+g$
 ($5.2\times10^{-10}$) are within the limit. The largest errors are at the moving states (free-motion start and its
 reference states).}
-{Reference data \texttt{tests/RobotArm.Simulation.Tests/Integration/it3\_reference.json} (no run).}
+{Reference data \path{tests/RobotArm.Simulation.Tests/Integration/it3_reference.json} (no run).}
 {The reference value, not the model. The prototype computes $c(q,\dot q)$ from central differences of $M(q)$ with a step
 of $10^{-6}$; its own $\ddot q$ changes by $3.9\times10^{-9}$ (relative) when that step is $10^{-5}$ instead, the size of
 the measured difference. The C\# model uses the analytic $\partial M/\partial q$ (checked against differences by the
@@ -300,21 +304,21 @@ bounds the oscillation, so no non-finite state and no joint limit occur and the 
 \defect{D-5}{OMX.AT.11 Encoder and measurement noise (OMX.F.13)}
 {The comparison has all four rows with chattering index and saturation time, but the CSV export has no measured-angle
 column: its 32 columns hold the true plant angles $q_1..q_4$ (0.02\,\% of the $q_1$ values lie on the 1.534~mrad grid).}
-{\texttt{hata\_csv/OMX.AT.11\_CT\_first\_0.1s.csv} (header and the first 0.1~s of the 6.8~MB export),
+{\path{hata_csv/OMX.AT.11_CT_first_0.1s.csv} (header and the first 0.1~s of the 6.8~MB export),
 \texttt{hata\_csv/OMX.AT.11\_comparison.csv}.}
 {\texttt{SimulationSample} and \texttt{CsvExporter} do not carry the sensor output; the quantised, noisy angles exist only
 inside \texttt{ClosedLoopSimulator}. The sensor itself quantises correctly (OMX.IT.14).}
 {Run AT.11, IT.14, IT.20 and AT.16 again after a fix.}
 
 \defect{D-6}{OMX.IN.3 Comments and sizes (OMX.Q.2)}
-{Files over 250 lines: \texttt{src/RobotArm.Simulation/RobotArmEngine.Scene.cs} 425, \texttt{TaskSettings.cs} 310,
-\texttt{RobotArmParameters.cs} 292, \texttt{Session/StackState.cs} 269; \texttt{src/RobotArm.Web/src/components/animation/scene3d/sceneBuilder.ts} 520,
+{Files over 250 lines: \path{src/RobotArm.Simulation/RobotArmEngine.Scene.cs} 425, \texttt{TaskSettings.cs} 310,
+\texttt{RobotArmParameters.cs} 292, \texttt{Session/StackState.cs} 269; \path{src/RobotArm.Web/src/components/animation/scene3d/sceneBuilder.ts} 520,
 \texttt{scene3d/renderer.ts} 381, \texttt{animation/ArmView3D.tsx} 338, \texttt{types/robotArm.ts} 323,
 \texttt{params/ParameterPanel.tsx} 312. Methods over 40 lines: \texttt{SessionBuilder.Task} 64,
 \texttt{TaskSettings.Problems} 58, \texttt{RunSession.RunLoopAsync} (Api) 49, \texttt{RobotArmEngine.Snapshot} 43,
 \texttt{RobotArmParameters.CheckRun} 41, \texttt{SessionBuilder.Gains} 41. Without a summary: \texttt{internal static class
-Checks} and its 10 public methods (\texttt{src/RobotArm.Simulation/Checks.cs}), \texttt{private class Adapter} and its 6
-members (\texttt{src/RobotArm.Api/Engine/ISimulationEngine.cs}). The WinForms Core and Forms have no violation.}
+Checks} and its 10 public methods (\path{src/RobotArm.Simulation/Checks.cs}), \texttt{private class Adapter} and its 6
+members (\path{src/RobotArm.Api/Engine/ISimulationEngine.cs}). The WinForms Core and Forms have no violation.}
 {\texttt{docs/test\_raporu/araclar/inceleme.json}}
 {All are in the web port (contract, 3D scene, hub and page), which grew in its last stage without these files being
 split; the WinForms code was written under the rule.}
@@ -362,53 +366,90 @@ These are not failures of a pass row but were seen while testing.
         time-limited test, AT.9, passed in Debug (3.90~s of 10~s).
 \end{itemize}
 
+\section{Controller results (summary of RAL-NMP Annex A)}\label{sec:controllers}
+The proposed controller PS-STSMC is newer than OMX-TST, so it has no row in Sections 3--4 (OMX.AT.9 and AT.10 compare
+PID, CT, STSMC and FF-STSMC). Its comparison was run separately (RAL-NMP Annex A, revision 2, 23 November 2026):
+7 controllers, 42 scenarios in five groups (tasks, payload uncertainty, model errors, environment, sensing and
+sampling), 349 closed-loop runs, RK4 with $h = 0.5$~ms, $T_s = 2$~ms, ideal sensor and Earth unless the scenario
+says otherwise. No controller was told the payload.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Controller & Task completed & Stopped$^{a}$ & Ended, task not done \\
+\midrule
+PID & 41 & 0 & 1 \\
+CT & 35 & 7 & 0 \\
+STSMC & 29 & 13 & 0 \\
+FF-STSMC & 26 & 16 & 0 \\
+PD+G & 40 & 1 & 1 \\
+PS-STSMC & 40 & 2 & 0 \\
+PS-STSMC + fuzzy supervisor & 40 & 2 & 0 \\
+\bottomrule
+\multicolumn{4}{@{}l}{\footnotesize $^{a}$ A joint reached its limit or the arm hit the table.}
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item Among the model-based controllers PS-STSMC stops least often (2 of 42; CT 7, STSMC 13, FF-STSMC 16).
+  \item In the payload-uncertainty group (40 runs) PS-STSMC never stops; CT stops when the payload is over-estimated and
+        STSMC when it is under-estimated.
+  \item The payload estimate reaches 5\,\% of the true payload in about 0.3~s (0.3 and 0.5~kg).
+  \item Cost: after a grasp the arm sags while the payload is learned (0.4--0.6~s); 0.1~kg pick and place: 5.4~mm,
+        CT 2.75~mm.
+  \item Limits found: friction over-estimated by a factor of 2 (wrist joint limit), high gravity in jam packing, and
+        3~mrad encoder noise, where the advantage is lost.
+\end{itemize}
+
 \appendix
 \section{Existing automated tests consulted}\label{app:existing}
-The WinForms test project (\texttt{legacy/updated-interface/RobotArmLab.Tests}, 240 of 240 pass) and the web test projects
+The WinForms test project (\path{legacy/updated-interface/RobotArmLab.Tests}, 240 of 240 pass) and the web test projects
 were searched for each integration test. A new test was written for every row, because no existing test had the setup and
 tolerance of OMX-TST; the closest existing tests are listed with the difference.
 
 \begin{longtable}{@{}L{1.6cm}L{7.4cm}L{7.0cm}@{}}
 \rowcolor{hdr}\textbf{Num.} & \textbf{Closest existing test} & \textbf{Difference to OMX-TST} \\
 \endhead
-IT.1 & \texttt{KinematicsTests.ForwardKinematicsMatchesTestVectors} & no check of $q = 0$ against the analysis \\
-IT.2 & \texttt{KinematicsTests.InverseThenForwardRoundTripOn200RandomReachableTargets}, \texttt{UnreachableTargetFailsWithReasonAndNoNaN} & seed 1 instead of 445; target at 1.0~m instead of 0.5~m \\
-IT.3 & \texttt{DynamicsTests.MassMatrixAndGravityMatchTestVectors} & $M$ and $g$ only, Earth only, no 0.3~kg, no $c$ or $\ddot q$ \\
-IT.4 & \texttt{DynamicsTests.MassMatrixIsSymmetricPositiveDefinite}, \texttt{GravityIsGradientOfPotentialEnergy} & other seeds, 100 poses for $g$, absolute limit; no equilibrium run \\
-IT.5 & \texttt{LabScenarioTests.EulerAtFiveMillisecondsDriftsInEnergyAndRk4DoesNot} & Euler checked in a range, not for rising energy \\
-IT.6 & \texttt{SolverTests.HalvingTheStepDividesTheErrorBy2ToThePower}, \texttt{DormandPrinceMeetsItsTolerance} & scalar test equations, not scenario S1 \\
-IT.7 & \texttt{MotorTests}, \texttt{ClosedLoopPartsTests.MotorVoltageForInvertsMotorTorque} & $\pm$2\,\% and $\pm$5\,\% bands instead of the stated values \\
-IT.8 & \texttt{OpenLoopTests.TorqueInputIsSaturatedAndStepStartsAtT0}, \texttt{LabScenarioTests.TorqueInputAboveTheLimitIsShownSaturated} & open-loop input, no test-double controller \\
-IT.9 & \texttt{ClosedLoopTests.TorqueCommandIsHeldForOneSamplePeriod}, \texttt{ClosedLoopSessionTests.SamplePeriodMustBeAMultipleOfTheSolverStep} & no count of calls over 1~s \\
+IT.1 & \path{KinematicsTests.ForwardKinematicsMatchesTestVectors} & no check of $q = 0$ against the analysis \\
+IT.2 & \path{KinematicsTests.InverseThenForwardRoundTripOn200RandomReachableTargets}, \path{UnreachableTargetFailsWithReasonAndNoNaN} & seed 1 instead of 445; target at 1.0~m instead of 0.5~m \\
+IT.3 & \path{DynamicsTests.MassMatrixAndGravityMatchTestVectors} & $M$ and $g$ only, Earth only, no 0.3~kg, no $c$ or $\ddot q$ \\
+IT.4 & \path{DynamicsTests.MassMatrixIsSymmetricPositiveDefinite}, \path{GravityIsGradientOfPotentialEnergy} & other seeds, 100 poses for $g$, absolute limit; no equilibrium run \\
+IT.5 & \path{LabScenarioTests.EulerAtFiveMillisecondsDriftsInEnergyAndRk4DoesNot} & Euler checked in a range, not for rising energy \\
+IT.6 & \path{SolverTests.HalvingTheStepDividesTheErrorBy2ToThePower}, \path{DormandPrinceMeetsItsTolerance} & scalar test equations, not scenario S1 \\
+IT.7 & \path{MotorTests}, \path{ClosedLoopPartsTests.MotorVoltageForInvertsMotorTorque} & $\pm$2\,\% and $\pm$5\,\% bands instead of the stated values \\
+IT.8 & \path{OpenLoopTests.TorqueInputIsSaturatedAndStepStartsAtT0}, \path{LabScenarioTests.TorqueInputAboveTheLimitIsShownSaturated} & open-loop input, no test-double controller \\
+IT.9 & \path{ClosedLoopTests.TorqueCommandIsHeldForOneSamplePeriod}, \path{ClosedLoopSessionTests.SamplePeriodMustBeAMultipleOfTheSolverStep} & no count of calls over 1~s \\
 IT.10 & none & -- \\
-IT.11 & \texttt{ClosedLoopTests.QuinticIsTrackedWithExactModel}, \texttt{ClosedLoopScenarioTests.C1\_ExactModelAllControllersTrack} & other duration and limit \\
+IT.11 & \path{ClosedLoopTests.QuinticIsTrackedWithExactModel}, \path{ClosedLoopScenarioTests.C1_ExactModelAllControllersTrack} & other duration and limit \\
 IT.12 & none (only through the controllers) & -- \\
-IT.13 & \texttt{ClosedLoopSessionTests.ModelMismatchComesOnlyFromTheEstimatedPayload} & checks the behaviour, not the two models \\
-IT.14 & \texttt{ClosedLoopPartsTests.EncoderQuantisesAndDifferencesAndIsRepeatable} & no mean and standard deviation \\
-IT.15 & \texttt{LabSessionTests.ResetReproducesIdenticalRuns}, \texttt{MetricsAndComparisonTests.CompareControllersIsDeterministicAndLeavesTheSessionAlone} & open loop, no seed 2 \\
+IT.13 & \path{ClosedLoopSessionTests.ModelMismatchComesOnlyFromTheEstimatedPayload} & checks the behaviour, not the two models \\
+IT.14 & \path{ClosedLoopPartsTests.EncoderQuantisesAndDifferencesAndIsRepeatable} & no mean and standard deviation \\
+IT.15 & \path{LabSessionTests.ResetReproducesIdenticalRuns}, \path{MetricsAndComparisonTests.CompareControllersIsDeterministicAndLeavesTheSessionAlone} & open loop, no seed 2 \\
 IT.16 & none & -- \\
-IT.17 & \texttt{OpenLoopTests.ZeroInputUnderEarthGravityFallsAndStopsWithReason}, \texttt{LabSessionTests.RunEndsAtTheDurationOrAtTheFloor} & no S6, no check of logged states \\
-IT.18 & \texttt{LabSessionTests.InvalidSettingsGiveTurkishErrorsAndDoNotThrow} & no payload 0.6~kg and no $T_s$ case \\
-IT.19 & \texttt{DrawingTests.PenIsDownOnlyWhileDrawingAndSquareCornersAreVisited} & no distance to the edges, no pen lift height \\
-IT.20 & \texttt{LabSessionTests.CsvHasHeaderAndDotDecimalsUnderTurkishCulture} & header not checked for units in every column \\
-IT.21 & \texttt{ParametersTests} (the web core references only \texttt{System.*} assemblies) & no check of the project files or of the window \\
+IT.17 & \path{OpenLoopTests.ZeroInputUnderEarthGravityFallsAndStopsWithReason}, \path{LabSessionTests.RunEndsAtTheDurationOrAtTheFloor} & no S6, no check of logged states \\
+IT.18 & \path{LabSessionTests.InvalidSettingsGiveTurkishErrorsAndDoNotThrow} & no payload 0.6~kg and no $T_s$ case \\
+IT.19 & \path{DrawingTests.PenIsDownOnlyWhileDrawingAndSquareCornersAreVisited} & no distance to the edges, no pen lift height \\
+IT.20 & \path{LabSessionTests.CsvHasHeaderAndDotDecimalsUnderTurkishCulture} & header not checked for units in every column \\
+IT.21 & \path{ParametersTests} (the web core references only \texttt{System.*} assemblies) & no check of the project files or of the window \\
 \end{longtable}
 
 \section{Reproducing this report}\label{sec:repro}
-Test code added for this report (not yet committed): \texttt{tests/RobotArm.Simulation.Tests/Integration} (21 tests and the
-prototype data), \texttt{.../Acceptance} (experiment runner and 18 tests), \texttt{.../Web/WebEqualityTests.cs} (joint
-step and Cartesian target against WinForms), \texttt{reference/it3\_reference.py}, and
-\texttt{docs/test\_raporu/araclar} (inspection script, report data and generator).
-\begin{itemize}
-  \item \texttt{dotnet build RobotArm.slnx} and \texttt{dotnet test RobotArm.slnx --logger trx}
-  \item \texttt{dotnet test tests/RobotArm.Simulation.Tests --filter "Category=Integration|Category=Acceptance|Category=Web"}
-  \item \texttt{dotnet test tests/RobotArm.Api.Tests --filter Category=Slow --logger "console;verbosity=detailed"} (WEB.2--4)
-  \item \texttt{dotnet test tests/RobotArm.Simulation.Tests --filter FullyQualifiedName\textasciitilde EqualityTests} (WEB.1)
-  \item \texttt{dotnet test legacy/updated-interface/RobotArmLab.Tests}
-  \item \texttt{python -I reference/it3\_reference.py tests/RobotArm.Simulation.Tests/Integration/it3\_reference.json}
-  \item \texttt{python -I docs/test\_raporu/araclar/inceleme.py docs/test\_raporu/araclar/inceleme.json}
-  \item \texttt{python -I docs/test\_raporu/araclar/rapor\_uret.py <folder of the trx files>} writes this file and
-        \texttt{sonuclar.csv}, after checking every automated result against the trx files.
-\end{itemize}
+Test code added for this report (branch \texttt{test-raporu}): \path{tests/RobotArm.Simulation.Tests/Integration} (21 tests
+and the prototype data), \path{.../Acceptance} (experiment runner and 18 tests), \path{.../Web/WebEqualityTests.cs} (joint
+step and Cartesian target against WinForms), \path{reference/it3_reference.py}, and \path{docs/test_raporu/araclar}
+(inspection script, report data and generator). Commands, run in the repository root:
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+dotnet build RobotArm.slnx
+dotnet test RobotArm.slnx --logger trx
+dotnet test tests/RobotArm.Simulation.Tests --filter "Category=Integration|Category=Acceptance|Category=Web"
+dotnet test tests/RobotArm.Api.Tests --filter Category=Slow --logger "console;verbosity=detailed"
+dotnet test tests/RobotArm.Simulation.Tests --filter FullyQualifiedName~EqualityTests
+dotnet test legacy/updated-interface/RobotArmLab.Tests
+python -I reference/it3_reference.py tests/RobotArm.Simulation.Tests/Integration/it3_reference.json
+python -I docs/test_raporu/araclar/inceleme.py docs/test_raporu/araclar/inceleme.json
+python -I docs/test_raporu/araclar/rapor_uret.py <folder of the trx files>
+\end{Verbatim}
+The Slow API tests give WEB.2--4 and the equality tests WEB.1. The last command writes this file and
+\texttt{sonuclar.csv}, after checking every automated result against the trx files.
 
 \end{document}
