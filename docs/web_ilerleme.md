@@ -1,6 +1,7 @@
 # Web sürümü: ilerleme
 
-Son güncelleme: 4 Aralık 2026 (oynatma hızı kaldırıldı, yalnız 1×; 3B görünüm, görev ayarları, canlı hedef). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
+Son güncelleme: 6 Aralık 2026 (dosya kaydet/yükle, durum bandı, `validate`'in cevabı, otomatik zamanlama ölçümü, README ve
+gösterim, teknoloji soruları; `web-extra`). Önceki: 4 Aralık (oynatma hızı kaldırıldı, 3B görünüm, görev ayarları, canlı hedef). Sözleşme: [web_sozlesme.md](web_sozlesme.md).
 
 ## Bitenler
 
@@ -16,9 +17,16 @@ Son güncelleme: 4 Aralık 2026 (oynatma hızı kaldırıldı, yalnız 1×; 3B g
 | Adım 4 ölçümleri | WEB.D.4 | Bitti, gerçek motorla: 30 s'lik koşu 30,003 s, tempo farkı en çok 0,030 s, 2 s duraklama bitişi 2,002 s kaydırdı ([ölçümler](web_olcumler.md)) |
 | Sayfa: bağlantı, tampon, parametre paneli, grafikler, kol çizimi, üst çubuk | 7.4–7.7 | Bitti (4 Aralık, `web-page`): gerçek sunucuya bağlı; varsayılan koşu, Duraklat/Devam/Durdur, canlı girişler, PNG indirme, A→B taşıma ve reddedilen görev tarayıcıda denendi; 10 dakikalık koşuda bellek büyümüyor ([ölçümler](web_olcumler.md)) |
 | 3B çizimin verisi, koşu süresi, zil | WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): uzuv çerçeveleri, nesnelerin yönü ve ek ölçüleri, koşu başında sabit sahne (`RunStarted`), plan görevinde süre ⌈tur⌉ + 1 s, `POST plan`, `PressBell`; aşağıda "3B sahne verisi" |
+| Dosya kaydet/yükle | 7.7, Tablo 6 adım 6, WEB.S.8 | Bitti (6 Aralık, `web-extra`): `robotarm_parametreler_<tarih-saat>.json`, `fileVersion` 1; yüklenen dosya olduğu gibi `validate`'e gider, sayfa denetlemez; kaydedilen dosya aynı koşuyu verir (testle); aşağıda "Dosya, durum, validate" |
+| `validate` ve okunamayan gövde | WEB.S.8, adım 7 | Bitti (6 Aralık, `web-extra`): 200 + sunucunun okuduğu ayarlar, 400 + alan adıyla mesajlar; bozuk JSON'da satır/sütun, yanlış türde alan adı + beklenen tür (Türkçe) |
+| Durum ve hata iletileri | adım 7 | Bileşen bitti (6 Aralık, `web-extra`): sunucuya ulaşılamıyor / yeniden bağlanıyor, koşu hatası, alan adıyla geçersiz ayar, karede NaN; kapatılabilir. Sayfaya bağlanması `App.tsx`'te (Hasan Ata), aşağıda |
+| Adım 4, otomatik ölçüm | WEB.D.4 | Bitti (6 Aralık, `web-extra`): `Timing/TimingMeasurements.cs` ölçer ve [ölçümler](web_olcumler.md)'e tarih ve makineyle yazar: 30 s'lik koşu 30,020 s, 14,29 paket/s, 2 s duraklama bitişi 2,020 s kaydırdı |
+| README, gösterim, ölçüm özeti, teknoloji soruları | WEB.D.2–D.4 | Bitti (6 Aralık, `web-extra`): README'de gereksinimler, 5 komut, mimari şeması, 15 adımlık gösterim; [ölçümler](web_olcumler.md)'in başında özet (22 set eşitlik, adım 4, bellek, ölçen kod); [teknoloji_sorulari.md](teknoloji_sorulari.md) |
 | Sayfa: 3B görünüm, bütün görevlerin ayarları | 7.5, 7.7, WEB.S.4, WEB.S.5 | Bitti (4 Aralık, `web-gorevler`): WinForms `ArmView3D`'nin SVG karşılığı (ROBOTIS parçaları, bütün sahne nesneleri), "3B \| 2B" düğmesi, 12 görevin ayar alanları, süre `POST plan`'dan; sunucuda canlı hedef karede; aşağıda "3B görünüm" |
 
-Yapılan denetimler (4 Aralık, `web-gorevler`, 3B sahne verisinden sonra): `dotnet build RobotArm.slnx` 0 uyarı 0 hata, `dotnet test RobotArm.slnx` 281 test geçti (Simulation 181, Api 100; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü); `npm run build` (TypeScript dahil) ve `npm run lint` temiz. (3B sahne verisinden önce: 242 test, Simulation 159, Api 83.) (Önceki, `web-api` + `main`: 187 test.) (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
+Yapılan denetimler (6 Aralık, `web-extra`): `dotnet build RobotArm.slnx` 0 uyarı 0 hata; `dotnet test tests/RobotArm.Api.Tests` 119 test, 118 geçti, 1 atlandı (zamanlama ölçümü, yalnız `ROBOTARM_TIMING=1` ile koşar); `RobotArm.Simulation.Tests` 228 test, 223 geçti, 5 kaldı: test raporunun bilinen bulguları D-1…D-5 (OMX.IT.3, IT.6, IT.17, AT.7, AT.11), bu dal onlara dokunmaz. İki proje birlikte koşunca Api'nin iki `Category=Slow` testi makine yükünden tempo sınırını aşabiliyor (0,11 ve 0,14 s); tek başına geçiyorlar. `npm run build` ve `npm run lint` temiz.
+
+Önceki denetimler (4 Aralık, `web-gorevler`, 3B sahne verisinden sonra): `dotnet build RobotArm.slnx` 0 uyarı 0 hata, `dotnet test RobotArm.slnx` 281 test geçti (Simulation 181, Api 100; Api'nin 2'si 30 s'lik `Category=Slow` ölçümü); `npm run build` (TypeScript dahil) ve `npm run lint` temiz. (3B sahne verisinden önce: 242 test, Simulation 159, Api 83.) (Önceki, `web-api` + `main`: 187 test.) (3 Aralık, sahte motorla: 127 test.) İlk iskelette tarayıcıda 2 s'lik sahte koşu: 201 kare, 29 yığın, 1.99 s duvar süresi (WebSocket, 5063'e doğrudan) ve 1.96 s (5173 proxy'si üzerinden); bu sayılar sahte motorladır, adım 4'ün sayıları [web_olcumler.md](web_olcumler.md)'dedir.
 
 ## Bu hafta
 
@@ -397,8 +405,53 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 
 ### Sonraki iş (sunum katmanı)
 
-- Yavuz Selim'in Dosya ve durum bileşenleri gelince yer tutucuları kaldırmak.
+- ~~Yavuz Selim'in Dosya ve durum bileşenleri~~: 6 Aralık'ta geldi (`web-extra`). Kalan: `App.tsx`'te `StatusBand`'e
+  `connection` ve `frame` vermek (yukarıda "Sahiplerine düşen değişiklikler").
 - ~~Kalan 8 görevin ayar alanları, tur süresi ve sahne çizimi~~: 4 Aralık'ta bitti (aşağıda "3B görünüm").
+
+## Dosya, durum, validate, zamanlama ölçümü (Yavuz Selim, `web-extra`, 6 Aralık)
+
+**Yapılan:**
+
+- `src/RobotArm.Api/Controllers/ParametersController.cs`: `POST validate` gövdeyi ham metin olarak okur
+  (`ParameterReader.Read`). Geçerliyse **200 + sunucunun okuduğu `RobotArmParameters`** (eksik alanlar varsayılanla
+  dolmuş, bilinmeyen alanlar atılmış); geçersizse 400 + `Problems()`. Okunamayan gövde de 400 + `string[]` alır ve
+  mesaj alanı, beklenen türü ve bulunanı söyler: `gövde: geçerli bir JSON değil (satır 3, sütun 3); eksik ya da fazla
+  virgül, tırnak veya parantez olabilir.`, `stepS: bir sayı (ondalık ayırıcı nokta, ör. 0.5) bekleniyordu, metin "abc"
+  bulundu (satır 1, sütun 16).`, `q0Rad[2]: …`, `taskSettings.circle.radiusM: …`. `Problems()` istisna atarsa 500 +
+  `string[]`. Koşu başlatmaz.
+- `components/files`: "Parametreleri kaydet" o anki ayarları `robotarm_parametreler_YYYY-AA-GG_ss-dd-sn.json` olarak
+  indirir (`fileFormat`, `fileVersion` 1, `savedAt` + bütün alanlar). "Parametreleri yükle" dosyayı **olduğu gibi**
+  `validate`'e yollar (WEB.S.8); kabulde panele sunucunun cevabı konur, retta mesajlar alan adıyla listelenir ve panel
+  değişmez, sunucuya ulaşılamazsa yüklenmez. Koşu sürerken yükleme kapalı. Arayüz aynı:
+  `FilePanel({ parameters, onLoad, locked })`.
+- `components/status`: `StatusBand({ messages, connection?, frame? })`. Bağlantı yoksa ya da yeniden kuruluyorsa
+  bunu kendisi yazar; `frame` verilirse karede NaN/∞ gelen alanı adıyla uyarır (koşu geri sarılınca sıfırlanır).
+  İletiler hata → uyarı → bilgi sıralı; `alan: açıklama` iletilerinde alan adı ayrı yazılır (bir iletide birden çok
+  alan varsa bölünür). Her ileti × ile kapatılır, "Tümünü kapat", "Kapatılanları göster (n)". Eski çağrı
+  (`StatusBand({ messages })`) da çalışır.
+- `tests/RobotArm.Api.Tests/Files/ParameterFileTests.cs` (20 test): geçerli/eksik/bilinmeyen alanlı dosya, elle 3 kg
+  yazılmış dosya, 13 bozuk gövde, `validate` koşu başlatmaz, kaydedilen dosya yüklenince aynı koşuyu verir (3 ayar
+  seti; dosya sayfanın yazdığı biçimde, `POST run`'ın JSON'u bayt bayt aynı).
+- `tests/RobotArm.Api.Tests/Timing/TimingMeasurements.cs`: adım 4'ü ölçer (30 s koşunun duvar saati süresi, paket/s,
+  paket başına kare, 2 s duraklamanın kaydırması, Stop'tan sonra gelen mesaj, bağlantı kapanınca koşunun bitmesi) ve
+  sonucu [web_olcumler.md](web_olcumler.md)'de `TIMING:BEGIN … END` arasına tarih ve makine bilgisiyle yazar. Normal
+  `dotnet test`'te atlanır; komut dosyanın başında.
+- README (gereksinimler, 5 komut, 3 katman şeması, gösterim, testler), [ölçüm özeti](web_olcumler.md),
+  [teknoloji_sorulari.md](teknoloji_sorulari.md).
+
+**Sahiplerine düşen değişiklikler** (bu dal başkasının dosyasına dokunmadı):
+
+- `src/RobotArm.Web/src/App.tsx` (Hasan Ata): `<StatusBand messages={messages} connection={sim.connectionState}
+  frame={frame} />`; bağlantı iletisi o zaman bantta görünür, NaN uyarısı çalışır. İsteğe bağlı: dosya yüklenince
+  `setEditedSinceRun(true)` (eski "reddedildi" iletisi yeni ayarlar için değildir).
+- `src/RobotArm.Web/src/api/robotArmApi.ts` (Hasan Ata): `post()` 500'de gövdedeki `string[]`'i okuyup göstersin
+  (şimdi yalnız `HTTP 500` yazar).
+- `src/RobotArm.Api/Program.cs` (Alper): bütün uçlar için 500 + `string[]` (ör. `UseExceptionHandler` içinde
+  `["sunucu: beklenmeyen bir hata oluştu (…)"]`). Şimdi yalnız `validate` böyle cevaplar.
+- `docs/web_sozlesme.md` bölüm 3 (Yusuf Taha): `validate`'in 200 cevabı artık "boş gövde" değil, sunucunun okuduğu
+  `RobotArmParameters`; parametre dosyasının biçimi (`fileFormat`, `fileVersion`, `savedAt` + kayıt) ve okunamayan
+  gövdenin mesaj biçimi eklensin.
 
 ## Kim ne yapıyor
 
@@ -407,7 +460,7 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
 | Eren | Çekirdeği taşımak, motorun içini doldurmak (referans hareketler, A→B taşıma, sahne nesneleri, çarpışma), sahte modu silmek, kalan `Problems()` kuralları, WinForms ile eşitlik testi (adım 2) | `src/RobotArm.Simulation`, `tests/RobotArm.Simulation.Tests` |
 | Alper | Hub ve koşu döngüsü, toplu koşu, adım 4 ölçümleri (30 s tempo, duraklatma, durdurma, sekme kapama). **Bitti, `web-api` dalında**; ölçümler gerçek motorla yapıldı | `src/RobotArm.Api`, `tests/RobotArm.Api.Tests` |
 | Hasan Ata | Bağlantı ve tampon kancaları, parametre ve görev paneli, canlı girişler, grafikler, kol ve sahne çizimi, üst çubuk. **Bitti, `web-page` dalında** | `src/RobotArm.Web` |
-| Yavuz Selim | Dosya kaydet/yükle, durum ve hata iletileri, `ParametersController`, hata yolları (adım 7), 500 gövdesi | `components/files`, `components/status`, `src/RobotArm.Api` |
+| Yavuz Selim | Dosya kaydet/yükle, durum ve hata iletileri, `ParametersController`, hata yolları (adım 7), adım 4'ün otomatik ölçümü, README ve gösterim, ölçüm özeti, teknoloji soruları. **Bitti, `web-extra` dalında**; genel 500 gövdesi `Program.cs`'te (Alper) | `components/files`, `components/status`, `Controllers/ParametersController.cs`, `tests/RobotArm.Api.Tests/Files`, `Timing` |
 | Merve | Deney föyü (`deney_foyu.pdf`) | `docs/deney_foyu` |
 | Yusuf Taha | Depo ve sözleşme | `docs` |
 
