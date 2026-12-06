@@ -418,7 +418,7 @@ konsolda SignalR uyarısı yok. Ayrıntılar ve bellek ölçümü: [web_olcumler
   dolmuş, bilinmeyen alanlar atılmış); geçersizse 400 + `Problems()`. Okunamayan gövde de 400 + `string[]` alır ve
   mesaj alanı, beklenen türü ve bulunanı söyler: `gövde: geçerli bir JSON değil (satır 3, sütun 3); eksik ya da fazla
   virgül, tırnak veya parantez olabilir.`, `stepS: bir sayı (ondalık ayırıcı nokta, ör. 0.5) bekleniyordu, metin "abc"
-  bulundu (satır 1, sütun 16).`, `q0Rad[2]: …`, `taskSettings.circle.radiusM: …`. `Problems()` istisna atarsa 500 +
+  bulundu (satır 1, sütun 17).`, `q0Rad[2]: …`, `taskSettings.circle.radiusM: …`. `Problems()` istisna atarsa 500 +
   `string[]`. Koşu başlatmaz.
 - `components/files`: "Parametreleri kaydet" o anki ayarları `robotarm_parametreler_YYYY-AA-GG_ss-dd-sn.json` olarak
   indirir (`fileFormat`, `fileVersion` 1, `savedAt` + bütün alanlar). "Parametreleri yükle" dosyayı **olduğu gibi**
