@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1d9084d5-5651-4c0f-bf12-062d8254c2d5" name="MONSTER@JARVIS 2026-12-06 23:33:08" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:33:08.7159398+03:00" queuing="2026-12-06T23:33:08.7159400+03:00" start="2026-12-06T23:33:06.6901398+03:00" finish="2026-12-06T23:33:40.2975435+03:00" />
+  <TestSettings name="default" id="cb2a0c5a-2d13-4780-bc67-6aad5cd43fe5">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_33_08" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f24b0454-3b02-40a4-8799-790f1b25dfaf" testId="b2313d24-724c-938f-1389-ef880d16618b" testName="RobotArm.Api.Tests.PaceTests.FrameNIsDueNIntervalsAfterTheStart" computerName="JARVIS" duration="00:00:00.0001618" startTime="2026-12-06T23:33:07.5035131+03:00" endTime="2026-12-06T23:33:07.5035423+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f24b0454-3b02-40a4-8799-790f1b25dfaf" />
+    <UnitTestResult executionId="009c807b-e613-4f7f-991e-8263d787f9ed" testId="994cf7ce-4f96-5cb4-d4a2-95ddc8fa968f" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,0050000000000000001, expected: 13)" computerName="JARVIS" duration="00:00:00.0003035" startTime="2026-12-06T23:33:07.5029965+03:00" endTime="2026-12-06T23:33:07.5031775+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="009c807b-e613-4f7f-991e-8263d787f9ed" />
+    <UnitTestResult executionId="30854e60-6f01-4fc8-ba76-2cdac0f34dc3" testId="b14b35ef-e0d0-9909-00d9-717926805844" testName="RobotArm.Api.Tests.Step4PauseAndLiveInputTests.PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch" computerName="JARVIS" duration="00:00:32.7999910" startTime="2026-12-06T23:33:07.4235391+03:00" endTime="2026-12-06T23:33:40.2286945+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30854e60-6f01-4fc8-ba76-2cdac0f34dc3">
+      <Output>
+        <StdOut>ADIM 4 · 30 s'lik koşu, 10. s'de 2 s duraklama, 15. s'de yük, 20. s'de referans&#xD;
+| duraklama | 1.987 s; bu sürede gelen yığın: 0 |&#xD;
+| tempo, duraklamadan önce | en küçük 0.006 s, en büyük 0.028 s, ortalama 0.017 s (142 yığın) |&#xD;
+| tempo, duraklamadan sonra | en küçük 1.991 s, en büyük 2.016 s, ortalama 2.001 s (287 yığın) |&#xD;
+| bütün koşu | 31.998 s = 30 s + 1.998 s |&#xD;
+| SetPayload(0.2) | gönderildiğinde 186 yığın gelmişti; ilk 187. yığında göründü |&#xD;
+| SetReference | gönderildiğinde 257 yığın gelmişti; ilk 258. yığında göründü |&#xD;
+| bağlantı | Connected |</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c4fc7d39-aade-4a63-8624-f44cf463a72a" testId="91e5f766-3760-156a-242a-0433e4bc0744" testName="RobotArm.Api.Tests.PaceTests.FrameChecksNameTheFirstNonFiniteField" computerName="JARVIS" duration="00:00:00.0627095" startTime="2026-12-06T23:33:07.4488602+03:00" endTime="2026-12-06T23:33:07.4988179+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c4fc7d39-aade-4a63-8624-f44cf463a72a" />
+    <UnitTestResult executionId="0debcf42-c13f-4830-bcc4-22c006622bef" testId="1ad45642-8ccd-998d-ef46-26732bccfb4a" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,01, expected: 7)" computerName="JARVIS" duration="00:00:00.0000083" startTime="2026-12-06T23:33:07.5032815+03:00" endTime="2026-12-06T23:33:07.5033229+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0debcf42-c13f-4830-bcc4-22c006622bef" />
+    <UnitTestResult executionId="c8c08f69-3c7f-4e1f-9f6d-7ee86226cfd9" testId="495f600d-caa1-1778-70f9-e96559d18897" testName="RobotArm.Api.Tests.Step4ThirtySecondRunTests.ThirtySecondRunKeepsPaceWithTheWallClock" computerName="JARVIS" duration="00:00:30.8181360" startTime="2026-12-06T23:33:07.4235953+03:00" endTime="2026-12-06T23:33:38.2486560+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8c08f69-3c7f-4e1f-9f6d-7ee86226cfd9">
+      <Output>
+        <StdOut>ADIM 4 · 30 s'lik koşu (duraklamasız)&#xD;
+| başlatma gecikmesi | ilk yığın 0.079 s'de geldi (son karesi 0.060 s) |&#xD;
+| kareler | 3001 kare, 429 yığın (428 × 7, 1 × 5 kare) |&#xD;
+| atlanan kare | 0 |&#xD;
+| mesaj hızı | 14.30 yığın/s |&#xD;
+| tempo (duvar − son karenin zamanı) | en küçük 0.004 s, en büyük 0.043 s, ortalama 0.015 s (429 yığın) |&#xD;
+| bütün koşu | 30.011 s (SimulationComplete'in geldiği an) |</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0364f707-f830-424a-90fb-ec43fbed2a79" testId="8e62a8cb-eb01-9859-b504-bb08465cbc7f" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,02, expected: 3)" computerName="JARVIS" duration="00:00:00.0039594" startTime="2026-12-06T23:33:07.4997100+03:00" endTime="2026-12-06T23:33:07.5028514+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0364f707-f830-424a-90fb-ec43fbed2a79" />
+    <UnitTestResult executionId="0bf908ac-fe72-4d5e-9846-9d0a64a104ef" testId="3a28eea4-d36f-5f49-4da8-62e56477220a" testName="RobotArm.Api.Tests.PaceTests.LastFrameOfARunThatIsNotAWholeNumberOfIntervalsIsDueAtTheEnd" computerName="JARVIS" duration="00:00:00.0040834" startTime="2026-12-06T23:33:07.4217165+03:00" endTime="2026-12-06T23:33:07.4355746+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0bf908ac-fe72-4d5e-9846-9d0a64a104ef" />
+    <UnitTestResult executionId="0126ff57-1af6-4e84-bea5-6a6f9763d677" testId="9a5dd702-e0b5-3bfd-319d-c97b4d24aae2" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,10000000000000001, expected: 1)" computerName="JARVIS" duration="00:00:00.0000024" startTime="2026-12-06T23:33:07.5034022+03:00" endTime="2026-12-06T23:33:07.5034329+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0126ff57-1af6-4e84-bea5-6a6f9763d677" />
+    <UnitTestResult executionId="a56e56b7-070f-4444-b7d6-2c8df0c29993" testId="f1093d60-330b-feb0-bc82-589c5bc53a46" testName="RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs" computerName="JARVIS" duration="00:00:00.0010000" startTime="2026-12-06T23:33:40.2309991+03:00" endTime="2026-12-06T23:33:40.2318585+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a56e56b7-070f-4444-b7d6-2c8df0c29993">
+      <Output>
+        <ErrorInfo>
+          <Message>Zamanlama ölçümü yalnız ROBOTARM_TIMING=1 iken koşar (~75 s; docs/web_olcumler.md'yi yeniden yazar). Bkz. dosyanın başı.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArm.Api.Tests.Step4PauseAndLiveInputTests.PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b14b35ef-e0d0-9909-00d9-717926805844">
+      <Execution id="30854e60-6f01-4fc8-ba76-2cdac0f34dc3" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Step4PauseAndLiveInputTests" name="PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.FrameChecksNameTheFirstNonFiniteField" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="91e5f766-3760-156a-242a-0433e4bc0744">
+      <Execution id="c4fc7d39-aade-4a63-8624-f44cf463a72a" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="FrameChecksNameTheFirstNonFiniteField" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.LastFrameOfARunThatIsNotAWholeNumberOfIntervalsIsDueAtTheEnd" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="3a28eea4-d36f-5f49-4da8-62e56477220a">
+      <Execution id="0bf908ac-fe72-4d5e-9846-9d0a64a104ef" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="LastFrameOfARunThatIsNotAWholeNumberOfIntervalsIsDueAtTheEnd" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,02, expected: 3)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="8e62a8cb-eb01-9859-b504-bb08465cbc7f">
+      <Execution id="0364f707-f830-424a-90fb-ec43fbed2a79" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.FrameNIsDueNIntervalsAfterTheStart" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b2313d24-724c-938f-1389-ef880d16618b">
+      <Execution id="f24b0454-3b02-40a4-8799-790f1b25dfaf" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="FrameNIsDueNIntervalsAfterTheStart" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,10000000000000001, expected: 1)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9a5dd702-e0b5-3bfd-319d-c97b4d24aae2">
+      <Execution id="0126ff57-1af6-4e84-bea5-6a6f9763d677" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,0050000000000000001, expected: 13)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="994cf7ce-4f96-5cb4-d4a2-95ddc8fa968f">
+      <Execution id="009c807b-e613-4f7f-991e-8263d787f9ed" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Step4ThirtySecondRunTests.ThirtySecondRunKeepsPaceWithTheWallClock" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="495f600d-caa1-1778-70f9-e96559d18897">
+      <Execution id="c8c08f69-3c7f-4e1f-9f6d-7ee86226cfd9" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Step4ThirtySecondRunTests" name="ThirtySecondRunKeepsPaceWithTheWallClock" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="f1093d60-330b-feb0-bc82-589c5bc53a46">
+      <Execution id="a56e56b7-070f-4444-b7d6-2c8df0c29993" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Timing.TimingMeasurements" name="Step4TimingIsMeasuredAndWrittenToTheDocs" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,01, expected: 7)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1ad45642-8ccd-998d-ef46-26732bccfb4a">
+      <Execution id="0debcf42-c13f-4830-bcc4-22c006622bef" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b2313d24-724c-938f-1389-ef880d16618b" executionId="f24b0454-3b02-40a4-8799-790f1b25dfaf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="994cf7ce-4f96-5cb4-d4a2-95ddc8fa968f" executionId="009c807b-e613-4f7f-991e-8263d787f9ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b14b35ef-e0d0-9909-00d9-717926805844" executionId="30854e60-6f01-4fc8-ba76-2cdac0f34dc3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91e5f766-3760-156a-242a-0433e4bc0744" executionId="c4fc7d39-aade-4a63-8624-f44cf463a72a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ad45642-8ccd-998d-ef46-26732bccfb4a" executionId="0debcf42-c13f-4830-bcc4-22c006622bef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="495f600d-caa1-1778-70f9-e96559d18897" executionId="c8c08f69-3c7f-4e1f-9f6d-7ee86226cfd9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e62a8cb-eb01-9859-b504-bb08465cbc7f" executionId="0364f707-f830-424a-90fb-ec43fbed2a79" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a28eea4-d36f-5f49-4da8-62e56477220a" executionId="0bf908ac-fe72-4d5e-9846-9d0a64a104ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a5dd702-e0b5-3bfd-319d-c97b4d24aae2" executionId="0126ff57-1af6-4e84-bea5-6a6f9763d677" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1093d60-330b-feb0-bc82-589c5bc53a46" executionId="a56e56b7-070f-4444-b7d6-2c8df0c29993" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.09]   Discovering: RobotArm.Api.Tests&#xD;
+[xUnit.net 00:00:00.17]   Discovered:  RobotArm.Api.Tests&#xD;
+[xUnit.net 00:00:00.20]   Starting:    RobotArm.Api.Tests&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:33.04]       Zamanlama ölçümü yalnız ROBOTARM_TIMING=1 iken koşar (~75 s; docs/web_olcumler.md'yi yeniden yazar). Bkz. dosyanın başı.&#xD;
+[xUnit.net 00:00:33.04]   Finished:    RobotArm.Api.Tests&#xD;
+Test çalıştırmasında 'RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs' testi atlandı.&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="JARVIS" outcome="Warning" timestamp="2026-12-06T23:33:40.2339833+03:00">
+        <Text>[xUnit.net 00:00:33.04]     RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs [SKIP]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

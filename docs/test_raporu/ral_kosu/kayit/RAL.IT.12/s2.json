@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.12",
+  "step": 2,
+  "ok": true,
+  "measured": "true angle 0.3 rad on every joint, encoder 4096 counts per turn, noise 1 mrad, seed 1, 10000 samples at 2 ms",
+  "files": []
+}

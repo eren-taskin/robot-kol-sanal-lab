@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.5",
+  "step": 2,
+  "ok": true,
+  "measured": "orbit, zero input, rest at (0.2, -0.4, 0.3, 0.5) rad, 10 s: run ended at 10.000 s (\u0022S\u00FCre doldu.\u0022); 20001 logged samples, 0 differ from the initial state (exact comparison)",
+  "files": []
+}

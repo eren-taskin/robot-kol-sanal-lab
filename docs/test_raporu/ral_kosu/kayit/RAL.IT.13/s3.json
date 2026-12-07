@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.13",
+  "step": 3,
+  "ok": true,
+  "measured": "same run at 2x speed in 45 uneven wall-clock slices of 20-50 ms with 6 paused ticks: identical value for value (t, q, qd, tau, command, reference, payload)",
+  "files": []
+}

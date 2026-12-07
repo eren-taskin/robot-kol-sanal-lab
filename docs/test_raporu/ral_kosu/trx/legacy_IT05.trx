@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0649fc23-b8a3-4826-8f1f-458591d38d05" name="MONSTER@JARVIS 2026-12-06 23:14:51" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:14:51.3660133+03:00" queuing="2026-12-06T23:14:51.3660134+03:00" start="2026-12-06T23:14:50.5787163+03:00" finish="2026-12-06T23:14:51.4189920+03:00" />
+  <TestSettings name="default" id="9629912a-a2de-4cdc-b2c8-fc597cb7dd1b">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_14_51" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="e0b3bac0-0556-4a68-817a-d52d09824966" testId="888d1a5e-499b-df46-681b-acc3646b32dc" testName="RobotArmLab.Tests.LabScenarioTests.EulerAtFiveMillisecondsDriftsInEnergyAndRk4DoesNot" computerName="JARVIS" duration="00:00:00.0012895" startTime="2026-12-06T23:14:51.3146123+03:00" endTime="2026-12-06T23:14:51.3157075+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0b3bac0-0556-4a68-817a-d52d09824966" />
+    <UnitTestResult executionId="034a42d7-dca2-46dc-86b3-ec556ec15346" testId="ebf2b9fd-3f6b-d6d3-f242-5dc910bad5fa" testName="RobotArmLab.Tests.LabScenarioTests.EarthMoonAndPayloadFallTimesToTheFloor" computerName="JARVIS" duration="00:00:00.0784596" startTime="2026-12-06T23:14:51.1542326+03:00" endTime="2026-12-06T23:14:51.2424183+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="034a42d7-dca2-46dc-86b3-ec556ec15346" />
+    <UnitTestResult executionId="5e1b4a92-f3c5-4011-a944-918b8d8c1228" testId="424652e8-9fdf-e87c-8f88-f0c7b4dd4f46" testName="RobotArmLab.Tests.LabScenarioTests.TwelveVoltsOnTheBaseWithoutGravityReachesAbout46Rpm" computerName="JARVIS" duration="00:00:00.0445904" startTime="2026-12-06T23:14:51.3395008+03:00" endTime="2026-12-06T23:14:51.3603969+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e1b4a92-f3c5-4011-a944-918b8d8c1228" />
+    <UnitTestResult executionId="b1e07aa5-d10c-4a4c-a5dd-7591e04e2024" testId="1cf673a5-8e1b-e63e-9c50-6e1ae3eb7641" testName="RobotArmLab.Tests.OpenLoopTests.VoltageModeWithDormandPrinceSpinsTheBaseTowardsNoLoadSpeed" computerName="JARVIS" duration="00:00:00.0159444" startTime="2026-12-06T23:14:51.2523127+03:00" endTime="2026-12-06T23:14:51.2566590+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1e07aa5-d10c-4a4c-a5dd-7591e04e2024" />
+    <UnitTestResult executionId="e6114ce7-18bb-4009-a7b3-c670e8b5d519" testId="7db86277-3eb6-02e2-9242-2ae40d4134ae" testName="RobotArmLab.Tests.OpenLoopTests.StepReturnsOneSamplePerSolverStepWithEnergyAndTool" computerName="JARVIS" duration="00:00:00.0025021" startTime="2026-12-06T23:14:51.2517933+03:00" endTime="2026-12-06T23:14:51.2518994+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e6114ce7-18bb-4009-a7b3-c670e8b5d519" />
+    <UnitTestResult executionId="04833d19-ba2f-4ee8-81cd-1651e0623584" testId="aea7f712-48c5-68dc-9dd9-ad20e2dd4f1d" testName="RobotArmLab.Tests.LabScenarioTests.TorqueInputAboveTheLimitIsShownSaturated" computerName="JARVIS" duration="00:00:00.0031541" startTime="2026-12-06T23:14:51.2518185+03:00" endTime="2026-12-06T23:14:51.2523661+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04833d19-ba2f-4ee8-81cd-1651e0623584" />
+    <UnitTestResult executionId="3e1d56d2-334c-4d67-b761-99ce9cbdb126" testId="498191ef-4ea0-d453-76e4-ac22c0ce149a" testName="RobotArmLab.Tests.LabScenarioTests.OrbitWithZeroInputDoesNotMove" computerName="JARVIS" duration="00:00:00.0729569" startTime="2026-12-06T23:14:51.2524928+03:00" endTime="2026-12-06T23:14:51.3144114+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3e1d56d2-334c-4d67-b761-99ce9cbdb126" />
+    <UnitTestResult executionId="997f827f-96b0-49c4-a43f-af3e4970df07" testId="1c9f1aea-b616-cdb2-76b8-b84ed35c5ec2" testName="RobotArmLab.Tests.OpenLoopTests.TorqueInputIsSaturatedAndStepStartsAtT0" computerName="JARVIS" duration="00:00:00.0018323" startTime="2026-12-06T23:14:51.2568122+03:00" endTime="2026-12-06T23:14:51.2585217+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="997f827f-96b0-49c4-a43f-af3e4970df07" />
+    <UnitTestResult executionId="318c8c9c-8196-466b-951d-702572b317b6" testId="32e70087-937d-83be-09d3-0a38549cfa08" testName="RobotArmLab.Tests.OpenLoopTests.ZeroInputUnderEarthGravityFallsAndStopsWithReason" computerName="JARVIS" duration="00:00:00.0102557" startTime="2026-12-06T23:14:51.2586584+03:00" endTime="2026-12-06T23:14:51.2688632+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="318c8c9c-8196-466b-951d-702572b317b6" />
+    <UnitTestResult executionId="4bc062c4-9bbb-4bef-b2e4-4d591ecad292" testId="92e4133e-6545-95f8-c085-fbfc1777db44" testName="RobotArmLab.Tests.OpenLoopTests.ZeroInputInOrbitDoesNotMove" computerName="JARVIS" duration="00:00:00.0781106" startTime="2026-12-06T23:14:51.1527070+03:00" endTime="2026-12-06T23:14:51.2379623+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4bc062c4-9bbb-4bef-b2e4-4d591ecad292" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArmLab.Tests.OpenLoopTests.TorqueInputIsSaturatedAndStepStartsAtT0" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="1c9f1aea-b616-cdb2-76b8-b84ed35c5ec2">
+      <Execution id="997f827f-96b0-49c4-a43f-af3e4970df07" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.OpenLoopTests" name="TorqueInputIsSaturatedAndStepStartsAtT0" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.OpenLoopTests.ZeroInputInOrbitDoesNotMove" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="92e4133e-6545-95f8-c085-fbfc1777db44">
+      <Execution id="4bc062c4-9bbb-4bef-b2e4-4d591ecad292" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.OpenLoopTests" name="ZeroInputInOrbitDoesNotMove" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabScenarioTests.TorqueInputAboveTheLimitIsShownSaturated" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="aea7f712-48c5-68dc-9dd9-ad20e2dd4f1d">
+      <Execution id="04833d19-ba2f-4ee8-81cd-1651e0623584" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabScenarioTests" name="TorqueInputAboveTheLimitIsShownSaturated" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabScenarioTests.OrbitWithZeroInputDoesNotMove" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="498191ef-4ea0-d453-76e4-ac22c0ce149a">
+      <Execution id="3e1d56d2-334c-4d67-b761-99ce9cbdb126" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabScenarioTests" name="OrbitWithZeroInputDoesNotMove" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.OpenLoopTests.ZeroInputUnderEarthGravityFallsAndStopsWithReason" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="32e70087-937d-83be-09d3-0a38549cfa08">
+      <Execution id="318c8c9c-8196-466b-951d-702572b317b6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.OpenLoopTests" name="ZeroInputUnderEarthGravityFallsAndStopsWithReason" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.OpenLoopTests.VoltageModeWithDormandPrinceSpinsTheBaseTowardsNoLoadSpeed" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="1cf673a5-8e1b-e63e-9c50-6e1ae3eb7641">
+      <Execution id="b1e07aa5-d10c-4a4c-a5dd-7591e04e2024" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.OpenLoopTests" name="VoltageModeWithDormandPrinceSpinsTheBaseTowardsNoLoadSpeed" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.OpenLoopTests.StepReturnsOneSamplePerSolverStepWithEnergyAndTool" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="7db86277-3eb6-02e2-9242-2ae40d4134ae">
+      <Execution id="e6114ce7-18bb-4009-a7b3-c670e8b5d519" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.OpenLoopTests" name="StepReturnsOneSamplePerSolverStepWithEnergyAndTool" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabScenarioTests.EulerAtFiveMillisecondsDriftsInEnergyAndRk4DoesNot" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="888d1a5e-499b-df46-681b-acc3646b32dc">
+      <Execution id="e0b3bac0-0556-4a68-817a-d52d09824966" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabScenarioTests" name="EulerAtFiveMillisecondsDriftsInEnergyAndRk4DoesNot" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabScenarioTests.EarthMoonAndPayloadFallTimesToTheFloor" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="ebf2b9fd-3f6b-d6d3-f242-5dc910bad5fa">
+      <Execution id="034a42d7-dca2-46dc-86b3-ec556ec15346" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabScenarioTests" name="EarthMoonAndPayloadFallTimesToTheFloor" />
+    </UnitTest>
+    <UnitTest name="RobotArmLab.Tests.LabScenarioTests.TwelveVoltsOnTheBaseWithoutGravityReachesAbout46Rpm" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="424652e8-9fdf-e87c-8f88-f0c7b4dd4f46">
+      <Execution id="5e1b4a92-f3c5-4011-a944-918b8d8c1228" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.LabScenarioTests" name="TwelveVoltsOnTheBaseWithoutGravityReachesAbout46Rpm" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="888d1a5e-499b-df46-681b-acc3646b32dc" executionId="e0b3bac0-0556-4a68-817a-d52d09824966" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebf2b9fd-3f6b-d6d3-f242-5dc910bad5fa" executionId="034a42d7-dca2-46dc-86b3-ec556ec15346" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="424652e8-9fdf-e87c-8f88-f0c7b4dd4f46" executionId="5e1b4a92-f3c5-4011-a944-918b8d8c1228" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1cf673a5-8e1b-e63e-9c50-6e1ae3eb7641" executionId="b1e07aa5-d10c-4a4c-a5dd-7591e04e2024" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7db86277-3eb6-02e2-9242-2ae40d4134ae" executionId="e6114ce7-18bb-4009-a7b3-c670e8b5d519" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aea7f712-48c5-68dc-9dd9-ad20e2dd4f1d" executionId="04833d19-ba2f-4ee8-81cd-1651e0623584" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="498191ef-4ea0-d453-76e4-ac22c0ce149a" executionId="3e1d56d2-334c-4d67-b761-99ce9cbdb126" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c9f1aea-b616-cdb2-76b8-b84ed35c5ec2" executionId="997f827f-96b0-49c4-a43f-af3e4970df07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="32e70087-937d-83be-09d3-0a38549cfa08" executionId="318c8c9c-8196-466b-951d-702572b317b6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="92e4133e-6545-95f8-c085-fbfc1777db44" executionId="4bc062c4-9bbb-4bef-b2e4-4d591ecad292" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.16]   Starting:    RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.40]   Finished:    RobotArmLab.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

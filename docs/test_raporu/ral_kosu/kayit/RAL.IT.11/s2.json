@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.11",
+  "step": 2,
+  "ok": true,
+  "measured": "20 random states (0.2 kg payload, friction on): largest relative |ID(q, qd, FD(q, qd, tau)) - tau| 5.08E-15 (limit 1e-9)",
+  "files": []
+}

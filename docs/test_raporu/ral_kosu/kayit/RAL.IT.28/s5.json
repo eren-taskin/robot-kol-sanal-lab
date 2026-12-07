@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.28",
+  "step": 5,
+  "ok": true,
+  "measured": "orbit, arm at rest (0.3 kg, m^ starts at 0.1): 0 of 4001 samples with m^ != 0.1; door task (15.8 s, 1 cycle): largest m^ 0.00053 kg (limit 0.01); m^ over all these runs between 0.0000 and 0.5000 kg (limit 0-0.5)",
+  "files": []
+}

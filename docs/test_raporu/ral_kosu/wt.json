@@ -1,0 +1,363 @@
+{
+ "tests": [
+  {
+   "num": "RAL.WT.1",
+   "title": "Web engine equals the WinForms core",
+   "runs": [
+    "trx/WT1_*.trx",
+    "wt/esitlik/esitlik_*.md"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "run the filter",
+     "measured": "dotnet build RobotArm.slnx: 0 warnings, 0 errors; dotnet test RobotArm.slnx --filter \"FullyQualifiedName~Equality\": 22 tests, 22 passed, Failed: 0",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "the five sets of EqualityTests",
+     "measured": "EqualityTests: 5 of 5 passed (EqualityTests.WebAndWinFormsCoresGiveTheSameRun); every frame compared with Assert.Equal (no tolerance); free fall stops on the table at 0.169 s (WinForms) and 0.169 s (web), difference 0",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "the 15 sets of TaskEqualityTests",
+     "measured": "TaskEqualityTests: 15 of 15 passed (TaskEqualityTests.WebAndWinFormsRunTheTaskAlike); joint state, stop reason, task phase, task result and pen ink equal in every frame; also WebEqualityTests 2 sets passed",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "docs/web_olcumler.md, Step 2 tables",
+     "measured": "22 sets side by side (WinForms / web final q), each with difference 0 and the test that measured it (EqualityTests, TaskEqualityTests, Web/WebEqualityTests); detailed tables for the 5 + 15 sets follow; the records of this run are copied to ral_kosu/wt/esitlik",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.2",
+   "title": "Invalid parameter sets are refused by the server",
+   "runs": [
+    "trx/WT2_*.trx"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "run the filter",
+     "measured": "dotnet build RobotArm.slnx: 0 warnings, 0 errors; dotnet test RobotArm.slnx --filter \"FullyQualifiedName~CoreRules|FullyQualifiedName~Parameters|FullyQualifiedName~Http\": 108 tests, 108 passed, Failed: 0",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "Problems() for the invalid cases",
+     "measured": "step h <= 0 (stepS): passed; sample time not a whole multiple of h (sampleTimeS): passed; start pose below the table (q0Rad, 'zeminin altında'): passed; payload above 0.5 kg (payloadKg): passed; unreachable Cartesian target (reference.targetPosM, 'uzanılamıyor'): passed; block out of reach (taskSettings.pickPlace.blockStartXyM, '316'): passed; more steps per frame than the engine allows (outputIntervalS, '20000'): passed; each test checks that Problems() is not empty and the message starts with the field (59 cases in ParametersTests and CoreRulesTests)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "POST /run and /validate with an invalid set",
+     "measured": "HttpTests: 10 of 10 passed (HttpTests.InvalidBodyIsAnsweredWith400AndMessages, HttpTests.InvalidRunNeverBuildsAnEngine, HttpTests.ValidateStillAnswers200Or400); HTTP 400 with the list of messages, the engine is never built",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "StartSimulation with an invalid set while a run is going",
+     "measured": "HubTests: 2 of 2 passed (HubTests.InvalidParametersAreRefusedWithAMessage, HubTests.InvalidRestartLeavesTheOldRunRunning) (InvalidRestartLeavesTheOldRunRunning ran under the filter of WT.5): SimulationError with the messages, the running run continues",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.3",
+   "title": "HTTP endpoints and message types",
+   "runs": [
+    "trx/WT3_*.trx"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "run the filter",
+     "measured": "dotnet build RobotArm.slnx: 0 warnings, 0 errors; dotnet test RobotArm.slnx --filter \"FullyQualifiedName~Http|FullyQualifiedName~TypeScriptMirror\": 62 tests, 62 passed, Failed: 0",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "GET /api/simulation/defaults",
+     "measured": "HttpTests: 1 of 1 passed (HttpTests.DefaultsAreCamelCaseAndValid); read again from the running Api on 6 December: {\"loopMode\":1,\"solver\":2,\"stepS\":0.0005,...,\"payloadKg\":0,\"q0Rad\":[0,0,0,0],...} (camelCase, SI unit in the name)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "POST /api/simulation/run with the defaults",
+     "measured": "HttpTests: 2 of 2 passed (HttpTests.RunReturnsEveryFrame, HttpTests.RunUsesTheRegisteredEngineAndReportsAnEarlyStop); every frame of the run, the last at the duration",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "the mirror test",
+     "measured": "TypeScriptMirrorTests: 40 of 40 passed (TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames, TypeScriptMirrorTests.UnionHasEveryEnumValue) (40 cases): every C# record and enum of the contract has a TypeScript type in src/RobotArm.Web/src/types/ with the same JSON names",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.4",
+   "title": "Real time and batches of a 30 s run",
+   "runs": [
+    "trx/WT4_*.trx"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "run the filter",
+     "measured": "dotnet build RobotArm.slnx: 0 warnings, 0 errors; dotnet test RobotArm.slnx --filter \"FullyQualifiedName~Step4|FullyQualifiedName~Pace\": 10 tests, 9 passed, Failed: 0; not run: TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs (NotExecuted) (the Timing test runs only with ROBOTARM_TIMING=1 and rewrites docs/web_olcumler.md; not part of the filter's verdict)",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "30 s run through /hubs/simulation: StartSimulation to SimulationComplete",
+     "measured": "30.011 s (+0.011 s; limit 30 s +/- 0.1 s) (Step4ThirtySecondRunTests)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "frames and batches",
+     "measured": "3001 frames, 0 skipped; 429 FrameBatch messages (428 x 7 frames, 1 x 5), 14.30 per second; last frame behind the wall clock 0.004 - 0.043 s (mean 0.015 s; limit 0.1 s)",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "docs/web_olcumler.md, Step 4",
+     "measured": "pace, batch and pause numbers of the 30 s run (Step4Tests 4 December: 30.003 s, 3001 frames, 14.30 batches/s, pace <= 0.030 s; Timing 6 December: 30.020 s, pace <= 0.052 s, pause shift 2.020 s for 2.007 s) with the code that measured them (Step4Tests.cs, Timing/TimingMeasurements.cs, RunSession.cs, Pace.cs)",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.5",
+   "title": "Pause, stop and closing the page",
+   "runs": [
+    "trx/WT4_*.trx",
+    "trx/WT5_*.trx"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "pause of 2 s at 10 s of the 30 s run",
+     "measured": "pause 1.987 s, batches during it 0; end 31.998 s = 30 s + 1.998 s, moved +0.011 s more than the pause (limit 0.1 s); tests: 2 of 2 passed (HubTests.NothingArrivesWhilePausedAndThePauseShiftsTheEnd, Step4PauseAndLiveInputTests.PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch)",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "StopSimulation",
+     "measured": "HubTests: 1 of 1 passed (HubTests.NothingArrivesAfterStop): nothing arrives after it, not even SimulationComplete (also in the browser, WT.7)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "connection closed during a run",
+     "measured": "HubTests: 1 of 1 passed (HubTests.ClosingTheTabEndsTheRunOnTheServer): the run ends on the server (runs on the server 1 -> 0)",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.6",
+   "title": "Live inputs",
+   "runs": [
+    "trx/WT6_*.trx"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "run the filter",
+     "measured": "dotnet build RobotArm.slnx: 0 warnings, 0 errors; dotnet test RobotArm.slnx --filter \"FullyQualifiedName~LiveInput|FullyQualifiedName~LiveRun\": 23 tests, 23 passed, Failed: 0",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "SetReference during a closed-loop run",
+     "measured": "tests: 6 of 6 passed (EngineTests.LiveInputIsAppliedBeforeTheNextFrame, LiveInputTests.CartesianReferenceBringsTheToolToThePoint, LiveInputTests.CartesianTargetObjectMovesAtTheNextFrame, LiveInputTests.JointStepReferenceTakesEffectAtTheNextFrame, LiveInputTests.JointTargetObjectIsWhereTheArmArrives, LiveInputTests.QuinticReferenceStartsFromTheReferenceOfThatMoment)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "SetPayload during a run, also while a block is carried",
+     "measured": "tests: 6 of 6 passed (HubTests.LiveInputsAreCheckedAndApplied, LiveInputTests.EstimatorFollowsTheNewPayloadButTheModelPayloadDoesNotChange, LiveInputTests.InvalidPayloadIsIgnored, LiveInputTests.PayloadAddsToTheCarriedBlock, LiveInputTests.PayloadTakesEffectAtTheNextFrameInOpenLoop, ParametersTests.LivePayloadCountsTheCarriedBlock); the controller-side payload does not change; a total above 0.5 kg is refused",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "PressBell in the door task, outside it and without a run",
+     "measured": "LiveRunTests: 3 of 3 passed (LiveRunTests.PressBellIsRefusedOutsideTheDoorTaskAndTheRunGoesOn, LiveRunTests.PressBellOpensTheDoor, LiveRunTests.PressBellWithoutARunSaysSo)",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "refused live input (open loop, plan task, value out of range)",
+     "measured": "tests: 5 of 5 passed (HubTests.OpenLoopRefusesALiveReference, HubTests.PlanTaskRefusesALiveReference, LiveInputTests.InvalidPayloadIsIgnored, LiveInputTests.ReferenceIsIgnoredInOpenLoopAndInPlanTasks, LiveInputTests.UnreachableCartesianTargetLeavesTheTargetObject); a list of messages is returned and the run continues unchanged",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.7",
+   "title": "The page during a run",
+   "runs": [
+    "wt/tarayici.json",
+    "wt/indirilen/",
+    "docs/web_olcumler.md"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "A->B with PS-STSMC; pause, resume, stop",
+     "measured": "browser run 2026-12-06 (Chrome 158.0.8127.108, 1366x768): phases başlangıç noktasına gidiyor -> uzanıyor -> kavrıyor -> kaldırıyor -> taşıyor -> indiriyor; t 3.07 -> 4.12 s, plot buffer 308 -> 420 frames, 3D view 24 draws/s; Pause: status 'Duraklatıldı', t held at 4.82 s for 2 s, 0 batches; Resume: t 5.80 s one second later; Stop: 'Bitti: kullanıcı durdurdu', 0 messages afterwards",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "change the reference and the payload; press the bell in the door task",
+     "measured": "8 changes (payload in A->B; payload 5 times and q1 reference 28.6 -> 20 deg in a quintic run; bell while the customer waits): the change was in the first frame of the batch that carried it in every case, but that batch was the 2, 1, 1, 3, 2, 2, 2, 2 batch(es) after the send (33 - 117 ms; one batch is 70 ms). Of the batches that arrived without the change, 3 came within 5 ms of the send (already on the wire) and 1 came 58 ms after it; bell 'sönük' -> 'yanıyor', door cycle started (müşteri bekliyor -> tutamağa uzanıyor -> tutamağa yaklaşıyor)",
+     "result": "fail"
+    },
+    {
+     "n": 3,
+     "what": "A->B for 600 s with the 3D view, JS heap once a minute",
+     "measured": "docs/web_olcumler.md (4 December, Chrome 158): after the 60 s buffer filled, 19 readings of 73.0 - 80.3 MB, no rising trend; DOM nodes 2182 - 2431 with the pose; no error in the console",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "frame rate of the 3D view (for information)",
+     "measured": "docs/web_olcumler.md: 28 - 31 draws/s running, 24 - 30 while turning (first 18 s); 13 - 20 during the 600 s run; this run: 24 draws/s while running",
+     "result": "info"
+    },
+    {
+     "n": 5,
+     "what": "page source and network tab",
+     "measured": "src/RobotArm.Web/src: no dynamics, control law or integrator (sin/cos only in the camera, meshes and the walking figure of the 3D drawing; the arm is drawn from jointPosM and linkFrames of the frame; lib/units.ts only converts units); network in the browser run: only GET /api/simulation/defaults, GET /api/simulation/experiment-sheet, OPTIONS /api/simulation/plan, OPTIONS /api/simulation/run, OPTIONS /api/simulation/validate, OPTIONS /hubs/simulation/negotiate, POST /api/simulation/plan, POST /api/simulation/run, POST /api/simulation/validate, POST /hubs/simulation/negotiate and the hub WebSocket; console: 1 favicon 404, 2 expected 400 from /validate (invalid sets of WT.8), the rest after the Api was stopped in WT.8 step 4",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "ADDED (RAL.I.18): each plot saved as a PNG",
+     "measured": "4 plots, 4 buttons, one file each: eklem_acilari_2026-12-06_23-44.png, takip_hatasi_2026-12-06_23-44.png, eklem_torklari_2026-12-06_23-44.png, yuk_kestirimi_2026-12-06_23-44.png; each 1600 x 900 px (at least 1600 x 900), all four corner pixels white (255, 255, 255); name = plot name + date and time",
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "what": "ADDED (RAL.I.19): experiment sheet as a PDF in one action",
+     "measured": "one click on 'Deney föyünü indir': RobotArm_Deney_Foyu.pdf downloaded, 2628780 bytes, starts with %PDF-, byte for byte docs/deney_foyu/deney_foyu.pdf (SHA-256 419dd190a6094222...); the Api answers 200, application/pdf, Content-Disposition attachment (wt/foy_basliklar.txt); no sheet: HttpTests.MissingExperimentSheetIs404WithAMessage passed and the page wrote 'Föy henüz yüklenmedi.' (web_olcumler.md, 4 December)",
+     "result": "pass"
+    }
+   ],
+   "result": "fail"
+  },
+  {
+   "num": "RAL.WT.8",
+   "title": "Files and failure paths",
+   "runs": [
+    "wt/tarayici.json",
+    "wt/indirilen/",
+    "trx/WT8_*.trx",
+    "trx/WT5_*.trx"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "save the parameters, reload the page, load the file and run",
+     "measured": "browser: set A (payload 0.2 kg, target q [0.4, -0.3, 0.3, 0.6] rad, 3 s) loaded and run; 'Parametreleri kaydet' -> robotarm_parametreler_2026-12-06_23-44-10.json (robotarm-parametreler, version 1); page reloaded; file loaded ('robotarm_parametreler_2026-12-06_23-44-10.json yüklendi: sunucu dosyayı denetledi ve kabul etti.') and run: settings equal to the server's reading of A (True), frames 301 and 301, 0 differ (every field of every frame); ParameterFileTests: 4 of 4 passed (ParameterFileTests.SavedFileKeepsTheTaskSettingsAndOldUnknownFieldsAreIgnored, ParameterFileTests.SavedFileReloadsToTheSameRun)",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "saved file edited to 3 kg and loaded",
+     "measured": "page: 'wt8_3kg.json yüklenmedi; sunucu reddetti: payloadKg0 ile 0.5 arasında olmalıdır (şu an 3).'; settings not changed, no run; ParameterFileTests: 1 of 1 passed (ParameterFileTests.HandEditedFileWithA3KgPayloadIsRefusedNamingTheField)",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "invalid set and Start",
+     "measured": "duration -1 s typed in the panel, Start pressed: status 'Reddedildi', band 'HATA Sunucu koşuyu reddetti: durationS: 0'dan büyük ve en çok 600 olmalıdır (şu an -1).'; frames 0, RunStarted False; ParameterFileTests: 14 of 14 passed (ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType, ParameterFileTests.ValidateNeverStartsARun)",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "Api stopped, Start",
+     "measured": "Api process ended: connection 'yeniden bağlanıyor…', band 'UYARI Sunucu bağlantısı koptu, yeniden bağlanılıyor… Sunucu kopan bağlantının koşusunu durdurur; bağlantı gelince koşuyu yeniden başlatın.', Start disabled",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "probe engine: an exception, a not-a-number in a frame",
+     "measured": "tests with ProbeEngine: 5 of 5 passed (HttpTests.UnexpectedErrorIsAnsweredWith500AndMessages, HubTests.EngineExceptionReachesThePageAndKeepsTheConnection, HubTests.EngineThatCannotBeBuiltIsReported, HubTests.NaNInAFrameDoesNotDropTheConnection) (ProbeEngine is a helper, not a test class: its tests ran under the filters of WT.3 and WT.5; the filter 'ParameterFile|ProbeEngine' found none of them)",
+     "result": "pass"
+    }
+   ],
+   "result": "pass"
+  },
+  {
+   "num": "RAL.WT.9",
+   "title": "Structure and delivery",
+   "runs": [
+    "RobotArm.slnx",
+    "src/*/*.csproj",
+    "src/RobotArm.Web/package.json",
+    "README.md"
+   ],
+   "steps": [
+    {
+     "n": 1,
+     "what": "root and src/ (S.1)",
+     "measured": "RobotArm.slnx with src/RobotArm.Api/RobotArm.Api.csproj, src/RobotArm.Simulation/RobotArm.Simulation.csproj, tests/RobotArm.Api.Tests/RobotArm.Api.Tests.csproj, tests/RobotArm.Simulation.Tests/RobotArm.Simulation.Tests.csproj; page in src/RobotArm.Web (package.json present: True)",
+     "result": "pass"
+    },
+    {
+     "n": 2,
+     "what": "RobotArm.Simulation.csproj (S.2)",
+     "measured": "Sdk Microsoft.NET.Sdk, net10.0, 0 project or package references; ParametersTests.LibraryReferencesOnlyTheBaseLibrary passed",
+     "result": "pass"
+    },
+    {
+     "n": 3,
+     "what": "RobotArm.Api.csproj (S.3)",
+     "measured": "Sdk Microsoft.NET.Sdk.Web, net10.0, project references: ../RobotArm.Simulation/RobotArm.Simulation.csproj; package references: none",
+     "result": "pass"
+    },
+    {
+     "n": 4,
+     "what": "package.json (S.4)",
+     "measured": "dependencies @microsoft/signalr ^10.0.11, plotly.js ^4.3.1, react ^19.3.1, react-dom ^19.3.1, react-plotly.js ^4.1.0; build tools typescript ~7.0.2, vite ^8.4.0, tailwindcss ^4.3.5, oxlint; no other interface or state library",
+     "result": "pass"
+    },
+    {
+     "n": 5,
+     "what": "the messages (S.7)",
+     "measured": "JSON with camelCase names and the SI unit in the name (stepS, payloadKg, q0Rad, qDot0RadPerS, tauNm, toolPosM); tests: 30 of 30 passed (HttpTests.DefaultsAreCamelCaseAndValid, HttpTests.EveryContractTypeRoundTrips, TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames)",
+     "result": "pass"
+    },
+    {
+     "n": 6,
+     "what": "dotnet build RobotArm.slnx (D.1)",
+     "measured": "0 warnings, 0 errors (exit 0)",
+     "result": "pass"
+    },
+    {
+     "n": 7,
+     "what": "follow README.md from a fresh clone (D.2)",
+     "measured": "README lists 5 commands (git clone https://github.com/josephjoseph44/robot-kol-web.git; cd robot-kol-web; dotnet run --project src/RobotArm.Api; npm ci --prefix src/RobotArm.Web; npm run dev --prefix src/RobotArm.Web); following them from a fresh clone on a clean computer is to be shown: clone, open two terminals, the page at http://localhost:5173 connects and runs the default experiment",
+     "result": "demo"
+    }
+   ],
+   "result": "demo"
+  }
+ ],
+ "withdrawn": {}
+}

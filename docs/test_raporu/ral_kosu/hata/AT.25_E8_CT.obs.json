@@ -1,0 +1,325 @@
+{
+  "name": "AT.25_E8_CT",
+  "started": true,
+  "errors": [],
+  "settings": {
+    "closed_loop": true,
+    "controller": "CT",
+    "task": "PickPlace",
+    "duration_s": 17,
+    "speed": 1,
+    "solver": "Rk4",
+    "step_s": 0.0005,
+    "sample_s": 0.002,
+    "gravity": 9.81,
+    "payload_kg": 0,
+    "controller_payload_kg": 0,
+    "task_payload_oracle": false,
+    "actuator": "IdealTorque",
+    "mode": "Torque"
+  },
+  "status_message": "",
+  "stopped": false,
+  "stop_reason": "None",
+  "finished": false,
+  "t_end": 0,
+  "samples": 1,
+  "final": {
+    "phase": "ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+    "block": "masada, A alan\u0131nda",
+    "kind": "Idle",
+    "status": "Haz\u0131r \u00B7 CT",
+    "collision": "",
+    "tool_mm": [
+      274,
+      0,
+      187.5
+    ],
+    "estimate_kg": "NaN",
+    "gain_scale": "NaN",
+    "true_payload_kg": 0
+  },
+  "ink_strokes": 0,
+  "ink_points": 0,
+  "timeline": [
+    {
+      "t": 0,
+      "phase": "ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Idle",
+      "status": "Haz\u0131r \u00B7 CT",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 0.01,
+      "phase": "ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 2,
+      "phase": "uzan\u0131yor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 uzan\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 3,
+      "phase": "kavr\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kavr\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 3,
+      "phase": "kavr\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kavr\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": "paused 5 s, resumed"
+    },
+    {
+      "t": 3.01,
+      "phase": "kavr\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kavr\u0131yor",
+      "collision": "",
+      "gripper": 0.9999,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 3.5,
+      "phase": "kald\u0131r\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kald\u0131r\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 4.5,
+      "phase": "ta\u015F\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 ta\u015F\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 6.5,
+      "phase": "indiriyor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 indiriyor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 7.5,
+      "phase": "b\u0131rak\u0131yor",
+      "block": "masada, B alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 b\u0131rak\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 8,
+      "phase": "geri \u00E7ekiliyor",
+      "block": "masada, B alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 geri \u00E7ekiliyor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 9,
+      "phase": "bekliyor",
+      "block": "masada, B alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 bekliyor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 9.4,
+      "phase": "uzan\u0131yor",
+      "block": "masada, B alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 uzan\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 10.4,
+      "phase": "kavr\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kavr\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 10.9,
+      "phase": "kald\u0131r\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 kald\u0131r\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 11.9,
+      "phase": "ta\u015F\u0131yor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 ta\u015F\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 13.9,
+      "phase": "indiriyor",
+      "block": "tutucuda",
+      "kind": "Good",
+      "status": "CT \u00B7 indiriyor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 14.9,
+      "phase": "b\u0131rak\u0131yor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 b\u0131rak\u0131yor",
+      "collision": "",
+      "gripper": 0,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 15.4,
+      "phase": "geri \u00E7ekiliyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 geri \u00E7ekiliyor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 16.41,
+      "phase": "bekliyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 bekliyor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 16.8,
+      "phase": "uzan\u0131yor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Good",
+      "status": "CT \u00B7 uzan\u0131yor",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 17,
+      "phase": "uzan\u0131yor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Idle",
+      "status": "S\u00FCre doldu \u00B7 CT",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    },
+    {
+      "t": 0,
+      "phase": "ba\u015Flang\u0131\u00E7 noktas\u0131na gidiyor",
+      "block": "masada, A alan\u0131nda",
+      "kind": "Idle",
+      "status": "Haz\u0131r \u00B7 CT",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": "S\u0131f\u0131rla"
+    }
+  ],
+  "extra": {
+    "paused": {
+      "t1": 3,
+      "t2": 3,
+      "tool1": [
+        130.22810600366492,
+        109.27435164469401,
+        31.000426995653807
+      ],
+      "tool2": [
+        130.22810600366492,
+        109.27435164469401,
+        31.000426995653807
+      ],
+      "status1": "CT \u00B7 kavr\u0131yor",
+      "status2": "CT \u00B7 kavr\u0131yor",
+      "kind": "Good",
+      "equal": true
+    },
+    "reset": {
+      "samples_before": 34001,
+      "samples_after": 1,
+      "messages": [],
+      "status": "Haz\u0131r \u00B7 CT"
+    }
+  }
+}

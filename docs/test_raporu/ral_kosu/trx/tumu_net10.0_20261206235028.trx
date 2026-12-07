@@ -1,0 +1,1042 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="818a097f-8d0d-4e03-8200-d1df17163fde" name="MONSTER@JARVIS 2026-12-06 23:49:55" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:49:55.7546759+03:00" queuing="2026-12-06T23:49:55.7546761+03:00" start="2026-12-06T23:49:54.8865492+03:00" finish="2026-12-06T23:50:28.5083681+03:00" />
+  <TestSettings name="default" id="7f98fe15-d86c-4350-bcd8-32e5b7a56a34">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_49_55" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="fdf0bd75-0746-44e6-a92f-fd1c73d25af1" testId="ee5068f7-2d2b-67d3-e632-4414352e03df" testName="RobotArm.Api.Tests.HubTests.EngineThatCannotBeBuiltIsReported" computerName="JARVIS" duration="00:00:00.0454725" startTime="2026-12-06T23:50:03.2109547+03:00" endTime="2026-12-06T23:50:03.2566408+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fdf0bd75-0746-44e6-a92f-fd1c73d25af1" />
+    <UnitTestResult executionId="29211c95-8277-4a74-a79d-57fc1adddd0c" testId="1ad45642-8ccd-998d-ef46-26732bccfb4a" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,01, expected: 7)" computerName="JARVIS" duration="00:00:00.0000093" startTime="2026-12-06T23:49:55.6944811+03:00" endTime="2026-12-06T23:49:55.6945400+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29211c95-8277-4a74-a79d-57fc1adddd0c" />
+    <UnitTestResult executionId="f8a87370-9c6f-48e6-84ab-8e92e19fbf63" testId="91e86fb9-71ca-a13f-97c4-ce42c1f77031" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SensorType))" computerName="JARVIS" duration="00:00:00.0000344" startTime="2026-12-06T23:49:55.7487971+03:00" endTime="2026-12-06T23:49:55.7488607+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f8a87370-9c6f-48e6-84ab-8e92e19fbf63" />
+    <UnitTestResult executionId="e2bb4e83-65d4-40df-9904-2aacdb44414f" testId="8df964f7-f102-a056-d70e-dc552e0cbe53" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.StackInfo))" computerName="JARVIS" duration="00:00:00.0033382" startTime="2026-12-06T23:49:55.7034669+03:00" endTime="2026-12-06T23:49:55.7067057+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2bb4e83-65d4-40df-9904-2aacdb44414f" />
+    <UnitTestResult executionId="c00f850f-5464-4d3e-ae47-f11719d92b98" testId="c2175e75-e7bb-3445-59f6-788889c20eca" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;stepS\&quot;:0}&quot;, field: &quot;stepS&quot;)" computerName="JARVIS" duration="00:00:00.0101118" startTime="2026-12-06T23:49:56.1584421+03:00" endTime="2026-12-06T23:49:56.1688877+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c00f850f-5464-4d3e-ae47-f11719d92b98" />
+    <UnitTestResult executionId="f7a0f9e7-7a4f-4f25-9349-4082881705e4" testId="3e421699-ddf6-050e-a34b-d242ca141c11" testName="RobotArm.Api.Tests.HubTests.LiveInputsAreCheckedAndApplied" computerName="JARVIS" duration="00:00:00.1719722" startTime="2026-12-06T23:50:01.4673365+03:00" endTime="2026-12-06T23:50:01.6397182+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f7a0f9e7-7a4f-4f25-9349-4082881705e4" />
+    <UnitTestResult executionId="14a4e8fa-fb6e-4fa6-8ed7-8e5d961a1603" testId="5142bb49-8653-c0a9-9823-0d2efe021803" testName="RobotArm.Api.Tests.HttpTests.RunReturnsEveryFrame" computerName="JARVIS" duration="00:00:00.1268884" startTime="2026-12-06T23:49:56.7236764+03:00" endTime="2026-12-06T23:49:56.8510657+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="14a4e8fa-fb6e-4fa6-8ed7-8e5d961a1603" />
+    <UnitTestResult executionId="49b645e2-5687-4362-afa7-5b16eb0b27fc" testId="71b1a2f4-7293-8f65-06cd-ffc258b819c0" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.LinkFrame))" computerName="JARVIS" duration="00:00:00.0465434" startTime="2026-12-06T23:49:55.5957536+03:00" endTime="2026-12-06T23:49:55.6772414+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49b645e2-5687-4362-afa7-5b16eb0b27fc" />
+    <UnitTestResult executionId="bcf64912-8eb2-4f45-95f1-4e3e98649ca5" testId="e693026b-3874-f3e7-b8bf-57ef38e36412" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SolverType))" computerName="JARVIS" duration="00:00:00.0000319" startTime="2026-12-06T23:49:55.7493233+03:00" endTime="2026-12-06T23:49:55.7493753+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcf64912-8eb2-4f45-95f1-4e3e98649ca5" />
+    <UnitTestResult executionId="524662cc-a94c-47b8-a9bf-a5565b323a88" testId="3a28eea4-d36f-5f49-4da8-62e56477220a" testName="RobotArm.Api.Tests.PaceTests.LastFrameOfARunThatIsNotAWholeNumberOfIntervalsIsDueAtTheEnd" computerName="JARVIS" duration="00:00:00.0045594" startTime="2026-12-06T23:49:55.5957751+03:00" endTime="2026-12-06T23:49:55.6070203+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="524662cc-a94c-47b8-a9bf-a5565b323a88" />
+    <UnitTestResult executionId="fe8718e2-0b7e-477d-870a-44fa2bec89e5" testId="ee2b4b21-b1bd-c319-9ca9-40f194d3694c" testName="RobotArm.Api.Tests.HubTests.EarlyStopSendsItsReasonAfterTheLastBatch" computerName="JARVIS" duration="00:00:00.5390378" startTime="2026-12-06T23:50:01.6401231+03:00" endTime="2026-12-06T23:50:02.1794871+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fe8718e2-0b7e-477d-870a-44fa2bec89e5" />
+    <UnitTestResult executionId="e8af5172-8875-41c0-a954-892a9c52d4a9" testId="4284b4ed-241e-6624-debd-25ed3b4db1b2" testName="RobotArm.Api.Tests.HubTests.RestartReplacesTheOldRunWithoutMixingItsFrames" computerName="JARVIS" duration="00:00:01.2425196" startTime="2026-12-06T23:50:00.2226359+03:00" endTime="2026-12-06T23:50:01.4671207+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e8af5172-8875-41c0-a954-892a9c52d4a9" />
+    <UnitTestResult executionId="8ba7b454-c9d2-4d11-b234-cf58d1c25e02" testId="7bfe3ebe-c716-3d3d-d9ec-4048c2432404" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;pid\&quot;: 5 }&quot;, expected: &quot;pid: bir nesne ({ … }) bekleniyordu, sayı 5 bulund&quot;···)" computerName="JARVIS" duration="00:00:00.0016802" startTime="2026-12-06T23:49:56.0543359+03:00" endTime="2026-12-06T23:49:56.0562725+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8ba7b454-c9d2-4d11-b234-cf58d1c25e02" />
+    <UnitTestResult executionId="9373036a-8ffd-477e-878f-227975c77e4e" testId="9afcc053-5c87-3e3f-6576-987913b3a31b" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ReferenceSettings))" computerName="JARVIS" duration="00:00:00.0019418" startTime="2026-12-06T23:49:55.6787697+03:00" endTime="2026-12-06T23:49:55.6788172+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9373036a-8ffd-477e-878f-227975c77e4e" />
+    <UnitTestResult executionId="bc4bc46a-66ab-4522-8e2b-454879ffa48d" testId="66fdf6c4-a2ae-5534-5cb8-1c790f6beb83" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.CircleSettings))" computerName="JARVIS" duration="00:00:00.0045032" startTime="2026-12-06T23:49:55.6988739+03:00" endTime="2026-12-06T23:49:55.7032985+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc4bc46a-66ab-4522-8e2b-454879ffa48d" />
+    <UnitTestResult executionId="41d6ae2d-da71-4406-b486-60bc06123465" testId="ea834a69-8560-f2d2-aa46-eee20cba7e6c" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SignalShape))" computerName="JARVIS" duration="00:00:00.0000401" startTime="2026-12-06T23:49:55.7485169+03:00" endTime="2026-12-06T23:49:55.7485726+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="41d6ae2d-da71-4406-b486-60bc06123465" />
+    <UnitTestResult executionId="43b2749e-b112-4cfe-af6b-4aefb0f82512" testId="d20ef1d5-f13a-66e3-cd7a-135c240e2638" testName="RobotArm.Api.Tests.HubTests.ClosingTheTabEndsTheRunOnTheServer" computerName="JARVIS" duration="00:00:00.4894618" startTime="2026-12-06T23:50:05.3139182+03:00" endTime="2026-12-06T23:50:05.8035662+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43b2749e-b112-4cfe-af6b-4aefb0f82512" />
+    <UnitTestResult executionId="99f81155-7b3c-45d5-929b-5182c51dae19" testId="79be853c-1801-18ee-6049-64a11ade67ea" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;&quot;, expected: &quot;gövde: boş&quot;)" computerName="JARVIS" duration="00:00:00.0024900" startTime="2026-12-06T23:49:56.0330893+03:00" endTime="2026-12-06T23:49:56.0357354+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="99f81155-7b3c-45d5-929b-5182c51dae19" />
+    <UnitTestResult executionId="7fd342a8-df6c-46d2-8c4e-701a17a48ae2" testId="17c3b951-b4c7-b735-fcf1-f164c70ab216" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;stepS\&quot;: \&quot;abc\&quot; }&quot;, expected: &quot;stepS: bir sayı (ondalık ayırıcı nokta, ör. 0.5) b&quot;···)" computerName="JARVIS" duration="00:00:00.0185501" startTime="2026-12-06T23:49:56.0139111+03:00" endTime="2026-12-06T23:49:56.0328738+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7fd342a8-df6c-46d2-8c4e-701a17a48ae2" />
+    <UnitTestResult executionId="37ffc038-875f-4ced-a110-c041f4cabfdc" testId="dd08b876-0f13-6cda-1148-b260c2e0e9af" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SceneObjectType))" computerName="JARVIS" duration="00:00:00.0000477" startTime="2026-12-06T23:49:55.7490427+03:00" endTime="2026-12-06T23:49:55.7490910+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37ffc038-875f-4ced-a110-c041f4cabfdc" />
+    <UnitTestResult executionId="1ed133a1-954d-440b-9ad6-45801cdc7724" testId="b14b35ef-e0d0-9909-00d9-717926805844" testName="RobotArm.Api.Tests.Step4PauseAndLiveInputTests.PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch" computerName="JARVIS" duration="00:00:32.8350893" startTime="2026-12-06T23:49:55.5957130+03:00" endTime="2026-12-06T23:50:28.4344285+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1ed133a1-954d-440b-9ad6-45801cdc7724">
+      <Output>
+        <StdOut>ADIM 4 · 30 s'lik koşu, 10. s'de 2 s duraklama, 15. s'de yük, 20. s'de referans&#xD;
+| duraklama | 1.997 s; bu sürede gelen yığın: 0 |&#xD;
+| tempo, duraklamadan önce | en küçük 0.004 s, en büyük 0.046 s, ortalama 0.015 s (142 yığın) |&#xD;
+| tempo, duraklamadan sonra | en küçük 2.001 s, en büyük 2.029 s, ortalama 2.010 s (287 yığın) |&#xD;
+| bütün koşu | 32.005 s = 30 s + 2.005 s |&#xD;
+| SetPayload(0.2) | gönderildiğinde 185 yığın gelmişti; ilk 186. yığında göründü |&#xD;
+| SetReference | gönderildiğinde 257 yığın gelmişti; ilk 258. yığında göründü |&#xD;
+| bağlantı | Connected |</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="102ddc4b-9582-4fca-8ed5-6917d7ea6f1f" testId="302c21b5-122b-032d-ff3f-26f94af5ed08" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ObstacleSettings))" computerName="JARVIS" duration="00:00:00.0002530" startTime="2026-12-06T23:49:55.7087685+03:00" endTime="2026-12-06T23:49:55.7099526+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="102ddc4b-9582-4fca-8ed5-6917d7ea6f1f" />
+    <UnitTestResult executionId="a6e3b419-8296-4944-a01e-85553cfb5243" testId="44463aef-eaab-eebb-1cf7-5533042a9e05" testName="RobotArm.Api.Tests.HubTests.ThereIsNoSpeedInputTheRunIsAlwaysRealTime" computerName="JARVIS" duration="00:00:01.0097757" startTime="2026-12-06T23:49:58.6459589+03:00" endTime="2026-12-06T23:49:59.6561036+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6e3b419-8296-4944-a01e-85553cfb5243" />
+    <UnitTestResult executionId="6f777ced-8527-43db-994c-47c568dfc0c3" testId="fc30e482-5be8-f9c4-77bd-f02067ab9748" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;payloadKg\&quot;:\&quot;NaN\&quot;}&quot;, field: &quot;payloadKg&quot;)" computerName="JARVIS" duration="00:00:00.0011773" startTime="2026-12-06T23:49:56.1579564+03:00" endTime="2026-12-06T23:49:56.1583022+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6f777ced-8527-43db-994c-47c568dfc0c3" />
+    <UnitTestResult executionId="e3dc66bf-8973-49a3-a83a-bb1cae20bfcd" testId="7eb8c5c3-829e-b0d5-b873-619c00fd3181" testName="RobotArm.Api.Tests.HubTests.NoFrameArrivesBeforeItsTime" computerName="JARVIS" duration="00:00:01.0132752" startTime="2026-12-06T23:50:04.3012511+03:00" endTime="2026-12-06T23:50:05.3136835+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3dc66bf-8973-49a3-a83a-bb1cae20bfcd" />
+    <UnitTestResult executionId="27f3e0ff-e1ae-4eec-a47e-7d7e281966c8" testId="4af06383-fd45-ee0a-7177-bb01ae8f52e5" testName="RobotArm.Api.Tests.LiveRunTests.PressBellWithoutARunSaysSo" computerName="JARVIS" duration="00:00:00.0131242" startTime="2026-12-06T23:49:57.1050711+03:00" endTime="2026-12-06T23:49:57.1184450+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="27f3e0ff-e1ae-4eec-a47e-7d7e281966c8" />
+    <UnitTestResult executionId="e7f3cd6c-6d42-4cbf-9eb7-700bee458be7" testId="df49625e-60fe-c24d-d5c1-d23ddf7b6436" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.SceneObject))" computerName="JARVIS" duration="00:00:00.0062324" startTime="2026-12-06T23:49:55.7171896+03:00" endTime="2026-12-06T23:49:55.7234317+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7f3cd6c-6d42-4cbf-9eb7-700bee458be7" />
+    <UnitTestResult executionId="b3eb8ebf-bbfe-4e6b-b631-d40b6159d7b2" testId="59f6740a-5225-f76f-0927-e9325f0d56fc" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;stepS\&quot;:\&quot;abc\&quot;}&quot;, field: &quot;stepS&quot;)" computerName="JARVIS" duration="00:00:00.0040924" startTime="2026-12-06T23:49:56.1450563+03:00" endTime="2026-12-06T23:49:56.1494615+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3eb8ebf-bbfe-4e6b-b631-d40b6159d7b2" />
+    <UnitTestResult executionId="896fd22d-5e10-48ef-80db-0f4836c7fbdb" testId="0ff40089-6085-04fa-f3e6-1fb3d5106239" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;stepS\&quot;: 0,0005 }&quot;, expected: &quot;gövde: geçerli bir JSON değil&quot;)" computerName="JARVIS" duration="00:00:00.0015012" startTime="2026-12-06T23:49:56.0617439+03:00" endTime="2026-12-06T23:49:56.0632963+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="896fd22d-5e10-48ef-80db-0f4836c7fbdb" />
+    <UnitTestResult executionId="3411ecce-ee2e-4279-a0dd-a885a89e2d8e" testId="8e62a8cb-eb01-9859-b504-bb08465cbc7f" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,02, expected: 3)" computerName="JARVIS" duration="00:00:00.0057003" startTime="2026-12-06T23:49:55.6858386+03:00" endTime="2026-12-06T23:49:55.6910706+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3411ecce-ee2e-4279-a0dd-a885a89e2d8e" />
+    <UnitTestResult executionId="6a03af16-f6fc-482a-80f8-038f0e43f006" testId="1fd7c38e-1b91-4ec1-f9ed-61dbd6692b9d" testName="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;cizim-yazi&quot;)" computerName="JARVIS" duration="00:00:03.4431396" startTime="2026-12-06T23:49:55.8745691+03:00" endTime="2026-12-06T23:49:59.3176714+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6a03af16-f6fc-482a-80f8-038f0e43f006" />
+    <UnitTestResult executionId="bfced753-6288-415f-8b0b-d4b63be2f7fe" testId="dc789c65-ec5b-24e6-383c-386f1ca22224" testName="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileReloadsToTheSameRun(controller: 2, payloadKg: 0,29999999999999999, estimatedPayloadKg: 0,29999999999999999)" computerName="JARVIS" duration="00:00:00.6822397" startTime="2026-12-06T23:49:57.6354884+03:00" endTime="2026-12-06T23:49:58.3179981+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bfced753-6288-415f-8b0b-d4b63be2f7fe" />
+    <UnitTestResult executionId="80cfbed0-ccc9-4247-a9b4-6acd965110fc" testId="8301ffe7-4e87-1175-e31e-23e0006e5ef7" testName="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileReloadsToTheSameRun(controller: 0, payloadKg: 0, estimatedPayloadKg: 0)" computerName="JARVIS" duration="00:00:00.6073844" startTime="2026-12-06T23:49:57.0284048+03:00" endTime="2026-12-06T23:49:57.6352151+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="80cfbed0-ccc9-4247-a9b4-6acd965110fc" />
+    <UnitTestResult executionId="ecbba62c-59ff-4bfe-b26f-bcd6a42ba48c" testId="2e814ca2-634f-fc45-fe6e-3bd4bc548b9b" testName="RobotArm.Api.Tests.HttpTests.ExperimentSheetIsUnderSimulation" computerName="JARVIS" duration="00:00:00.0343110" startTime="2026-12-06T23:49:56.6241086+03:00" endTime="2026-12-06T23:49:56.6586379+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ecbba62c-59ff-4bfe-b26f-bcd6a42ba48c" />
+    <UnitTestResult executionId="b18e28fd-ac0b-4298-855f-3399803f2008" testId="0cf2ddcd-7824-9032-ca7d-cb43cae7cd28" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;q0Rad\&quot;:null}&quot;, field: &quot;q0Rad&quot;)" computerName="JARVIS" duration="00:00:00.0014737" startTime="2026-12-06T23:49:56.1496299+03:00" endTime="2026-12-06T23:49:56.1512634+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b18e28fd-ac0b-4298-855f-3399803f2008" />
+    <UnitTestResult executionId="b594edd6-9017-4f54-a2e6-74f970947333" testId="58a47530-bc4d-f526-b28a-4acb917fa377" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;bozuk&quot;, field: &quot;&quot;)" computerName="JARVIS" duration="00:00:00.0012459" startTime="2026-12-06T23:49:56.1553765+03:00" endTime="2026-12-06T23:49:56.1568207+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b594edd6-9017-4f54-a2e6-74f970947333" />
+    <UnitTestResult executionId="1e694878-70bc-4c36-8212-845efcbf144e" testId="17e3d49c-2322-1249-cf3d-e28230bfbe76" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.ActuatorType))" computerName="JARVIS" duration="00:00:00.0002631" startTime="2026-12-06T23:49:55.7481859+03:00" endTime="2026-12-06T23:49:55.7482512+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e694878-70bc-4c36-8212-845efcbf144e" />
+    <UnitTestResult executionId="cadf949f-3c29-4997-85ad-e958af17a84b" testId="1f6253cc-78fa-325e-b6f6-203026cc7e95" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.RobotArmParameters))" computerName="JARVIS" duration="00:00:00.0272277" startTime="2026-12-06T23:49:55.6791805+03:00" endTime="2026-12-06T23:49:55.6950134+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cadf949f-3c29-4997-85ad-e958af17a84b" />
+    <UnitTestResult executionId="751d9d87-cbfb-4eec-b977-c8b5dfbc1c6d" testId="3d3b9e07-5df7-b3bc-6c0b-0c3c0ab260c8" testName="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;ab-tasima&quot;)" computerName="JARVIS" duration="00:00:00.6005741" startTime="2026-12-06T23:50:00.2989421+03:00" endTime="2026-12-06T23:50:00.8993755+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="751d9d87-cbfb-4eec-b977-c8b5dfbc1c6d" />
+    <UnitTestResult executionId="ad6ef770-8172-447b-9401-596329191cb5" testId="7431201b-b655-cbcd-35b8-d9636a947668" testName="RobotArm.Api.Tests.LiveRunTests.PressBellIsRefusedOutsideTheDoorTaskAndTheRunGoesOn" computerName="JARVIS" duration="00:00:01.0214227" startTime="2026-12-06T23:49:57.1186681+03:00" endTime="2026-12-06T23:49:58.1404063+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad6ef770-8172-447b-9401-596329191cb5" />
+    <UnitTestResult executionId="66466e9b-fef1-47fe-8032-827aed17374b" testId="f1093d60-330b-feb0-bc82-589c5bc53a46" testName="RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs" computerName="JARVIS" duration="00:00:00.0010000" startTime="2026-12-06T23:50:28.4366020+03:00" endTime="2026-12-06T23:50:28.4370921+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66466e9b-fef1-47fe-8032-827aed17374b">
+      <Output>
+        <ErrorInfo>
+          <Message>Zamanlama ölçümü yalnız ROBOTARM_TIMING=1 iken koşar (~75 s; docs/web_olcumler.md'yi yeniden yazar). Bkz. dosyanın başı.</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5a4b93a5-ca70-426d-a3c5-f36cc7dce116" testId="4839d405-8263-73d3-7507-e9bd0fbcc1d4" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;taskSettings\&quot;: { \&quot;circle\&quot;: { \&quot;radiusM\&quot;: t&quot;···, expected: &quot;taskSettings.circle.radiusM: bir sayı&quot;)" computerName="JARVIS" duration="00:00:00.0048358" startTime="2026-12-06T23:49:56.0564068+03:00" endTime="2026-12-06T23:49:56.0615229+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a4b93a5-ca70-426d-a3c5-f36cc7dce116" />
+    <UnitTestResult executionId="4a2f387b-34cd-43dc-85bd-4fe5bd4e1a25" testId="1b14a1f2-e102-8e87-a080-a7b4b916850a" testName="RobotArm.Api.Tests.HttpTests.DefaultsAreCamelCaseAndValid" computerName="JARVIS" duration="00:00:00.0074413" startTime="2026-12-06T23:49:56.9454979+03:00" endTime="2026-12-06T23:49:56.9531261+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4a2f387b-34cd-43dc-85bd-4fe5bd4e1a25" />
+    <UnitTestResult executionId="78114602-f465-48d9-9b31-61cce47ef585" testId="c4270e17-d27a-cf96-5d43-33830dea229c" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;controller\&quot;: \&quot;pid\&quot; }&quot;, expected: &quot;controller: bir tam sayı (0, 1, 2, 3, 4, 5 değerle&quot;···)" computerName="JARVIS" duration="00:00:00.0112961" startTime="2026-12-06T23:49:56.0359301+03:00" endTime="2026-12-06T23:49:56.0474312+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="78114602-f465-48d9-9b31-61cce47ef585" />
+    <UnitTestResult executionId="a77be46d-17de-4eea-81f1-258f81493df6" testId="9dcee324-036b-4f78-806c-dfe3dec2b96e" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;[1, 2]&quot;, expected: &quot;gövde: bir JSON nesnesi ({ … }) bekleniyordu, 2 öğ&quot;···)" computerName="JARVIS" duration="00:00:00.3990080" startTime="2026-12-06T23:49:55.5956326+03:00" endTime="2026-12-06T23:49:56.0128204+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a77be46d-17de-4eea-81f1-258f81493df6" />
+    <UnitTestResult executionId="150d9913-0758-4558-b905-282389efb7ac" testId="b9b0d5d0-7774-8977-e696-1e9b06eca4aa" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PayloadSignatureSettings))" computerName="JARVIS" duration="00:00:00.0092516" startTime="2026-12-06T23:49:55.7248183+03:00" endTime="2026-12-06T23:49:55.7337921+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="150d9913-0758-4558-b905-282389efb7ac" />
+    <UnitTestResult executionId="a27b6f88-5c6f-4b34-aeaf-b7124d9c8df4" testId="741f2bf6-e9ad-0194-a6de-8c2fc77c50f4" testName="RobotArm.Api.Tests.LiveRunTests.PlanEndpointGivesTheRoundAndTheRunDuration" computerName="JARVIS" duration="00:00:00.0209851" startTime="2026-12-06T23:50:04.9329745+03:00" endTime="2026-12-06T23:50:04.9542081+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a27b6f88-5c6f-4b34-aeaf-b7124d9c8df4" />
+    <UnitTestResult executionId="f1f9b2f7-8eae-4687-8bd0-3a57bca8438f" testId="b7f2b5bf-f6c4-8360-d132-7beb8abbede9" testName="RobotArm.Api.Tests.HttpTests.ValidateStillAnswers200Or400" computerName="JARVIS" duration="00:00:00.0834318" startTime="2026-12-06T23:49:56.5402083+03:00" endTime="2026-12-06T23:49:56.6238980+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1f9b2f7-8eae-4687-8bd0-3a57bca8438f" />
+    <UnitTestResult executionId="9adf181c-e5f3-44aa-b6d8-8fefeac226be" testId="2d48822b-d26c-8220-8650-eef5d207bef2" testName="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileReloadsToTheSameRun(controller: 5, payloadKg: 0,20000000000000001, estimatedPayloadKg: 0)" computerName="JARVIS" duration="00:00:00.7820388" startTime="2026-12-06T23:49:56.2450105+03:00" endTime="2026-12-06T23:49:57.0273584+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9adf181c-e5f3-44aa-b6d8-8fefeac226be" />
+    <UnitTestResult executionId="1da2b9c8-cc34-4dc3-b9a3-f29103aca2f2" testId="9c78e8c6-3b69-d909-2760-d2b070061efb" testName="RobotArm.Api.Tests.HttpTests.UnexpectedErrorIsAnsweredWith500AndMessages(failToBuild: False, throwAt: 3, cause: &quot;deneme istisnası&quot;)" computerName="JARVIS" duration="00:00:00.0767912" startTime="2026-12-06T23:49:56.2801066+03:00" endTime="2026-12-06T23:49:56.3570948+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1da2b9c8-cc34-4dc3-b9a3-f29103aca2f2" />
+    <UnitTestResult executionId="b974f37b-a57d-4c3b-8da7-a4fe66e6429b" testId="881ca45c-57f2-3766-7be1-0847a67e546f" testName="RobotArm.Api.Tests.HubTests.PlanTaskRefusesALiveReference" computerName="JARVIS" duration="00:00:00.0123780" startTime="2026-12-06T23:50:02.1798640+03:00" endTime="2026-12-06T23:50:02.1921518+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b974f37b-a57d-4c3b-8da7-a4fe66e6429b" />
+    <UnitTestResult executionId="b72cfb2a-ffae-4a67-acd6-270049e2071f" testId="e44ae9e2-8a5f-3263-21b6-ec63e6f7ad6e" testName="RobotArm.Api.Tests.HttpTests.OnlyTheDevelopmentPageMayCall(origin: &quot;http://example.com&quot;, allowed: False)" computerName="JARVIS" duration="00:00:00.0047604" startTime="2026-12-06T23:49:56.4701166+03:00" endTime="2026-12-06T23:49:56.4750713+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b72cfb2a-ffae-4a67-acd6-270049e2071f" />
+    <UnitTestResult executionId="b97f9dd4-5cbf-4aba-99e0-1848c6a2d6a8" testId="2e7eba9f-7b74-9b3d-4238-0ac48816e47e" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.Frame))" computerName="JARVIS" duration="00:00:00.0017340" startTime="2026-12-06T23:49:55.7339489+03:00" endTime="2026-12-06T23:49:55.7355753+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b97f9dd4-5cbf-4aba-99e0-1848c6a2d6a8" />
+    <UnitTestResult executionId="215abd97-a19f-4160-931a-5bfa5e5ed006" testId="9a5dd702-e0b5-3bfd-319d-c97b4d24aae2" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,10000000000000001, expected: 1)" computerName="JARVIS" duration="00:00:00.0000030" startTime="2026-12-06T23:49:55.6946578+03:00" endTime="2026-12-06T23:49:55.6947097+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="215abd97-a19f-4160-931a-5bfa5e5ed006" />
+    <UnitTestResult executionId="e4a5c3e1-f2fc-4955-aebc-e006f94180a3" testId="14d0d69a-f03d-aece-3f44-215adf105d08" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ComputedTorqueSettings))" computerName="JARVIS" duration="00:00:00.0005960" startTime="2026-12-06T23:49:55.6789066+03:00" endTime="2026-12-06T23:49:55.6789552+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4a5c3e1-f2fc-4955-aebc-e006f94180a3" />
+    <UnitTestResult executionId="df67ca53-899d-43a4-832c-9135cd51ee35" testId="12fcd9a6-4004-b71d-d7e6-ec734865d2ac" testName="RobotArm.Api.Tests.FrameSizeTests.RunInfoIsSmall" computerName="JARVIS" duration="00:00:00.0036996" startTime="2026-12-06T23:50:02.3283274+03:00" endTime="2026-12-06T23:50:02.3319099+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df67ca53-899d-43a4-832c-9135cd51ee35" />
+    <UnitTestResult executionId="bde867e8-e1d5-4169-b71f-e4d814618dda" testId="362cd1ec-a58e-7a36-e7c4-aa99f9308954" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{\n  \&quot;durationS\&quot;: 5\n  \&quot;stepS\&quot;: 0.0005\n}&quot;, expected: &quot;gövde: geçerli bir JSON değil (satır 3,&quot;)" computerName="JARVIS" duration="00:00:00.0042806" startTime="2026-12-06T23:49:56.0634138+03:00" endTime="2026-12-06T23:49:56.0679377+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bde867e8-e1d5-4169-b71f-e4d814618dda" />
+    <UnitTestResult executionId="16b87808-477a-47b1-9004-2934c33eaa30" testId="fa16f355-4859-33e0-9ed2-65a05466e0db" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;null&quot;, expected: &quot;gövde: bir JSON nesnesi ({ … }) bekleniyordu, null&quot;···)" computerName="JARVIS" duration="00:00:00.0012137" startTime="2026-12-06T23:49:56.0680606+03:00" endTime="2026-12-06T23:49:56.0694495+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16b87808-477a-47b1-9004-2934c33eaa30" />
+    <UnitTestResult executionId="b02d0f59-0e1d-40b2-badc-278ff19b5b2c" testId="f1dddfd6-92d4-d9a0-ded2-3260911f81ae" testName="RobotArm.Api.Tests.HttpTests.UnexpectedErrorIsAnsweredWith500AndMessages(failToBuild: True, throwAt: null, cause: &quot;deneme: motor kurulamadı&quot;)" computerName="JARVIS" duration="00:00:00.1080891" startTime="2026-12-06T23:49:56.1691627+03:00" endTime="2026-12-06T23:49:56.2799240+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b02d0f59-0e1d-40b2-badc-278ff19b5b2c" />
+    <UnitTestResult executionId="19b396cb-b8f9-4612-8cae-aabcc91d986f" testId="6fbf025d-7dd4-f72c-5206-91f18e861692" testName="RobotArm.Api.Tests.HubTests.NaNInAFrameDoesNotDropTheConnection" computerName="JARVIS" duration="00:00:00.5633966" startTime="2026-12-06T23:49:59.6565828+03:00" endTime="2026-12-06T23:50:00.2222710+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19b396cb-b8f9-4612-8cae-aabcc91d986f" />
+    <UnitTestResult executionId="d87ffeb7-4be9-44bb-8189-40ef2f42e459" testId="c6393d24-abc8-5dca-6849-7000aa020aab" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;q0Rad\&quot;: [0, 0, \&quot;x\&quot;, 0] }&quot;, expected: &quot;q0Rad[2]: bir sayı&quot;)" computerName="JARVIS" duration="00:00:00.0039259" startTime="2026-12-06T23:49:56.0476125+03:00" endTime="2026-12-06T23:49:56.0516660+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d87ffeb7-4be9-44bb-8189-40ef2f42e459" />
+    <UnitTestResult executionId="8b331210-b6a5-4b28-8eb0-9fac513cc837" testId="19cdda84-e672-d53e-83b3-a8c804b28a54" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.StackSettings))" computerName="JARVIS" duration="00:00:00.0002584" startTime="2026-12-06T23:49:55.7412465+03:00" endTime="2026-12-06T23:49:55.7413789+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8b331210-b6a5-4b28-8eb0-9fac513cc837" />
+    <UnitTestResult executionId="c25a6cab-ba86-419e-85ff-8efb15c2526c" testId="f21fbffb-bbe2-8f1e-e14e-eb1d233487f6" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.LoopMode))" computerName="JARVIS" duration="00:00:00.0000331" startTime="2026-12-06T23:49:55.7494614+03:00" endTime="2026-12-06T23:49:55.7495106+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c25a6cab-ba86-419e-85ff-8efb15c2526c" />
+    <UnitTestResult executionId="9c40b693-8919-449b-8122-482b321459dd" testId="17ecb2a3-08e6-0b1a-f7b1-d9110ba08695" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.DrawingSettings))" computerName="JARVIS" duration="00:00:00.0027340" startTime="2026-12-06T23:49:55.7126734+03:00" endTime="2026-12-06T23:49:55.7153319+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9c40b693-8919-449b-8122-482b321459dd" />
+    <UnitTestResult executionId="4042d8f8-a1dc-4860-90ac-9c318fd15e87" testId="fd974b9f-a3fa-e8ba-e1e9-08cff43c619e" testName="RobotArm.Api.Tests.HubTests.NothingArrivesWhilePausedAndThePauseShiftsTheEnd" computerName="JARVIS" duration="00:00:02.0179374" startTime="2026-12-06T23:49:55.5957340+03:00" endTime="2026-12-06T23:49:57.6174276+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4042d8f8-a1dc-4860-90ac-9c318fd15e87" />
+    <UnitTestResult executionId="2283a13c-9d62-49bf-a4f1-4a9832743394" testId="353de68f-81e5-18b3-a23e-0fcd8fb774b4" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PidSettings))" computerName="JARVIS" duration="00:00:00.0003277" startTime="2026-12-06T23:49:55.6790479+03:00" endTime="2026-12-06T23:49:55.6790985+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2283a13c-9d62-49bf-a4f1-4a9832743394" />
+    <UnitTestResult executionId="b0c6080d-9194-4b60-91b0-bac7ded3ad26" testId="0ddbb316-9164-0989-b686-ed0a528961a4" testName="RobotArm.Api.Tests.LiveRunTests.JamRunIsExtendedToOneRoundPlusOneSecond" computerName="JARVIS" duration="00:00:05.5953314" startTime="2026-12-06T23:50:04.9545159+03:00" endTime="2026-12-06T23:50:10.5499162+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b0c6080d-9194-4b60-91b0-bac7ded3ad26" />
+    <UnitTestResult executionId="0ed4a772-eead-4013-9876-4aba656783b0" testId="4531dca2-d652-6d22-cc6d-af80ed0162d3" testName="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;kapi&quot;)" computerName="JARVIS" duration="00:00:00.9808729" startTime="2026-12-06T23:49:59.3179152+03:00" endTime="2026-12-06T23:50:00.2986803+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0ed4a772-eead-4013-9876-4aba656783b0" />
+    <UnitTestResult executionId="0c4faffb-ce0d-4e0c-b6a7-65af67c2237d" testId="1a53698d-5810-4ac5-a777-9b16977d2729" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.BoxDropSettings))" computerName="JARVIS" duration="00:00:00.0006788" startTime="2026-12-06T23:49:55.7244552+03:00" endTime="2026-12-06T23:49:55.7245257+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0c4faffb-ce0d-4e0c-b6a7-65af67c2237d" />
+    <UnitTestResult executionId="ae912343-3d3e-4e92-b968-31dd8f707d75" testId="64f20996-6f62-3ae4-236d-d540c4913cb4" testName="RobotArm.Api.Tests.HttpTests.EveryContractTypeRoundTrips" computerName="JARVIS" duration="00:00:00.0067140" startTime="2026-12-06T23:49:56.8512314+03:00" endTime="2026-12-06T23:49:56.8579236+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ae912343-3d3e-4e92-b968-31dd8f707d75" />
+    <UnitTestResult executionId="546fc555-d2d3-4c66-9451-a7d728c94390" testId="947e0192-dc85-1261-a760-c796f19dff5e" testName="RobotArm.Api.Tests.HubTests.NothingArrivesAfterStop" computerName="JARVIS" duration="00:00:00.6552583" startTime="2026-12-06T23:50:03.6434147+03:00" endTime="2026-12-06T23:50:04.2999555+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="546fc555-d2d3-4c66-9451-a7d728c94390" />
+    <UnitTestResult executionId="304eb19b-d3c7-4ee3-9c0c-308a6fe35ec5" testId="190936fa-4ddd-e364-089f-d6343fe04b98" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/run&quot;, body: &quot;{\&quot;stepS\&quot;:0}&quot;, field: &quot;stepS&quot;)" computerName="JARVIS" duration="00:00:00.0120306" startTime="2026-12-06T23:49:56.1296617+03:00" endTime="2026-12-06T23:49:56.1419309+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="304eb19b-d3c7-4ee3-9c0c-308a6fe35ec5" />
+    <UnitTestResult executionId="5c2e9e8b-7a4d-47ac-b4d9-edb0a7bf7f1b" testId="454d85a7-be83-7c79-88a1-ec74bda9cfd3" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.CollisionWarning))" computerName="JARVIS" duration="00:00:00.0006777" startTime="2026-12-06T23:49:55.7154740+03:00" endTime="2026-12-06T23:49:55.7160715+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c2e9e8b-7a4d-47ac-b4d9-edb0a7bf7f1b" />
+    <UnitTestResult executionId="a5fb7d31-9347-4656-857b-4fa6c9fa9002" testId="86791b69-82a7-af26-76e1-94af2e2bc9ec" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.EnvironmentType))" computerName="JARVIS" duration="00:00:00.0034245" startTime="2026-12-06T23:49:55.7430220+03:00" endTime="2026-12-06T23:49:55.7471843+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5fb7d31-9347-4656-857b-4fa6c9fa9002" />
+    <UnitTestResult executionId="6c261f86-de5e-465a-b55b-2e2948c5f6d8" testId="6e424949-fb31-246a-66b3-5f0f043f3513" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PickPlaceSettings))" computerName="JARVIS" duration="00:00:00.0002861" startTime="2026-12-06T23:49:55.7085991+03:00" endTime="2026-12-06T23:49:55.7086628+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6c261f86-de5e-465a-b55b-2e2948c5f6d8" />
+    <UnitTestResult executionId="0883a885-39c6-4ee4-854a-ea8607cde049" testId="994cf7ce-4f96-5cb4-d4a2-95ddc8fa968f" testName="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,0050000000000000001, expected: 13)" computerName="JARVIS" duration="00:00:00.0003863" startTime="2026-12-06T23:49:55.6930579+03:00" endTime="2026-12-06T23:49:55.6943038+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0883a885-39c6-4ee4-854a-ea8607cde049" />
+    <UnitTestResult executionId="e9a99270-43d9-4090-a22c-88f44919ca45" testId="cd21b2b1-b492-976a-8431-40df55aab08d" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.RunResult))" computerName="JARVIS" duration="00:00:00.0006644" startTime="2026-12-06T23:49:55.7162097+03:00" endTime="2026-12-06T23:49:55.7167712+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e9a99270-43d9-4090-a22c-88f44919ca45" />
+    <UnitTestResult executionId="35a60acc-4f8c-4dc8-98ca-ded2164277f5" testId="c924778d-d2a9-7a2d-8592-3aef0bc63e0f" testName="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileKeepsTheTaskSettingsAndOldUnknownFieldsAreIgnored" computerName="JARVIS" duration="00:00:00.0238641" startTime="2026-12-06T23:49:56.0967125+03:00" endTime="2026-12-06T23:49:56.1199709+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35a60acc-4f8c-4dc8-98ca-ded2164277f5" />
+    <UnitTestResult executionId="caefa475-9581-4911-bea5-46bafb8e8133" testId="f75f61ff-1045-8122-7752-97dd837611e1" testName="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;varsayilan&quot;)" computerName="JARVIS" duration="00:00:00.2751257" startTime="2026-12-06T23:49:55.5939545+03:00" endTime="2026-12-06T23:49:55.8744054+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="caefa475-9581-4911-bea5-46bafb8e8133" />
+    <UnitTestResult executionId="43b4d29b-b317-43e8-bba2-96aaf7707a6e" testId="211343a0-5afd-ca7b-898b-4363822f57ea" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ArmGeometry))" computerName="JARVIS" duration="00:00:00.0004753" startTime="2026-12-06T23:49:55.7415030+03:00" endTime="2026-12-06T23:49:55.7418787+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="43b4d29b-b317-43e8-bba2-96aaf7707a6e" />
+    <UnitTestResult executionId="f169cb0d-2618-46cd-91c6-5aa81f64123f" testId="1a7b7302-3632-b219-1196-939b713c26f6" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.SensorSettings))" computerName="JARVIS" duration="00:00:00.0041989" startTime="2026-12-06T23:49:55.7102079+03:00" endTime="2026-12-06T23:49:55.7125315+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f169cb0d-2618-46cd-91c6-5aa81f64123f" />
+    <UnitTestResult executionId="6bb7136d-bbd3-4b72-afdd-cb17382dddda" testId="495f600d-caa1-1778-70f9-e96559d18897" testName="RobotArm.Api.Tests.Step4ThirtySecondRunTests.ThirtySecondRunKeepsPaceWithTheWallClock" computerName="JARVIS" duration="00:00:30.8368646" startTime="2026-12-06T23:49:55.5956965+03:00" endTime="2026-12-06T23:50:26.4365109+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bb7136d-bbd3-4b72-afdd-cb17382dddda">
+      <Output>
+        <StdOut>ADIM 4 · 30 s'lik koşu (duraklamasız)&#xD;
+| başlatma gecikmesi | ilk yığın 0.074 s'de geldi (son karesi 0.060 s) |&#xD;
+| kareler | 3001 kare, 429 yığın (428 × 7, 1 × 5 kare) |&#xD;
+| atlanan kare | 0 |&#xD;
+| mesaj hızı | 14.30 yığın/s |&#xD;
+| tempo (duvar − son karenin zamanı) | en küçük 0.004 s, en büyük 0.047 s, ortalama 0.014 s (429 yığın) |&#xD;
+| bütün koşu | 30.006 s (SimulationComplete'in geldiği an) |</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7c159f38-81ec-415c-ab88-ca3d1280e680" testId="31d56f1a-dde3-2771-fcc5-8f66b892b9d7" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.RunInfo))" computerName="JARVIS" duration="00:00:00.0052747" startTime="2026-12-06T23:49:55.6951136+03:00" endTime="2026-12-06T23:49:55.6987063+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c159f38-81ec-415c-ab88-ca3d1280e680" />
+    <UnitTestResult executionId="cbd87304-29a7-4843-aef3-3d96fbc2cba7" testId="2cb8badd-275b-8e58-2d3f-74536d6950ae" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.JamPackingSettings))" computerName="JARVIS" duration="00:00:00.0003448" startTime="2026-12-06T23:49:55.7068691+03:00" endTime="2026-12-06T23:49:55.7070861+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cbd87304-29a7-4843-aef3-3d96fbc2cba7" />
+    <UnitTestResult executionId="d388207e-c453-470a-9515-e214bed83172" testId="c9691065-1b3d-4132-a702-b367b9793a01" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.ControllerType))" computerName="JARVIS" duration="00:00:00.0000544" startTime="2026-12-06T23:49:55.7503505+03:00" endTime="2026-12-06T23:49:55.7504133+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d388207e-c453-470a-9515-e214bed83172" />
+    <UnitTestResult executionId="71b0c459-1903-4c42-b6f3-7b9966264371" testId="c342ffbe-7348-b7a8-1ee3-d9b201451b0b" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;q0Rad\&quot;: 0.5 }&quot;, expected: &quot;q0Rad: bir dizi ([ … ], öğeleri: bir sayı&quot;)" computerName="JARVIS" duration="00:00:00.0012397" startTime="2026-12-06T23:49:56.0695499+03:00" endTime="2026-12-06T23:49:56.0709572+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="71b0c459-1903-4c42-b6f3-7b9966264371" />
+    <UnitTestResult executionId="2f43efdf-5775-4a73-9f71-6b082206367b" testId="065afbef-6b2f-09a8-82ad-37841640d725" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;bozuk&quot;, expected: &quot;gövde: geçerli bir JSON değil&quot;)" computerName="JARVIS" duration="00:00:00.0022350" startTime="2026-12-06T23:49:56.0527575+03:00" endTime="2026-12-06T23:49:56.0542185+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f43efdf-5775-4a73-9f71-6b082206367b" />
+    <UnitTestResult executionId="b4f6f279-77c8-4762-90b5-89fc2d971229" testId="9d208a84-83ff-3cb1-2807-d6765a881a79" testName="RobotArm.Api.Tests.Files.ParameterFileTests.ValidateNeverStartsARun" computerName="JARVIS" duration="00:00:00.1172991" startTime="2026-12-06T23:49:56.1202225+03:00" endTime="2026-12-06T23:49:56.2377387+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4f6f279-77c8-4762-90b5-89fc2d971229" />
+    <UnitTestResult executionId="5ce6c859-63df-47f2-8b61-647a24a9e7e6" testId="07ae6be1-f011-2144-2180-a6bfc4ebb890" testName="RobotArm.Api.Tests.HubTests.RunArrivesInBatchesWithoutSkippingAFrameAndCompletes" computerName="JARVIS" duration="00:00:01.0151296" startTime="2026-12-06T23:49:57.6178237+03:00" endTime="2026-12-06T23:49:58.6331351+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ce6c859-63df-47f2-8b61-647a24a9e7e6" />
+    <UnitTestResult executionId="05b5766c-7f56-4320-94eb-d6abbf0e8924" testId="b8009613-8613-cf01-b022-f664aa8a6bdb" testName="RobotArm.Api.Tests.Files.ParameterFileTests.ValidParametersAreAnsweredWith200AndTheParametersTheServerRead" computerName="JARVIS" duration="00:00:00.0150253" startTime="2026-12-06T23:49:58.3194444+03:00" endTime="2026-12-06T23:49:58.3335785+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="05b5766c-7f56-4320-94eb-d6abbf0e8924" />
+    <UnitTestResult executionId="af6e170a-e536-41a6-ae71-017fdde9025c" testId="ce01b80e-1c8e-37b1-814f-2741e79357ab" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;null&quot;, field: &quot;&quot;)" computerName="JARVIS" duration="00:00:00.0036690" startTime="2026-12-06T23:49:56.1514123+03:00" endTime="2026-12-06T23:49:56.1552437+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af6e170a-e536-41a6-ae71-017fdde9025c" />
+    <UnitTestResult executionId="a7c45a10-3b37-4a6a-bd76-d47d8f1883c6" testId="c05bd526-8c6a-c39f-f2a3-5fae13affb9f" testName="RobotArm.Api.Tests.HttpTests.ExperimentSheetIsDownloadedAsAPdfFile" computerName="JARVIS" duration="00:00:00.0642928" startTime="2026-12-06T23:49:56.6588959+03:00" endTime="2026-12-06T23:49:56.7234028+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7c45a10-3b37-4a6a-bd76-d47d8f1883c6" />
+    <UnitTestResult executionId="9d355b4c-9900-4abe-98e4-f8a9c4b76eef" testId="52bebcef-6bc4-b191-cc15-4cfb2a6e10af" testName="RobotArm.Api.Tests.HttpTests.OnlyTheDevelopmentPageMayCall(origin: &quot;http://localhost:5173&quot;, allowed: True)" computerName="JARVIS" duration="00:00:00.0020897" startTime="2026-12-06T23:49:56.4758485+03:00" endTime="2026-12-06T23:49:56.4775002+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d355b4c-9900-4abe-98e4-f8a9c4b76eef" />
+    <UnitTestResult executionId="415ed58d-d747-4078-b627-b55182d5ef62" testId="07fa111a-329f-2ede-0b4c-01149a33e8f1" testName="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;stepS\&quot;: 0.0005, }&quot;, expected: &quot;gövde: geçerli bir JSON değil (satır 1, sütun&quot;)" computerName="JARVIS" duration="00:00:00.0061816" startTime="2026-12-06T23:49:56.0710717+03:00" endTime="2026-12-06T23:49:56.0775341+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="415ed58d-d747-4078-b627-b55182d5ef62" />
+    <UnitTestResult executionId="0dfeb4b6-50ba-4ab9-96bb-48f0fdc49dae" testId="59e0ee16-d5ce-67bf-d1c4-6194217bfc8a" testName="RobotArm.Api.Tests.HubTests.InvalidRestartLeavesTheOldRunRunning" computerName="JARVIS" duration="00:00:01.0180493" startTime="2026-12-06T23:50:02.1924502+03:00" endTime="2026-12-06T23:50:03.2107054+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0dfeb4b6-50ba-4ab9-96bb-48f0fdc49dae" />
+    <UnitTestResult executionId="edf0807f-218f-4aec-aa44-52d1430e8b5e" testId="25795401-2585-d361-474d-4bb0ae1aff4e" testName="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;recel&quot;)" computerName="JARVIS" duration="00:00:01.4285021" startTime="2026-12-06T23:50:00.8996245+03:00" endTime="2026-12-06T23:50:02.3279960+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="edf0807f-218f-4aec-aa44-52d1430e8b5e" />
+    <UnitTestResult executionId="182a5c29-7a97-4bc6-b04d-ba058f4bc702" testId="baee268e-69a2-0e8b-e3de-e76befb36940" testName="RobotArm.Api.Tests.HttpTests.OldFileWithSpeedFactorIsAcceptedAndTheFieldIgnored" computerName="JARVIS" duration="00:00:00.5330331" startTime="2026-12-06T23:49:55.5956829+03:00" endTime="2026-12-06T23:49:56.1294556+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="182a5c29-7a97-4bc6-b04d-ba058f4bc702" />
+    <UnitTestResult executionId="ec215701-bfa1-4354-ae1c-930e0cf49754" testId="b0cb8f36-ac73-54e4-a085-2d4da076b73e" testName="RobotArm.Api.Tests.LiveRunTests.BatchRunKeepsItsDurationAndTellsThePlan" computerName="JARVIS" duration="00:00:00.0524936" startTime="2026-12-06T23:49:58.1407547+03:00" endTime="2026-12-06T23:49:58.1982615+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ec215701-bfa1-4354-ae1c-930e0cf49754" />
+    <UnitTestResult executionId="c9293b66-d97b-4ac9-9a25-2c7673d22887" testId="8cd1e21b-2523-014e-7a61-9df45a5ea68e" testName="RobotArm.Api.Tests.Files.ParameterFileTests.HandEditedFileWithA3KgPayloadIsRefusedNamingTheField" computerName="JARVIS" duration="00:00:00.0165418" startTime="2026-12-06T23:49:56.0785282+03:00" endTime="2026-12-06T23:49:56.0955226+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9293b66-d97b-4ac9-9a25-2c7673d22887" />
+    <UnitTestResult executionId="973e64f7-3aa8-4a58-928b-6f9613e7fc15" testId="ebc8be6e-f363-6bce-dbeb-17357c4b66ec" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.DoorSettings))" computerName="JARVIS" duration="00:00:00.0002762" startTime="2026-12-06T23:49:55.7246689+03:00" endTime="2026-12-06T23:49:55.7247220+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="973e64f7-3aa8-4a58-928b-6f9613e7fc15" />
+    <UnitTestResult executionId="e98a1b43-e220-4821-9bf1-02b846fba629" testId="ea5a1b29-db66-9809-60d0-4de36e03f898" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.DrawingShapeType))" computerName="JARVIS" duration="00:00:00.0000413" startTime="2026-12-06T23:49:55.7486669+03:00" endTime="2026-12-06T23:49:55.7487182+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e98a1b43-e220-4821-9bf1-02b846fba629" />
+    <UnitTestResult executionId="b5a185ea-70c4-4bf7-9e41-869a3da3c9eb" testId="91e5f766-3760-156a-242a-0433e4bc0744" testName="RobotArm.Api.Tests.PaceTests.FrameChecksNameTheFirstNonFiniteField" computerName="JARVIS" duration="00:00:00.0776123" startTime="2026-12-06T23:49:55.6770910+03:00" endTime="2026-12-06T23:49:55.6855219+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b5a185ea-70c4-4bf7-9e41-869a3da3c9eb" />
+    <UnitTestResult executionId="7c621625-c8fa-488a-96a9-b0dc6efe0e90" testId="5e2bd207-3505-c147-1e4d-74b3c1ed6264" testName="RobotArm.Api.Tests.HttpTests.InvalidRunNeverBuildsAnEngine" computerName="JARVIS" duration="00:00:00.1123747" startTime="2026-12-06T23:49:56.3573310+03:00" endTime="2026-12-06T23:49:56.4698930+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c621625-c8fa-488a-96a9-b0dc6efe0e90" />
+    <UnitTestResult executionId="448adb9d-acfb-4155-9542-89a4d3332e3a" testId="36e054ed-699f-ed33-0eb8-3ac715f0cac1" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.JointSignal))" computerName="JARVIS" duration="00:00:00.0051593" startTime="2026-12-06T23:49:55.7357754+03:00" endTime="2026-12-06T23:49:55.7410927+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="448adb9d-acfb-4155-9542-89a4d3332e3a" />
+    <UnitTestResult executionId="c8fddd80-899b-48aa-8ed2-3a38b9b523f3" testId="104bf6ca-1386-f43a-9387-c8fa751cf648" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.Contract.TaskKind))" computerName="JARVIS" duration="00:00:00.0000519" startTime="2026-12-06T23:49:55.7505242+03:00" endTime="2026-12-06T23:49:55.7505771+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c8fddd80-899b-48aa-8ed2-3a38b9b523f3" />
+    <UnitTestResult executionId="3d0e5ef1-954d-4449-a292-21e0ea5c567b" testId="a9446fbf-2515-c2bd-b030-d394ef6a94c3" testName="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;taskKind\&quot;:12}&quot;, field: &quot;taskKind&quot;)" computerName="JARVIS" duration="00:00:00.0026809" startTime="2026-12-06T23:49:56.1421146+03:00" endTime="2026-12-06T23:49:56.1449417+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3d0e5ef1-954d-4449-a292-21e0ea5c567b" />
+    <UnitTestResult executionId="1f1f81b9-4db4-469b-81ca-1d7622ee13ef" testId="ae8f5d11-8c54-d66b-bced-69a71b2f8ee8" testName="RobotArm.Api.Tests.LiveRunTests.RunStartedComesOnceBeforeTheFirstBatch" computerName="JARVIS" duration="00:00:01.5084827" startTime="2026-12-06T23:49:55.5956664+03:00" endTime="2026-12-06T23:49:57.1048638+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1f1f81b9-4db4-469b-81ca-1d7622ee13ef" />
+    <UnitTestResult executionId="917a3bab-3816-42a9-ab0e-96866b1c8b62" testId="624f1819-8c97-144e-04ce-c65acc26585a" testName="RobotArm.Api.Tests.HttpTests.RunUsesTheRegisteredEngineAndReportsAnEarlyStop" computerName="JARVIS" duration="00:00:00.0772274" startTime="2026-12-06T23:49:56.8581181+03:00" endTime="2026-12-06T23:49:56.9452958+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="917a3bab-3816-42a9-ab0e-96866b1c8b62" />
+    <UnitTestResult executionId="97928090-cbdd-4777-8461-c741ee4341b2" testId="a297418f-a1d2-f03f-f5d0-bc54ded2093b" testName="RobotArm.Api.Tests.HubTests.InvalidParametersAreRefusedWithAMessage" computerName="JARVIS" duration="00:00:00.0035245" startTime="2026-12-06T23:50:03.6396259+03:00" endTime="2026-12-06T23:50:03.6432477+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="97928090-cbdd-4777-8461-c741ee4341b2" />
+    <UnitTestResult executionId="44d4f81c-8477-45ea-8fbe-669e404b31f4" testId="6e8c8c52-42db-8b59-59e0-8f4d917b6be1" testName="RobotArm.Api.Tests.HubTests.OpenLoopRefusesALiveReference" computerName="JARVIS" duration="00:00:00.0121311" startTime="2026-12-06T23:49:58.6334065+03:00" endTime="2026-12-06T23:49:58.6456837+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44d4f81c-8477-45ea-8fbe-669e404b31f4" />
+    <UnitTestResult executionId="af86fc26-07f3-4d2f-8194-0efb4411e666" testId="2c50f38f-1b69-4cba-7153-cd5912b2354f" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.SuperTwistingSettings))" computerName="JARVIS" duration="00:00:00.0127131" startTime="2026-12-06T23:49:55.6784599+03:00" endTime="2026-12-06T23:49:55.6785168+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="af86fc26-07f3-4d2f-8194-0efb4411e666" />
+    <UnitTestResult executionId="c3d4e9aa-74a2-4af2-baf6-9385a3642ce9" testId="902d9ec1-8b01-ee34-cadd-40e34812fefc" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.TaskSettings))" computerName="JARVIS" duration="00:00:00.0045173" startTime="2026-12-06T23:49:55.6786245+03:00" endTime="2026-12-06T23:49:55.6786794+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c3d4e9aa-74a2-4af2-baf6-9385a3642ce9" />
+    <UnitTestResult executionId="5e0b9435-b6ad-4b58-9639-4938be3ccc9b" testId="f8d72e5f-581d-0263-479c-dd8b4f155151" testName="RobotArm.Api.Tests.Files.ParameterFileTests.MissingFieldsAreFilledWithDefaultsAndUnknownFieldsAreDropped" computerName="JARVIS" duration="00:00:00.0066025" startTime="2026-12-06T23:49:56.2380036+03:00" endTime="2026-12-06T23:49:56.2448212+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e0b9435-b6ad-4b58-9639-4938be3ccc9b" />
+    <UnitTestResult executionId="0f73885d-c3ea-4c3a-abfe-7dedc6e1a514" testId="4d884262-a47d-8285-580c-f0a1850787fa" testName="RobotArm.Api.Tests.HubTests.ArgumentOfTheWrongTypeIsASignalRError" computerName="JARVIS" duration="00:00:00.0110253" startTime="2026-12-06T23:50:05.8037679+03:00" endTime="2026-12-06T23:50:05.8150119+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0f73885d-c3ea-4c3a-abfe-7dedc6e1a514" />
+    <UnitTestResult executionId="54540b1c-3ae9-40f5-a110-f2d56f2eb796" testId="9c8a68ef-7381-eb57-dd58-2c0493d46c4f" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.InputType))" computerName="JARVIS" duration="00:00:00.0000328" startTime="2026-12-06T23:49:55.7491799+03:00" endTime="2026-12-06T23:49:55.7492335+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54540b1c-3ae9-40f5-a110-f2d56f2eb796" />
+    <UnitTestResult executionId="3c32ed5b-13c2-4078-8995-dbc77a5631d7" testId="96133c70-906e-5e1f-8fdb-60c325ad0a84" testName="RobotArm.Api.Tests.HttpTests.MissingExperimentSheetIs404WithAMessage" computerName="JARVIS" duration="00:00:00.0616757" startTime="2026-12-06T23:49:56.4778524+03:00" endTime="2026-12-06T23:49:56.5399652+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c32ed5b-13c2-4078-8995-dbc77a5631d7" />
+    <UnitTestResult executionId="126f0520-1ae4-4377-94af-02ba45e5b64f" testId="2fd9613a-7e22-85c6-22e6-2ea354eac894" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.CirclePlaneType))" computerName="JARVIS" duration="00:00:00.0000483" startTime="2026-12-06T23:49:55.7483718+03:00" endTime="2026-12-06T23:49:55.7484225+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="126f0520-1ae4-4377-94af-02ba45e5b64f" />
+    <UnitTestResult executionId="881ed677-ef16-40bf-83cd-f0a25aa9eb3c" testId="95103781-3efd-85f0-94b2-9efad420e04a" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.BasketballSettings))" computerName="JARVIS" duration="00:00:00.0003116" startTime="2026-12-06T23:49:55.7168921+03:00" endTime="2026-12-06T23:49:55.7171075+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="881ed677-ef16-40bf-83cd-f0a25aa9eb3c" />
+    <UnitTestResult executionId="4053aa4d-bc65-46a1-9254-794d7616e5a6" testId="ba936b36-e777-c11b-9fdc-01c63c186888" testName="RobotArm.Api.Tests.LiveRunTests.PressBellOpensTheDoor" computerName="JARVIS" duration="00:00:06.7322050" startTime="2026-12-06T23:49:58.1986538+03:00" endTime="2026-12-06T23:50:04.9327840+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4053aa4d-bc65-46a1-9254-794d7616e5a6" />
+    <UnitTestResult executionId="d5cac467-6c49-4d07-977b-c3cad5ca98a7" testId="5733f7ef-f962-66a5-7420-80a165c605f5" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PlanInfo))" computerName="JARVIS" duration="00:00:00.0009279" startTime="2026-12-06T23:49:55.7419834+03:00" endTime="2026-12-06T23:49:55.7428556+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5cac467-6c49-4d07-977b-c3cad5ca98a7" />
+    <UnitTestResult executionId="22356945-3cd3-46af-b022-af3c7bd2456d" testId="2f25f2d3-035d-ae58-8057-5bc776617670" testName="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PdGravitySettings))" computerName="JARVIS" duration="00:00:00.0005593" startTime="2026-12-06T23:49:55.7100671+03:00" endTime="2026-12-06T23:49:55.7101190+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22356945-3cd3-46af-b022-af3c7bd2456d" />
+    <UnitTestResult executionId="1d6b5aa8-cd5b-4e4f-9c04-46a48f44c768" testId="9897e5a4-ba07-6a30-9c5d-a25e687b09a4" testName="RobotArm.Api.Tests.HubTests.EngineExceptionReachesThePageAndKeepsTheConnection" computerName="JARVIS" duration="00:00:00.3823154" startTime="2026-12-06T23:50:03.2568733+03:00" endTime="2026-12-06T23:50:03.6393957+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d6b5aa8-cd5b-4e4f-9c04-46a48f44c768" />
+    <UnitTestResult executionId="9060aae3-0cfe-4435-8f00-1bc873aa23e8" testId="b2313d24-724c-938f-1389-ef880d16618b" testName="RobotArm.Api.Tests.PaceTests.FrameNIsDueNIntervalsAfterTheStart" computerName="JARVIS" duration="00:00:00.0002028" startTime="2026-12-06T23:49:55.6948661+03:00" endTime="2026-12-06T23:49:55.6949206+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9060aae3-0cfe-4435-8f00-1bc873aa23e8" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.RunStartedComesOnceBeforeTheFirstBatch" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ae8f5d11-8c54-d66b-bced-69a71b2f8ee8">
+      <Execution id="1f1f81b9-4db4-469b-81ca-1d7622ee13ef" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="RunStartedComesOnceBeforeTheFirstBatch" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;stepS\&quot;:\&quot;abc\&quot;}&quot;, field: &quot;stepS&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="59f6740a-5225-f76f-0927-e9325f0d56fc">
+      <Execution id="b3eb8ebf-bbfe-4e6b-b631-d40b6159d7b2" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;q0Rad\&quot;:null}&quot;, field: &quot;q0Rad&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="0cf2ddcd-7824-9032-ca7d-cb43cae7cd28">
+      <Execution id="b18e28fd-ac0b-4298-855f-3399803f2008" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.ClosingTheTabEndsTheRunOnTheServer" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="d20ef1d5-f13a-66e3-cd7a-135c240e2638">
+      <Execution id="43b2749e-b112-4cfe-af6b-4aefb0f82512" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="ClosingTheTabEndsTheRunOnTheServer" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;ab-tasima&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="3d3b9e07-5df7-b3bc-6c0b-0c3c0ab260c8">
+      <Execution id="751d9d87-cbfb-4eec-b977-c8b5dfbc1c6d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.FrameSizeTests" name="BatchGrowsAtMostTwofold" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.PressBellWithoutARunSaysSo" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="4af06383-fd45-ee0a-7177-bb01ae8f52e5">
+      <Execution id="27f3e0ff-e1ae-4eec-a47e-7d7e281966c8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="PressBellWithoutARunSaysSo" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;q0Rad\&quot;: 0.5 }&quot;, expected: &quot;q0Rad: bir dizi ([ … ], öğeleri: bir sayı&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c342ffbe-7348-b7a8-1ee3-d9b201451b0b">
+      <Execution id="71b0c459-1903-4c42-b6f3-7b9966264371" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.RunReturnsEveryFrame" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="5142bb49-8653-c0a9-9823-0d2efe021803">
+      <Execution id="14a4e8fa-fb6e-4fa6-8ed7-8e5d961a1603" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="RunReturnsEveryFrame" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.ValidateStillAnswers200Or400" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b7f2b5bf-f6c4-8360-d132-7beb8abbede9">
+      <Execution id="f1f9b2f7-8eae-4687-8bd0-3a57bca8438f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="ValidateStillAnswers200Or400" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.PlanTaskRefusesALiveReference" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="881ca45c-57f2-3766-7be1-0847a67e546f">
+      <Execution id="b974f37b-a57d-4c3b-8da7-a4fe66e6429b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="PlanTaskRefusesALiveReference" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.CircleSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="66fdf6c4-a2ae-5534-5cb8-1c790f6beb83">
+      <Execution id="bc4bc46a-66ab-4522-8e2b-454879ffa48d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.PressBellIsRefusedOutsideTheDoorTaskAndTheRunGoesOn" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="7431201b-b655-cbcd-35b8-d9636a947668">
+      <Execution id="ad6ef770-8172-447b-9401-596329191cb5" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="PressBellIsRefusedOutsideTheDoorTaskAndTheRunGoesOn" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.MissingExperimentSheetIs404WithAMessage" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="96133c70-906e-5e1f-8fdb-60c325ad0a84">
+      <Execution id="3c32ed5b-13c2-4078-8995-dbc77a5631d7" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="MissingExperimentSheetIs404WithAMessage" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.ValidParametersAreAnsweredWith200AndTheParametersTheServerRead" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b8009613-8613-cf01-b022-f664aa8a6bdb">
+      <Execution id="05b5766c-7f56-4320-94eb-d6abbf0e8924" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="ValidParametersAreAnsweredWith200AndTheParametersTheServerRead" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.JointSignal))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="36e054ed-699f-ed33-0eb8-3ac715f0cac1">
+      <Execution id="448adb9d-acfb-4155-9542-89a4d3332e3a" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.EveryContractTypeRoundTrips" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="64f20996-6f62-3ae4-236d-d540c4913cb4">
+      <Execution id="ae912343-3d3e-4e92-b968-31dd8f707d75" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="EveryContractTypeRoundTrips" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.StackInfo))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="8df964f7-f102-a056-d70e-dc552e0cbe53">
+      <Execution id="e2bb4e83-65d4-40df-9904-2aacdb44414f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.BoxDropSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1a53698d-5810-4ac5-a777-9b16977d2729">
+      <Execution id="0c4faffb-ce0d-4e0c-b6a7-65af67c2237d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SolverType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="e693026b-3874-f3e7-b8bf-57ef38e36412">
+      <Execution id="bcf64912-8eb2-4f45-95f1-4e3e98649ca5" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.ControllerType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c9691065-1b3d-4132-a702-b367b9793a01">
+      <Execution id="d388207e-c453-470a-9515-e214bed83172" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.FrameSizeTests.RunInfoIsSmall" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="12fcd9a6-4004-b71d-d7e6-ec734865d2ac">
+      <Execution id="df67ca53-899d-43a4-832c-9135cd51ee35" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.FrameSizeTests" name="RunInfoIsSmall" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;bozuk&quot;, field: &quot;&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="58a47530-bc4d-f526-b28a-4acb917fa377">
+      <Execution id="b594edd6-9017-4f54-a2e6-74f970947333" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.OnlyTheDevelopmentPageMayCall(origin: &quot;http://example.com&quot;, allowed: False)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="e44ae9e2-8a5f-3263-21b6-ec63e6f7ad6e">
+      <Execution id="b72cfb2a-ffae-4a67-acd6-270049e2071f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="OnlyTheDevelopmentPageMayCall" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.NoFrameArrivesBeforeItsTime" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="7eb8c5c3-829e-b0d5-b873-619c00fd3181">
+      <Execution id="e3dc66bf-8973-49a3-a83a-bb1cae20bfcd" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="NoFrameArrivesBeforeItsTime" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.FrameNIsDueNIntervalsAfterTheStart" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b2313d24-724c-938f-1389-ef880d16618b">
+      <Execution id="9060aae3-0cfe-4435-8f00-1bc873aa23e8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="FrameNIsDueNIntervalsAfterTheStart" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;stepS\&quot;: 0.0005, }&quot;, expected: &quot;gövde: geçerli bir JSON değil (satır 1, sütun&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="07fa111a-329f-2ede-0b4c-01149a33e8f1">
+      <Execution id="415ed58d-d747-4078-b627-b55182d5ef62" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.UnexpectedErrorIsAnsweredWith500AndMessages(failToBuild: False, throwAt: 3, cause: &quot;deneme istisnası&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9c78e8c6-3b69-d909-2760-d2b070061efb">
+      <Execution id="1da2b9c8-cc34-4dc3-b9a3-f29103aca2f2" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="UnexpectedErrorIsAnsweredWith500AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;stepS\&quot;: \&quot;abc\&quot; }&quot;, expected: &quot;stepS: bir sayı (ondalık ayırıcı nokta, ör. 0.5) b&quot;···)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="17c3b951-b4c7-b735-fcf1-f164c70ab216">
+      <Execution id="7fd342a8-df6c-46d2-8c4e-701a17a48ae2" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.JamPackingSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2cb8badd-275b-8e58-2d3f-74536d6950ae">
+      <Execution id="cbd87304-29a7-4843-aef3-3d96fbc2cba7" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileReloadsToTheSameRun(controller: 5, payloadKg: 0,20000000000000001, estimatedPayloadKg: 0)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2d48822b-d26c-8220-8650-eef5d207bef2">
+      <Execution id="9adf181c-e5f3-44aa-b6d8-8fefeac226be" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="SavedFileReloadsToTheSameRun" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;[1, 2]&quot;, expected: &quot;gövde: bir JSON nesnesi ({ … }) bekleniyordu, 2 öğ&quot;···)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9dcee324-036b-4f78-806c-dfe3dec2b96e">
+      <Execution id="a77be46d-17de-4eea-81f1-258f81493df6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.ValidateNeverStartsARun" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9d208a84-83ff-3cb1-2807-d6765a881a79">
+      <Execution id="b4f6f279-77c8-4762-90b5-89fc2d971229" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="ValidateNeverStartsARun" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;null&quot;, expected: &quot;gövde: bir JSON nesnesi ({ … }) bekleniyordu, null&quot;···)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="fa16f355-4859-33e0-9ed2-65a05466e0db">
+      <Execution id="16b87808-477a-47b1-9004-2934c33eaa30" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.DrawingSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="17ecb2a3-08e6-0b1a-f7b1-d9110ba08695">
+      <Execution id="9c40b693-8919-449b-8122-482b321459dd" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.RunInfo))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="31d56f1a-dde3-2771-fcc5-8f66b892b9d7">
+      <Execution id="7c159f38-81ec-415c-ab88-ca3d1280e680" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.SceneObject))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="df49625e-60fe-c24d-d5c1-d23ddf7b6436">
+      <Execution id="e7f3cd6c-6d42-4cbf-9eb7-700bee458be7" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.NothingArrivesAfterStop" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="947e0192-dc85-1261-a760-c796f19dff5e">
+      <Execution id="546fc555-d2d3-4c66-9451-a7d728c94390" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="NothingArrivesAfterStop" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.LinkFrame))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="71b1a2f4-7293-8f65-06cd-ffc258b819c0">
+      <Execution id="49b645e2-5687-4362-afa7-5b16eb0b27fc" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="f1093d60-330b-feb0-bc82-589c5bc53a46">
+      <Execution id="66466e9b-fef1-47fe-8032-827aed17374b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Timing.TimingMeasurements" name="Step4TimingIsMeasuredAndWrittenToTheDocs" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;q0Rad\&quot;: [0, 0, \&quot;x\&quot;, 0] }&quot;, expected: &quot;q0Rad[2]: bir sayı&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c6393d24-abc8-5dca-6849-7000aa020aab">
+      <Execution id="d87ffeb7-4be9-44bb-8189-40ef2f42e459" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,02, expected: 3)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="8e62a8cb-eb01-9859-b504-bb08465cbc7f">
+      <Execution id="3411ecce-ee2e-4279-a0dd-a885a89e2d8e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.RunResult))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="cd21b2b1-b492-976a-8431-40df55aab08d">
+      <Execution id="e9a99270-43d9-4090-a22c-88f44919ca45" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Step4ThirtySecondRunTests.ThirtySecondRunKeepsPaceWithTheWallClock" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="495f600d-caa1-1778-70f9-e96559d18897">
+      <Execution id="6bb7136d-bbd3-4b72-afdd-cb17382dddda" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Step4ThirtySecondRunTests" name="ThirtySecondRunKeepsPaceWithTheWallClock" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.BatchRunKeepsItsDurationAndTellsThePlan" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b0cb8f36-ac73-54e4-a085-2d4da076b73e">
+      <Execution id="ec215701-bfa1-4354-ae1c-930e0cf49754" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="BatchRunKeepsItsDurationAndTellsThePlan" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.PressBellOpensTheDoor" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ba936b36-e777-c11b-9fdc-01c63c186888">
+      <Execution id="4053aa4d-bc65-46a1-9254-794d7616e5a6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="PressBellOpensTheDoor" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;pid\&quot;: 5 }&quot;, expected: &quot;pid: bir nesne ({ … }) bekleniyordu, sayı 5 bulund&quot;···)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="7bfe3ebe-c716-3d3d-d9ec-4048c2432404">
+      <Execution id="8ba7b454-c9d2-4d11-b234-cf58d1c25e02" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;null&quot;, field: &quot;&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ce01b80e-1c8e-37b1-814f-2741e79357ab">
+      <Execution id="af6e170a-e536-41a6-ae71-017fdde9025c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.FrameChecksNameTheFirstNonFiniteField" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="91e5f766-3760-156a-242a-0433e4bc0744">
+      <Execution id="b5a185ea-70c4-4bf7-9e41-869a3da3c9eb" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="FrameChecksNameTheFirstNonFiniteField" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.RestartReplacesTheOldRunWithoutMixingItsFrames" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="4284b4ed-241e-6624-debd-25ed3b4db1b2">
+      <Execution id="e8af5172-8875-41c0-a954-892a9c52d4a9" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="RestartReplacesTheOldRunWithoutMixingItsFrames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ArmGeometry))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="211343a0-5afd-ca7b-898b-4363822f57ea">
+      <Execution id="43b4d29b-b317-43e8-bba2-96aaf7707a6e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.UnexpectedErrorIsAnsweredWith500AndMessages(failToBuild: True, throwAt: null, cause: &quot;deneme: motor kurulamadı&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="f1dddfd6-92d4-d9a0-ded2-3260911f81ae">
+      <Execution id="b02d0f59-0e1d-40b2-badc-278ff19b5b2c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="UnexpectedErrorIsAnsweredWith500AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileReloadsToTheSameRun(controller: 0, payloadKg: 0, estimatedPayloadKg: 0)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="8301ffe7-4e87-1175-e31e-23e0006e5ef7">
+      <Execution id="80cfbed0-ccc9-4247-a9b4-6acd965110fc" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="SavedFileReloadsToTheSameRun" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.SensorSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1a7b7302-3632-b219-1196-939b713c26f6">
+      <Execution id="f169cb0d-2618-46cd-91c6-5aa81f64123f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.PlanEndpointGivesTheRoundAndTheRunDuration" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="741f2bf6-e9ad-0194-a6de-8c2fc77c50f4">
+      <Execution id="a27b6f88-5c6f-4b34-aeaf-b7124d9c8df4" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="PlanEndpointGivesTheRoundAndTheRunDuration" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.ExperimentSheetIsUnderSimulation" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2e814ca2-634f-fc45-fe6e-3bd4bc548b9b">
+      <Execution id="ecbba62c-59ff-4bfe-b26f-bcd6a42ba48c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="ExperimentSheetIsUnderSimulation" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{\n  \&quot;durationS\&quot;: 5\n  \&quot;stepS\&quot;: 0.0005\n}&quot;, expected: &quot;gövde: geçerli bir JSON değil (satır 3,&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="362cd1ec-a58e-7a36-e7c4-aa99f9308954">
+      <Execution id="bde867e8-e1d5-4169-b71f-e4d814618dda" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;recel&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="25795401-2585-d361-474d-4bb0ae1aff4e">
+      <Execution id="edf0807f-218f-4aec-aa44-52d1430e8b5e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.FrameSizeTests" name="BatchGrowsAtMostTwofold" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;&quot;, expected: &quot;gövde: boş&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="79be853c-1801-18ee-6049-64a11ade67ea">
+      <Execution id="99f81155-7b3c-45d5-929b-5182c51dae19" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileKeepsTheTaskSettingsAndOldUnknownFieldsAreIgnored" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c924778d-d2a9-7a2d-8592-3aef0bc63e0f">
+      <Execution id="35a60acc-4f8c-4dc8-98ca-ded2164277f5" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="SavedFileKeepsTheTaskSettingsAndOldUnknownFieldsAreIgnored" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.SavedFileReloadsToTheSameRun(controller: 2, payloadKg: 0,29999999999999999, estimatedPayloadKg: 0,29999999999999999)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="dc789c65-ec5b-24e6-383c-386f1ca22224">
+      <Execution id="bfced753-6288-415f-8b0b-d4b63be2f7fe" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="SavedFileReloadsToTheSameRun" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.InvalidRestartLeavesTheOldRunRunning" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="59e0ee16-d5ce-67bf-d1c4-6194217bfc8a">
+      <Execution id="0dfeb4b6-50ba-4ab9-96bb-48f0fdc49dae" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="InvalidRestartLeavesTheOldRunRunning" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.CirclePlaneType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2fd9613a-7e22-85c6-22e6-2ea354eac894">
+      <Execution id="126f0520-1ae4-4377-94af-02ba45e5b64f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.DefaultsAreCamelCaseAndValid" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1b14a1f2-e102-8e87-a080-a7b4b916850a">
+      <Execution id="4a2f387b-34cd-43dc-85bd-4fe5bd4e1a25" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="DefaultsAreCamelCaseAndValid" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.RunArrivesInBatchesWithoutSkippingAFrameAndCompletes" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="07ae6be1-f011-2144-2180-a6bfc4ebb890">
+      <Execution id="5ce6c859-63df-47f2-8b61-647a24a9e7e6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="RunArrivesInBatchesWithoutSkippingAFrameAndCompletes" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.Frame))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2e7eba9f-7b74-9b3d-4238-0ac48816e47e">
+      <Execution id="b97f9dd4-5cbf-4aba-99e0-1848c6a2d6a8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.DoorSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ebc8be6e-f363-6bce-dbeb-17357c4b66ec">
+      <Execution id="973e64f7-3aa8-4a58-928b-6f9613e7fc15" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PickPlaceSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="6e424949-fb31-246a-66b3-5f0f043f3513">
+      <Execution id="6c261f86-de5e-465a-b55b-2e2948c5f6d8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,01, expected: 7)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1ad45642-8ccd-998d-ef46-26732bccfb4a">
+      <Execution id="29211c95-8277-4a74-a79d-57fc1adddd0c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;stepS\&quot;: 0,0005 }&quot;, expected: &quot;gövde: geçerli bir JSON değil&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="0ff40089-6085-04fa-f3e6-1fb3d5106239">
+      <Execution id="896fd22d-5e10-48ef-80db-0f4836c7fbdb" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Step4PauseAndLiveInputTests.PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b14b35ef-e0d0-9909-00d9-717926805844">
+      <Execution id="1ed133a1-954d-440b-9ad6-45801cdc7724" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Step4PauseAndLiveInputTests" name="PauseShiftsTheEndByItsLengthAndLiveInputsShowInTheNextBatch" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.HandEditedFileWithA3KgPayloadIsRefusedNamingTheField" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="8cd1e21b-2523-014e-7a61-9df45a5ea68e">
+      <Execution id="c9293b66-d97b-4ac9-9a25-2c7673d22887" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="HandEditedFileWithA3KgPayloadIsRefusedNamingTheField" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;varsayilan&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="f75f61ff-1045-8122-7752-97dd837611e1">
+      <Execution id="caefa475-9581-4911-bea5-46bafb8e8133" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.FrameSizeTests" name="BatchGrowsAtMostTwofold" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.DrawingShapeType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ea5a1b29-db66-9809-60d0-4de36e03f898">
+      <Execution id="e98a1b43-e220-4821-9bf1-02b846fba629" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ComputedTorqueSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="14d0d69a-f03d-aece-3f44-215adf105d08">
+      <Execution id="e4a5c3e1-f2fc-4955-aebc-e006f94180a3" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.StackSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="19cdda84-e672-d53e-83b3-a8c804b28a54">
+      <Execution id="8b331210-b6a5-4b28-8eb0-9fac513cc837" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;taskSettings\&quot;: { \&quot;circle\&quot;: { \&quot;radiusM\&quot;: t&quot;···, expected: &quot;taskSettings.circle.radiusM: bir sayı&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="4839d405-8263-73d3-7507-e9bd0fbcc1d4">
+      <Execution id="5a4b93a5-ca70-426d-a3c5-f36cc7dce116" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.Contract.TaskKind))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="104bf6ca-1386-f43a-9387-c8fa751cf648">
+      <Execution id="c8fddd80-899b-48aa-8ed2-3a38b9b523f3" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ReferenceSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9afcc053-5c87-3e3f-6576-987913b3a31b">
+      <Execution id="9373036a-8ffd-477e-878f-227975c77e4e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PidSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="353de68f-81e5-18b3-a23e-0fcd8fb774b4">
+      <Execution id="2283a13c-9d62-49bf-a4f1-4a9832743394" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SceneObjectType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="dd08b876-0f13-6cda-1148-b260c2e0e9af">
+      <Execution id="37ffc038-875f-4ced-a110-c041f4cabfdc" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.EarlyStopSendsItsReasonAfterTheLastBatch" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ee2b4b21-b1bd-c319-9ca9-40f194d3694c">
+      <Execution id="fe8718e2-0b7e-477d-870a-44fa2bec89e5" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="EarlyStopSendsItsReasonAfterTheLastBatch" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.NothingArrivesWhilePausedAndThePauseShiftsTheEnd" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="fd974b9f-a3fa-e8ba-e1e9-08cff43c619e">
+      <Execution id="4042d8f8-a1dc-4860-90ac-9c318fd15e87" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="NothingArrivesWhilePausedAndThePauseShiftsTheEnd" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;{ \&quot;controller\&quot;: \&quot;pid\&quot; }&quot;, expected: &quot;controller: bir tam sayı (0, 1, 2, 3, 4, 5 değerle&quot;···)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c4270e17-d27a-cf96-5d43-33830dea229c">
+      <Execution id="78114602-f465-48d9-9b31-61cce47ef585" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.RobotArmParameters))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1f6253cc-78fa-325e-b6f6-203026cc7e95">
+      <Execution id="cadf949f-3c29-4997-85ad-e958af17a84b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.EngineThatCannotBeBuiltIsReported" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ee5068f7-2d2b-67d3-e632-4414352e03df">
+      <Execution id="fdf0bd75-0746-44e6-a92f-fd1c73d25af1" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="EngineThatCannotBeBuiltIsReported" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;payloadKg\&quot;:\&quot;NaN\&quot;}&quot;, field: &quot;payloadKg&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="fc30e482-5be8-f9c4-77bd-f02067ab9748">
+      <Execution id="6f777ced-8527-43db-994c-47c568dfc0c3" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PayloadSignatureSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="b9b0d5d0-7774-8977-e696-1e9b06eca4aa">
+      <Execution id="150d9913-0758-4558-b905-282389efb7ac" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.InvalidParametersAreRefusedWithAMessage" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="a297418f-a1d2-f03f-f5d0-bc54ded2093b">
+      <Execution id="97928090-cbdd-4777-8461-c741ee4341b2" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="InvalidParametersAreRefusedWithAMessage" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.TaskSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="902d9ec1-8b01-ee34-cadd-40e34812fefc">
+      <Execution id="c3d4e9aa-74a2-4af2-baf6-9385a3642ce9" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.LoopMode))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="f21fbffb-bbe2-8f1e-e14e-eb1d233487f6">
+      <Execution id="c25a6cab-ba86-419e-85ff-8efb15c2526c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.LiveInputsAreCheckedAndApplied" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="3e421699-ddf6-050e-a34b-d242ca141c11">
+      <Execution id="f7a0f9e7-7a4f-4f25-9349-4082881705e4" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="LiveInputsAreCheckedAndApplied" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PdGravitySettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2f25f2d3-035d-ae58-8057-5bc776617670">
+      <Execution id="22356945-3cd3-46af-b022-af3c7bd2456d" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,0050000000000000001, expected: 13)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="994cf7ce-4f96-5cb4-d4a2-95ddc8fa968f">
+      <Execution id="0883a885-39c6-4ee4-854a-ea8607cde049" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/run&quot;, body: &quot;{\&quot;stepS\&quot;:0}&quot;, field: &quot;stepS&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="190936fa-4ddd-e364-089f-d6343fe04b98">
+      <Execution id="304eb19b-d3c7-4ee3-9c0c-308a6fe35ec5" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SignalShape))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="ea834a69-8560-f2d2-aa46-eee20cba7e6c">
+      <Execution id="41d6ae2d-da71-4406-b486-60bc06123465" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.OnlyTheDevelopmentPageMayCall(origin: &quot;http://localhost:5173&quot;, allowed: True)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="52bebcef-6bc4-b191-cc15-4cfb2a6e10af">
+      <Execution id="9d355b4c-9900-4abe-98e4-f8a9c4b76eef" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="OnlyTheDevelopmentPageMayCall" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;cizim-yazi&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="1fd7c38e-1b91-4ec1-f9ed-61dbd6692b9d">
+      <Execution id="6a03af16-f6fc-482a-80f8-038f0e43f006" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.FrameSizeTests" name="BatchGrowsAtMostTwofold" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.ThereIsNoSpeedInputTheRunIsAlwaysRealTime" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="44463aef-eaab-eebb-1cf7-5533042a9e05">
+      <Execution id="a6e3b419-8296-4944-a01e-85553cfb5243" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="ThereIsNoSpeedInputTheRunIsAlwaysRealTime" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.ObstacleSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="302c21b5-122b-032d-ff3f-26f94af5ed08">
+      <Execution id="102ddc4b-9582-4fca-8ed5-6917d7ea6f1f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.SensorType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="91e86fb9-71ca-a13f-97c4-ce42c1f77031">
+      <Execution id="f8a87370-9c6f-48e6-84ab-8e92e19fbf63" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;stepS\&quot;:0}&quot;, field: &quot;stepS&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c2175e75-e7bb-3445-59f6-788889c20eca">
+      <Execution id="c00f850f-5464-4d3e-ae47-f11719d92b98" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.SuperTwistingSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="2c50f38f-1b69-4cba-7153-cd5912b2354f">
+      <Execution id="af86fc26-07f3-4d2f-8194-0efb4411e666" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.EngineExceptionReachesThePageAndKeepsTheConnection" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9897e5a4-ba07-6a30-9c5d-a25e687b09a4">
+      <Execution id="1d6b5aa8-cd5b-4e4f-9c04-46a48f44c768" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="EngineExceptionReachesThePageAndKeepsTheConnection" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.RunUsesTheRegisteredEngineAndReportsAnEarlyStop" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="624f1819-8c97-144e-04ce-c65acc26585a">
+      <Execution id="917a3bab-3816-42a9-ab0e-96866b1c8b62" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="RunUsesTheRegisteredEngineAndReportsAnEarlyStop" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.ArgumentOfTheWrongTypeIsASignalRError" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="4d884262-a47d-8285-580c-f0a1850787fa">
+      <Execution id="0f73885d-c3ea-4c3a-abfe-7dedc6e1a514" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="ArgumentOfTheWrongTypeIsASignalRError" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.EnvironmentType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="86791b69-82a7-af26-76e1-94af2e2bc9ec">
+      <Execution id="a5fb7d31-9347-4656-857b-4fa6c9fa9002" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.InputType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9c8a68ef-7381-eb57-dd58-2c0493d46c4f">
+      <Execution id="54540b1c-3ae9-40f5-a110-f2d56f2eb796" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.LastFrameOfARunThatIsNotAWholeNumberOfIntervalsIsDueAtTheEnd" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="3a28eea4-d36f-5f49-4da8-62e56477220a">
+      <Execution id="524662cc-a94c-47b8-a9bf-a5565b323a88" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="LastFrameOfARunThatIsNotAWholeNumberOfIntervalsIsDueAtTheEnd" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.FrameSizeTests.BatchGrowsAtMostTwofold(set: &quot;kapi&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="4531dca2-d652-6d22-cc6d-af80ed0162d3">
+      <Execution id="0ed4a772-eead-4013-9876-4aba656783b0" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.FrameSizeTests" name="BatchGrowsAtMostTwofold" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.LiveRunTests.JamRunIsExtendedToOneRoundPlusOneSecond" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="0ddbb316-9164-0989-b686-ed0a528961a4">
+      <Execution id="b0c6080d-9194-4b60-91b0-bac7ded3ad26" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.LiveRunTests" name="JamRunIsExtendedToOneRoundPlusOneSecond" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.NaNInAFrameDoesNotDropTheConnection" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="6fbf025d-7dd4-f72c-5206-91f18e861692">
+      <Execution id="19b396cb-b8f9-4612-8cae-aabcc91d986f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="NaNInAFrameDoesNotDropTheConnection" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.BasketballSettings))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="95103781-3efd-85f0-94b2-9efad420e04a">
+      <Execution id="881ed677-ef16-40bf-83cd-f0a25aa9eb3c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType(body: &quot;bozuk&quot;, expected: &quot;gövde: geçerli bir JSON değil&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="065afbef-6b2f-09a8-82ad-37841640d725">
+      <Execution id="2f43efdf-5775-4a73-9f71-6b082206367b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="UnreadableFileIsAnsweredWith400AndAMessageNamingTheFieldAndTheExpectedType" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.UnionHasEveryEnumValue(enumType: typeof(RobotArm.Simulation.ActuatorType))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="17e3d49c-2322-1249-cf3d-e28230bfbe76">
+      <Execution id="1e694878-70bc-4c36-8212-845efcbf144e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="UnionHasEveryEnumValue" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidRunNeverBuildsAnEngine" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="5e2bd207-3505-c147-1e4d-74b3c1ed6264">
+      <Execution id="7c621625-c8fa-488a-96a9-b0dc6efe0e90" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidRunNeverBuildsAnEngine" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.Files.ParameterFileTests.MissingFieldsAreFilledWithDefaultsAndUnknownFieldsAreDropped" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="f8d72e5f-581d-0263-479c-dd8b4f155151">
+      <Execution id="5e0b9435-b6ad-4b58-9639-4938be3ccc9b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.Files.ParameterFileTests" name="MissingFieldsAreFilledWithDefaultsAndUnknownFieldsAreDropped" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.OldFileWithSpeedFactorIsAcceptedAndTheFieldIgnored" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="baee268e-69a2-0e8b-e3de-e76befb36940">
+      <Execution id="182a5c29-7a97-4bc6-b04d-ba058f4bc702" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="OldFileWithSpeedFactorIsAcceptedAndTheFieldIgnored" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.CollisionWarning))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="454d85a7-be83-7c79-88a1-ec74bda9cfd3">
+      <Execution id="5c2e9e8b-7a4d-47ac-b4d9-edb0a7bf7f1b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.InvalidBodyIsAnsweredWith400AndMessages(path: &quot;/api/simulation/validate&quot;, body: &quot;{\&quot;taskKind\&quot;:12}&quot;, field: &quot;taskKind&quot;)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="a9446fbf-2515-c2bd-b030-d394ef6a94c3">
+      <Execution id="3d0e5ef1-954d-4449-a292-21e0ea5c567b" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="InvalidBodyIsAnsweredWith400AndMessages" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.PaceTests.BatchSizeFollowsTheContract(intervalS: 0,10000000000000001, expected: 1)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="9a5dd702-e0b5-3bfd-319d-c97b4d24aae2">
+      <Execution id="215abd97-a19f-4160-931a-5bfa5e5ed006" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.PaceTests" name="BatchSizeFollowsTheContract" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HttpTests.ExperimentSheetIsDownloadedAsAPdfFile" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="c05bd526-8c6a-c39f-f2a3-5fae13affb9f">
+      <Execution id="a7c45a10-3b37-4a6a-bd76-d47d8f1883c6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HttpTests" name="ExperimentSheetIsDownloadedAsAPdfFile" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.HubTests.OpenLoopRefusesALiveReference" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="6e8c8c52-42db-8b59-59e0-8f4d917b6be1">
+      <Execution id="44d4f81c-8477-45ea-8fbe-669e404b31f4" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.HubTests" name="OpenLoopRefusesALiveReference" />
+    </UnitTest>
+    <UnitTest name="RobotArm.Api.Tests.TypeScriptMirrorTests.InterfaceHasExactlyTheJsonNames(record: typeof(RobotArm.Simulation.PlanInfo))" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.api.tests\bin\debug\net10.0\robotarm.api.tests.dll" id="5733f7ef-f962-66a5-7420-80a165c605f5">
+      <Execution id="d5cac467-6c49-4d07-977b-c3cad5ca98a7" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\bin\Debug\net10.0\RobotArm.Api.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Api.Tests.TypeScriptMirrorTests" name="InterfaceHasExactlyTheJsonNames" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ee5068f7-2d2b-67d3-e632-4414352e03df" executionId="fdf0bd75-0746-44e6-a92f-fd1c73d25af1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ad45642-8ccd-998d-ef46-26732bccfb4a" executionId="29211c95-8277-4a74-a79d-57fc1adddd0c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91e86fb9-71ca-a13f-97c4-ce42c1f77031" executionId="f8a87370-9c6f-48e6-84ab-8e92e19fbf63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8df964f7-f102-a056-d70e-dc552e0cbe53" executionId="e2bb4e83-65d4-40df-9904-2aacdb44414f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c2175e75-e7bb-3445-59f6-788889c20eca" executionId="c00f850f-5464-4d3e-ae47-f11719d92b98" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e421699-ddf6-050e-a34b-d242ca141c11" executionId="f7a0f9e7-7a4f-4f25-9349-4082881705e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5142bb49-8653-c0a9-9823-0d2efe021803" executionId="14a4e8fa-fb6e-4fa6-8ed7-8e5d961a1603" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="71b1a2f4-7293-8f65-06cd-ffc258b819c0" executionId="49b645e2-5687-4362-afa7-5b16eb0b27fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e693026b-3874-f3e7-b8bf-57ef38e36412" executionId="bcf64912-8eb2-4f45-95f1-4e3e98649ca5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a28eea4-d36f-5f49-4da8-62e56477220a" executionId="524662cc-a94c-47b8-a9bf-a5565b323a88" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ee2b4b21-b1bd-c319-9ca9-40f194d3694c" executionId="fe8718e2-0b7e-477d-870a-44fa2bec89e5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4284b4ed-241e-6624-debd-25ed3b4db1b2" executionId="e8af5172-8875-41c0-a954-892a9c52d4a9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7bfe3ebe-c716-3d3d-d9ec-4048c2432404" executionId="8ba7b454-c9d2-4d11-b234-cf58d1c25e02" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9afcc053-5c87-3e3f-6576-987913b3a31b" executionId="9373036a-8ffd-477e-878f-227975c77e4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="66fdf6c4-a2ae-5534-5cb8-1c790f6beb83" executionId="bc4bc46a-66ab-4522-8e2b-454879ffa48d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea834a69-8560-f2d2-aa46-eee20cba7e6c" executionId="41d6ae2d-da71-4406-b486-60bc06123465" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d20ef1d5-f13a-66e3-cd7a-135c240e2638" executionId="43b2749e-b112-4cfe-af6b-4aefb0f82512" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79be853c-1801-18ee-6049-64a11ade67ea" executionId="99f81155-7b3c-45d5-929b-5182c51dae19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17c3b951-b4c7-b735-fcf1-f164c70ab216" executionId="7fd342a8-df6c-46d2-8c4e-701a17a48ae2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd08b876-0f13-6cda-1148-b260c2e0e9af" executionId="37ffc038-875f-4ced-a110-c041f4cabfdc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b14b35ef-e0d0-9909-00d9-717926805844" executionId="1ed133a1-954d-440b-9ad6-45801cdc7724" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="302c21b5-122b-032d-ff3f-26f94af5ed08" executionId="102ddc4b-9582-4fca-8ed5-6917d7ea6f1f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="44463aef-eaab-eebb-1cf7-5533042a9e05" executionId="a6e3b419-8296-4944-a01e-85553cfb5243" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fc30e482-5be8-f9c4-77bd-f02067ab9748" executionId="6f777ced-8527-43db-994c-47c568dfc0c3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7eb8c5c3-829e-b0d5-b873-619c00fd3181" executionId="e3dc66bf-8973-49a3-a83a-bb1cae20bfcd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4af06383-fd45-ee0a-7177-bb01ae8f52e5" executionId="27f3e0ff-e1ae-4eec-a47e-7d7e281966c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df49625e-60fe-c24d-d5c1-d23ddf7b6436" executionId="e7f3cd6c-6d42-4cbf-9eb7-700bee458be7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59f6740a-5225-f76f-0927-e9325f0d56fc" executionId="b3eb8ebf-bbfe-4e6b-b631-d40b6159d7b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ff40089-6085-04fa-f3e6-1fb3d5106239" executionId="896fd22d-5e10-48ef-80db-0f4836c7fbdb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8e62a8cb-eb01-9859-b504-bb08465cbc7f" executionId="3411ecce-ee2e-4279-a0dd-a885a89e2d8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fd7c38e-1b91-4ec1-f9ed-61dbd6692b9d" executionId="6a03af16-f6fc-482a-80f8-038f0e43f006" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dc789c65-ec5b-24e6-383c-386f1ca22224" executionId="bfced753-6288-415f-8b0b-d4b63be2f7fe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8301ffe7-4e87-1175-e31e-23e0006e5ef7" executionId="80cfbed0-ccc9-4247-a9b4-6acd965110fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e814ca2-634f-fc45-fe6e-3bd4bc548b9b" executionId="ecbba62c-59ff-4bfe-b26f-bcd6a42ba48c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0cf2ddcd-7824-9032-ca7d-cb43cae7cd28" executionId="b18e28fd-ac0b-4298-855f-3399803f2008" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58a47530-bc4d-f526-b28a-4acb917fa377" executionId="b594edd6-9017-4f54-a2e6-74f970947333" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17e3d49c-2322-1249-cf3d-e28230bfbe76" executionId="1e694878-70bc-4c36-8212-845efcbf144e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1f6253cc-78fa-325e-b6f6-203026cc7e95" executionId="cadf949f-3c29-4997-85ad-e958af17a84b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3d3b9e07-5df7-b3bc-6c0b-0c3c0ab260c8" executionId="751d9d87-cbfb-4eec-b977-c8b5dfbc1c6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7431201b-b655-cbcd-35b8-d9636a947668" executionId="ad6ef770-8172-447b-9401-596329191cb5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1093d60-330b-feb0-bc82-589c5bc53a46" executionId="66466e9b-fef1-47fe-8032-827aed17374b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4839d405-8263-73d3-7507-e9bd0fbcc1d4" executionId="5a4b93a5-ca70-426d-a3c5-f36cc7dce116" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b14a1f2-e102-8e87-a080-a7b4b916850a" executionId="4a2f387b-34cd-43dc-85bd-4fe5bd4e1a25" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4270e17-d27a-cf96-5d43-33830dea229c" executionId="78114602-f465-48d9-9b31-61cce47ef585" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9dcee324-036b-4f78-806c-dfe3dec2b96e" executionId="a77be46d-17de-4eea-81f1-258f81493df6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b9b0d5d0-7774-8977-e696-1e9b06eca4aa" executionId="150d9913-0758-4558-b905-282389efb7ac" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="741f2bf6-e9ad-0194-a6de-8c2fc77c50f4" executionId="a27b6f88-5c6f-4b34-aeaf-b7124d9c8df4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b7f2b5bf-f6c4-8360-d132-7beb8abbede9" executionId="f1f9b2f7-8eae-4687-8bd0-3a57bca8438f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2d48822b-d26c-8220-8650-eef5d207bef2" executionId="9adf181c-e5f3-44aa-b6d8-8fefeac226be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c78e8c6-3b69-d909-2760-d2b070061efb" executionId="1da2b9c8-cc34-4dc3-b9a3-f29103aca2f2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="881ca45c-57f2-3766-7be1-0847a67e546f" executionId="b974f37b-a57d-4c3b-8da7-a4fe66e6429b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e44ae9e2-8a5f-3263-21b6-ec63e6f7ad6e" executionId="b72cfb2a-ffae-4a67-acd6-270049e2071f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e7eba9f-7b74-9b3d-4238-0ac48816e47e" executionId="b97f9dd4-5cbf-4aba-99e0-1848c6a2d6a8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9a5dd702-e0b5-3bfd-319d-c97b4d24aae2" executionId="215abd97-a19f-4160-931a-5bfa5e5ed006" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14d0d69a-f03d-aece-3f44-215adf105d08" executionId="e4a5c3e1-f2fc-4955-aebc-e006f94180a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12fcd9a6-4004-b71d-d7e6-ec734865d2ac" executionId="df67ca53-899d-43a4-832c-9135cd51ee35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="362cd1ec-a58e-7a36-e7c4-aa99f9308954" executionId="bde867e8-e1d5-4169-b71f-e4d814618dda" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa16f355-4859-33e0-9ed2-65a05466e0db" executionId="16b87808-477a-47b1-9004-2934c33eaa30" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1dddfd6-92d4-d9a0-ded2-3260911f81ae" executionId="b02d0f59-0e1d-40b2-badc-278ff19b5b2c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6fbf025d-7dd4-f72c-5206-91f18e861692" executionId="19b396cb-b8f9-4612-8cae-aabcc91d986f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c6393d24-abc8-5dca-6849-7000aa020aab" executionId="d87ffeb7-4be9-44bb-8189-40ef2f42e459" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19cdda84-e672-d53e-83b3-a8c804b28a54" executionId="8b331210-b6a5-4b28-8eb0-9fac513cc837" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f21fbffb-bbe2-8f1e-e14e-eb1d233487f6" executionId="c25a6cab-ba86-419e-85ff-8efb15c2526c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17ecb2a3-08e6-0b1a-f7b1-d9110ba08695" executionId="9c40b693-8919-449b-8122-482b321459dd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fd974b9f-a3fa-e8ba-e1e9-08cff43c619e" executionId="4042d8f8-a1dc-4860-90ac-9c318fd15e87" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="353de68f-81e5-18b3-a23e-0fcd8fb774b4" executionId="2283a13c-9d62-49bf-a4f1-4a9832743394" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ddbb316-9164-0989-b686-ed0a528961a4" executionId="b0c6080d-9194-4b60-91b0-bac7ded3ad26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4531dca2-d652-6d22-cc6d-af80ed0162d3" executionId="0ed4a772-eead-4013-9876-4aba656783b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a53698d-5810-4ac5-a777-9b16977d2729" executionId="0c4faffb-ce0d-4e0c-b6a7-65af67c2237d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64f20996-6f62-3ae4-236d-d540c4913cb4" executionId="ae912343-3d3e-4e92-b968-31dd8f707d75" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="947e0192-dc85-1261-a760-c796f19dff5e" executionId="546fc555-d2d3-4c66-9451-a7d728c94390" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="190936fa-4ddd-e364-089f-d6343fe04b98" executionId="304eb19b-d3c7-4ee3-9c0c-308a6fe35ec5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="454d85a7-be83-7c79-88a1-ec74bda9cfd3" executionId="5c2e9e8b-7a4d-47ac-b4d9-edb0a7bf7f1b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="86791b69-82a7-af26-76e1-94af2e2bc9ec" executionId="a5fb7d31-9347-4656-857b-4fa6c9fa9002" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e424949-fb31-246a-66b3-5f0f043f3513" executionId="6c261f86-de5e-465a-b55b-2e2948c5f6d8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="994cf7ce-4f96-5cb4-d4a2-95ddc8fa968f" executionId="0883a885-39c6-4ee4-854a-ea8607cde049" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd21b2b1-b492-976a-8431-40df55aab08d" executionId="e9a99270-43d9-4090-a22c-88f44919ca45" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c924778d-d2a9-7a2d-8592-3aef0bc63e0f" executionId="35a60acc-4f8c-4dc8-98ca-ded2164277f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f75f61ff-1045-8122-7752-97dd837611e1" executionId="caefa475-9581-4911-bea5-46bafb8e8133" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="211343a0-5afd-ca7b-898b-4363822f57ea" executionId="43b4d29b-b317-43e8-bba2-96aaf7707a6e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1a7b7302-3632-b219-1196-939b713c26f6" executionId="f169cb0d-2618-46cd-91c6-5aa81f64123f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="495f600d-caa1-1778-70f9-e96559d18897" executionId="6bb7136d-bbd3-4b72-afdd-cb17382dddda" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31d56f1a-dde3-2771-fcc5-8f66b892b9d7" executionId="7c159f38-81ec-415c-ab88-ca3d1280e680" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2cb8badd-275b-8e58-2d3f-74536d6950ae" executionId="cbd87304-29a7-4843-aef3-3d96fbc2cba7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9691065-1b3d-4132-a702-b367b9793a01" executionId="d388207e-c453-470a-9515-e214bed83172" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c342ffbe-7348-b7a8-1ee3-d9b201451b0b" executionId="71b0c459-1903-4c42-b6f3-7b9966264371" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="065afbef-6b2f-09a8-82ad-37841640d725" executionId="2f43efdf-5775-4a73-9f71-6b082206367b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9d208a84-83ff-3cb1-2807-d6765a881a79" executionId="b4f6f279-77c8-4762-90b5-89fc2d971229" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07ae6be1-f011-2144-2180-a6bfc4ebb890" executionId="5ce6c859-63df-47f2-8b61-647a24a9e7e6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b8009613-8613-cf01-b022-f664aa8a6bdb" executionId="05b5766c-7f56-4320-94eb-d6abbf0e8924" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce01b80e-1c8e-37b1-814f-2741e79357ab" executionId="af6e170a-e536-41a6-ae71-017fdde9025c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c05bd526-8c6a-c39f-f2a3-5fae13affb9f" executionId="a7c45a10-3b37-4a6a-bd76-d47d8f1883c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="52bebcef-6bc4-b191-cc15-4cfb2a6e10af" executionId="9d355b4c-9900-4abe-98e4-f8a9c4b76eef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07fa111a-329f-2ede-0b4c-01149a33e8f1" executionId="415ed58d-d747-4078-b627-b55182d5ef62" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59e0ee16-d5ce-67bf-d1c4-6194217bfc8a" executionId="0dfeb4b6-50ba-4ab9-96bb-48f0fdc49dae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25795401-2585-d361-474d-4bb0ae1aff4e" executionId="edf0807f-218f-4aec-aa44-52d1430e8b5e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="baee268e-69a2-0e8b-e3de-e76befb36940" executionId="182a5c29-7a97-4bc6-b04d-ba058f4bc702" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b0cb8f36-ac73-54e4-a085-2d4da076b73e" executionId="ec215701-bfa1-4354-ae1c-930e0cf49754" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8cd1e21b-2523-014e-7a61-9df45a5ea68e" executionId="c9293b66-d97b-4ac9-9a25-2c7673d22887" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebc8be6e-f363-6bce-dbeb-17357c4b66ec" executionId="973e64f7-3aa8-4a58-928b-6f9613e7fc15" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea5a1b29-db66-9809-60d0-4de36e03f898" executionId="e98a1b43-e220-4821-9bf1-02b846fba629" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="91e5f766-3760-156a-242a-0433e4bc0744" executionId="b5a185ea-70c4-4bf7-9e41-869a3da3c9eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e2bd207-3505-c147-1e4d-74b3c1ed6264" executionId="7c621625-c8fa-488a-96a9-b0dc6efe0e90" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36e054ed-699f-ed33-0eb8-3ac715f0cac1" executionId="448adb9d-acfb-4155-9542-89a4d3332e3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="104bf6ca-1386-f43a-9387-c8fa751cf648" executionId="c8fddd80-899b-48aa-8ed2-3a38b9b523f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a9446fbf-2515-c2bd-b030-d394ef6a94c3" executionId="3d0e5ef1-954d-4449-a292-21e0ea5c567b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ae8f5d11-8c54-d66b-bced-69a71b2f8ee8" executionId="1f1f81b9-4db4-469b-81ca-1d7622ee13ef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="624f1819-8c97-144e-04ce-c65acc26585a" executionId="917a3bab-3816-42a9-ab0e-96866b1c8b62" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a297418f-a1d2-f03f-f5d0-bc54ded2093b" executionId="97928090-cbdd-4777-8461-c741ee4341b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e8c8c52-42db-8b59-59e0-8f4d917b6be1" executionId="44d4f81c-8477-45ea-8fbe-669e404b31f4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2c50f38f-1b69-4cba-7153-cd5912b2354f" executionId="af86fc26-07f3-4d2f-8194-0efb4411e666" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="902d9ec1-8b01-ee34-cadd-40e34812fefc" executionId="c3d4e9aa-74a2-4af2-baf6-9385a3642ce9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f8d72e5f-581d-0263-479c-dd8b4f155151" executionId="5e0b9435-b6ad-4b58-9639-4938be3ccc9b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4d884262-a47d-8285-580c-f0a1850787fa" executionId="0f73885d-c3ea-4c3a-abfe-7dedc6e1a514" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9c8a68ef-7381-eb57-dd58-2c0493d46c4f" executionId="54540b1c-3ae9-40f5-a110-f2d56f2eb796" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="96133c70-906e-5e1f-8fdb-60c325ad0a84" executionId="3c32ed5b-13c2-4078-8995-dbc77a5631d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2fd9613a-7e22-85c6-22e6-2ea354eac894" executionId="126f0520-1ae4-4377-94af-02ba45e5b64f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="95103781-3efd-85f0-94b2-9efad420e04a" executionId="881ed677-ef16-40bf-83cd-f0a25aa9eb3c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ba936b36-e777-c11b-9fdc-01c63c186888" executionId="4053aa4d-bc65-46a1-9254-794d7616e5a6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5733f7ef-f962-66a5-7420-80a165c605f5" executionId="d5cac467-6c49-4d07-977b-c3cad5ca98a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f25f2d3-035d-ae58-8057-5bc776617670" executionId="22356945-3cd3-46af-b022-af3c7bd2456d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9897e5a4-ba07-6a30-9c5d-a25e687b09a4" executionId="1d6b5aa8-cd5b-4e4f-9c04-46a48f44c768" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2313d24-724c-938f-1389-ef880d16618b" executionId="9060aae3-0cfe-4435-8f00-1bc873aa23e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="123" executed="122" passed="122" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: RobotArm.Api.Tests&#xD;
+[xUnit.net 00:00:00.18]   Discovered:  RobotArm.Api.Tests&#xD;
+[xUnit.net 00:00:00.23]   Starting:    RobotArm.Api.Tests&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]&#xD;
+      An unhandled exception has occurred while executing the request.&#xD;
+      System.InvalidOperationException: deneme: motor kurulamad�&#xD;
+         at RobotArm.Api.Tests.ProbeEngineFactory.Create(RobotArmParameters parameters) in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\ProbeEngine.cs:line 84&#xD;
+         at RobotArm.Api.Controllers.SimulationController.Run(RobotArmParameters parameters) in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api\Controllers\SimulationController.cs:line 28&#xD;
+         at lambda_method342(Closure, Object, Object[])&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+fail: Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddleware[1]&#xD;
+      An unhandled exception has occurred while executing the request.&#xD;
+      System.InvalidOperationException: deneme istisnas�&#xD;
+         at RobotArm.Api.Tests.ProbeEngine.Run(CancellationToken cancel)+MoveNext() in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\ProbeEngine.cs:line 45&#xD;
+         at System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)&#xD;
+         at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)&#xD;
+         at RobotArm.Api.Controllers.SimulationController.Run(RobotArmParameters parameters) in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api\Controllers\SimulationController.cs:line 29&#xD;
+         at lambda_method378(Closure, Object, Object[])&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncObjectResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State&amp; next, Scope&amp; scope, Object&amp; state, Boolean&amp; isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()&#xD;
+      --- End of stack trace from previous location ---&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeFilterPipelineAsync&gt;g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.&lt;InvokeAsync&gt;g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)&#xD;
+         at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.&lt;Invoke&gt;g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+warn: RobotArm.Api.Hubs.SimulationHub[0]&#xD;
+      Karede sonlu olmayan say�: qRad, t = 0.05 s. JSON'a "NaN" olarak yaz�l�yor; motor bunu StopReason ile bildirmeli.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+fail: RobotArm.Api.Hubs.SimulationHub[0]&#xD;
+      Motor kurulamad�.&#xD;
+      System.InvalidOperationException: deneme: motor kurulamad�&#xD;
+         at RobotArm.Api.Tests.ProbeEngineFactory.Create(RobotArmParameters parameters) in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\ProbeEngine.cs:line 84&#xD;
+         at RobotArm.Api.Hubs.SimulationHub.StartSimulation(RobotArmParameters parameters) in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api\Hubs\SimulationHub.cs:line 42&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+fail: RobotArm.Api.Hubs.SimulationHub[0]&#xD;
+      Ko�u motorda hata verdi.&#xD;
+      System.InvalidOperationException: deneme istisnas�&#xD;
+         at RobotArm.Api.Tests.ProbeEngine.Run(CancellationToken cancel)+MoveNext() in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Api.Tests\ProbeEngine.cs:line 45&#xD;
+         at RobotArm.Api.Hubs.RunSession.RunLoopAsync() in D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api\Hubs\RunSession.cs:line 147&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[14]&#xD;
+      Now listening on: http://localhost:5063&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\src\RobotArm.Api&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:33.10]       Zamanlama ölçümü yalnız ROBOTARM_TIMING=1 iken koşar (~75 s; docs/web_olcumler.md'yi yeniden yazar). Bkz. dosyanın başı.&#xD;
+[xUnit.net 00:00:33.10]   Finished:    RobotArm.Api.Tests&#xD;
+Test çalıştırmasında 'RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs' testi atlandı.&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="JARVIS" outcome="Warning" timestamp="2026-12-06T23:50:28.4383404+03:00">
+        <Text>[xUnit.net 00:00:33.10]     RobotArm.Api.Tests.Timing.TimingMeasurements.Step4TimingIsMeasuredAndWrittenToTheDocs [SKIP]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

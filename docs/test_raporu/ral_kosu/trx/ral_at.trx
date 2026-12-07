@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="261c9b4a-1787-423e-a9a0-f89a904fe579" name="MONSTER@JARVIS 2026-12-06 23:19:02" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:19:02.4910917+03:00" queuing="2026-12-06T23:19:02.4910919+03:00" start="2026-12-06T23:19:00.5025030+03:00" finish="2026-12-06T23:21:34.9342642+03:00" />
+  <TestSettings name="default" id="71851764-b79d-4520-8eed-7f88c32f0c09">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_19_02" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a2b4e861-6bf3-4652-a967-f34869b7b0b4" testId="d743786e-4eeb-0d1d-99ce-8bc8465b39a8" testName="RAL.AT.19 runs: packing with the five controllers; belt at 200 mm/s" computerName="JARVIS" duration="00:00:17.2960939" startTime="2026-12-06T23:19:41.9778342+03:00" endTime="2026-12-06T23:19:59.2728607+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2b4e861-6bf3-4652-a967-f34869b7b0b4" />
+    <UnitTestResult executionId="9ba2c0ad-104a-4176-ae5f-0c5cd2a8b157" testId="937e8a88-98e5-720c-b604-c9d5c7b9519c" testName="RAL.AT.22 runs: save and open the changed configuration in both regions; broken files" computerName="JARVIS" duration="00:00:00.1435638" startTime="2026-12-06T23:19:01.1749155+03:00" endTime="2026-12-06T23:19:01.3268690+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9ba2c0ad-104a-4176-ae5f-0c5cd2a8b157" />
+    <UnitTestResult executionId="1e4fc2fc-9cb5-46b0-bb20-11381bb5a29a" testId="a4e01d21-a310-ee06-13f6-aef2f42ab7bf" testName="RAL.AT.17 runs: obstacle with the five controllers; CT with avoidance off" computerName="JARVIS" duration="00:00:03.9456676" startTime="2026-12-06T23:19:38.0312101+03:00" endTime="2026-12-06T23:19:41.9764961+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1e4fc2fc-9cb5-46b0-bb20-11381bb5a29a" />
+    <UnitTestResult executionId="bbd587c8-4240-45f7-ae49-a5d324f9d0d6" testId="ab37d645-8b0d-0a0a-981d-36206cdf9ab6" testName="RAL.AT.16 runs: box drop at pedestals 0, 60, 100 mm with CT and PID; 120 mm" computerName="JARVIS" duration="00:00:05.1158621" startTime="2026-12-06T23:19:15.9671307+03:00" endTime="2026-12-06T23:19:21.0825948+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bbd587c8-4240-45f7-ae49-a5d324f9d0d6" />
+    <UnitTestResult executionId="4f2082d9-1cd2-4880-9829-1a76cfd163b0" testId="598a0256-e46a-2a66-a1e3-74e3d07de11b" testName="RAL.AT.29 runs: E1 with PS-STSMC, fuzzy off and on, 0.3/0 and 0/0.3 kg" computerName="JARVIS" duration="00:00:01.4399046" startTime="2026-12-06T23:19:01.1766995+03:00" endTime="2026-12-06T23:19:02.6199087+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4f2082d9-1cd2-4880-9829-1a76cfd163b0" />
+    <UnitTestResult executionId="86c5e053-75d4-438b-a4f5-98d3fc9a0417" testId="6c3c0817-31e7-2b77-c3e1-e4e5261b929a" testName="RAL.AT.26 run: comparison of the six controllers on E1" computerName="JARVIS" duration="00:00:00.9419099" startTime="2026-12-06T23:19:02.6208309+03:00" endTime="2026-12-06T23:19:03.5620130+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="86c5e053-75d4-438b-a4f5-98d3fc9a0417" />
+    <UnitTestResult executionId="65703281-2602-45b9-b88e-a858f5ecb143" testId="adc7b1dc-8680-89ab-b10a-74a3d3c66a47" testName="RAL.AT.11 runs: E8 with CT, 60 s, at 1x, 0.25x and 4x against the wall clock" computerName="JARVIS" duration="00:01:35.5897794" startTime="2026-12-06T23:19:59.2744872+03:00" endTime="2026-12-06T23:21:34.8642481+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="65703281-2602-45b9-b88e-a858f5ecb143" />
+    <UnitTestResult executionId="5be104e7-c1c1-42b4-8480-fff61ecbaded" testId="071adb96-689e-d767-b353-cfcfb7646d26" testName="RAL.AT.24 runs: E1 with PID and encoder noise, twice, at 4x with two pauses, and seed 2" computerName="JARVIS" duration="00:00:00.8974605" startTime="2026-12-06T23:19:04.7922212+03:00" endTime="2026-12-06T23:19:05.6894935+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5be104e7-c1c1-42b4-8480-fff61ecbaded" />
+    <UnitTestResult executionId="7e6244f8-ccf7-47e0-96f0-bafec676aacf" testId="121f558e-3fea-52bf-3a74-c5f4eff8637d" testName="RAL.AT.9 run: PD+G with the gravity feed-forward cleared at 4 s and ticked at 6 s" computerName="JARVIS" duration="00:00:00.6064678" startTime="2026-12-06T23:19:08.1983841+03:00" endTime="2026-12-06T23:19:08.8048613+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e6244f8-ccf7-47e0-96f0-bafec676aacf" />
+    <UnitTestResult executionId="465c906e-7e7e-4fa4-90d4-4f16a409074a" testId="461d7b4c-9305-ed6e-ec6e-4e2b7ef8fef3" testName="RAL.AT.1 runs: E5, presets, no-friction Earth and Moon, orbit with 10 N m" computerName="JARVIS" duration="00:00:00.0682389" startTime="2026-12-06T23:19:04.7238141+03:00" endTime="2026-12-06T23:19:04.7918614+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="465c906e-7e7e-4fa4-90d4-4f16a409074a" />
+    <UnitTestResult executionId="5b72d693-25d5-496b-b5ee-058593f8e97e" testId="e2bb9aba-20ab-3ed6-e8f3-17e7783b9a1e" testName="RAL.AT.3/AT.4/AT.5/AT.8 runs: E1 and E2 with the PID and super-twisting; unknown payload" computerName="JARVIS" duration="00:00:02.2491352" startTime="2026-12-06T23:19:05.9506174+03:00" endTime="2026-12-06T23:19:08.1981748+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b72d693-25d5-496b-b5ee-058593f8e97e" />
+    <UnitTestResult executionId="8249b317-57cd-4d25-897f-d2a75d2522d7" testId="2240454c-f65e-083f-2aba-988129a49ff2" testName="RAL.AT.14 runs: E8 with CT, PID and the block at (100, 120) mm" computerName="JARVIS" duration="00:00:03.2939181" startTime="2026-12-06T23:19:23.4216709+03:00" endTime="2026-12-06T23:19:26.7151710+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8249b317-57cd-4d25-897f-d2a75d2522d7" />
+    <UnitTestResult executionId="9af6b292-f7cc-473b-adb8-7b53179343f6" testId="690dd5bd-3c90-3e41-b195-15f17b8e66b1" testName="RAL.AT.18 runs: stack with the five controllers" computerName="JARVIS" duration="00:00:08.0271121" startTime="2026-12-06T23:19:26.7172069+03:00" endTime="2026-12-06T23:19:34.7424500+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9af6b292-f7cc-473b-adb8-7b53179343f6" />
+    <UnitTestResult executionId="9eb8f55c-6672-4383-9370-0137a7f07787" testId="1efa0b2c-c4e5-b9a8-5b57-c4a3c4cb693e" testName="RAL.AT.23 run: E1 with CT exported in the invariant and the Turkish region" computerName="JARVIS" duration="00:00:00.2593210" startTime="2026-12-06T23:19:05.6899582+03:00" endTime="2026-12-06T23:19:05.9489665+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9eb8f55c-6672-4383-9370-0137a7f07787" />
+    <UnitTestResult executionId="bcbf550c-3107-47dd-afce-6450ea21923e" testId="b463e874-bdf8-cd90-5f62-2ca57150f181" testName="RAL.AT.13 runs: star, KON445E, text Q, empty sketch pad, heart" computerName="JARVIS" duration="00:00:03.2880005" startTime="2026-12-06T23:19:34.7429818+03:00" endTime="2026-12-06T23:19:38.0306200+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bcbf550c-3107-47dd-afce-6450ea21923e" />
+    <UnitTestResult executionId="9d6cf90e-17fc-42ee-94d4-e0342e18bb35" testId="6b2b3042-a7ad-e47f-4ec0-a57e47b984aa" testName="RAL.AT.27 runs: tool reading at q = 0; presentation script" computerName="JARVIS" duration="00:00:00.0063396" startTime="2026-12-06T23:19:07.8497413+03:00" endTime="2026-12-06T23:19:07.8559978+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d6cf90e-17fc-42ee-94d4-e0342e18bb35" />
+    <UnitTestResult executionId="3027d0c9-d60f-49ae-a0d9-64447f3b01fc" testId="8665fbec-5130-c9b4-e9fb-25da455caea0" testName="RAL.AT.10 runs: E3 with CT and PID; push button at 3 s" computerName="JARVIS" duration="00:00:01.1612829" startTime="2026-12-06T23:19:03.5623811+03:00" endTime="2026-12-06T23:19:04.7234635+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3027d0c9-d60f-49ae-a0d9-64447f3b01fc" />
+    <UnitTestResult executionId="566a7e30-8c12-476a-9fa0-8c25a1cf94cc" testId="2eca86a4-9dec-c0b2-ec5c-de9b0cca72cb" testName="RAL.AT.15 runs: throw with CT at 300, 350, 400 mm, PID at 400 mm, hoop at 700 mm" computerName="JARVIS" duration="00:00:02.3383617" startTime="2026-12-06T23:19:21.0831160+03:00" endTime="2026-12-06T23:19:23.4211019+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="566a7e30-8c12-476a-9fa0-8c25a1cf94cc" />
+    <UnitTestResult executionId="be810755-5e12-4139-a23a-630b3bf76bef" testId="c76d2edb-11c8-3587-0628-7fe3096883b0" testName="RAL.AT.25 runs: run states, pause and reset" computerName="JARVIS" duration="00:00:06.4838158" startTime="2026-12-06T23:19:01.3665704+03:00" endTime="2026-12-06T23:19:07.8495708+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="be810755-5e12-4139-a23a-630b3bf76bef" />
+    <UnitTestResult executionId="f3351064-c3c6-46b9-88bd-fee4f719fa23" testId="bf5bcf88-38f7-377a-e1da-73eabf39161f" testName="RAL.AT.2 runs: 12 V on the base; motor model with a 0.5 ms step" computerName="JARVIS" duration="00:00:00.1458833" startTime="2026-12-06T23:19:08.8051488+03:00" endTime="2026-12-06T23:19:08.9508369+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f3351064-c3c6-46b9-88bd-fee4f719fa23" />
+    <UnitTestResult executionId="666a70c8-ccf3-4afe-afe3-f813514f58cd" testId="3f8eefd5-99e9-d0d2-8546-f94781c1efb6" testName="RAL.AT.21 runs: edge values, wrong values, block out of reach" computerName="JARVIS" duration="00:00:00.0382325" startTime="2026-12-06T23:19:01.3486092+03:00" endTime="2026-12-06T23:19:01.3657538+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="666a70c8-ccf3-4afe-afe3-f813514f58cd" />
+    <UnitTestResult executionId="0aa02864-1356-4871-a05d-6d6379c64a9f" testId="3277870e-76fd-ad2f-1c08-4d8d3028207d" testName="RAL.AT.20 runs: door with the five controllers; bell by hand; Dormand-Prince" computerName="JARVIS" duration="00:00:14.7867582" startTime="2026-12-06T23:19:01.1766486+03:00" endTime="2026-12-06T23:19:15.9666105+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0aa02864-1356-4871-a05d-6d6379c64a9f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RAL.AT.23 run: E1 with CT exported in the invariant and the Turkish region" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="1efa0b2c-c4e5-b9a8-5b57-c4a3c4cb693e">
+      <Execution id="9eb8f55c-6672-4383-9370-0137a7f07787" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT23" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.16 runs: box drop at pedestals 0, 60, 100 mm with CT and PID; 120 mm" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="ab37d645-8b0d-0a0a-981d-36206cdf9ab6">
+      <Execution id="bbd587c8-4240-45f7-ae49-a5d324f9d0d6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT16" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.19 runs: packing with the five controllers; belt at 200 mm/s" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="d743786e-4eeb-0d1d-99ce-8bc8465b39a8">
+      <Execution id="a2b4e861-6bf3-4652-a967-f34869b7b0b4" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT19" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.1 runs: E5, presets, no-friction Earth and Moon, orbit with 10 N m" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="461d7b4c-9305-ed6e-ec6e-4e2b7ef8fef3">
+      <Execution id="465c906e-7e7e-4fa4-90d4-4f16a409074a" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT01" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.15 runs: throw with CT at 300, 350, 400 mm, PID at 400 mm, hoop at 700 mm" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="2eca86a4-9dec-c0b2-ec5c-de9b0cca72cb">
+      <Execution id="566a7e30-8c12-476a-9fa0-8c25a1cf94cc" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT15" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.11 runs: E8 with CT, 60 s, at 1x, 0.25x and 4x against the wall clock" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="adc7b1dc-8680-89ab-b10a-74a3d3c66a47">
+      <Execution id="65703281-2602-45b9-b88e-a858f5ecb143" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAt11RealTimeRuns" name="AT11" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.17 runs: obstacle with the five controllers; CT with avoidance off" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="a4e01d21-a310-ee06-13f6-aef2f42ab7bf">
+      <Execution id="1e4fc2fc-9cb5-46b0-bb20-11381bb5a29a" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT17" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.27 runs: tool reading at q = 0; presentation script" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="6b2b3042-a7ad-e47f-4ec0-a57e47b984aa">
+      <Execution id="9d6cf90e-17fc-42ee-94d4-e0342e18bb35" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtInterfaceRuns" name="AT27" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.18 runs: stack with the five controllers" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="690dd5bd-3c90-3e41-b195-15f17b8e66b1">
+      <Execution id="9af6b292-f7cc-473b-adb8-7b53179343f6" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT18" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.22 runs: save and open the changed configuration in both regions; broken files" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="937e8a88-98e5-720c-b604-c9d5c7b9519c">
+      <Execution id="9ba2c0ad-104a-4176-ae5f-0c5cd2a8b157" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtInterfaceRuns" name="AT22" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.10 runs: E3 with CT and PID; push button at 3 s" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="8665fbec-5130-c9b4-e9fb-25da455caea0">
+      <Execution id="3027d0c9-d60f-49ae-a0d9-64447f3b01fc" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT10" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.3/AT.4/AT.5/AT.8 runs: E1 and E2 with the PID and super-twisting; unknown payload" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="e2bb9aba-20ab-3ed6-e8f3-17e7783b9a1e">
+      <Execution id="5b72d693-25d5-496b-b5ee-058593f8e97e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT03to08" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.24 runs: E1 with PID and encoder noise, twice, at 4x with two pauses, and seed 2" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="071adb96-689e-d767-b353-cfcfb7646d26">
+      <Execution id="5be104e7-c1c1-42b4-8480-fff61ecbaded" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT24" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.26 run: comparison of the six controllers on E1" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="6c3c0817-31e7-2b77-c3e1-e4e5261b929a">
+      <Execution id="86c5e053-75d4-438b-a4f5-98d3fc9a0417" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT26" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.20 runs: door with the five controllers; bell by hand; Dormand-Prince" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="3277870e-76fd-ad2f-1c08-4d8d3028207d">
+      <Execution id="0aa02864-1356-4871-a05d-6d6379c64a9f" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT20" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.9 run: PD+G with the gravity feed-forward cleared at 4 s and ticked at 6 s" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="121f558e-3fea-52bf-3a74-c5f4eff8637d">
+      <Execution id="7e6244f8-ccf7-47e0-96f0-bafec676aacf" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT09" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.25 runs: run states, pause and reset" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="c76d2edb-11c8-3587-0628-7fe3096883b0">
+      <Execution id="be810755-5e12-4139-a23a-630b3bf76bef" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtInterfaceRuns" name="AT25" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.29 runs: E1 with PS-STSMC, fuzzy off and on, 0.3/0 and 0/0.3 kg" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="598a0256-e46a-2a66-a1e3-74e3d07de11b">
+      <Execution id="4f2082d9-1cd2-4880-9829-1a76cfd163b0" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT29" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.21 runs: edge values, wrong values, block out of reach" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="3f8eefd5-99e9-d0d2-8546-f94781c1efb6">
+      <Execution id="666a70c8-ccf3-4afe-afe3-f813514f58cd" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtInterfaceRuns" name="AT21" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.13 runs: star, KON445E, text Q, empty sketch pad, heart" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="b463e874-bdf8-cd90-5f62-2ca57150f181">
+      <Execution id="bcbf550c-3107-47dd-afce-6450ea21923e" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT13" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.14 runs: E8 with CT, PID and the block at (100, 120) mm" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="2240454c-f65e-083f-2aba-988129a49ff2">
+      <Execution id="8249b317-57cd-4d25-897f-d2a75d2522d7" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtTaskRuns" name="AT14" />
+    </UnitTest>
+    <UnitTest name="RAL.AT.2 runs: 12 V on the base; motor model with a 0.5 ms step" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="bf5bcf88-38f7-377a-e1da-73eabf39161f">
+      <Execution id="f3351064-c3c6-46b9-88bd-fee4f719fa23" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Acceptance.RalAtMotionRuns" name="AT02" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="d743786e-4eeb-0d1d-99ce-8bc8465b39a8" executionId="a2b4e861-6bf3-4652-a967-f34869b7b0b4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="937e8a88-98e5-720c-b604-c9d5c7b9519c" executionId="9ba2c0ad-104a-4176-ae5f-0c5cd2a8b157" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4e01d21-a310-ee06-13f6-aef2f42ab7bf" executionId="1e4fc2fc-9cb5-46b0-bb20-11381bb5a29a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab37d645-8b0d-0a0a-981d-36206cdf9ab6" executionId="bbd587c8-4240-45f7-ae49-a5d324f9d0d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="598a0256-e46a-2a66-a1e3-74e3d07de11b" executionId="4f2082d9-1cd2-4880-9829-1a76cfd163b0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c3c0817-31e7-2b77-c3e1-e4e5261b929a" executionId="86c5e053-75d4-438b-a4f5-98d3fc9a0417" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="adc7b1dc-8680-89ab-b10a-74a3d3c66a47" executionId="65703281-2602-45b9-b88e-a858f5ecb143" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="071adb96-689e-d767-b353-cfcfb7646d26" executionId="5be104e7-c1c1-42b4-8480-fff61ecbaded" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="121f558e-3fea-52bf-3a74-c5f4eff8637d" executionId="7e6244f8-ccf7-47e0-96f0-bafec676aacf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="461d7b4c-9305-ed6e-ec6e-4e2b7ef8fef3" executionId="465c906e-7e7e-4fa4-90d4-4f16a409074a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2bb9aba-20ab-3ed6-e8f3-17e7783b9a1e" executionId="5b72d693-25d5-496b-b5ee-058593f8e97e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2240454c-f65e-083f-2aba-988129a49ff2" executionId="8249b317-57cd-4d25-897f-d2a75d2522d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="690dd5bd-3c90-3e41-b195-15f17b8e66b1" executionId="9af6b292-f7cc-473b-adb8-7b53179343f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1efa0b2c-c4e5-b9a8-5b57-c4a3c4cb693e" executionId="9eb8f55c-6672-4383-9370-0137a7f07787" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b463e874-bdf8-cd90-5f62-2ca57150f181" executionId="bcbf550c-3107-47dd-afce-6450ea21923e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b2b3042-a7ad-e47f-4ec0-a57e47b984aa" executionId="9d6cf90e-17fc-42ee-94d4-e0342e18bb35" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8665fbec-5130-c9b4-e9fb-25da455caea0" executionId="3027d0c9-d60f-49ae-a0d9-64447f3b01fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2eca86a4-9dec-c0b2-ec5c-de9b0cca72cb" executionId="566a7e30-8c12-476a-9fa0-8c25a1cf94cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c76d2edb-11c8-3587-0628-7fe3096883b0" executionId="be810755-5e12-4139-a23a-630b3bf76bef" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bf5bcf88-38f7-377a-e1da-73eabf39161f" executionId="f3351064-c3c6-46b9-88bd-fee4f719fa23" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f8eefd5-99e9-d0d2-8546-f94781c1efb6" executionId="666a70c8-ccf3-4afe-afe3-f813514f58cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3277870e-76fd-ad2f-1c08-4d8d3028207d" executionId="0aa02864-1356-4871-a05d-6d6379c64a9f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="22" executed="22" passed="22" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.08]   Discovering: RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.18]   Starting:    RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:02:33.91]   Finished:    RobotArm.Simulation.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

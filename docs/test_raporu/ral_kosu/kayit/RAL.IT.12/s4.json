@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.12",
+  "step": 4,
+  "ok": true,
+  "measured": "seed 1 twice: identical sequences; seed 2: 6197 of 10000 readings differ",
+  "files": []
+}

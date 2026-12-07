@@ -1,0 +1,267 @@
+{
+  "fileFormat": "robotarm-parametreler",
+  "fileVersion": 1,
+  "savedAt": "2026-12-06T20:44:10.307Z",
+  "loopMode": 1,
+  "solver": 2,
+  "stepS": 0.0005,
+  "relativeTolerance": 0.000001,
+  "absoluteTolerance": 1e-9,
+  "sampleTimeS": 0.002,
+  "outputIntervalS": 0.01,
+  "durationS": 3,
+  "environment": 0,
+  "customGravityMps2": 9.81,
+  "payloadKg": 0.2,
+  "q0Rad": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "qDot0RadPerS": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "inputType": 0,
+  "inputs": [
+    {
+      "shape": 0,
+      "amplitudeNmOrV": 0,
+      "stepTimeS": 0,
+      "frequencyHz": 0
+    },
+    {
+      "shape": 0,
+      "amplitudeNmOrV": 0,
+      "stepTimeS": 0,
+      "frequencyHz": 0
+    },
+    {
+      "shape": 0,
+      "amplitudeNmOrV": 0,
+      "stepTimeS": 0,
+      "frequencyHz": 0
+    },
+    {
+      "shape": 0,
+      "amplitudeNmOrV": 0,
+      "stepTimeS": 0,
+      "frequencyHz": 0
+    }
+  ],
+  "controller": 5,
+  "pid": {
+    "kpNmPerRad": [
+      6,
+      6,
+      6,
+      2
+    ],
+    "kiNmPerRadS": [
+      5,
+      20,
+      20,
+      8
+    ],
+    "kdNmSPerRad": [
+      0.3,
+      0.6,
+      0.3,
+      0.05
+    ]
+  },
+  "computedTorque": {
+    "kpPerS2": [
+      1600,
+      1600,
+      1800,
+      1800
+    ],
+    "kdPerS": [
+      350,
+      350,
+      350,
+      350
+    ],
+    "predictHalfSample": true
+  },
+  "superTwisting": {
+    "lambdaPerS": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "k1": [
+      14.53,
+      14.53,
+      21.16,
+      47.74
+    ],
+    "k2RadPerS3": [
+      103.2,
+      103.2,
+      218.9,
+      1114.3
+    ],
+    "predictHalfSample": true
+  },
+  "feedForwardSuperTwisting": {
+    "lambdaPerS": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "k1": [
+      14.53,
+      14.53,
+      21.16,
+      47.74
+    ],
+    "k2RadPerS3": [
+      103.2,
+      103.2,
+      218.9,
+      1114.3
+    ],
+    "predictHalfSample": true
+  },
+  "pdGravity": {
+    "kpNmPerRad": [
+      6,
+      6,
+      6,
+      2
+    ],
+    "kdNmSPerRad": [
+      0.3,
+      0.6,
+      0.3,
+      0.05
+    ],
+    "gravityFeedForward": true
+  },
+  "payloadSignature": {
+    "lambdaPerS": [
+      20,
+      20,
+      20,
+      20
+    ],
+    "k1": [
+      14.53,
+      14.53,
+      21.16,
+      47.74
+    ],
+    "k2RadPerS3": [
+      103.2,
+      103.2,
+      218.9,
+      1114.3
+    ],
+    "riseTimeS": 0.02,
+    "fallTimeS": 0.1,
+    "filterTimeS": 0.02,
+    "maxPayloadKg": 0.5,
+    "minSignatureNmPerKg": 0.2,
+    "startAtMax": false,
+    "fuzzyEnabled": true,
+    "bumplessTransfer": false
+  },
+  "estimatedPayloadKg": 0,
+  "actuator": 0,
+  "sensor": {
+    "type": 0,
+    "encoderCountsPerRev": 4096,
+    "noiseStdRad": 0,
+    "noiseSeed": 1
+  },
+  "taskKind": 1,
+  "reference": {
+    "targetQRad": [
+      0.4,
+      -0.3,
+      0.3,
+      0.6
+    ],
+    "targetPosM": [
+      0.2,
+      0.05,
+      0.15
+    ],
+    "pitchRad": 0,
+    "elbowUp": true,
+    "startTimeS": 0,
+    "motionDurationS": 2
+  },
+  "taskSettings": {
+    "circle": {
+      "centerM": [
+        0.2,
+        0,
+        0.15
+      ],
+      "radiusM": 0.03,
+      "plane": 1,
+      "periodS": 4,
+      "approachS": 2,
+      "rampS": 2,
+      "pitchRad": 0,
+      "elbowUp": true
+    },
+    "pickPlace": {
+      "blockMassKg": 0.1,
+      "blockStartXyM": [
+        0.13022755533022626,
+        0.10927389364671168
+      ],
+      "approachS": 2
+    },
+    "drawing": {
+      "shape": 2,
+      "text": "KON445E",
+      "sketchXyM": [],
+      "approachS": 2
+    },
+    "basketball": {
+      "hoopDistanceM": 0.4,
+      "hoopHeightM": 0.25,
+      "ballMassKg": 0.03,
+      "approachS": 2
+    },
+    "boxDrop": {
+      "blockMassKg": 0.1,
+      "blockStartXyM": [
+        0.13022755533022626,
+        0.10927389364671168
+      ],
+      "pedestalM": 0.06,
+      "approachS": 2
+    },
+    "obstacle": {
+      "blockMassKg": 0.1,
+      "heightM": 0.1,
+      "avoid": true,
+      "approachS": 2
+    },
+    "stack": {
+      "blockMassKg": 0.1,
+      "approachS": 2
+    },
+    "jamPacking": {
+      "jarMassKg": 0.1,
+      "beltSpeedMps": 0.04,
+      "approachS": 2
+    },
+    "door": {
+      "autoPressS": 1,
+      "customerCount": 2,
+      "approachS": 2
+    }
+  }
+}

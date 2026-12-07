@@ -100,7 +100,7 @@ def counts():
 
 
 def write_csv():
-    path = os.path.join(OUT, "sonuclar.csv")
+    path = os.path.join(OUT, "omx_sonuclar.csv")  # sonuclar.csv artık RAL-TRP 1.0 tablosu (ral_uret.py)
     with open(path, "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
         w.writerow(["section", "num", "title", "date", "build", "measured_values", "result", "defect"])

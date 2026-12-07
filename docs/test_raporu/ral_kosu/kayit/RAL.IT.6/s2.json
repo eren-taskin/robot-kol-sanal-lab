@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.6",
+  "step": 2,
+  "ok": true,
+  "measured": "request 10 N m on joint 1 (orbit, 0.5 s): applied torque logged 4.100000 to 4.100000 N m in 186 samples (expected 4.1 N m)",
+  "files": []
+}

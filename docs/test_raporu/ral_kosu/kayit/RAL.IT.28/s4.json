@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.28",
+  "step": 4,
+  "ok": true,
+  "measured": "reference move of RAL-NMP, 3 s, Earth, fuzzy supervisor on: arm 0.3 kg / controller-side 0 kg: no stop, final tool error 0.0012 mm (limit 0.5), largest |m^ - m| from 1 s 0.0003 kg (limit 0.03); arm 0 kg / controller-side 0.3 kg: no stop, final tool error 0.0008 mm (limit 0.5), largest |m^ - m| from 1 s 0.0001 kg (limit 0.03)",
+  "files": []
+}

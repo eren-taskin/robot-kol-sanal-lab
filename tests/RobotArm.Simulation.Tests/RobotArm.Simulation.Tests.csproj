@@ -31,4 +31,10 @@
     <None Update="Integration\it3_reference.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- RAL-TRP (RAL-TST 2.1'in test raporu): deney dosyaları E1–E14 ve RAL.IT.22'nin bozuk dosyaları çıktı klasörüne
+       kopyalanır; testler bunları ürünün deney açma işleviyle yükler. -->
+  <ItemGroup>
+    <None Include="..\..\tst\**\*.json" Link="tst\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

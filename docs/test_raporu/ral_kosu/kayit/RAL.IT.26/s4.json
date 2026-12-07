@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.26",
+  "step": 4,
+  "ok": false,
+  "measured": "600 s at 0.5 ms: completed, 1200001 samples; working set before 92 MB, measured peak 683 MB, analysis 890 MB (-23.3 %, limit 20 %)",
+  "files": []
+}

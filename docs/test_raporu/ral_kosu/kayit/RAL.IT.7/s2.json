@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.7",
+  "step": 2,
+  "ok": true,
+  "measured": "reference fall: fv = fc = 0, zero torque, Earth, q(0) = 0, state at 0.1 s; reference RK4 with h = 1 us: q = (0.000000, 0.069188, 0.344623, -0.454594) rad (product\u0027s OpenLoopSimulator)",
+  "files": []
+}

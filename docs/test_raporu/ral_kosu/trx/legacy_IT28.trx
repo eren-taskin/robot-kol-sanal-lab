@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="fb0ec8d9-2646-4b57-9856-b8c7f7b88abb" name="MONSTER@JARVIS 2026-12-06 23:17:28" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:17:28.1258545+03:00" queuing="2026-12-06T23:17:28.1258548+03:00" start="2026-12-06T23:17:26.7938391+03:00" finish="2026-12-06T23:17:29.3994225+03:00" />
+  <TestSettings name="default" id="cae8ad4c-16f8-416f-a350-8fef64556454">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_17_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="997030fc-36bd-45ba-89e6-51ec252bc4b9" testId="fdfd8474-4a94-67d8-259b-832cfea2399a" testName="RAL.IT.28: referans hareket (Dünya, 3 s), yanlış modelle başlayınca yükü öğrenir(armKg: 0, modelKg: 0,29999999999999999)" computerName="JARVIS" duration="00:00:00.1245409" startTime="2026-12-06T23:17:28.2108625+03:00" endTime="2026-12-06T23:17:28.3351114+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="997030fc-36bd-45ba-89e6-51ec252bc4b9" />
+    <UnitTestResult executionId="23c3e65b-a567-450d-9047-4ade4f61d689" testId="06e1779c-59f5-928f-0ab7-da4a3c3a6720" testName="RAL.IT.28: kapı görevi, m̂ 0'da kalır (≤ 0,01 kg)" computerName="JARVIS" duration="00:00:00.8677905" startTime="2026-12-06T23:17:28.3354208+03:00" endTime="2026-12-06T23:17:29.2030521+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23c3e65b-a567-450d-9047-4ade4f61d689" />
+    <UnitTestResult executionId="753c08dd-85bd-48cd-9807-8ca06273a1b2" testId="94bb6e70-69b0-a784-6d72-1797642d4b7c" testName="RAL.IT.28: bulanık tablo(xs: 0, xi: 1, gamma: 1)" computerName="JARVIS" duration="00:00:00.0060794" startTime="2026-12-06T23:17:27.3941083+03:00" endTime="2026-12-06T23:17:27.4050312+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="753c08dd-85bd-48cd-9807-8ca06273a1b2" />
+    <UnitTestResult executionId="b15f8a4a-3958-473c-a1e6-fc9f6384f418" testId="07672d17-4194-d0ef-5e1c-ea7bf1385f22" testName="RAL.IT.28: bulanık açık / kapalı (kol 0,3 / model 0, 6 s)" computerName="JARVIS" duration="00:00:00.5810511" startTime="2026-12-06T23:17:27.3927362+03:00" endTime="2026-12-06T23:17:27.9795508+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b15f8a4a-3958-473c-a1e6-fc9f6384f418" />
+    <UnitTestResult executionId="6bbb5d06-c582-4a12-b9c2-c747e0de54a2" testId="a2356463-03a5-aef4-34a8-02be29c28846" testName="RAL.IT.28: bulanık tablo(xs: 0,5, xi: 0, gamma: 0,69999999999999996)" computerName="JARVIS" duration="00:00:00.0000112" startTime="2026-12-06T23:17:27.4160131+03:00" endTime="2026-12-06T23:17:27.4160675+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6bbb5d06-c582-4a12-b9c2-c747e0de54a2" />
+    <UnitTestResult executionId="67fe50ef-9590-4ca1-919a-bbb4969f8cc1" testId="e0414f34-ef26-6245-69b5-0ac8b11ee68c" testName="RAL.IT.28: bulanık tablo(xs: 1, xi: 0, gamma: 1)" computerName="JARVIS" duration="00:00:00.0003459" startTime="2026-12-06T23:17:27.4153953+03:00" endTime="2026-12-06T23:17:27.4154453+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67fe50ef-9590-4ca1-919a-bbb4969f8cc1" />
+    <UnitTestResult executionId="86116760-c49a-44b2-b983-e66611b358cc" testId="06261b35-34fb-2534-e24e-dca2ab11aa26" testName="RAL.IT.28: bulanık tablo(xs: 0, xi: 0, gamma: 0,40000000000000002)" computerName="JARVIS" duration="00:00:00.0000044" startTime="2026-12-06T23:17:27.4161673+03:00" endTime="2026-12-06T23:17:27.4162197+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="86116760-c49a-44b2-b983-e66611b358cc" />
+    <UnitTestResult executionId="79e734ae-bcc1-45f1-8bc2-a6cdb494abe7" testId="6d4ad177-c338-b5db-0d1a-a702b30182a5" testName="RAL.IT.28: imza, takım noktasındaki 1 kg'lık kütlenin Euler–Lagrange denklemi (sonlu farklar)" computerName="JARVIS" duration="00:00:00.0092867" startTime="2026-12-06T23:17:27.4173870+03:00" endTime="2026-12-06T23:17:27.4174429+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79e734ae-bcc1-45f1-8bc2-a6cdb494abe7" />
+    <UnitTestResult executionId="d7584181-74d0-4380-95dd-f37f28f7f97c" testId="e1bb3bf9-9224-8a73-624a-ea6aa548e7dc" testName="RAL.IT.28: referans hareket (Dünya, 3 s), yanlış modelle başlayınca yükü öğrenir(armKg: 0,29999999999999999, modelKg: 0)" computerName="JARVIS" duration="00:00:00.1466328" startTime="2026-12-06T23:17:28.0981359+03:00" endTime="2026-12-06T23:17:28.2104028+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7584181-74d0-4380-95dd-f37f28f7f97c" />
+    <UnitTestResult executionId="647d0bbb-2bb9-4329-b810-57dedcae6127" testId="ecb22602-4062-98c0-fb48-e20abdd8037b" testName="RAL.IT.28: ID(m) = ID0 + m(ID1 − ID0), 20 rastgele durum" computerName="JARVIS" duration="00:00:00.0007611" startTime="2026-12-06T23:17:27.4176170+03:00" endTime="2026-12-06T23:17:27.4176716+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="647d0bbb-2bb9-4329-b810-57dedcae6127" />
+    <UnitTestResult executionId="9a39a113-af3c-4b53-8e88-a98b447d0ab8" testId="1c28e1a5-a626-52c6-416e-5e607cbf6f35" testName="RAL.IT.28: canlı okuma m̂, γ ve gerçek yükü verir; durum etiketinde PS-STSMC yazar" computerName="JARVIS" duration="00:00:00.1348145" startTime="2026-12-06T23:17:29.2034458+03:00" endTime="2026-12-06T23:17:29.3380255+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a39a113-af3c-4b53-8e88-a98b447d0ab8" />
+    <UnitTestResult executionId="427f9e3d-a979-412e-9bef-d459f7a4c8e8" testId="140e1db3-0278-394b-5542-dd2ba3dfadf2" testName="RAL.IT.28: sarsıntısız aktarımda tork, kestirim değişmemiş hesaptan 1e-9 N·m'den fazla ayrılmaz" computerName="JARVIS" duration="00:00:00.0045749" startTime="2026-12-06T23:17:27.4178134+03:00" endTime="2026-12-06T23:17:27.4209154+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="427f9e3d-a979-412e-9bef-d459f7a4c8e8" />
+    <UnitTestResult executionId="ba216cb8-76d5-4d32-b01e-435ebff572e8" testId="2380d1b4-f00f-5cbf-7078-a406768a858c" testName="RAL.IT.28: yörüngede (g = 0) hareketsiz kol, m̂ değişmez" computerName="JARVIS" duration="00:00:00.0839483" startTime="2026-12-06T23:17:27.9800751+03:00" endTime="2026-12-06T23:17:28.0636654+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ba216cb8-76d5-4d32-b01e-435ebff572e8" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RAL.IT.28: imza, takım noktasındaki 1 kg'lık kütlenin Euler–Lagrange denklemi (sonlu farklar)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="6d4ad177-c338-b5db-0d1a-a702b30182a5">
+      <Execution id="79e734ae-bcc1-45f1-8bc2-a6cdb494abe7" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_SignatureMatchesPointMassEnergy" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: ID(m) = ID0 + m(ID1 − ID0), 20 rastgele durum" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="ecb22602-4062-98c0-fb48-e20abdd8037b">
+      <Execution id="647d0bbb-2bb9-4329-b810-57dedcae6127" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_SignatureIsLinearInThePayload" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: bulanık tablo(xs: 0, xi: 0, gamma: 0,40000000000000002)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="06261b35-34fb-2534-e24e-dca2ab11aa26">
+      <Execution id="86116760-c49a-44b2-b983-e66611b358cc" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_FuzzyTable" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: kapı görevi, m̂ 0'da kalır (≤ 0,01 kg)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="06e1779c-59f5-928f-0ab7-da4a3c3a6720">
+      <Execution id="23c3e65b-a567-450d-9047-4ade4f61d689" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureRunTests" name="RAL_IT_28_DoorForcesAreNotMistakenForPayload" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: bulanık tablo(xs: 1, xi: 0, gamma: 1)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="e0414f34-ef26-6245-69b5-0ac8b11ee68c">
+      <Execution id="67fe50ef-9590-4ca1-919a-bbb4969f8cc1" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_FuzzyTable" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: referans hareket (Dünya, 3 s), yanlış modelle başlayınca yükü öğrenir(armKg: 0, modelKg: 0,29999999999999999)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="fdfd8474-4a94-67d8-259b-832cfea2399a">
+      <Execution id="997030fc-36bd-45ba-89e6-51ec252bc4b9" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureRunTests" name="RAL_IT_28_ReferenceMoveLearnsThePayload" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: sarsıntısız aktarımda tork, kestirim değişmemiş hesaptan 1e-9 N·m'den fazla ayrılmaz" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="140e1db3-0278-394b-5542-dd2ba3dfadf2">
+      <Execution id="427f9e3d-a979-412e-9bef-d459f7a4c8e8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_BumplessTransferKeepsTheTorque" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: bulanık tablo(xs: 0, xi: 1, gamma: 1)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="94bb6e70-69b0-a784-6d72-1797642d4b7c">
+      <Execution id="753c08dd-85bd-48cd-9807-8ca06273a1b2" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_FuzzyTable" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: bulanık tablo(xs: 0,5, xi: 0, gamma: 0,69999999999999996)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="a2356463-03a5-aef4-34a8-02be29c28846">
+      <Execution id="6bbb5d06-c582-4a12-b9c2-c747e0de54a2" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureTests" name="RAL_IT_28_FuzzyTable" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: yörüngede (g = 0) hareketsiz kol, m̂ değişmez" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="2380d1b4-f00f-5cbf-7078-a406768a858c">
+      <Execution id="ba216cb8-76d5-4d32-b01e-435ebff572e8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureRunTests" name="RAL_IT_28_EstimateHoldsAtRestInOrbit" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: bulanık açık / kapalı (kol 0,3 / model 0, 6 s)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="07672d17-4194-d0ef-5e1c-ea7bf1385f22">
+      <Execution id="b15f8a4a-3958-473c-a1e6-fc9f6384f418" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureRunTests" name="RAL_IT_28_FuzzySupervisorCalmsTheSteadyState" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: referans hareket (Dünya, 3 s), yanlış modelle başlayınca yükü öğrenir(armKg: 0,29999999999999999, modelKg: 0)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="e1bb3bf9-9224-8a73-624a-ea6aa548e7dc">
+      <Execution id="d7584181-74d0-4380-95dd-f37f28f7f97c" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureRunTests" name="RAL_IT_28_ReferenceMoveLearnsThePayload" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.28: canlı okuma m̂, γ ve gerçek yükü verir; durum etiketinde PS-STSMC yazar" storage="d:\universite_dersleri\kon 445e\robot-kol-web\legacy\updated-interface\robotarmlab.tests\bin\debug\net10.0\robotarmlab.tests.dll" id="1c28e1a5-a626-52c6-416e-5e607cbf6f35">
+      <Execution id="9a39a113-af3c-4b53-8e88-a98b447d0ab8" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\legacy\updated-interface\RobotArmLab.Tests\bin\Debug\net10.0\RobotArmLab.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArmLab.Tests.PayloadSignatureRunTests" name="RAL_IT_28_ReadoutShowsTheEstimate" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fdfd8474-4a94-67d8-259b-832cfea2399a" executionId="997030fc-36bd-45ba-89e6-51ec252bc4b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="06e1779c-59f5-928f-0ab7-da4a3c3a6720" executionId="23c3e65b-a567-450d-9047-4ade4f61d689" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94bb6e70-69b0-a784-6d72-1797642d4b7c" executionId="753c08dd-85bd-48cd-9807-8ca06273a1b2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07672d17-4194-d0ef-5e1c-ea7bf1385f22" executionId="b15f8a4a-3958-473c-a1e6-fc9f6384f418" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a2356463-03a5-aef4-34a8-02be29c28846" executionId="6bbb5d06-c582-4a12-b9c2-c747e0de54a2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e0414f34-ef26-6245-69b5-0ac8b11ee68c" executionId="67fe50ef-9590-4ca1-919a-bbb4969f8cc1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="06261b35-34fb-2534-e24e-dca2ab11aa26" executionId="86116760-c49a-44b2-b983-e66611b358cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6d4ad177-c338-b5db-0d1a-a702b30182a5" executionId="79e734ae-bcc1-45f1-8bc2-a6cdb494abe7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1bb3bf9-9224-8a73-624a-ea6aa548e7dc" executionId="d7584181-74d0-4380-95dd-f37f28f7f97c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ecb22602-4062-98c0-fb48-e20abdd8037b" executionId="647d0bbb-2bb9-4329-b810-57dedcae6127" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c28e1a5-a626-52c6-416e-5e607cbf6f35" executionId="9a39a113-af3c-4b53-8e88-a98b447d0ab8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="140e1db3-0278-394b-5542-dd2ba3dfadf2" executionId="427f9e3d-a979-412e-9bef-d459f7a4c8e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2380d1b4-f00f-5cbf-7078-a406768a858c" executionId="ba216cb8-76d5-4d32-b01e-435ebff572e8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="13" executed="13" passed="13" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.07]   Discovering: RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.15]   Discovered:  RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:00.17]   Starting:    RobotArmLab.Tests&#xD;
+[xUnit.net 00:00:02.15]   Finished:    RobotArmLab.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

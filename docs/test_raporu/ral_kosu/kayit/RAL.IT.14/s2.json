@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.14",
+  "step": 2,
+  "ok": true,
+  "measured": "test-double controller: holds the arm (gravity of the model) until 0.5 s, then returns NaN on every joint; h = 0.5 ms, Ts = 2 ms",
+  "files": []
+}

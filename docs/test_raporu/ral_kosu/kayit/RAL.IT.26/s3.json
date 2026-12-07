@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.26",
+  "step": 3,
+  "ok": false,
+  "measured": "working set before the run 96 MB \u002B samples x 665 B: h = 0.2 ms: 3,000,001 samples, 2090 MB; h = 0.25 ms: 2,400,001 samples, 1691 MB; h = 0.5 ms: 1,200,001 samples, 894 MB; h = 1 ms: 600,001 samples, 495 MB; h = 2 ms: 300,001 samples, 296 MB; h = 5 ms: 120,001 samples, 176 MB; h = 50 ms: 12,001 samples, 104 MB (limit 1 GB)",
+  "files": []
+}

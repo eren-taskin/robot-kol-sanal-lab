@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.7",
+  "step": 3,
+  "ok": true,
+  "measured": "Euler: error 5.99E-2 at 1 ms, 3E-2 at 0.5 ms, ratio 1.997 (expected 2 within 10 %); Heun: error 1.13E-4 at 1 ms, 2.86E-5 at 0.5 ms, ratio 3.963 (expected 4 within 10 %); RK4: error 9.81E-10 at 1 ms, 6.15E-11 at 0.5 ms, ratio 15.949 (expected 16 within 10 %) (prototype 2.00, 3.96, 15.95)",
+  "files": []
+}

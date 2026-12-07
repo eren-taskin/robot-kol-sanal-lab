@@ -1,0 +1,58 @@
+{
+  "name": "AT.21_body_mass_3000g",
+  "started": true,
+  "errors": [],
+  "settings": {
+    "closed_loop": false,
+    "controller": "open loop",
+    "task": "",
+    "duration_s": 10,
+    "speed": 1,
+    "solver": "Rk4",
+    "step_s": 0.0005,
+    "sample_s": 0.002,
+    "gravity": 9.81,
+    "payload_kg": 0,
+    "controller_payload_kg": 0,
+    "task_payload_oracle": false,
+    "actuator": "IdealTorque",
+    "mode": "Torque"
+  },
+  "status_message": "",
+  "stopped": false,
+  "stop_reason": "None",
+  "finished": false,
+  "t_end": 0,
+  "samples": 1,
+  "final": {
+    "phase": "giri\u015Fler uygulan\u0131yor",
+    "block": "blok yok",
+    "kind": "Idle",
+    "status": "Haz\u0131r \u00B7 A\u00E7\u0131k \u00E7evrim",
+    "collision": "",
+    "tool_mm": [
+      274,
+      0,
+      187.5
+    ],
+    "estimate_kg": "NaN",
+    "gain_scale": "NaN",
+    "true_payload_kg": 0
+  },
+  "ink_strokes": 0,
+  "ink_points": 0,
+  "timeline": [
+    {
+      "t": 0,
+      "phase": "giri\u015Fler uygulan\u0131yor",
+      "block": "blok yok",
+      "kind": "Idle",
+      "status": "Haz\u0131r \u00B7 A\u00E7\u0131k \u00E7evrim",
+      "collision": "",
+      "gripper": 1,
+      "push_arrow": false,
+      "event": null
+    }
+  ],
+  "extra": {}
+}

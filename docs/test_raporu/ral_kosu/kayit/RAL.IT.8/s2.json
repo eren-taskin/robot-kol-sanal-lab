@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.8",
+  "step": 2,
+  "ok": true,
+  "measured": "energy reference run (Earth, q(0) = (0, -60, 30, 30) deg, fv = fc = 0, zero input, RK4 0.5 ms): E0 = 0.757516 J, largest |E - E0| 6.86E-13 J over 272 samples until the stop at 0.1355 s (\u0022Eklem 3 s\u0131n\u0131r\u0131n\u0131 a\u015Ft\u0131 (t = 0,136 s).\u0022) (limit 1e-9 J; prototype 7e-13)",
+  "files": []
+}

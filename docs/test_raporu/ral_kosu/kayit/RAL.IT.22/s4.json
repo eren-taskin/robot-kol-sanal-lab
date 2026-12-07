@@ -1,0 +1,9 @@
+{
+  "code": "RAL.IT.22",
+  "step": 4,
+  "ok": true,
+  "measured": "export under tr-TR: 32 columns, every name with its unit (t_s, q1_rad, ..., payload_kg); 28001 data rows for 28001 logged samples; cells not a dot-decimal number: 0; rows with a different column count: none",
+  "files": [
+    "RAL.IT.22_tr-TR.csv"
+  ]
+}

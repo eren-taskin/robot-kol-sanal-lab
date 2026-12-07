@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.8",
+  "step": 3,
+  "ok": true,
+  "measured": "forward Euler, same step: largest |E - E0| 1.02E-3 J until 0.1360 s (must exceed 1e-3 J)",
+  "files": []
+}

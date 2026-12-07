@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.3",
+  "step": 3,
+  "ok": true,
+  "measured": "largest component difference to the reference (RK4, 0.1 ms): t = 0.1 s: 1.12E-9; t = 0.2 s: 3.41E-8; t = 0.4 s: 7.51E-6 (limit 5e-5; RAL-TST: 7.5e-6 measured)",
+  "files": []
+}

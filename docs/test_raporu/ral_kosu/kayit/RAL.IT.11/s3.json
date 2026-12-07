@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.11",
+  "step": 3,
+  "ok": true,
+  "measured": "reference move qa -\u003E qb, 2 s quintic, 3 s, controller-side model = arm: largest joint error CT 1.21E-5 rad (below 2E-5); STSMC 1.38E-4 rad (below 2E-4); FF-STSMC 1.38E-4 rad (below 2E-4)",
+  "files": []
+}

@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.2",
+  "step": 2,
+  "ok": true,
+  "measured": "16 reference poses (8 with payload): M 1.74E-16, g 3.13E-16 relative (limit 1e-9); 200 poses: largest |Mij - Mji| 0E\u002B0, Cholesky succeeds 200/200; g vs central differences of V: 2.71E-10 N m (limit 1e-8); dM/dq vs central differences: 4.2E-12 (limit 1e-10)",
+  "files": []
+}

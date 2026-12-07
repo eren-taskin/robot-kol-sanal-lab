@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.22",
+  "step": 2,
+  "ok": true,
+  "measured": "configuration with changed values (Moon, payload 0.2 kg, Heun 0.25 ms, PID, Ts 1 ms, encoder 2048 / 2 mrad / seed 7, stack task, body-2 mass 140 g, 7 s, speed 2x) saved (5392 characters) and loaded: load message \u0022\u0022, saved again identical in every value; loaded experiment run: identical value for value",
+  "files": []
+}

@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="4c9f1012-0be2-4b06-8dc4-9e05bee9c88f" name="MONSTER@JARVIS 2026-12-06 23:15:06" runUser="JARVIS\MONSTER" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-06T23:15:06.4737629+03:00" queuing="2026-12-06T23:15:06.4737630+03:00" start="2026-12-06T23:15:05.5064381+03:00" finish="2026-12-06T23:15:06.4787041+03:00" />
+  <TestSettings name="default" id="5ce54002-06cb-48cb-b1f3-e730fa52fd19">
+    <Deployment runDeploymentRoot="MONSTER_JARVIS_2026-12-06_23_15_06" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="a6836079-da5b-4e8a-a97e-a4cf06687195" testId="b0be268a-993c-24fd-0ab1-3583ff042ad1" testName="RAL.IT.4 Fall to the table: frictionless Moon/Earth ratio (new, Table 4)" computerName="JARVIS" duration="00:00:00.0976617" startTime="2026-12-06T23:15:06.2616544+03:00" endTime="2026-12-06T23:15:06.3630763+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6836079-da5b-4e8a-a97e-a4cf06687195" />
+    <UnitTestResult executionId="04e2c740-ba39-4571-bb8b-8365c89d8009" testId="be6d4caa-21d3-26af-8c3c-cc04021c261f" testName="RAL.IT.8 Energy on the energy reference run (extended, Table 4)" computerName="JARVIS" duration="00:00:00.0843156" startTime="2026-12-06T23:15:06.2597621+03:00" endTime="2026-12-06T23:15:06.3509428+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04e2c740-ba39-4571-bb8b-8365c89d8009" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RAL.IT.8 Energy on the energy reference run (extended, Table 4)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="be6d4caa-21d3-26af-8c3c-cc04021c261f">
+      <Execution id="04e2c740-ba39-4571-bb8b-8365c89d8009" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Integration.RalIt08EnergyTests" name="RAL_IT_8_EnergyConservation" />
+    </UnitTest>
+    <UnitTest name="RAL.IT.4 Fall to the table: frictionless Moon/Earth ratio (new, Table 4)" storage="d:\universite_dersleri\kon 445e\robot-kol-web\tests\robotarm.simulation.tests\bin\debug\net10.0\robotarm.simulation.tests.dll" id="b0be268a-993c-24fd-0ab1-3583ff042ad1">
+      <Execution id="a6836079-da5b-4e8a-a97e-a4cf06687195" />
+      <TestMethod codeBase="D:\UNIVERSITE_DERSLERI\KON 445E\robot-kol-web\tests\RobotArm.Simulation.Tests\bin\Debug\net10.0\RobotArm.Simulation.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RobotArm.Simulation.Tests.Ral.Integration.RalIt04LabScenarioTests" name="RAL_IT_4_FallToTheTable" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b0be268a-993c-24fd-0ab1-3583ff042ad1" executionId="a6836079-da5b-4e8a-a97e-a4cf06687195" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="be6d4caa-21d3-26af-8c3c-cc04021c261f" executionId="04e2c740-ba39-4571-bb8b-8365c89d8009" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Bir Listede Olmayan Sonuçlar" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Yüklenen Tüm Sonuçlar" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.13)&#xD;
+[xUnit.net 00:00:00.10]   Discovering: RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.22]   Discovered:  RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.25]   Starting:    RobotArm.Simulation.Tests&#xD;
+[xUnit.net 00:00:00.38]   Finished:    RobotArm.Simulation.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

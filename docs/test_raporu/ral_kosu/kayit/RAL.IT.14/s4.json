@@ -1,0 +1,7 @@
+{
+  "code": "RAL.IT.14",
+  "step": 4,
+  "ok": true,
+  "measured": "g = NaN, input 1 = \u002Binf, h = NaN, q0,3 = -inf, payload NaN: no exception; 4 messages: Yer\u00E7ekimi ivmesi g 0 ile 100 m/s\u00B2 aras\u0131nda olmal\u0131d\u0131r (\u015Fu an NaN). | Y\u00FCk k\u00FCtlesi negatif olamaz. | Ad\u0131m boyu h s\u0131f\u0131rdan b\u00FCy\u00FCk olmal\u0131d\u0131r (\u015Fu an NaN ms). | Eklem 1 giri\u015Finde ge\u00E7ersiz say\u0131 var.",
+  "files": []
+}
