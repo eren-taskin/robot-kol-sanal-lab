@@ -70,8 +70,7 @@ export function FilePanel({ parameters, onLoad, locked }: Props) {
   }
 
   return (
-    <div className="border-t border-[color:var(--hair)] px-4 py-3" data-testid="file-panel">
-      <div className="mb-1.5 text-[13px] font-semibold tracking-[-0.01em] text-[color:var(--c-1d1d1f)]">Parametre dosyası</div>
+    <div data-testid="file-panel">
       <div className="flex gap-1.5">
         <button type="button" className={BUTTON} disabled={!parameters} onClick={save}
           title="O anki ayarları .json dosyası olarak indirir" data-testid="file-save">

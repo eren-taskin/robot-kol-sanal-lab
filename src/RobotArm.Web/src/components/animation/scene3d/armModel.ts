@@ -20,6 +20,8 @@ export interface ArmPart {
   /** Parçanın kendi çerçevesine göre yerel dönüşümü (URDF kayması ya da yedek gövdenin ölçeği). */
   local: Mat
   material: Material
+  /** Yalnız görünüş için eklenen parça (eklem kapağı); gerçek kolda yok. */
+  decor?: boolean
 }
 
 export interface ArmModel {
@@ -79,7 +81,7 @@ const CAP: Material = { color: C.armCap, shiny: true }
  */
 function jointCaps(): ArmPart[] {
   return ['link3', 'link4', 'link5'].map((name, i) => ({
-    name, frame: i + 1, finger: 0, mesh: sphere(12, 8), local: scaleAt(0, 0, 0, 0.022, 0.032, 0.022), material: CAP,
+    name, frame: i + 1, finger: 0, mesh: sphere(12, 8), local: scaleAt(0, 0, 0, 0.022, 0.032, 0.022), material: CAP, decor: true,
   }))
 }
 

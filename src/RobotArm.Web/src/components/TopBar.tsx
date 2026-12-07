@@ -8,6 +8,9 @@ import { setSoundEnabled, sfx, useSoundEnabled } from '../lib/sound'
 
 interface Props {
   subtitle: string
+  /** Sol ayar paneli açık mı (üç çizgili düğme açar / daraltır). */
+  menuOpen: boolean
+  onMenu: () => void
   status: RunStatus
   /** Koşunun neden bittiği ya da neden reddedildiği (sunucunun mesajı). */
   endReason: string | null
@@ -49,7 +52,7 @@ function ThemeSwitch() {
   const theme = useTheme()
   return (
     <div role="radiogroup" aria-label="Görünüm" data-testid="theme-switch"
-      className="relative grid grid-cols-2 rounded-full bg-gradient-to-b from-[color:var(--c-ececf0)] to-[color:var(--c-f5f5f7)] p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.10)] ring-1 ring-[color:var(--c-000000)]">
+      className="relative grid shrink-0 grid-cols-2 rounded-full bg-gradient-to-b from-[color:var(--c-ececf0)] to-[color:var(--c-f5f5f7)] p-0.5 shadow-[inset_0_1px_2px_rgba(0,0,0,0.10)] ring-1 ring-[color:var(--c-000000)]">
       <span aria-hidden
         className="absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[0_1px_3px_rgba(0,0,0,0.30)] transition-transform duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1)]"
         style={{ transform: theme === 'dark' ? 'translateX(100%)' : 'none' }} />
@@ -58,10 +61,10 @@ function ThemeSwitch() {
           if (theme !== t.key) sfx.theme(t.key === 'dark')
           setTheme(t.key)
         }}
-          data-testid={`theme-${t.key}`}
-          className={`relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-semibold ${theme === t.key
+          data-testid={`theme-${t.key}`} title={t.label} aria-label={t.label}
+          className={`relative z-10 grid h-7 w-9 place-items-center rounded-full ${theme === t.key
             ? 'text-[color:var(--on-acc)]' : 'text-[color:var(--c-3a3a3c)] hover:text-[color:var(--c-000000)]'}`}>
-          <Ico d={t.icon} /> {t.label}
+          <Ico d={t.icon} />
         </button>
       ))}
     </div>
@@ -76,11 +79,12 @@ function SoundToggle() {
   const on = useSoundEnabled()
   return (
     <button type="button" role="switch" aria-checked={on} data-testid="sound-toggle"
-      title={on ? 'Sesleri kapat' : 'Sesleri aç'} onClick={() => setSoundEnabled(!on)}
-      className={`inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b px-3.5 py-1 text-xs font-semibold ring-1 ring-[color:var(--c-000000)] ${on
+      title={on ? 'Ses açık · kapatmak için basın' : 'Ses kapalı · açmak için basın'} onClick={() => setSoundEnabled(!on)}
+      aria-label={on ? 'Ses açık' : 'Ses kapalı'}
+      className={`grid size-8 shrink-0 place-items-center rounded-full bg-gradient-to-b ring-1 ring-[color:var(--c-000000)] ${on
         ? 'from-[color:var(--acc-from)] to-[color:var(--acc-to)] text-[color:var(--on-acc)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] hover:from-[color:var(--acc-hover-from)] hover:to-[color:var(--acc-hover-to)]'
         : 'from-[color:var(--btn-from)] to-[color:var(--btn-to)] text-[color:var(--c-3a3a3c)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)]'}`}>
-      <Ico d={on ? SPEAKER_ON : SPEAKER_OFF} /> {on ? 'Ses açık' : 'Ses kapalı'}
+      <Ico d={on ? SPEAKER_ON : SPEAKER_OFF} />
     </button>
   )
 }
@@ -114,7 +118,14 @@ export function TopBar(p: Props) {
   const s = describe(p.status, p.endReason)
   const c = CONNECTION[p.connection]
   return (
-    <header className="flex flex-wrap items-center gap-x-2.5 gap-y-2 sticky top-0 z-20 border-b border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--c-ffffff)]/90 to-[color:var(--c-f5f5f7)]/85 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.8)_inset] px-5 py-2.5">
+    <header className="flex flex-wrap items-center gap-x-2.5 gap-y-2 sticky top-0 z-20 border-b border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--c-ffffff)]/90 to-[color:var(--c-f5f5f7)]/85 backdrop-blur-xl shadow-[0_1px_0_rgba(255,255,255,0.8)_inset] pl-3 pr-5 py-2.5">
+      <button type="button" onClick={p.onMenu} aria-expanded={p.menuOpen} data-testid="menu"
+        aria-label={p.menuOpen ? 'Ayar panelini daralt' : 'Ayar panelini aç'} title={p.menuOpen ? 'Ayar panelini daralt' : 'Ayar panelini aç'}
+        className="grid size-10 shrink-0 place-items-center rounded-full text-[color:var(--c-3a3a3c)] hover:bg-[color:var(--tint)]">
+        <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+          <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" />
+        </svg>
+      </button>
       <div className="mr-1 min-w-0">
         <h1 className="text-[17px] font-semibold tracking-[-0.022em] text-[color:var(--c-1d1d1f)]">Robot Kol Sanal Laboratuvarı</h1>
         <p className="truncate text-[11px] text-[color:var(--c-6e6e73)]">{p.subtitle}</p>

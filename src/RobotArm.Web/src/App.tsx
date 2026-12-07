@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import {
   fetchDefaults, fetchExperimentSheet, fetchPlan, isUnreachable, problemsOf, RefusedError, runWhole, ServerError, validate,
 } from './api/robotArmApi'
@@ -24,6 +24,9 @@ const UNREACHABLE = 'Sunucuya ulaşılamıyor (http://localhost:5063). API çal�
   + 'dotnet run --project src/RobotArm.Api'
 
 interface Run { id: number; parameters: RobotArmParameters }
+
+// Robot parçaları bölümü (three.js) yalnız açılınca yüklenir: sayfanın ilk açılışı yavaşlamasın.
+const PartsView = lazy(() => import('./components/parts/PartsView').then(m => ({ default: m.PartsView })))
 
 const say = (tone: StatusTone) => (text: string): StatusMessage => ({ tone, text })
 
@@ -62,6 +65,21 @@ export default function App() {
   const [editedSinceRun, setEditedSinceRun] = useState(false)
   const [sheetNote, setSheetNote] = useState<string | null>(null)
   const [sheetBusy, setSheetBusy] = useState(false)
+  // "Robot parçaları" bölümü açık mı (sol listedeki satır açar).
+  const [partsOpen, setPartsOpen] = useState(false)
+  // Sol ayar paneli açık mı (üç çizgili düğme). Seçim tarayıcıda saklanır.
+  const [menuOpen, setMenuOpen] = useState(() => {
+    try { return localStorage.getItem('robot-kol-menu') !== '0' } catch { return true }
+  })
+  const setMenu = (open: boolean) => {
+    setMenuOpen(open)
+    try { localStorage.setItem('robot-kol-menu', open ? '1' : '0') } catch { /* yalnız bu oturumda */ }
+  }
+  // Panel genişleyip daralınca grafikler (Plotly yalnız pencere boyutunu dinler) yeni genişliğe otursun.
+  useEffect(() => {
+    const handle = window.setTimeout(() => window.dispatchEvent(new Event('resize')), 330)
+    return () => window.clearTimeout(handle)
+  }, [menuOpen])
 
   // Açılışta (ve "Yeniden dene"de) varsayılanlar sunucudan gelir. Sayfanın kendi varsayılanı yoktur.
   const load = useCallback(() => {
@@ -187,7 +205,7 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col">
-      <TopBar
+      <TopBar menuOpen={menuOpen} onMenu={() => setMenu(!menuOpen)}
         subtitle={`4 eklemli kol · ${closed ? `${controllerShort(shown.controller)} · ${taskName(shown.taskKind)}` : 'açık çevrim'}`}
         status={sim.status} endReason={sim.endReason} connection={sim.connectionState} frame={frame}
         durationS={durationS}
@@ -198,13 +216,14 @@ export default function App() {
       {/* Bant bağlantının durumunu ve karede NaN/∞ gelen alanı da kendisi yazar. */}
       <StatusBand messages={messages} connection={sim.connectionState} frame={frame} />
 
-      <main className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto overflow-x-hidden p-4 lg:grid-cols-[300px_minmax(0,1fr)_minmax(0,1.1fr)] lg:overflow-hidden">
-        <aside className="reveal flex min-h-[420px] flex-col rounded-[18px] border border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--card-from)] to-[color:var(--card-to)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] lg:min-h-0">
-          <div className="px-4 pb-2.5 pt-4 text-[15px] font-semibold tracking-[-0.016em] text-[color:var(--c-1d1d1f)]">Deney ayarları<span className="text-[color:var(--c-86868b)]">. Koşudan önce seçin.</span></div>
+      <main className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto overflow-x-hidden p-4 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,1.1fr)] lg:overflow-hidden">
+        <aside className={`reveal flex ${menuOpen ? 'min-h-[420px] lg:w-[316px]' : 'lg:w-16'} min-w-0 flex-col overflow-hidden rounded-[18px] lg:transition-[width] lg:duration-300 lg:ease-[cubic-bezier(0.25,0.1,0.25,1)] border border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--card-from)] to-[color:var(--card-to)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] lg:min-h-0`}>
+          {menuOpen && <div className="whitespace-nowrap px-4 pb-2.5 pt-4 text-[15px] font-semibold tracking-[-0.016em] text-[color:var(--c-1d1d1f)]">Deney ayarları<span className="text-[color:var(--c-86868b)]">. Koşudan önce seçin.</span></div>}
           <div className="min-h-0 flex-1">
-            <ParameterPanel parameters={parameters} onEdit={edit} locked={busy} plan={plan} />
+            <ParameterPanel parameters={parameters} onEdit={edit} locked={busy} plan={plan}
+              file={<FilePanel parameters={parameters} onLoad={setParameters} locked={busy} />}
+              collapsed={!menuOpen} onExpand={() => setMenu(true)} onOpenParts={() => setPartsOpen(true)} />
           </div>
-          <FilePanel parameters={parameters} onLoad={setParameters} locked={busy} />
         </aside>
 
         <section className="reveal reveal-2 flex min-h-[520px] min-w-0 flex-col gap-3 lg:min-h-0">
@@ -230,6 +249,12 @@ export default function App() {
             showPayload={closed && shown.controller === PS_STSMC} />
         </section>
       </main>
+
+      {partsOpen && (
+        <Suspense fallback={null}>
+          <PartsView frame={frame} geometry={runInfo?.armGeometry ?? null} onClose={() => setPartsOpen(false)} />
+        </Suspense>
+      )}
     </div>
   )
 }

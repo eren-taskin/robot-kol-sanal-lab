@@ -1,14 +1,16 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type {
   ActuatorType, ControllerType, EnvironmentType, InputType, PlanInfo, RobotArmParameters, SensorType, SignalShape, SolverType,
   SuperTwistingSettings, TaskKind,
 } from '../../types/robotArm'
 import {
   ACTUATORS, CONTROLLER_SHORT, CONTROLLERS, ENVIRONMENTS, INPUT_TYPES, JOINTS, SENSORS, SIGNAL_SHAPES, SOLVERS, TASK_CATEGORIES,
+  taskName,
 } from '../../lib/labels'
 import { COUNT, DEG, DEG_S, HZ, KG, MM, MPS2, MS, NM, NONE, S, type Unit } from '../../lib/units'
 import { CheckField, NumberField, Section, SelectField, VectorField } from './fields'
 import { Duration, TaskSettingsFields } from './TaskSettingsFields'
+import { Disclosure, ICONS, LinkRow, RailButton } from './Disclosure'
 
 /** Ayarlar üzerinde bir değişiklik: kopyanın üstünde çalışır, panel yeni nesneyi yukarı verir. */
 export type Edit = (draft: RobotArmParameters) => void
@@ -20,10 +22,38 @@ interface Props {
   locked: boolean
   /** Görevin bir turu ve koşunun süresi (POST /plan); henüz yoksa null. */
   plan: PlanInfo | null
+  /** "Parametre dosyası" satırının içeriği (kaydet / yükle). */
+  file: ReactNode
+  /** "Robot parçaları" bölümünü açar; verilmezse satır "Yakında" yazar. */
+  onOpenParts?: () => void
+  /** Panel daraltılmış: yalnız simgeler görünür (Gmail'in kenar şeridi gibi). */
+  collapsed: boolean
+  /** Şeritteki bir simgeye basılınca paneli açar. */
+  onExpand: () => void
 }
 
 const TABS = ['Görev', 'Kontrolcü', 'Çözücü', 'Ortam ve yük', 'Algılayıcı', 'Giriş'] as const
-type Tab = (typeof TABS)[number]
+type Tab = (typeof TABS)[number] | 'Parametre dosyası'
+
+const TAB_ICONS: Record<(typeof TABS)[number], string> = {
+  'Görev': ICONS.task, 'Kontrolcü': ICONS.controller, 'Çözücü': ICONS.solver,
+  'Ortam ve yük': ICONS.environment, 'Algılayıcı': ICONS.sensor, 'Giriş': ICONS.input,
+}
+
+const num = (x: number, digits = 3) => x.toLocaleString('tr-TR', { maximumFractionDigits: digits })
+
+/** Kapalı satırın altında görünen özet: o bölümde seçili olan. Yalnız yazı; değerler ayarlardan okunur. */
+function summary(p: RobotArmParameters, tab: (typeof TABS)[number]): string {
+  const closed = p.loopMode === 1
+  switch (tab) {
+    case 'Görev': return closed ? taskName(p.taskKind) : 'Açık çevrim'
+    case 'Kontrolcü': return closed ? CONTROLLER_SHORT[p.controller] : 'Açık çevrimde yok'
+    case 'Çözücü': return p.solver === 3 ? `${SOLVERS[p.solver]} · değişken adım` : `${SOLVERS[p.solver]} · adım ${num(p.stepS * 1000)} ms`
+    case 'Ortam ve yük': return `${ENVIRONMENTS[p.environment]} · yük ${num(p.payloadKg)} kg`
+    case 'Algılayıcı': return `${SENSORS[p.sensor.type]} · ${ACTUATORS[p.actuator]}`
+    case 'Giriş': return closed ? `${INPUT_TYPES[p.inputType]} · yalnız açık çevrimde` : INPUT_TYPES[p.inputType]
+  }
+}
 
 const XYZ = ['x', 'y', 'z']
 const VOLT: Unit = { label: 'V', scale: 1, digits: 3 }
@@ -34,33 +64,58 @@ const GAIN: Unit = { ...NONE, digits: 4 }
  * yoktur. Her alan görüntü biriminde gösterilir (°, mm, ms), düzenlenince SI'ya çevrilip verilir. Kuralları sunucu
  * denetler: bandda görünen sorunlar POST /validate'in cevabıdır.
  */
-export function ParameterPanel({ parameters: p, onEdit, locked, plan }: Props) {
-  const [tab, setTab] = useState<Tab>('Görev')
-  return (
-    <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-wrap gap-1.5 border-b border-[color:var(--hair)] px-4 pb-3">
+export function ParameterPanel({ parameters: p, onEdit, locked, plan, file, onOpenParts, collapsed, onExpand }: Props) {
+  // Aynı anda tek bölüm açık (Apple'ın Ayarlar listesi gibi). Açılışta hepsi kapalı; hepsi kapatılabilir.
+  const [open, setOpen] = useState<Tab | null>(null)
+  const toggle = (t: Tab) => setOpen(o => (o === t ? null : t))
+
+  if (collapsed) {
+    const go = (t: Tab) => {
+      setOpen(t)
+      onExpand()
+    }
+    return (
+      <nav aria-label="Ayar bölümleri" data-testid="settings-rail"
+        className="fade-in flex flex-row flex-wrap items-center justify-center gap-2 p-2 lg:flex-col lg:flex-nowrap lg:pt-3">
         {TABS.map(t => (
-          <button key={t} type="button" onClick={() => setTab(t)}
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${t === tab
-              ? 'bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.7)] text-[color:var(--on-acc)] ring-[color:var(--c-000000)] ring-1'
-              : 'bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-[color:var(--c-3a3a3c)] ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)] ring-1'}`}>
-            {t}
-          </button>
+          <RailButton key={t} icon={TAB_ICONS[t]} title={`${t}: ${summary(p, t)}`} active={open === t} onClick={() => go(t)} />
         ))}
+        <RailButton icon={ICONS.file} title="Parametre dosyası" active={open === 'Parametre dosyası'} onClick={() => go('Parametre dosyası')} />
+        <span className="my-1 h-px w-6 bg-[color:var(--hair)] max-lg:hidden" aria-hidden />
+        <RailButton icon={ICONS.parts} title={onOpenParts ? 'Robot parçaları' : 'Robot parçaları (yakında)'} active={false}
+          onClick={onOpenParts} />
+      </nav>
+    )
+  }
+
+  return (
+    <div className="fade-in h-full min-h-0 overflow-y-auto px-3 pb-3 pt-0.5 lg:min-w-[314px]">
+      {locked && (
+        <p className="mb-2 rounded-xl bg-gradient-to-b from-[color:var(--c-f5f5f7)] to-[color:var(--c-ececf0)] px-3 py-1.5 text-xs text-[color:var(--c-6e6e73)]">
+          Koşu sürerken ayarlar kilitli. Hedef ve yük ortadaki “Canlı girişler” çubuğundan değişir.
+        </p>
+      )}
+      <div className="flex flex-col gap-2">
+        {TABS.map(t => (
+          <Disclosure key={t} title={t} icon={TAB_ICONS[t]} summary={summary(p, t)} open={open === t} onToggle={() => toggle(t)}
+            testId={`section-${t}`}>
+            <fieldset disabled={locked} className="disabled:opacity-60">
+              {t === 'Görev' && <TaskTab p={p} onEdit={onEdit} plan={plan} />}
+              {t === 'Kontrolcü' && <ControllerTab p={p} onEdit={onEdit} />}
+              {t === 'Çözücü' && <SolverTab p={p} onEdit={onEdit} />}
+              {t === 'Ortam ve yük' && <EnvironmentTab p={p} onEdit={onEdit} />}
+              {t === 'Algılayıcı' && <SensorTab p={p} onEdit={onEdit} />}
+              {t === 'Giriş' && <InputTab p={p} onEdit={onEdit} />}
+            </fieldset>
+          </Disclosure>
+        ))}
+        <Disclosure title="Parametre dosyası" icon={ICONS.file} summary="Ayarları kaydet ya da yükle (.json)"
+          open={open === 'Parametre dosyası'} onToggle={() => toggle('Parametre dosyası')} testId="section-file">
+          {file}
+        </Disclosure>
+        <LinkRow title="Robot parçaları" icon={ICONS.parts} summary="Kolu parça parça ayırıp inceleyin"
+          onClick={onOpenParts} badge={onOpenParts ? undefined : 'Yakında'} testId="open-parts" />
       </div>
-      <fieldset key={tab} disabled={locked} className="fade-in min-h-0 flex-1 overflow-y-auto px-4 py-3 disabled:opacity-60">
-        {locked && (
-          <p className="mb-2 rounded-xl bg-gradient-to-b from-[color:var(--c-f5f5f7)] to-[color:var(--c-ececf0)] px-3 py-1.5 text-xs text-[color:var(--c-6e6e73)]">
-            Koşu sürerken ayarlar kilitli. Hedef ve yük ortadaki “Canlı girişler” çubuğundan değişir.
-          </p>
-        )}
-        {tab === 'Görev' && <TaskTab p={p} onEdit={onEdit} plan={plan} />}
-        {tab === 'Kontrolcü' && <ControllerTab p={p} onEdit={onEdit} />}
-        {tab === 'Çözücü' && <SolverTab p={p} onEdit={onEdit} />}
-        {tab === 'Ortam ve yük' && <EnvironmentTab p={p} onEdit={onEdit} />}
-        {tab === 'Algılayıcı' && <SensorTab p={p} onEdit={onEdit} />}
-        {tab === 'Giriş' && <InputTab p={p} onEdit={onEdit} />}
-      </fieldset>
     </div>
   )
 }

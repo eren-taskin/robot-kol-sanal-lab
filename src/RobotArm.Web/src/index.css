@@ -67,6 +67,8 @@
   /* 2B/3B sahnenin arka planı. */
   --scene-top: #ffffff;
   --scene-bottom: #d5d9df;
+  /* Robot parçaları: masadaki yumuşak gölge. */
+  --parts-shadow: rgba(0, 0, 0, 0.07);
 }
 
 /* Gece modu: beyazlar siyaha, açık griler koyu griye, siyahlar beyaza döner. */
@@ -115,6 +117,7 @@ html.dark {
   --tint: rgba(255, 255, 255, 0.12);
   --scene-top: #000000;
   --scene-bottom: #2a2d32;
+  --parts-shadow: rgba(255, 255, 255, 0.05);
 }
 
 html, body, #root {
@@ -199,3 +202,14 @@ button:not(:disabled):active { transform: scale(0.97); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ---------- Robot parçaları bölümü ---------- */
+/* Bölüm açılırken hafifçe büyüyerek belirir. */
+@keyframes parts-in {
+  from { opacity: 0; transform: scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+.parts-enter { animation: parts-in 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+/* Odaktaki parça dışındakiler yumuşakça soluklaşır. */
+.part-node { transition: opacity 250ms cubic-bezier(0.25, 0.1, 0.25, 1); cursor: pointer; }
+.part-label { cursor: pointer; }

@@ -1,0 +1,794 @@
+{
+ "source": "ROBOTIS-GIT/open_manipulator, open_manipulator_description/meshes (Apache-2.0); gövdelere ayrıldı (tools/mesh/omx_parts.py). Değiştirilmiş dosyadır.",
+ "units": "m",
+ "maxTrianglesPerBody": 4000,
+ "links": [
+  {
+   "name": "link1",
+   "frame": -1,
+   "offsetM": [
+    -0.012,
+    0,
+    0
+   ],
+   "finger": 0,
+   "components": [
+    {
+     "id": "link1/motor0",
+     "kind": "motor",
+     "label": "DYNAMIXEL XM430-W350-T",
+     "motorId": 11,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.0,
+      0.0,
+      0.02019
+     ],
+     "positions": [
+      0,
+      22929
+     ],
+     "indices": [
+      91716,
+      45846
+     ],
+     "triangles": 15282,
+     "sourceTriangles": 21376
+    }
+   ]
+  },
+  {
+   "name": "link2",
+   "frame": 0,
+   "offsetM": [
+    0,
+    0,
+    0.019
+   ],
+   "finger": 0,
+   "components": [
+    {
+     "id": "link2/motor1",
+     "kind": "motor",
+     "label": "DYNAMIXEL XM430-W350-T",
+     "motorId": 12,
+     "explodeM": [
+      0.0,
+      -0.065,
+      0.0
+     ],
+     "centerM": [
+      0.0,
+      0.0022,
+      0.0285
+     ],
+     "positions": [
+      304812,
+      6006
+     ],
+     "indices": [
+      328836,
+      12000
+     ],
+     "triangles": 4000,
+     "sourceTriangles": 4406
+    },
+    {
+     "id": "link2/bracket2",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      -0.0,
+      0.0,
+      0.03554
+     ],
+     "positions": [
+      376836,
+      2640
+     ],
+     "indices": [
+      387396,
+      5316
+     ],
+     "triangles": 1772,
+     "sourceTriangles": 1772
+    },
+    {
+     "id": "link2/bracket0",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.0,
+      0.0,
+      0.00575
+     ],
+     "positions": [
+      275100,
+      2364
+     ],
+     "indices": [
+      284556,
+      5064
+     ],
+     "triangles": 1688,
+     "sourceTriangles": 1688
+    }
+   ]
+  },
+  {
+   "name": "link3",
+   "frame": 1,
+   "offsetM": [
+    0,
+    0,
+    0
+   ],
+   "finger": 0,
+   "components": [
+    {
+     "id": "link3/motor0",
+     "kind": "motor",
+     "label": "DYNAMIXEL XM430-W350-T",
+     "motorId": 13,
+     "explodeM": [
+      0.0,
+      -0.065,
+      0.0
+     ],
+     "centerM": [
+      0.012,
+      0.0022,
+      0.128
+     ],
+     "positions": [
+      408660,
+      6006
+     ],
+     "indices": [
+      432684,
+      12000
+     ],
+     "triangles": 4000,
+     "sourceTriangles": 4406
+    },
+    {
+     "id": "link3/frame2",
+     "kind": "frame",
+     "label": "Uzun bağlantı çerçevesi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.0,
+      0.0,
+      0.0685
+     ],
+     "positions": [
+      514524,
+      4662
+     ],
+     "indices": [
+      533172,
+      9480
+     ],
+     "triangles": 3160,
+     "sourceTriangles": 3160
+    },
+    {
+     "id": "link3/bracket6",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.01905,
+      0.0,
+      0.12986
+     ],
+     "positions": [
+      668460,
+      5139
+     ],
+     "indices": [
+      689016,
+      10314
+     ],
+     "triangles": 3438,
+     "sourceTriangles": 3438
+    },
+    {
+     "id": "link3/bracket3",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.012,
+      0.0,
+      0.11425
+     ],
+     "positions": [
+      571092,
+      3768
+     ],
+     "indices": [
+      586164,
+      8172
+     ],
+     "triangles": 2724,
+     "sourceTriangles": 2724
+    },
+    {
+     "id": "link3/bracket1",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.0,
+      0.0,
+      0.013
+     ],
+     "positions": [
+      480684,
+      2700
+     ],
+     "indices": [
+      491484,
+      5760
+     ],
+     "triangles": 1920,
+     "sourceTriangles": 1920
+    },
+    {
+     "id": "link3/plate4",
+     "kind": "plate",
+     "label": "Yan plaka",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      -0.04,
+      0.0
+     ],
+     "centerM": [
+      -1e-05,
+      -0.0225,
+      0.00326
+     ],
+     "positions": [
+      618852,
+      2055
+     ],
+     "indices": [
+      627072,
+      4146
+     ],
+     "triangles": 1382,
+     "sourceTriangles": 1382
+    },
+    {
+     "id": "link3/plate5",
+     "kind": "plate",
+     "label": "Yan plaka",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "centerM": [
+      1e-05,
+      0.0225,
+      0.00326
+     ],
+     "positions": [
+      643656,
+      2055
+     ],
+     "indices": [
+      651876,
+      4146
+     ],
+     "triangles": 1382,
+     "sourceTriangles": 1382
+    }
+   ]
+  },
+  {
+   "name": "link4",
+   "frame": 2,
+   "offsetM": [
+    0,
+    0,
+    0
+   ],
+   "finger": 0,
+   "components": [
+    {
+     "id": "link4/motor1",
+     "kind": "motor",
+     "label": "DYNAMIXEL XM430-W350-T",
+     "motorId": 14,
+     "explodeM": [
+      0.0,
+      -0.065,
+      0.0
+     ],
+     "centerM": [
+      0.112,
+      0.0022,
+      0.0
+     ],
+     "positions": [
+      759984,
+      6006
+     ],
+     "indices": [
+      784008,
+      12000
+     ],
+     "triangles": 4000,
+     "sourceTriangles": 4406
+    },
+    {
+     "id": "link4/frame3",
+     "kind": "frame",
+     "label": "Kısa bağlantı çerçevesi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.056,
+      0.0,
+      0.0
+     ],
+     "positions": [
+      865848,
+      4554
+     ],
+     "indices": [
+      884064,
+      9264
+     ],
+     "triangles": 3088,
+     "sourceTriangles": 3088
+    },
+    {
+     "id": "link4/bracket2",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.013,
+      0.0,
+      0.0
+     ],
+     "positions": [
+      832008,
+      2700
+     ],
+     "indices": [
+      842808,
+      5760
+     ],
+     "triangles": 1920,
+     "sourceTriangles": 1920
+    },
+    {
+     "id": "link4/bracket6",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.11904,
+      0.0,
+      0.0
+     ],
+     "positions": [
+      970728,
+      2640
+     ],
+     "indices": [
+      981288,
+      5316
+     ],
+     "triangles": 1772,
+     "sourceTriangles": 1772
+    },
+    {
+     "id": "link4/bracket0",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.08925,
+      0.0,
+      0.0
+     ],
+     "positions": [
+      730272,
+      2364
+     ],
+     "indices": [
+      739728,
+      5064
+     ],
+     "triangles": 1688,
+     "sourceTriangles": 1688
+    },
+    {
+     "id": "link4/plate4",
+     "kind": "plate",
+     "label": "Yan plaka",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      -0.04,
+      0.0
+     ],
+     "centerM": [
+      0.00326,
+      -0.0228,
+      1e-05
+     ],
+     "positions": [
+      921120,
+      2055
+     ],
+     "indices": [
+      929340,
+      4146
+     ],
+     "triangles": 1382,
+     "sourceTriangles": 1382
+    },
+    {
+     "id": "link4/plate5",
+     "kind": "plate",
+     "label": "Yan plaka",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "centerM": [
+      0.00326,
+      0.0228,
+      -1e-05
+     ],
+     "positions": [
+      945924,
+      2055
+     ],
+     "indices": [
+      954144,
+      4146
+     ],
+     "triangles": 1382,
+     "sourceTriangles": 1382
+    }
+   ]
+  },
+  {
+   "name": "link5",
+   "frame": 3,
+   "offsetM": [
+    0,
+    0,
+    0
+   ],
+   "finger": 0,
+   "components": [
+    {
+     "id": "link5/motor2",
+     "kind": "motor",
+     "label": "DYNAMIXEL XM430-W350-T",
+     "motorId": 15,
+     "explodeM": [
+      0.0,
+      -0.065,
+      0.0
+     ],
+     "centerM": [
+      0.0482,
+      0.0,
+      0.012
+     ],
+     "positions": [
+      1059684,
+      5025
+     ],
+     "indices": [
+      1079784,
+      10038
+     ],
+     "triangles": 3346,
+     "sourceTriangles": 3346
+    },
+    {
+     "id": "link5/bracket3",
+     "kind": "bracket",
+     "label": "Bağlantı braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.01275,
+      0.0,
+      0.012
+     ],
+     "positions": [
+      1119936,
+      3372
+     ],
+     "indices": [
+      1133424,
+      7260
+     ],
+     "triangles": 2420,
+     "sourceTriangles": 2420
+    },
+    {
+     "id": "link5/rail0",
+     "kind": "rail",
+     "label": "Ray braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      -0.04,
+      0.0
+     ],
+     "centerM": [
+      0.052,
+      -0.03215,
+      0.0074
+     ],
+     "positions": [
+      1002552,
+      1863
+     ],
+     "indices": [
+      1010004,
+      3798
+     ],
+     "triangles": 1266,
+     "sourceTriangles": 1266
+    },
+    {
+     "id": "link5/rail6",
+     "kind": "rail",
+     "label": "Ray braketi",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "centerM": [
+      0.052,
+      0.03155,
+      0.0074
+     ],
+     "positions": [
+      1212072,
+      1863
+     ],
+     "indices": [
+      1219524,
+      3798
+     ],
+     "triangles": 1266,
+     "sourceTriangles": 1266
+    },
+    {
+     "id": "link5/plate4",
+     "kind": "plate",
+     "label": "Yan plaka",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      -0.04,
+      0.0
+     ],
+     "centerM": [
+      0.00326,
+      -0.0225,
+      1e-05
+     ],
+     "positions": [
+      1162464,
+      2055
+     ],
+     "indices": [
+      1170684,
+      4146
+     ],
+     "triangles": 1382,
+     "sourceTriangles": 1382
+    },
+    {
+     "id": "link5/plate5",
+     "kind": "plate",
+     "label": "Yan plaka",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.04,
+      0.0
+     ],
+     "centerM": [
+      0.00326,
+      0.0225,
+      -1e-05
+     ],
+     "positions": [
+      1187268,
+      2055
+     ],
+     "indices": [
+      1195488,
+      4146
+     ],
+     "triangles": 1382,
+     "sourceTriangles": 1382
+    },
+    {
+     "id": "link5/screw",
+     "kind": "screw",
+     "label": "Vidalar ve miller",
+     "motorId": null,
+     "explodeM": [
+      0.034,
+      0.0,
+      0.0284
+     ],
+     "centerM": [
+      0.0475,
+      0.0,
+      0.0141
+     ],
+     "positions": [
+      1025196,
+      2922
+     ],
+     "indices": [
+      1036884,
+      5700
+     ],
+     "triangles": 1900,
+     "sourceTriangles": 1900
+    }
+   ]
+  },
+  {
+   "name": "gripper_left_palm",
+   "frame": 3,
+   "offsetM": [
+    0.0817,
+    0.021,
+    0
+   ],
+   "finger": 1,
+   "components": [
+    {
+     "id": "gripper_left_palm/palm",
+     "kind": "palm",
+     "label": "Parmak",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.02095,
+      0.00772,
+      0.0
+     ],
+     "positions": [
+      1234716,
+      3945
+     ],
+     "indices": [
+      1250496,
+      8046
+     ],
+     "triangles": 2682,
+     "sourceTriangles": 2682
+    }
+   ]
+  },
+  {
+   "name": "gripper_right_palm",
+   "frame": 3,
+   "offsetM": [
+    0.0817,
+    -0.021,
+    0
+   ],
+   "finger": -1,
+   "components": [
+    {
+     "id": "gripper_right_palm/palm",
+     "kind": "palm",
+     "label": "Parmak",
+     "motorId": null,
+     "explodeM": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "centerM": [
+      0.02095,
+      -0.00772,
+      0.0
+     ],
+     "positions": [
+      1282680,
+      3990
+     ],
+     "indices": [
+      1298640,
+      8136
+     ],
+     "triangles": 2712,
+     "sourceTriangles": 2712
+    }
+   ]
+  }
+ ],
+ "totalTriangles": 74336
+}
