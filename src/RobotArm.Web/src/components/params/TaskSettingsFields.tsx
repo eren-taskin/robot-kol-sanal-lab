@@ -122,7 +122,7 @@ export function TaskSettingsFields({ p, onEdit, plan }: Props) {
           onChange={v => onEdit(d => { d.taskSettings.door.autoPressS = v ? MANUAL_BELL_S : SHOWN_BELL_S })} />
         {approach(c.approachS, (d, v) => { d.taskSettings.door.approachS = v })}
         <Duration p={p} plan={plan} what="bir aç-tut-kapat döngüsü" />
-        {manual && <p className="mt-1 text-xs text-slate-500">Zile koşu sırasında ortadaki “Zile bas” düğmesiyle basılır.</p>}
+        {manual && <p className="mt-1 text-xs text-[color:var(--c-6e6e73)]">Zile koşu sırasında ortadaki “Zile bas” düğmesiyle basılır.</p>}
       </>
     }
     default:
@@ -132,11 +132,11 @@ export function TaskSettingsFields({ p, onEdit, plan }: Props) {
 
 /** Görevin bir turu ve Başlat'ın koşacağı süre: ikisi de sunucudan (POST /api/simulation/plan). */
 export function Duration({ p, plan, what }: { p: RobotArmParameters; plan: PlanInfo | null; what?: string }) {
-  if (!plan) return <p className="mt-1 text-xs text-slate-500" data-testid="plan-duration">Koşunun süresi sunucudan bekleniyor…</p>
+  if (!plan) return <p className="mt-1 text-xs text-[color:var(--c-6e6e73)]" data-testid="plan-duration">Koşunun süresi sunucudan bekleniyor…</p>
   const run = plan.runDurationS.toFixed(1)
   const longer = plan.runDurationS > p.durationS + 1e-9
   return (
-    <p className="mt-1 rounded-md bg-sky-500/10 px-2 py-1.5 text-xs text-sky-200" data-testid="plan-duration">
+    <p className="mt-1 rounded-xl bg-gradient-to-b from-[color:var(--c-f5f5f7)] to-[color:var(--c-ececf0)] px-3 py-2 text-xs text-[color:var(--c-3a3a3c)] ring-1 ring-neutral-300" data-testid="plan-duration">
       {plan.planDurationS !== null
         ? <>Görevin bir turu ≈ <b>{plan.planDurationS.toFixed(2)} s</b>{what ? ` (${what})` : ''}. Başlat'a basınca koşu <b>{run} s</b> sürer
           {longer ? ` (sunucu Çözücü sekmesindeki ${p.durationS.toFixed(1)} s'yi uzattı)` : ''}.</>

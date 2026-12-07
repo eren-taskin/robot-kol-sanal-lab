@@ -6,7 +6,7 @@
 
 import type { ArmGeometry, Frame } from '../../../types/robotArm'
 import { frameMatrix, mul, pipe, scaleAt, translate, type Mat } from './math3d'
-import { box, cone, meshFrom, type Mesh } from './meshes'
+import { box, cone, meshFrom, sphere, type Mesh } from './meshes'
 import { C } from './palette'
 import type { Material, Renderer } from './renderer'
 
@@ -40,7 +40,7 @@ interface PartFile {
 }
 
 const LIGHT: Material = { color: C.armLight, shiny: true }
-const DARK: Material = { color: C.armDark, shiny: true }
+const DARK: Material = { color: C.armMotor, shiny: true }
 
 /** public/models/omx'teki parçaları yükler; bulunamazsa ya da meshes false ise null (yedek gövde kullanılır). */
 export async function loadArmModel(): Promise<ArmModel | null> {
@@ -63,10 +63,24 @@ export async function loadArmModel(): Promise<ArmModel | null> {
         material: p.color === 'armLight' ? LIGHT : DARK,
       }
     }))
-    return { meshes: true, parts }
+    return { meshes: true, parts: [...parts, ...jointCaps()] }
   } catch {
     return null
   }
+}
+
+/** Eklem kapaklarının malzemesi: çelik grisi, parlak (açık temada eklemler boğum gibi öne çıksın). */
+const CAP: Material = { color: C.armCap, shiny: true }
+
+/**
+ * Omuz, dirsek ve bilek eklemlerine yuvarlak kapaklar (yalnız görünüş; gerçek kolda yok). Her kapak eklem ekseni (y)
+ * boyunca uzamış bir elipsoit; eklem çerçevesinin başlangıcında durur. Adları o eklemin parçasıyla aynıdır, böylece
+ * çarpışmada parçayla birlikte kırmızı olur. Kapak başına 168 üçgen.
+ */
+function jointCaps(): ArmPart[] {
+  return ['link3', 'link4', 'link5'].map((name, i) => ({
+    name, frame: i + 1, finger: 0, mesh: sphere(12, 8), local: scaleAt(0, 0, 0, 0.022, 0.032, 0.022), material: CAP,
+  }))
 }
 
 /**

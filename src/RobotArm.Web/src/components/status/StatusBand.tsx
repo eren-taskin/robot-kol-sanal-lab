@@ -25,9 +25,9 @@ interface Props {
 }
 
 const TONE: Record<StatusTone, string> = {
-  error: 'border-red-500/40 bg-red-500/10 text-red-200',
-  warning: 'border-amber-500/40 bg-amber-500/10 text-amber-200',
-  info: 'border-sky-500/40 bg-sky-500/10 text-sky-200',
+  error: 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 text-red-800 dark:text-red-300',
+  warning: 'border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300',
+  info: 'border-[color:var(--hair)] bg-[color:var(--c-f2f2f4)] text-[color:var(--c-3a3a3c)]',
 }
 const LABEL: Record<StatusTone, string> = { error: 'Hata', warning: 'Uyarı', info: 'Bilgi' }
 const ORDER: Record<StatusTone, number> = { error: 0, warning: 1, info: 2 }
@@ -87,20 +87,20 @@ export function StatusBand({ messages, connection, frame }: Props) {
     <div className="flex flex-col gap-1 px-4 pt-2" data-testid="status-band">
       {visible.map(m => (
         <div key={keyOf(m)} role={m.tone === 'error' ? 'alert' : 'status'} data-tone={m.tone}
-          className={`flex items-start gap-2 rounded-lg border px-3 py-1.5 text-xs ${TONE[m.tone]}`}>
+          className={`flex items-start gap-2 rounded-xl border px-3 py-1.5 text-xs ${TONE[m.tone]}`}>
           <span className="shrink-0 pt-px text-[10px] font-bold uppercase tracking-wider opacity-80">{LABEL[m.tone]}</span>
           <div className="min-w-0 flex-1 break-words"><ProblemText message={m.text} /></div>
           <button type="button" onClick={() => dismiss(keyOf(m))} aria-label="İletiyi kapat" title="Kapat"
-            className="shrink-0 rounded px-1 leading-none opacity-70 hover:bg-white/10 hover:opacity-100">×</button>
+            className="shrink-0 rounded px-1 leading-none opacity-70 hover:bg-[color:var(--tint)] hover:opacity-100">×</button>
         </div>
       ))}
       {(visible.length > 1 || hidden > 0) && (
-        <div className="flex justify-end gap-3 text-[11px] text-slate-400">
+        <div className="flex justify-end gap-3 text-[11px] text-[color:var(--c-6e6e73)]">
           {visible.length > 1 && (
-            <button type="button" className="hover:text-slate-200" onClick={() => setDismissed(new Set(keys))}>Tümünü kapat</button>
+            <button type="button" className="hover:text-[color:var(--c-000000)]" onClick={() => setDismissed(new Set(keys))}>Tümünü kapat</button>
           )}
           {hidden > 0 && (
-            <button type="button" className="hover:text-slate-200" onClick={() => setDismissed(new Set())}>
+            <button type="button" className="hover:text-[color:var(--c-000000)]" onClick={() => setDismissed(new Set())}>
               Kapatılanları göster ({hidden})
             </button>
           )}

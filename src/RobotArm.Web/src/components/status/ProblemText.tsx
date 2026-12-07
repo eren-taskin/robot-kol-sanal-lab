@@ -8,7 +8,7 @@ export function ProblemText({ message }: { message: string }) {
     <span className="flex flex-col gap-0.5">
       {parts.map((p, i) => (
         <span key={i}>
-          {p.field && <code className="mr-1 rounded bg-black/30 px-1 font-mono text-[11px] font-semibold">{p.field}</code>}
+          {p.field && <code className="mr-1 rounded bg-[color:var(--tint)] px-1 font-mono text-[11px] font-semibold">{p.field}</code>}
           {p.text}
         </span>
       ))}

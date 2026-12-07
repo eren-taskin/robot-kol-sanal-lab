@@ -38,19 +38,19 @@ export function ParameterPanel({ parameters: p, onEdit, locked, plan }: Props) {
   const [tab, setTab] = useState<Tab>('Görev')
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex flex-wrap gap-1 border-b border-slate-800 px-3 pb-2">
+      <div className="flex flex-wrap gap-1.5 border-b border-[color:var(--hair)] px-4 pb-3">
         {TABS.map(t => (
           <button key={t} type="button" onClick={() => setTab(t)}
             className={`rounded-full px-2.5 py-0.5 text-xs font-medium transition ${t === tab
-              ? 'bg-violet-500/25 text-violet-200 ring-1 ring-violet-400/50'
-              : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'}`}>
+              ? 'bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.7)] text-[color:var(--on-acc)] ring-[color:var(--c-000000)] ring-1'
+              : 'bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-[color:var(--c-3a3a3c)] ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)] ring-1'}`}>
             {t}
           </button>
         ))}
       </div>
-      <fieldset disabled={locked} className="min-h-0 flex-1 overflow-y-auto px-3 py-2 disabled:opacity-60">
+      <fieldset key={tab} disabled={locked} className="fade-in min-h-0 flex-1 overflow-y-auto px-4 py-3 disabled:opacity-60">
         {locked && (
-          <p className="mb-2 rounded-md bg-slate-800/70 px-2 py-1 text-xs text-slate-400">
+          <p className="mb-2 rounded-xl bg-gradient-to-b from-[color:var(--c-f5f5f7)] to-[color:var(--c-ececf0)] px-3 py-1.5 text-xs text-[color:var(--c-6e6e73)]">
             Koşu sürerken ayarlar kilitli. Hedef ve yük ortadaki “Canlı girişler” çubuğundan değişir.
           </p>
         )}
@@ -87,15 +87,15 @@ function TaskTab({ p, onEdit, plan }: TabProps & { plan: PlanInfo | null }) {
         <div className="grid grid-cols-2 gap-1">
           {['Açık çevrim', 'Kapalı çevrim'].map((label, i) => (
             <button key={label} type="button" onClick={() => onEdit(d => { d.loopMode = i as 0 | 1 })}
-              className={`rounded-md px-2 py-1.5 text-xs font-medium ring-1 ${p.loopMode === i
-                ? 'bg-violet-500/25 text-violet-100 ring-violet-400/60'
-                : 'text-slate-400 ring-slate-700 hover:bg-slate-800'}`}>
+              className={`rounded-full px-2 py-1.5 text-xs font-medium ring-1 ${p.loopMode === i
+                ? 'bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.7)] text-[color:var(--on-acc)] ring-[color:var(--c-000000)]'
+                : 'bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-[color:var(--c-3a3a3c)] ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)]'}`}>
               {label}
             </button>
           ))}
         </div>
         {!closed && (
-          <p className="mt-2 rounded-md bg-amber-500/10 px-2 py-1.5 text-xs text-amber-300">
+          <p className="mt-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 px-3 py-2 text-xs text-amber-800 dark:text-amber-300 ring-1 ring-amber-300 dark:ring-amber-800">
             Açık çevrimde görev ve kontrolcü yoktur; Giriş sekmesindeki torklar ya da gerilimler doğrudan uygulanır.
           </p>
         )}
@@ -108,8 +108,8 @@ function TaskTab({ p, onEdit, plan }: TabProps & { plan: PlanInfo | null }) {
               <button key={c.name} type="button" onClick={() => setCategory(i)}
                 className="rounded-full px-2.5 py-0.5 text-xs font-medium"
                 style={i === category
-                  ? { background: `${c.color}33`, color: c.color, boxShadow: `inset 0 0 0 1px ${c.color}` }
-                  : { color: '#94a3b8', boxShadow: 'inset 0 0 0 1px #334155' }}>
+                  ? { background: 'linear-gradient(180deg, var(--acc-from) 0%, var(--acc-to) 100%)', color: 'var(--on-acc)', boxShadow: 'inset 0 0 0 1px var(--c-000000), inset 0 2px 0 rgba(255,255,255,0.18), 0 2px 6px rgba(0,0,0,0.32)' }
+                  : { background: 'linear-gradient(180deg, var(--btn-from) 0%, var(--btn-to) 100%)', color: 'var(--c-3a3a3c)', boxShadow: 'inset 0 0 0 1px var(--c-000000), 0 1px 3px rgba(0,0,0,0.14)' }}>
                 {c.name}
               </button>
             ))}
@@ -119,16 +119,16 @@ function TaskTab({ p, onEdit, plan }: TabProps & { plan: PlanInfo | null }) {
               const selected = t.kind === task
               return (
                 <button key={t.kind} type="button" onClick={() => pick(t.kind)}
-                  className="rounded-lg border px-3 py-1.5 text-left transition hover:bg-slate-800/60"
+                  className="rounded-xl border bg-gradient-to-b from-[color:var(--tile-from)] to-[color:var(--tile-to)] lift px-3 py-2 text-left shadow-[inset_0_1px_0_var(--tile-shine),0_1px_3px_rgba(0,0,0,0.10)] hover:from-[color:var(--tile-hover-from)] hover:to-[color:var(--tile-hover-to)]"
                   style={{
-                    borderColor: selected ? cat.color : '#1e293b', borderLeftWidth: selected ? 4 : 1,
-                    background: selected ? `${cat.color}14` : undefined,
+                    borderColor: 'var(--c-000000)', borderLeftWidth: selected ? 5 : 1,
+                    background: selected ? 'linear-gradient(180deg, var(--tile-sel-from) 0%, var(--tile-sel-to) 100%)' : undefined,
                   }}>
-                  <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-slate-100">
+                  <div className="flex items-center justify-between gap-2 text-[13px] font-semibold text-[color:var(--c-1d1d1f)]">
                     <span>{t.name}</span>
-                    {selected && <span style={{ color: cat.color }}>✓</span>}
+                    {selected && <span className="text-[color:var(--c-1d1d1f)]">✓</span>}
                   </div>
-                  <div className="text-xs text-slate-400">{t.text}</div>
+                  <div className="text-xs text-[color:var(--c-6e6e73)]">{t.text}</div>
                 </button>
               )
             })}
@@ -165,7 +165,7 @@ function TaskTab({ p, onEdit, plan }: TabProps & { plan: PlanInfo | null }) {
 
 /** Kontrolcü seçimi ve kazançları. Yalnız seçilen kontrolcünün kazançları gösterilir (sunucu da yalnız onu denetler). */
 function ControllerTab({ p, onEdit }: TabProps) {
-  if (p.loopMode !== 1) return <p className="text-xs text-slate-400">Açık çevrimde kontrolcü yoktur.</p>
+  if (p.loopMode !== 1) return <p className="text-xs text-[color:var(--c-6e6e73)]">Açık çevrimde kontrolcü yoktur.</p>
   const c = p.controller
   const sts = (key: 'superTwisting' | 'feedForwardSuperTwisting' | 'payloadSignature', s: SuperTwistingSettings | RobotArmParameters['payloadSignature']) => <>
     <VectorField label="λ (1/s)" unit={GAIN} values={s.lambdaPerS} onChange={v => onEdit(d => { d[key].lambdaPerS = v })} />
@@ -176,7 +176,7 @@ function ControllerTab({ p, onEdit }: TabProps) {
     <>
       <Section title="Kontrolcü">
         <SelectField label="Kontrolcü" value={c} options={CONTROLLER_SHORT} onChange={v => onEdit(d => { d.controller = v as ControllerType })} />
-        <p className="pb-1 text-right text-xs text-slate-500">{CONTROLLERS[c]}</p>
+        <p className="pb-1 text-right text-xs text-[color:var(--c-6e6e73)]">{CONTROLLERS[c]}</p>
         <NumberField label="Örnekleme Ts" unit={MS} value={p.sampleTimeS} onChange={v => onEdit(d => { d.sampleTimeS = v })} />
       </Section>
       <Section title="Kazançlar">
@@ -223,7 +223,7 @@ function SolverTab({ p, onEdit }: TabProps) {
         </>}
       <NumberField label="Süre" unit={S} value={p.durationS} onChange={v => onEdit(d => { d.durationS = v })} />
       <NumberField label="Kare aralığı" unit={MS} value={p.outputIntervalS} onChange={v => onEdit(d => { d.outputIntervalS = v })} />
-      <p className="pt-1 text-xs text-slate-500">Koşu gerçek zamanda yürür (1×).</p>
+      <p className="pt-1 text-xs text-[color:var(--c-6e6e73)]">Koşu gerçek zamanda yürür (1×).</p>
     </Section>
   )
 }
@@ -236,8 +236,8 @@ function EnvironmentTab({ p, onEdit }: TabProps) {
           {ENVIRONMENTS.map((name, i) => (
             <button key={name} type="button" onClick={() => onEdit(d => { d.environment = i as EnvironmentType })}
               className={`rounded-full px-2.5 py-0.5 text-xs ring-1 ${p.environment === i
-                ? 'bg-sky-500/20 text-sky-200 ring-sky-400/60'
-                : 'text-slate-400 ring-slate-700 hover:bg-slate-800'}`}>
+                ? 'bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.7)] text-[color:var(--on-acc)] ring-[color:var(--c-000000)]'
+                : 'bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-[color:var(--c-3a3a3c)] ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)]'}`}>
               {name}
             </button>
           ))}
@@ -251,7 +251,7 @@ function EnvironmentTab({ p, onEdit }: TabProps) {
         {p.loopMode === 1 && (
           <NumberField label="Tahmini yük" unit={KG} value={p.estimatedPayloadKg} onChange={v => onEdit(d => { d.estimatedPayloadKg = v })} />
         )}
-        <p className="pt-1 text-xs text-slate-500">
+        <p className="pt-1 text-xs text-[color:var(--c-6e6e73)]">
           Gerçek yük kolun taşıdığıdır; tahmini yük kontrolcünün modelindeki. Fark, kontrolcünün bilmediği yüktür.
         </p>
       </Section>
@@ -260,7 +260,7 @@ function EnvironmentTab({ p, onEdit }: TabProps) {
 }
 
 function SensorTab({ p, onEdit }: TabProps) {
-  if (p.loopMode !== 1) return <p className="text-xs text-slate-400">Algılayıcı ve eyleyici yalnız kapalı çevrimde kullanılır.</p>
+  if (p.loopMode !== 1) return <p className="text-xs text-[color:var(--c-6e6e73)]">Algılayıcı ve eyleyici yalnız kapalı çevrimde kullanılır.</p>
   const s = p.sensor
   return (
     <>
@@ -275,7 +275,7 @@ function SensorTab({ p, onEdit }: TabProps) {
       </Section>
       <Section title="Eyleyici">
         <SelectField label="Eyleyici" value={p.actuator} options={ACTUATORS} onChange={v => onEdit(d => { d.actuator = v as ActuatorType })} />
-        {p.actuator === 1 && <p className="text-xs text-slate-500">Motor eyleyicisinde adım boyu en çok 0,2 ms olabilir.</p>}
+        {p.actuator === 1 && <p className="text-xs text-[color:var(--c-6e6e73)]">Motor eyleyicisinde adım boyu en çok 0,2 ms olabilir.</p>}
       </Section>
     </>
   )
@@ -291,11 +291,11 @@ function InputTab({ p, onEdit }: TabProps) {
         <VectorField label="q̇0" unit={DEG_S} values={p.qDot0RadPerS} names={JOINTS} onChange={v => onEdit(d => { d.qDot0RadPerS = v })} />
       </Section>
       <Section title="Açık çevrim girişleri">
-        {p.loopMode === 1 && <p className="mb-2 text-xs text-slate-500">Bu girişler yalnız açık çevrimde uygulanır.</p>}
+        {p.loopMode === 1 && <p className="mb-2 text-xs text-[color:var(--c-6e6e73)]">Bu girişler yalnız açık çevrimde uygulanır.</p>}
         <SelectField label="Giriş türü" value={p.inputType} options={INPUT_TYPES} onChange={v => onEdit(d => { d.inputType = v as InputType })} />
         {p.inputs.map((input, i) => (
-          <div key={i} className="mt-2 rounded-md border border-slate-800 p-2">
-            <div className="mb-1 text-xs font-semibold text-slate-400">{JOINTS[i]}</div>
+          <div key={i} className="mt-2 rounded-xl border border-[color:var(--c-000000)] bg-gradient-to-b from-[color:var(--tile-from)] to-[color:var(--tile-to)] p-2.5 shadow-[inset_0_1px_0_var(--tile-shine)]">
+            <div className="mb-1 text-xs font-semibold text-[color:var(--c-6e6e73)]">{JOINTS[i]}</div>
             <SelectField label="Biçim" value={input.shape} options={SIGNAL_SHAPES} onChange={v => onEdit(d => { d.inputs[i].shape = v as SignalShape })} />
             <NumberField label="Genlik" unit={unit} value={input.amplitudeNmOrV} onChange={v => onEdit(d => { d.inputs[i].amplitudeNmOrV = v })} />
             {input.shape === 1 && (

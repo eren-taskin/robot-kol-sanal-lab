@@ -5,10 +5,10 @@ import { DEG, KG, MM, NONE, format } from '../lib/units'
 
 function Tile({ label, value, unit, wide }: { label: string; value: string; unit?: string; wide?: boolean }) {
   return (
-    <div className={`${wide ? 'col-span-2 ' : ''}min-w-0 rounded-lg border border-slate-800 bg-slate-900/70 px-2.5 py-1.5`}>
-      <div className="truncate text-[10px] font-semibold uppercase tracking-wider text-slate-500">{label}</div>
-      <div className="truncate font-mono text-[13px] text-slate-100" title={value}>
-        {value}{unit && <span className="ml-1 text-xs text-slate-500">{unit}</span>}
+    <div className={`${wide ? 'col-span-2 ' : ''}min-w-0 rounded-xl border border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--tile-from)] to-[color:var(--tile-to)] shadow-[inset_0_1px_0_var(--tile-shine),0_1px_2px_rgba(0,0,0,0.06)] px-2.5 py-1.5`}>
+      <div className="truncate text-[11px] font-medium text-[color:var(--c-86868b)]">{label}</div>
+      <div className="truncate font-mono text-[13px] text-[color:var(--c-1d1d1f)]" title={value}>
+        {value}{unit && <span className="ml-1 text-xs text-[color:var(--c-6e6e73)]">{unit}</span>}
       </div>
     </div>
   )

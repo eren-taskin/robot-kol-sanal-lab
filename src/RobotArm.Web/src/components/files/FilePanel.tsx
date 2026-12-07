@@ -21,7 +21,7 @@ type Note =
   | { tone: 'ok' | 'info'; text: string }
   | { tone: 'error'; text: string; problems: string[] }
 
-const BUTTON = 'flex-1 rounded-md px-2 py-1 text-xs font-medium text-slate-200 ring-1 ring-slate-600 hover:bg-slate-800 '
+const BUTTON = 'flex-1 rounded-full px-2 py-1 bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-xs font-medium text-[color:var(--c-1d1d1f)] ring-1 ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)] '
   + 'disabled:cursor-not-allowed disabled:opacity-40'
 
 export function FilePanel({ parameters, onLoad, locked }: Props) {
@@ -70,8 +70,8 @@ export function FilePanel({ parameters, onLoad, locked }: Props) {
   }
 
   return (
-    <div className="border-t border-slate-800 px-3 py-2" data-testid="file-panel">
-      <div className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Parametre dosyası</div>
+    <div className="border-t border-[color:var(--hair)] px-4 py-3" data-testid="file-panel">
+      <div className="mb-1.5 text-[13px] font-semibold tracking-[-0.01em] text-[color:var(--c-1d1d1f)]">Parametre dosyası</div>
       <div className="flex gap-1.5">
         <button type="button" className={BUTTON} disabled={!parameters} onClick={save}
           title="O anki ayarları .json dosyası olarak indirir" data-testid="file-save">
@@ -88,13 +88,13 @@ export function FilePanel({ parameters, onLoad, locked }: Props) {
           e.target.value = '' // aynı dosya yeniden seçilebilsin
           if (file) void load(file)
         }} />
-      {locked && <p className="pt-1 text-[11px] text-slate-500">Koşu sürerken dosya yüklenemez; kaydetmek serbest.</p>}
+      {locked && <p className="pt-1 text-[11px] text-[color:var(--c-6e6e73)]">Koşu sürerken dosya yüklenemez; kaydetmek serbest.</p>}
       {note && (
         <div data-testid="file-note" role={note.tone === 'error' ? 'alert' : 'status'}
-          className={`mt-1.5 rounded-md px-2 py-1 text-[11px] ${
-            note.tone === 'error' ? 'bg-red-500/10 text-red-200 ring-1 ring-red-500/40'
-              : note.tone === 'ok' ? 'bg-emerald-500/10 text-emerald-200 ring-1 ring-emerald-500/30'
-                : 'text-slate-400'}`}>
+          className={`mt-1.5 rounded-xl px-2.5 py-1.5 text-[11px] ${
+            note.tone === 'error' ? 'bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 ring-1 ring-red-400'
+              : note.tone === 'ok' ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 ring-1 ring-emerald-500'
+                : 'text-[color:var(--c-6e6e73)]'}`}>
           <div className="flex items-start gap-2">
             <span className="min-w-0 flex-1 break-words">{note.text}</span>
             <button type="button" aria-label="Kapat" onClick={() => setNote(null)}

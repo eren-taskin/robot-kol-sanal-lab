@@ -40,10 +40,10 @@ function polyline(m: Map2, proj: Project, points: P3[]): string {
   }).join(' ')
 }
 
-const LINK_COLORS = ['#64748b', '#38bdf8', '#a78bfa', '#f472b6']
+const LINK_COLORS = ['#3a3d44', '#7d8590', '#9ba2ac', '#6f7782']
 /** Nesne türlerinin renkleri (sözleşme 2.4: 0 blok, 1 hedef alanı, 2 kutu, 3 engel …). */
 const OBJECT_COLORS = ['#f59e0b', '#f59e0b', '#a3a3a3', '#ef4444', '#be123c', '#475569', '#92400e', '#a855f7',
-  '#f97316', '#fb923c', '#e2e8f0', '#7dd3fc', '#fbbf24', '#f472b6', '#78716c', '#facc15', '#38bdf8']
+  '#f97316', '#fb923c', '#94a3b8', '#7dd3fc', '#fbbf24', '#f472b6', '#78716c', '#facc15', '#38bdf8']
 
 const SIDE: Bounds = { u0: -0.12, u1: 0.42, v0: -0.03, v1: 0.36 }
 const TOP: Bounds = { u0: -0.12, u1: 0.42, v0: -0.27, v1: 0.27 }
@@ -78,8 +78,8 @@ export function ArmView({ frame, readFrames, receivedCount }: Props) {
 
 function View({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="relative min-h-0 overflow-hidden rounded-xl border border-slate-800 bg-[radial-gradient(ellipse_at_top,#1e1b4b_0%,#0b1020_70%)]">
-      <div className="absolute left-3 top-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{title}</div>
+    <div className="relative min-h-0 overflow-hidden rounded-[18px] border border-[color:var(--hair)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] arm2d bg-[linear-gradient(180deg,var(--scene-top)_0%,var(--scene-bottom)_100%)]">
+      <div className="absolute left-3 top-2 text-[13px] font-semibold tracking-[-0.01em] text-[color:var(--c-1d1d1f)]">{title}</div>
       {children}
     </div>
   )
@@ -98,7 +98,7 @@ function Scene({ frame, trail, b, proj, view }: SceneProps) {
       {view === 'side' && <line x1={m.x(b.u0)} x2={m.x(b.u1)} y1={m.y(0)} y2={m.y(0)} stroke="#64748b" strokeWidth={2} />}
       {frame?.sceneObjects.filter(o => !o.carried).map(o => <ObjectShape key={o.id} m={m} proj={proj} o={o} view={view} />)}
       {/* uç noktasının izi (son ~5 s) */}
-      {trail.length > 1 && <path d={polyline(m, proj, trail)} fill="none" stroke="#a78bfa" strokeOpacity={0.5} strokeWidth={1.5} />}
+      {trail.length > 1 && <path d={polyline(m, proj, trail)} fill="none" stroke="#0891b2" strokeOpacity={0.7} strokeWidth={1.5} />}
       {frame && <Arm m={m} proj={proj} frame={frame} />}
       {frame?.sceneObjects.filter(o => o.carried).map(o => <ObjectShape key={o.id} m={m} proj={proj} o={o} view={view} />)}
       {frame?.collision && (() => {
@@ -106,11 +106,11 @@ function Scene({ frame, trail, b, proj, view }: SceneProps) {
         return (
           <g>
             <circle cx={x} cy={y} r={9} fill="none" stroke="#ef4444" strokeWidth={2.5} />
-            <text x={x + 12} y={y - 8} className="fill-red-400 text-[10px] font-semibold">{frame.collision.text}</text>
+            <text x={x + 12} y={y - 8} className="fill-red-600 dark:fill-red-400 text-[10px] font-semibold">{frame.collision.text}</text>
           </g>
         )
       })()}
-      {!frame && <text x={width / 2} y={height / 2} textAnchor="middle" className="fill-slate-500 text-[12px]">Başlat'a basınca kol burada çizilir</text>}
+      {!frame && <text x={width / 2} y={height / 2} textAnchor="middle" className="fill-neutral-500 text-[12px]">Başlat'a basınca kol burada çizilir</text>}
     </g>
   )
 }
@@ -118,9 +118,9 @@ function Scene({ frame, trail, b, proj, view }: SceneProps) {
 function Grid({ m, b }: { m: Map2; b: Bounds }) {
   const lines = []
   for (let k = Math.ceil(b.u0 * 10); k <= b.u1 * 10; k++)
-    lines.push(<line key={`u${k}`} x1={m.x(k / 10)} x2={m.x(k / 10)} y1={m.y(b.v0)} y2={m.y(b.v1)} stroke="#1e293b" strokeWidth={k === 0 ? 1.2 : 0.6} />)
+    lines.push(<line key={`u${k}`} x1={m.x(k / 10)} x2={m.x(k / 10)} y1={m.y(b.v0)} y2={m.y(b.v1)} stroke="#cfd3d9" strokeWidth={k === 0 ? 1.2 : 0.6} />)
   for (let k = Math.ceil(b.v0 * 10); k <= b.v1 * 10; k++)
-    lines.push(<line key={`v${k}`} x1={m.x(b.u0)} x2={m.x(b.u1)} y1={m.y(k / 10)} y2={m.y(k / 10)} stroke="#1e293b" strokeWidth={k === 0 ? 1.2 : 0.6} />)
+    lines.push(<line key={`v${k}`} x1={m.x(b.u0)} x2={m.x(b.u1)} y1={m.y(k / 10)} y2={m.y(k / 10)} stroke="#cfd3d9" strokeWidth={k === 0 ? 1.2 : 0.6} />)
   return <g>{lines}</g>
 }
 
@@ -136,18 +136,18 @@ function Arm({ m, proj, frame }: { m: Map2; proj: Project; frame: Frame }) {
   const gap = 3 + 6 * frame.gripperOpening
   return (
     <g>
-      <rect x={pts[0][0] - 14} y={pts[0][1] - 4} width={28} height={8} rx={2} fill="#334155" />
+      <rect x={pts[0][0] - 14} y={pts[0][1] - 4} width={28} height={8} rx={2} fill="#3a3d44" />
       {pts.slice(0, -1).map((p, i) => (
         <line key={i} x1={p[0]} y1={p[1]} x2={pts[i + 1][0]} y2={pts[i + 1][1]}
           stroke={LINK_COLORS[i]} strokeWidth={i === 0 ? 9 : 7} strokeLinecap="round" />
       ))}
-      {pts.slice(1, -1).map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill="#0f172a" stroke="#e2e8f0" strokeWidth={1.5} />)}
+      {pts.slice(1, -1).map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={4.5} fill="#ffffff" stroke="#1d1d1f" strokeWidth={1.5} />)}
       {[1, -1].map(s => (
         <line key={s} x1={tx + s * gap * nx} y1={ty + s * gap * ny}
           x2={tx + s * gap * nx + 6 * (tx - wx) / len} y2={ty + s * gap * ny + 6 * (ty - wy) / len}
-          stroke="#e2e8f0" strokeWidth={2.2} strokeLinecap="round" />
+          stroke="#1d1d1f" strokeWidth={2.2} strokeLinecap="round" />
       ))}
-      <circle cx={tx} cy={ty} r={2.2} fill="#f8fafc" />
+      <circle cx={tx} cy={ty} r={2.2} fill="#1d1d1f" />
     </g>
   )
 }
@@ -157,7 +157,7 @@ function Arm({ m, proj, frame }: { m: Map2; proj: Project; frame: Frame }) {
  * dikdörtgen, yandan bir dikdörtgen (yükseklik sıfırsa yatay çizgi) olarak çizilir.
  */
 function ObjectShape({ m, proj, o, view }: { m: Map2; proj: Project; o: SceneObject; view: 'side' | 'top' }) {
-  const color = OBJECT_COLORS[o.type] ?? '#e2e8f0'
+  const color = OBJECT_COLORS[o.type] ?? '#94a3b8'
   const [cx, cy] = pt(m, proj, o.posM)
   const [sx, sy, sz] = o.sizeM
   const isSpot = o.type === 1
@@ -183,7 +183,7 @@ function ObjectShape({ m, proj, o, view }: { m: Map2; proj: Project; o: SceneObj
           fill={isSpot ? `${color}14` : color} stroke={isSpot ? color : '#78350f'} strokeDasharray={isSpot ? '4 2' : undefined}>
           {title}
         </rect>
-        {label && <text x={cx} y={cy - h / 2 - 4} textAnchor="middle" className="fill-amber-400 text-[11px] font-semibold">{label}</text>}
+        {label && <text x={cx} y={cy - h / 2 - 4} textAnchor="middle" className="fill-amber-700 dark:fill-amber-400 text-[11px] font-semibold">{label}</text>}
       </g>
     )
   }
@@ -193,7 +193,7 @@ function ObjectShape({ m, proj, o, view }: { m: Map2; proj: Project; o: SceneObj
     return (
       <g>
         <line x1={cx - w / 2} x2={cx + w / 2} y1={cy} y2={cy} stroke={color} strokeWidth={3}>{title}</line>
-        {label && <text x={cx} y={cy + 13} textAnchor="middle" className="fill-amber-400 text-[11px] font-semibold">{label}</text>}
+        {label && <text x={cx} y={cy + 13} textAnchor="middle" className="fill-amber-700 dark:fill-amber-400 text-[11px] font-semibold">{label}</text>}
       </g>
     )
   }

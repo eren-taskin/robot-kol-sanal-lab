@@ -3,6 +3,7 @@ import {
   fetchDefaults, fetchExperimentSheet, fetchPlan, isUnreachable, problemsOf, RefusedError, runWhole, ServerError, validate,
 } from './api/robotArmApi'
 import { useSimulationConnection } from './hooks/useSimulationConnection'
+import { useSoundEffects } from './hooks/useSoundEffects'
 import { ParameterPanel, type Edit } from './components/params/ParameterPanel'
 import { LiveInputs } from './components/params/LiveInputs'
 import { ArmPanel } from './components/animation/ArmPanel'
@@ -117,6 +118,8 @@ export default function App() {
   }
 
   const busy = sim.status === 'running' || sim.status === 'paused'
+  // Sesler (lib/sound; varsayılan kapalı): koşu, bağlantı ve karedeki olaylar.
+  useSoundEffects({ status: sim.status, endReason: sim.endReason, connection: sim.connectionState, frame: busy ? sim.latest : null })
 
   const start = () => {
     if (!parameters) return
@@ -153,13 +156,13 @@ export default function App() {
     return (
       <div className="flex h-full items-center justify-center p-6">
         {loadError
-          ? <div className="max-w-md rounded-xl border border-red-500/40 bg-red-500/10 p-5 text-sm text-red-200">
+          ? <div className="max-w-md rounded-[18px] border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/50 p-5 text-sm text-red-800 dark:text-red-300">
             <p className="mb-3 font-semibold">{loadError}</p>
-            <button type="button" onClick={load} className="rounded-md bg-red-500/30 px-3 py-1.5 text-xs font-semibold hover:bg-red-500/40">
+            <button type="button" onClick={load} className="rounded-full bg-red-100 dark:bg-red-900/50 px-3.5 py-1.5 text-xs font-semibold ring-1 ring-red-400 hover:bg-red-200 dark:hover:bg-red-900">
               Yeniden dene
             </button>
           </div>
-          : <p className="text-sm text-slate-400">Varsayılanlar sunucudan alınıyor…</p>}
+          : <p className="text-sm text-[color:var(--c-6e6e73)]">Varsayılanlar sunucudan alınıyor…</p>}
       </div>
     )
   }
@@ -195,16 +198,16 @@ export default function App() {
       {/* Bant bağlantının durumunu ve karede NaN/∞ gelen alanı da kendisi yazar. */}
       <StatusBand messages={messages} connection={sim.connectionState} frame={frame} />
 
-      <main className="grid min-h-0 flex-1 grid-cols-1 gap-3 overflow-y-auto overflow-x-hidden p-3 lg:grid-cols-[300px_minmax(0,1fr)_minmax(0,1.1fr)] lg:overflow-hidden">
-        <aside className="flex min-h-[420px] flex-col rounded-xl border border-slate-800 bg-slate-900/50 lg:min-h-0">
-          <div className="px-3 pb-2 pt-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">Deney ayarları</div>
+      <main className="grid min-h-0 flex-1 grid-cols-1 gap-4 overflow-y-auto overflow-x-hidden p-4 lg:grid-cols-[300px_minmax(0,1fr)_minmax(0,1.1fr)] lg:overflow-hidden">
+        <aside className="reveal flex min-h-[420px] flex-col rounded-[18px] border border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--card-from)] to-[color:var(--card-to)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] lg:min-h-0">
+          <div className="px-4 pb-2.5 pt-4 text-[15px] font-semibold tracking-[-0.016em] text-[color:var(--c-1d1d1f)]">Deney ayarları<span className="text-[color:var(--c-86868b)]">. Koşudan önce seçin.</span></div>
           <div className="min-h-0 flex-1">
             <ParameterPanel parameters={parameters} onEdit={edit} locked={busy} plan={plan} />
           </div>
           <FilePanel parameters={parameters} onLoad={setParameters} locked={busy} />
         </aside>
 
-        <section className="flex min-h-[520px] min-w-0 flex-col gap-2 lg:min-h-0">
+        <section className="reveal reveal-2 flex min-h-[520px] min-w-0 flex-col gap-3 lg:min-h-0">
           <LiveInputs key={run?.id ?? 0} running={busy} run={run?.parameters ?? parameters} problems={sim.liveProblems}
             onReference={sim.setReference} onPayload={sim.setPayload} onBell={sim.pressBell}
             bellLit={bell ? bell.stateText === 'yanıyor' : null} />
@@ -212,16 +215,16 @@ export default function App() {
             <ArmPanel frame={frame} runInfo={runInfo} readFrames={sim.readFrames} receivedCount={sim.receivedCount}
               beltSpeedMps={shown.taskSettings.jamPacking.beltSpeedMps} />
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-900/50 p-2">
-            <div className="mb-1 flex justify-between px-1 text-[11px] text-slate-500">
-              <span>Karedeki değerler</span>
+          <div className="rounded-[18px] border border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--card-from)] to-[color:var(--card-to)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] p-3">
+            <div className="mb-2 flex items-baseline justify-between px-1 text-[11px] text-[color:var(--c-6e6e73)]">
+              <span className="text-[13px] font-semibold tracking-[-0.01em] text-[color:var(--c-1d1d1f)]">Karedeki değerler</span>
               <span className="font-mono" data-testid="buffer-count">{sim.frameCount} kare tamponda</span>
             </div>
             <Readouts frame={frame} />
           </div>
         </section>
 
-        <section className="min-h-0 min-w-0 lg:overflow-y-auto lg:pr-1">
+        <section className="reveal reveal-3 min-h-0 min-w-0 lg:overflow-y-auto lg:pr-1">
           <Scope key={run?.id ?? 0} readFrames={sim.readFrames} receivedCount={sim.receivedCount}
             durationS={durationS}
             showPayload={closed && shown.controller === PS_STSMC} />

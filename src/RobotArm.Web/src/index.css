@@ -1,11 +1,120 @@
 @import "tailwindcss";
 
-/* Koyu tema. */
+/* Gece modu: <html class="dark"> (lib/theme.ts). Uyarı renkleri dark: ile ayrıca verilir. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Apple'ın yazı tipleri: Mac'te SF Pro / SF Mono, başka sistemlerde en yakın karşılıkları. */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+}
+
+/* Açık "beyaz laboratuvar" teması (Apple tarzı): beyazdan #f5f5f7'ye, oradan gümüş griye geçen zemin. */
 :root {
-  color-scheme: dark;
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  background: #070b16;
-  color: #e2e8f0;
+  color-scheme: light;
+  font-family: var(--font-sans);
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background: linear-gradient(180deg, #fbfbfd 0%, #f5f5f7 35%, #ebebef 75%, #e3e3e8 100%) fixed;
+  color: #1d1d1f;
+
+  /* Gündüz renkleri. Adı rengin gündüz değeridir; gece değeri html.dark'ta (beyaz ↔ siyah, açık gri ↔ koyu gri). */
+  --c-ffffff: #ffffff;
+  --c-fbfbfd: #fbfbfd;
+  --c-f9f9fb: #f9f9fb;
+  --c-f7f7f9: #f7f7f9;
+  --c-f5f5f7: #f5f5f7;
+  --c-f2f2f4: #f2f2f4;
+  --c-efeff2: #efeff2;
+  --c-ececf0: #ececf0;
+  --c-e8e8ed: #e8e8ed;
+  --c-e0e0e5: #e0e0e5;
+  --c-86868b: #86868b;
+  --c-6e6e73: #6e6e73;
+  --c-3a3a3c: #3a3a3c;
+  --c-1d1d1f: #1d1d1f;
+  --c-000000: #000000;
+  /* Seçili seçenek ve ana düğmeler: gündüz koyu, gece açık. */
+  --acc-from: #6e6e73;
+  --acc-to: #0b0b0c;
+  --acc-hover-from: #86868b;
+  --acc-hover-to: #1d1d1f;
+  --on-acc: #ffffff;
+  /* Seçili olmayan düğmeler: beyazdan griye. */
+  --btn-from: #ffffff;
+  --btn-to: #d8d8de;
+  --btn-hover-from: #f5f5f7;
+  --btn-hover-to: #c7c7cd;
+  /* Paneller / kartlar. */
+  --card-from: #ffffff;
+  --card-to: #f6f6f8;
+  /* Kutucuklar (görev kartları, değer kutuları): beyazdan griye; seçili olan biraz daha koyu. */
+  --tile-from: #ffffff;
+  --tile-to: #e9e9ee;
+  --tile-hover-from: #ffffff;
+  --tile-hover-to: #dfdfe5;
+  --tile-sel-from: #f2f2f5;
+  --tile-sel-to: #d6d6dd;
+  --tile-shine: rgba(255, 255, 255, 0.9);
+  /* Sayı kutuları. */
+  --field-from: #f6f6f8;
+  --field-to: #ffffff;
+  /* İnce kenarlar ve hafif zemin tonu. */
+  --hair: rgba(0, 0, 0, 0.07);
+  --tint: rgba(0, 0, 0, 0.10);
+  /* 2B/3B sahnenin arka planı. */
+  --scene-top: #ffffff;
+  --scene-bottom: #d5d9df;
+}
+
+/* Gece modu: beyazlar siyaha, açık griler koyu griye, siyahlar beyaza döner. */
+html.dark {
+  background: linear-gradient(180deg, #050507 0%, #111113 35%, #1a1a1d 75%, #232327 100%) fixed;
+  color: #f5f5f7;
+
+  --c-ffffff: #000000;
+  --c-fbfbfd: #070708;
+  --c-f9f9fb: #0c0c0e;
+  --c-f7f7f9: #111113;
+  --c-f5f5f7: #161618;
+  --c-f2f2f4: #1c1c1e;
+  --c-efeff2: #202023;
+  --c-ececf0: #252528;
+  --c-e8e8ed: #2c2c2f;
+  --c-e0e0e5: #333337;
+  --c-86868b: #8e8e93;
+  --c-6e6e73: #a1a1a6;
+  --c-3a3a3c: #d1d1d6;
+  --c-1d1d1f: #f5f5f7;
+  --c-000000: #ffffff;
+  --acc-from: #ffffff;
+  --acc-to: #9e9ea4;
+  --acc-hover-from: #ffffff;
+  --acc-hover-to: #b4b4ba;
+  --on-acc: #000000;
+  /* Gece: griden siyaha. */
+  --btn-from: #4a4a4e;
+  --btn-to: #0e0e10;
+  --btn-hover-from: #5c5c61;
+  --btn-hover-to: #1c1c1f;
+  /* Gece: paneller koyu griden siyaha, kutucuklar daha açık griden koyuya. */
+  --card-from: #1e1e21;
+  --card-to: #0c0c0e;
+  --tile-from: #333337;
+  --tile-to: #121214;
+  --tile-hover-from: #3e3e43;
+  --tile-hover-to: #18181b;
+  --tile-sel-from: #4e4e54;
+  --tile-sel-to: #222226;
+  --tile-shine: rgba(255, 255, 255, 0.10);
+  --field-from: #1a1a1d;
+  --field-to: #2c2c30;
+  --hair: rgba(255, 255, 255, 0.10);
+  --tint: rgba(255, 255, 255, 0.12);
+  --scene-top: #000000;
+  --scene-bottom: #2a2d32;
 }
 
 html, body, #root {
@@ -18,6 +127,75 @@ body {
   overflow-x: hidden;
 }
 
-/* Plotly'nin araç çubuğu koyu zeminde görünsün. */
+/* Plotly'nin araç çubuğu açık zeminde görünsün. */
 .modebar { background: transparent !important; }
-.modebar-btn path { fill: #64748b !important; }
+.modebar-btn path { fill: #6e6e73 !important; }
+.modebar-btn:hover path { fill: #1d1d1f !important; }
+.dark .modebar-btn path { fill: #a1a1a6 !important; }
+.dark .modebar-btn:hover path { fill: #f5f5f7 !important; }
+
+/* Gece: 2B görünüm ve çizim tahtasındaki SVG renkleri (öznitelikle yazıldıkları için burada çevrilir). */
+.dark .arm2d [stroke="#cfd3d9"] { stroke: #2c2f35; }
+.dark .arm2d [stroke="#3a3d44"] { stroke: #b4bac2; }
+.dark .arm2d [fill="#3a3d44"] { fill: #b4bac2; }
+.dark .arm2d [stroke="#7d8590"] { stroke: #d4d8dd; }
+.dark .arm2d [stroke="#9ba2ac"] { stroke: #eef0f3; }
+.dark .arm2d [stroke="#6f7782"] { stroke: #c3c8ce; }
+.dark .arm2d [fill="#ffffff"] { fill: #000000; }
+.dark .arm2d [stroke="#1d1d1f"] { stroke: #f5f5f7; }
+.dark .arm2d [fill="#1d1d1f"] { fill: #f5f5f7; }
+.dark [data-testid="sketch-pad"] [fill="#cbd5e1"] { fill: #3a3a3c; }
+.dark [data-testid="sketch-pad"] [stroke="#1d1d1f"] { stroke: #f5f5f7; }
+/* 3B sahnedeki yazıların hâlesi: gece koyu. */
+.dark [stroke="rgba(255,255,255,.9)"] { stroke: rgba(0, 0, 0, 0.75); }
+
+/* Gündüz ↔ gece geçişinde renkler yarım saniyede kayar. */
+html.theme-fade, html.theme-fade * {
+  transition-property: color, background-color, border-color, box-shadow, fill, stroke,
+    --tw-gradient-from, --tw-gradient-to, --tw-ring-color !important;
+  transition-duration: 450ms !important;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1) !important;
+}
+
+/* ---------- Hareket: Apple tarzı yumuşak geçişler ---------- */
+
+/* Düğme ve kutular: renk geçişleri (gradyan uçları dahil), gölge ve basılma hissi yumuşak değişsin. */
+button, input, select, [role='tab'] {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity,
+    --tw-gradient-from, --tw-gradient-to, --tw-ring-color;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+button:not(:disabled):active { transform: scale(0.97); }
+
+/* Görev kartları üzerine gelince hafifçe yükselir. */
+.lift { transition-property: transform, box-shadow, --tw-gradient-from, --tw-gradient-to; transition-duration: 260ms; }
+.lift:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08) !important; }
+
+/* Kartlar üzerine gelince gölgeleri derinleşir. */
+.card-hover { transition: box-shadow 300ms cubic-bezier(0.25, 0.1, 0.25, 1); }
+.card-hover:hover { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 14px 36px rgba(0, 0, 0, 0.10) !important; }
+
+/* Sayfa açılırken paneller aşağıdan yukarı, sırayla belirir. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px) scale(0.995); }
+  to { opacity: 1; transform: none; }
+}
+.reveal { animation: rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.reveal-2 { animation-delay: 90ms; }
+.reveal-3 { animation-delay: 180ms; }
+.reveal-3 .reveal:nth-child(2) { animation-delay: 260ms; }
+.reveal-3 .reveal:nth-child(3) { animation-delay: 330ms; }
+.reveal-3 .reveal:nth-child(4) { animation-delay: 400ms; }
+
+/* Ayar sekmesi değişince içerik yumuşakça gelir. */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-in 260ms ease-out both; }
+
+/* Hareket istemeyen kullanıcılar (sistem ayarı) için hepsi kapalı. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

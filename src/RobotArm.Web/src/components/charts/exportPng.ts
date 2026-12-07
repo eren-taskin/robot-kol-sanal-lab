@@ -16,7 +16,7 @@ export function timestamp(d = new Date()): string {
 }
 
 // Koyu zeminde okunan ama beyazda kaybolan çizgi renkleri.
-const ON_WHITE: Record<string, string> = { '#f8fafc': '#0f172a', '#e2e8f0': '#334155' }
+const ON_WHITE: Record<string, string> = { '#f8fafc': '#0f172a', '#e2e8f0': '#334155', '#f5f5f7': '#1d1d1f' }
 
 function whiteLayout(layout: Partial<Layout>, title: string): Partial<Layout> {
   const out: Record<string, unknown> = { ...layout }

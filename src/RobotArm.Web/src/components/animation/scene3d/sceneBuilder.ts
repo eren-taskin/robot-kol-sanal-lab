@@ -7,7 +7,7 @@
 import type { Frame, SceneObject } from '../../../types/robotArm'
 import { add, apply, frameMatrix, mul, pipe, rotX, scaleAt, translate, type Mat, type Vec3 } from './math3d'
 import { box, cone, plane, sphere, torus } from './meshes'
-import { C, type Rgb } from './palette'
+import { C, scene, type Rgb } from './palette'
 import { GROUND, type LineStyle, type Material, type Renderer } from './renderer'
 import { drawCustomer, type Gait } from './human'
 
@@ -139,7 +139,7 @@ export function drawScene(r: Renderer, ctx: SceneContext): Label[] {
   // Zemindeki çizgiler: kılavuz ve mürekkep (kâğıdın üstünde).
   for (const o of objects) {
     if (!o.pointsM) continue
-    if (o.type === 13 && o.id.startsWith('guide')) worldLine(r, o.pointsM, { color: C.guide, widthPx: 1.5 }, GROUND)
+    if (o.type === 13 && o.id.startsWith('guide')) worldLine(r, o.pointsM, { color: scene.guide, widthPx: 1.5 }, GROUND)
     else if (o.type === 16) worldLine(r, o.pointsM, { color: C.inkLine, widthPx: 3 }, GROUND)
   }
 
@@ -234,15 +234,15 @@ export function drawScene(r: Renderer, ctx: SceneContext): Label[] {
 function drawTable(r: Renderer, o: SceneObject) {
   const [cx, cy, cz] = o.posM
   const [lx, ly, lz] = o.sizeM
-  r.mesh(box(Math.ceil(lx / 0.1), Math.ceil(ly / 0.1), 1), scaleAt(cx, cy, cz, lx, ly, lz), shiny(C.table), GROUND)
+  r.mesh(box(Math.ceil(lx / 0.1), Math.ceil(ly / 0.1), 1), scaleAt(cx, cy, cz, lx, ly, lz), shiny(scene.table), GROUND)
   const top = cz + lz / 2 + 0.0001
   const x0 = cx - lx / 2, x1 = cx + lx / 2, y0 = cy - ly / 2, y1 = cy + ly / 2
   const minor: number[] = [], major: number[] = []
   const nx = Math.round(lx / 0.05), ny = Math.round(ly / 0.05)
   for (let i = 0; i <= nx; i++) (i % 2 === 0 ? major : minor).push(x0 + i * 0.05, y0, top, x0 + i * 0.05, y1, top)
   for (let j = 0; j <= ny; j++) (j % 2 === 0 ? major : minor).push(x0, y0 + j * 0.05, top, x1, y0 + j * 0.05, top)
-  r.line(Float32Array.from(minor), { color: C.gridGlow, widthPx: 0.8 }, GROUND, true)
-  r.line(Float32Array.from(major), { color: C.gridGlow, widthPx: 1.4 }, GROUND, true)
+  r.line(Float32Array.from(minor), { color: scene.gridGlow, widthPx: 0.8 }, GROUND, true)
+  r.line(Float32Array.from(major), { color: scene.gridGlow, widthPx: 1.4 }, GROUND, true)
   const corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]
   for (let k = 0; k < 4; k++) {
     const a = corners[k], b = corners[(k + 1) % 4]

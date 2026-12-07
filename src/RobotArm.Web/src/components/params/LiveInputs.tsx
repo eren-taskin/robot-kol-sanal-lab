@@ -26,9 +26,9 @@ interface Props {
 }
 
 const CHIP = (on: boolean) =>
-  `rounded-md px-2 py-0.5 text-[11px] font-medium ring-1 disabled:opacity-40 ${on
-    ? 'bg-sky-500/25 text-sky-100 ring-sky-400/60' : 'text-slate-300 ring-slate-700 hover:bg-slate-800'}`
-const SEND = 'rounded-md bg-violet-500/25 px-2 py-0.5 text-[11px] font-semibold text-violet-100 ring-1 ring-violet-400/50 hover:bg-violet-500/35 disabled:opacity-40'
+  `rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 disabled:opacity-40 ${on
+    ? 'bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.7)] text-[color:var(--on-acc)] ring-[color:var(--c-000000)]' : 'bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-[color:var(--c-3a3a3c)] ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)]'}`
+const SEND = 'rounded-full bg-gradient-to-b from-[color:var(--acc-from)] to-[color:var(--acc-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_6px_rgba(0,0,0,0.32)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.7)] px-2 py-0.5 text-[11px] font-semibold text-[color:var(--on-acc)] ring-1 ring-[color:var(--c-000000)] hover:from-[color:var(--acc-hover-from)] hover:to-[color:var(--acc-hover-to)] disabled:opacity-40'
 
 /**
  * Girişlerin kendi taslağı vardır; koşu her başladığında App bu bileşeni yeni `key` ile kurar, taslak koşunun
@@ -45,16 +45,16 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onB
   const confirm = (what: string) => (ok: boolean) => setSent(ok ? `${what} gönderildi` : null)
 
   return (
-    <div className="rounded-xl border border-slate-800 bg-slate-900/50 px-3 py-2 text-[12px]" data-testid="live-inputs">
+    <div className="rounded-[18px] border border-[color:var(--hair)] bg-gradient-to-b from-[color:var(--card-from)] to-[color:var(--card-to)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)] px-4 py-3 text-[12px]" data-testid="live-inputs">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">Canlı girişler</span>
-        {!running && <span className="text-[11px] text-slate-500">Koşu sürerken etkin.</span>}
-        {sent && running && <span className="text-[11px] text-emerald-400">✓ {sent}</span>}
+        <span className="text-[13px] font-semibold tracking-[-0.01em] text-[color:var(--c-1d1d1f)]">Canlı girişler</span>
+        {!running && <span className="text-[11px] text-[color:var(--c-6e6e73)]">Koşu sürerken etkin.</span>}
+        {sent && running && <span className="text-[11px] text-emerald-600 dark:text-emerald-400">✓ {sent}</span>}
       </div>
 
       {referenceTask && (
         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <span className="w-12 text-slate-400">Hedef</span>
+          <span className="w-12 text-[color:var(--c-6e6e73)]">Hedef</span>
           {([0, 1, 2] as TaskKind[]).map(k => (
             <button key={k} type="button" disabled={!running} className={CHIP(task === k)} onClick={() => setTask(k)}>
               {k === 0 ? 'Basamak' : k === 1 ? '5. derece' : 'Kartezyen'}
@@ -71,12 +71,12 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onB
                   onChange={si => setReference(r => ({ ...r, targetQRad: r.targetQRad.map((o, k) => (k === i ? si : o)) }))} />
               ))}
           </div>
-          <span className="text-slate-500">{task === 2 ? 'mm' : '°'}</span>
+          <span className="text-[color:var(--c-6e6e73)]">{task === 2 ? 'mm' : '°'}</span>
           {task !== 0 && (
             <div className="flex w-20 items-center gap-1" title="Hareket süresi">
               <NumberInput value={reference.motionDurationS} unit={S} disabled={!running}
                 onChange={si => setReference(r => ({ ...r, motionDurationS: si }))} />
-              <span className="text-slate-500">s</span>
+              <span className="text-[color:var(--c-6e6e73)]">s</span>
             </div>
           )}
           <button type="button" disabled={!running} className={SEND} data-testid="send-reference"
@@ -88,9 +88,9 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onB
 
       <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
         <div className="flex items-center gap-1.5">
-          <span className="w-12 text-slate-400">Yük</span>
+          <span className="w-12 text-[color:var(--c-6e6e73)]">Yük</span>
           <div className="w-20"><NumberInput value={payload} unit={KG} disabled={!running} onChange={setPayload} /></div>
-          <span className="text-slate-500">kg</span>
+          <span className="text-[color:var(--c-6e6e73)]">kg</span>
           <button type="button" disabled={!running} className={SEND} data-testid="send-payload"
             onClick={() => { void onPayload(payload).then(confirm('Yük')) }}>
             Uygula
@@ -105,7 +105,7 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onB
             </button>
             {bellLit !== null && (
               <span data-testid="bell-lit" title="Karedeki zilin durumu (sunucu)"
-                className={`text-[11px] ${bellLit ? 'font-semibold text-amber-300' : 'text-slate-500'}`}>
+                className={`text-[11px] ${bellLit ? 'font-semibold text-amber-600 dark:text-amber-400' : 'text-[color:var(--c-6e6e73)]'}`}>
                 {bellLit ? '● zil yanıyor' : '○ zil sönük'}
               </span>
             )}
@@ -114,7 +114,7 @@ export function LiveInputs({ running, run, problems, onReference, onPayload, onB
       </div>
 
       {problems.length > 0 && (
-        <ul data-testid="live-problems" className="mt-1.5 list-inside list-disc rounded-md bg-amber-500/10 px-2 py-1 text-[11px] text-amber-300">
+        <ul data-testid="live-problems" className="mt-1.5 list-inside list-disc rounded-xl bg-amber-50 dark:bg-amber-950/50 px-2.5 py-1.5 text-[11px] text-amber-800 dark:text-amber-300 ring-1 ring-amber-300 dark:ring-amber-800">
           {problems.map(t => <li key={t}>{t}</li>)}
         </ul>
       )}

@@ -43,13 +43,13 @@ export function SketchPad({ strokes, onChange }: Props) {
 
   return (
     <div className="py-1">
-      <div className="mb-1 flex items-center justify-between text-[13px] text-slate-300">
-        <span>Çizim tahtası <span className="text-xs text-slate-500">(sürükleyerek çizin)</span></span>
-        <button type="button" onClick={() => onChange([])} className="rounded px-2 py-0.5 text-xs text-slate-300 ring-1 ring-slate-600 hover:bg-slate-800">
+      <div className="mb-1 flex items-center justify-between text-[13px] text-[color:var(--c-3a3a3c)]">
+        <span>Çizim tahtası <span className="text-xs text-[color:var(--c-6e6e73)]">(sürükleyerek çizin)</span></span>
+        <button type="button" onClick={() => onChange([])} className="rounded-full px-2.5 py-0.5 text-xs bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] text-[color:var(--c-1d1d1f)] ring-1 ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)]">
           Temizle
         </button>
       </div>
-      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="w-full cursor-crosshair touch-none rounded-lg bg-white ring-2 ring-cyan-500/70" data-testid="sketch-pad"
+      <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="w-full cursor-crosshair touch-none rounded-2xl bg-[color:var(--c-ffffff)] ring-1 ring-[color:var(--c-000000)] shadow-[inset_0_1px_3px_rgba(0,0,0,0.06)]" data-testid="sketch-pad"
         onPointerDown={e => {
           e.currentTarget.setPointerCapture(e.pointerId)
           setCurrent(toMeters(e))
@@ -67,10 +67,10 @@ export function SketchPad({ strokes, onChange }: Props) {
         }}>
         {dots}
         {[...strokes, ...(current ? [current] : [])].map((s, i) => (
-          <path key={i} d={path(s)} fill="none" stroke="#7c3aed" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+          <path key={i} d={path(s)} fill="none" stroke="#1d1d1f" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
         ))}
       </svg>
-      <p className="pt-0.5 text-[11px] text-slate-500">{strokes.length} çizgi · y −9…+9 cm (soldan sağa), x 12…20 cm (yukarıdan aşağı)</p>
+      <p className="pt-0.5 text-[11px] text-[color:var(--c-6e6e73)]">{strokes.length} çizgi · y −9…+9 cm (soldan sağa), x 12…20 cm (yukarıdan aşağı)</p>
     </div>
   )
 }

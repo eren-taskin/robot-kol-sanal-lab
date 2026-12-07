@@ -10,8 +10,12 @@ function hex(h: string): Rgb {
 
 export const C = {
   // Theme.Common
-  armLight: hex('#e8ecf3'),
+  armLight: hex('#9ba2ac'), // gümüş-gri alüminyum: beyaz zeminden ayrışsın (açık tema)
   armDark: hex('#2b3345'),
+  /** Kolun motorları (koyu parçalar): açık zeminde öne çıksın diye uzay grisi. */
+  armMotor: hex('#3a3d44'),
+  /** Eklem kapakları: koyu çelik grisi, gümüş uzuvlarla motorlar arasında. */
+  armCap: hex('#6f7782'),
   pad: hex('#8b5cf6'),
   padB: hex('#06b6d4'),
   block: hex('#f97316'),
@@ -23,15 +27,10 @@ export const C = {
   pen: hex('#8b5cf6'),
   wood: hex('#a86b3c'),
   metal: hex('#c9d1dc'),
-  // Theme.DarkPalette
-  table: hex('#1b233a'),
-  gridGlow: hex('#2d3b63'),
-  guide: hex('#cbd5e1'),
-  trail: hex('#22d3ee'),
-  target: hex('#34d399'),
+  // Theme.DarkPalette (masa, ızgara ve kılavuz çizgileri aşağıda, gündüz/gece için ayrı: `scene`)
+  trail: hex('#0891b2'),
+  target: hex('#10b981'),
   warn: hex('#fbbf24'),
-  sceneTop: '#1e1b4b',
-  sceneBottom: '#070b18',
   /** Theme.Series (koyu): müşterilerin gömlekleri. */
   series: ['#60a5fa', '#fb923c', '#34d399', '#facc15', '#f472b6'].map(hex),
   // Markers3D: kulenin ikinci bloğu
@@ -64,13 +63,43 @@ export const C = {
   net: hex('#f5f8fc'),
 } as const
 
-/** Ortam ışığı (koyu tema) ve üç yönlü ışık: renk ve ışığın gidiş yönü (WinForms ArmView3D.CreateLights). */
-export const AMBIENT: Rgb = [0x3a, 0x40, 0x55]
+/** Ortam ışığı (açık "beyaz laboratuvar" teması; nötr, renksiz ışıklar) ve üç yönlü ışık: renk ve ışığın gidiş yönü (WinForms ArmView3D.CreateLights). */
+export const AMBIENT: Rgb = [0x6e, 0x72, 0x7a]
 export const LIGHTS: { color: Rgb; dir: [number, number, number] }[] = [
-  { color: [0xf2, 0xf2, 0xff], dir: [-0.6, 0.8, -1.0] },
-  { color: [0x70, 0x58, 0x48], dir: [0.7, 0.9, -0.4] },
-  { color: [0x30, 0x7a, 0x9a], dir: [-0.9, -0.6, 0.3] },
+  { color: [0xe6, 0xe6, 0xea], dir: [-0.6, 0.8, -1.0] },
+  { color: [0x5a, 0x5a, 0x5e], dir: [0.7, 0.9, -0.4] },
+  { color: [0x48, 0x50, 0x5c], dir: [-0.9, -0.6, 0.3] },
 ]
+
+/** Zemine bağlı renkler: gündüz (açık) ve gece (koyu). Arka planın kendisi index.css'te (--scene-top/--scene-bottom). */
+const SCENE_THEMES = {
+  light: { table: hex('#e6e9ed'), gridGlow: hex('#cdd2d9'), guide: hex('#8a94a3') },
+  dark: { table: hex('#1c1e22'), gridGlow: hex('#3a3f47'), guide: hex('#6b7480') },
+}
+
+/** O anki temanın renkleri (lib/theme setSceneTheme ile değiştirir). */
+export const scene = { ...SCENE_THEMES.light }
+
+/**
+ * Kolun renkleri de temaya göre değişir: gündüz koyu gümüş/uzay grisi (beyaz zeminden ayrışsın), gece açık
+ * gümüş-beyaz ve açık gri (siyah zeminden ayrışsın; motorlar ve tutucu kaybolmasın). Malzemeler (armModel) bu
+ * dizileri tuttuğu ve renderer rengi her çizimde okuduğu için diziler yerinde güncellenir.
+ */
+const ARM_THEMES = {
+  light: { armLight: '#9ba2ac', armMotor: '#3a3d44', armCap: '#6f7782', armDark: '#2b3345' },
+  dark: { armLight: '#eef0f3', armMotor: '#b4bac2', armCap: '#d4d8dd', armDark: '#a7aeb7' },
+}
+
+export function setSceneTheme(mode: 'light' | 'dark') {
+  Object.assign(scene, SCENE_THEMES[mode])
+  for (const [key, value] of Object.entries(ARM_THEMES[mode]) as [keyof typeof ARM_THEMES.light, string][]) {
+    const target = C[key]
+    const rgb = hex(value)
+    target[0] = rgb[0]
+    target[1] = rgb[1]
+    target[2] = rgb[2]
+  }
+}
 
 export function css(c: Rgb): string {
   return `rgb(${c[0]},${c[1]},${c[2]})`

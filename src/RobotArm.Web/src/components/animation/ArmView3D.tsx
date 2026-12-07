@@ -5,7 +5,7 @@ import { armShadow, drawArm, fallbackArm, loadArmModel, partMatrices, type ArmMo
 import { collisionHighlight } from './scene3d/collision'
 import { drawScene, type Label } from './scene3d/sceneBuilder'
 import type { Gait } from './scene3d/human'
-import { C } from './scene3d/palette'
+import { useTheme } from '../../lib/theme'
 import { Renderer } from './scene3d/renderer'
 
 // Kolun ve sahnenin 3B görünümü (WinForms ArmView3D'nin karşılığı), SVG ile. Sayfa kinematik hesaplamaz (WEB.S.5):
@@ -76,6 +76,9 @@ export function ArmView3D({ frame, runInfo, readFrames, receivedCount, beltSpeed
     dirty.current = true
   }, [runInfo])
   useEffect(() => { beltRef.current = beltSpeedMps; dirty.current = true }, [beltSpeedMps])
+  // Gündüz/gece değişince masa ve ızgara renkleri değişir: sahne yeniden çizilir.
+  const theme = useTheme()
+  useEffect(() => { dirty.current = true }, [theme])
 
   // Parça modelleri bir kez yüklenir; yoksa yedek gövde.
   useEffect(() => {
@@ -256,8 +259,8 @@ export function ArmView3D({ frame, runInfo, readFrames, receivedCount, beltSpeed
   const sceneText = frame?.sceneText
   const bell = frame?.sceneObjects.find(o => o.type === 15)
   return (
-    <div ref={box} className="relative h-full min-h-0 select-none overflow-hidden rounded-xl border border-slate-800"
-      style={{ background: `linear-gradient(180deg, ${C.sceneTop} 0%, ${C.sceneBottom} 100%)` }}>
+    <div ref={box} className="relative h-full min-h-0 select-none overflow-hidden rounded-[18px] border border-[color:var(--hair)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.06)]"
+      style={{ background: 'linear-gradient(180deg, var(--scene-top) 0%, var(--scene-bottom) 100%)' }}>
       <svg ref={svg} viewBox={`0 0 ${size[0]} ${size[1]}`} width={size[0]} height={size[1]} className="absolute inset-0 block cursor-grab active:cursor-grabbing"
         data-testid="arm-3d" data-model={modelState}
         onPointerDown={e => {
@@ -281,17 +284,17 @@ export function ArmView3D({ frame, runInfo, readFrames, receivedCount, beltSpeed
       </svg>
 
       <div className="pointer-events-none absolute left-3 top-2 flex max-w-[60%] flex-col items-start gap-1">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">3B görünüm</span>
+        <span className="text-[13px] font-semibold tracking-[-0.01em] text-[color:var(--c-1d1d1f)]">3B görünüm</span>
         {sceneText && (
           <span data-testid="scene-text" title="Sahnenin durumu (sunucunun sceneText'i)"
-            className="rounded-md bg-slate-950/70 px-2 py-0.5 text-[12px] font-medium text-cyan-200 ring-1 ring-cyan-500/30">
+            className="rounded-full bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] px-2.5 py-0.5 text-[12px] backdrop-blur font-medium text-[color:var(--c-1d1d1f)] ring-1 ring-[color:var(--c-000000)]">
             {sceneText}
           </span>
         )}
         {bell && (
           <span data-testid="bell-state"
-            className={`rounded-md bg-slate-950/70 px-2 py-0.5 text-[11px] ring-1 ${bell.stateText === 'yanıyor'
-              ? 'text-amber-300 ring-amber-400/50' : 'text-slate-400 ring-slate-700'}`}>
+            className={`rounded-full bg-[color:var(--c-ffffff)]/90 px-2.5 py-0.5 text-[11px] backdrop-blur ring-1 ${bell.stateText === 'yanıyor'
+              ? 'text-amber-700 dark:text-amber-300 ring-amber-500' : 'text-[color:var(--c-6e6e73)] ring-[color:var(--c-000000)]'}`}>
             {bell.stateText === 'yanıyor' ? '● Zil yanıyor' : '○ Zil sönük'}
           </span>
         )}
@@ -300,7 +303,7 @@ export function ArmView3D({ frame, runInfo, readFrames, receivedCount, beltSpeed
       <div className="absolute right-2 top-2 flex flex-wrap items-center justify-end gap-1">
         {PRESETS.map(p => (
           <button key={p.key} type="button" onClick={() => setCamera(presetCamera(p.key))} data-testid={`view-${p.key}`}
-            className="rounded-md bg-slate-950/60 px-2 py-0.5 text-[11px] font-medium text-slate-300 ring-1 ring-slate-700 hover:bg-slate-800">
+            className="rounded-full bg-gradient-to-b from-[color:var(--btn-from)] to-[color:var(--btn-to)] shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_1px_3px_rgba(0,0,0,0.14)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_1px_3px_rgba(0,0,0,0.7)] px-2.5 py-0.5 text-[11px] font-medium text-[color:var(--c-3a3a3c)] ring-1 ring-[color:var(--c-000000)] hover:from-[color:var(--btn-hover-from)] hover:to-[color:var(--btn-hover-to)]">
             {p.label}
           </button>
         ))}
@@ -308,12 +311,12 @@ export function ArmView3D({ frame, runInfo, readFrames, receivedCount, beltSpeed
       </div>
 
       {frame?.collision && (
-        <div className="pointer-events-none absolute bottom-2 right-3 rounded-md bg-red-950/70 px-2 py-0.5 text-[11px] font-semibold text-red-300 ring-1 ring-red-500/50">
+        <div className="pointer-events-none absolute bottom-2 right-3 rounded-full bg-red-50 dark:bg-red-950/50 px-2.5 py-0.5 text-[11px] font-semibold text-red-700 dark:text-red-300 ring-1 ring-red-500">
           Çarpışma: {frame.collision.text}
         </div>
       )}
       {!frame?.collision && (
-        <div className="pointer-events-none absolute bottom-2 left-3 text-[10px] text-slate-500">
+        <div className="pointer-events-none absolute bottom-2 left-3 text-[10px] text-[color:var(--c-6e6e73)]">
           {frame ? 'Sol sürükle: döndür · tekerlek: yakınlaştır · sağ sürükle: kaydır · çift tık: sıfırla' : 'Kol, ayarlar sunucuda denetlenince çizilir.'}
         </div>
       )}
@@ -328,7 +331,7 @@ function labelSvg(r: Renderer, labels: Label[]): string {
     const p = r.project(l.at[0], l.at[1], l.at[2])
     if (!p) continue
     out += `<text x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}" fill="rgb(${l.color.join(',')})" font-size="${l.size}" font-weight="700" `
-      + `text-anchor="middle" paint-order="stroke" stroke="rgba(7,11,24,.6)" stroke-width="3">${escapeXml(l.text)}</text>`
+      + `text-anchor="middle" paint-order="stroke" stroke="rgba(255,255,255,.9)" stroke-width="3">${escapeXml(l.text)}</text>`
   }
   return out
 }

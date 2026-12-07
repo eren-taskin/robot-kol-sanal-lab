@@ -44,7 +44,7 @@ const SPECULAR_POWER = 60
 const SPECULAR = 0.35 // düz gölgelendirmede üçgen başına parlama; WPF'in köşe başına parlamasından yumuşak
 const GLOW = 110 / 255 // Theme.Glow: yayılan renk, saydamlık 110
 /** Işık çarpanının yuvarlama adımı. Büyüdükçe daha çok üçgen tek <path>'te birleşir, boyama hızlanır. */
-const LIGHT_STEP = 0.14
+const LIGHT_STEP = 0.09 // açık temada gölge geçişleri daha yumuşak görünsün
 /** Öbekleri birleştirirken kullanılan ekran ızgarasının hücresi, px. */
 const CELL_PX = 2
 
